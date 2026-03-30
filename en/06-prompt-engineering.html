@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Engineering - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/06-prompt-engineering.html" class="active">EN</a>
+        <a href="../zh/06-prompt-engineering.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html" class="active"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Prompt Engineering</span>
+    </div>
+
+    <h1>Chapter 6: Prompt Engineering for Claude Code</h1>
+
+    <p>The quality of what Claude Code produces depends almost entirely on the quality of your prompts. A vague prompt produces vague results. A specific, well-structured prompt produces precise, high-quality results. This chapter teaches you how to write effective prompts that get exactly what you want from Claude Code on the first try.</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; What is Prompt Engineering?</div>
+      <p>"Prompt engineering" is the skill of writing instructions (prompts) that produce the best possible output from an AI tool. It is not programming -- it is more like learning how to give clear, unambiguous directions to a very capable assistant who takes your words literally.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="why-it-matters">6.1 Why Prompt Quality Matters</h2>
+
+    <p>Consider these two prompts and their results:</p>
+
+    <h3>Vague Prompt</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Fix the code.</code></pre>
+    <p><strong>Result:</strong> Claude does not know which file to look at, what the bug is, or what "fixed" means to you. It might fix the wrong thing, or ask a series of clarifying questions, wasting time.</p>
+
+    <h3>Specific Prompt</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Fix the divide method in calculator.py. When the divisor is 0, it
+  crashes with a ZeroDivisionError. Instead, it should raise a
+  ValueError with the message "Cannot divide by zero". Don't change
+  any other methods in the file.</code></pre>
+    <p><strong>Result:</strong> Claude knows exactly which file, which function, what the bug is, what the desired behavior is, and what not to touch. It produces a perfect fix on the first try.</p>
+
+    <p>The difference is dramatic. Learning to write good prompts will save you hours of back-and-forth and produce much better code.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="anatomy">6.2 The Anatomy of a Good Prompt</h2>
+
+    <p>Every effective prompt has up to four components. Not every prompt needs all four, but knowing them helps you write complete instructions.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>What It Does</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Context</strong></td>
+          <td>Gives Claude background information</td>
+          <td>"This is a Flask web app with a PostgreSQL database"</td>
+        </tr>
+        <tr>
+          <td><strong>Task</strong></td>
+          <td>States what you want Claude to do</td>
+          <td>"Add input validation to the registration form"</td>
+        </tr>
+        <tr>
+          <td><strong>Constraints</strong></td>
+          <td>Defines boundaries and rules</td>
+          <td>"Don't modify the database schema. Only change routes/auth.py"</td>
+        </tr>
+        <tr>
+          <td><strong>Format</strong></td>
+          <td>Specifies how the output should look</td>
+          <td>"Show me the changes as a diff before applying them"</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>A Complete Prompt Using All Four Components</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; [CONTEXT] This project is a REST API for a library management system.
+  The API uses Flask and SQLAlchemy with a SQLite database.
+
+  [TASK] Add a new endpoint POST /api/books/search that accepts a JSON
+  body with optional fields: title, author, year, and genre. It should
+  return all books matching the criteria. If multiple fields are given,
+  use AND logic (all must match).
+
+  [CONSTRAINTS]
+  - Add the endpoint to routes/books.py
+  - Use the existing Book model from models/book.py
+  - Don't modify any existing endpoints
+  - Handle the case where no search criteria are provided (return 400 error)
+  - Handle the case where no results are found (return empty array, not 404)
+
+  [FORMAT] Show me your plan first, then implement it. Write tests too.</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>You do not need to label the components with [CONTEXT], [TASK], etc. Those labels are shown here for teaching purposes. In practice, just write naturally -- but make sure all four aspects are covered when your request is complex.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="defining-scope">6.3 How to Define Scope</h2>
+
+    <p>Scope tells Claude which files to touch and which to leave alone. Without scope, Claude might make changes in unexpected places.</p>
+
+    <h3>Limiting to Specific Files</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Only modify files in the src/ folder. Don't touch anything in tests/,
+  docs/, or the root directory.</code></pre>
+
+    <h3>Limiting to Specific Functions</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Only modify the validate_email function in validators.py. Don't
+  change validate_phone or validate_address, even if they have
+  similar issues.</code></pre>
+
+    <h3>Limiting to Specific Types of Changes</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add type hints to all functions in models/. Don't change any logic,
+  don't rename anything, don't reformat the code. Only add type hints.</code></pre>
+
+    <h3>Specifying What to Create vs. What to Modify</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a new file called utils/date_helpers.py with date formatting
+  functions. Don't modify any existing files. Other files will import
+  from this new file later.</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888; Warning</div>
+      <p>If you do not specify scope, Claude will modify whatever files it thinks are relevant. This is often fine for small tasks, but for large codebases, always specify exactly which files or folders are in scope.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="defining-constraints">6.4 How to Define Constraints</h2>
+
+    <p>Constraints are the "do not" rules that prevent Claude from doing things you do not want. They are just as important as telling Claude what to do.</p>
+
+    <h3>Common Constraint Patterns</h3>
+
+    <h4>Preserve existing behavior</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Refactor this function but don't change its behavior. The function
+  should produce exactly the same outputs for the same inputs.</code></pre>
+
+    <h4>Don't delete anything</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add the new feature but don't delete any existing functions or
+  methods, even if you think they're unused. I'll clean up later.</code></pre>
+
+    <h4>Keep the same interface</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; You can change the internal implementation of this class, but
+  don't change any of the public method names, parameters, or
+  return types. Other code depends on this interface.</code></pre>
+
+    <h4>Don't add dependencies</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Implement this feature using only the Python standard library.
+  Don't add any new packages or third-party libraries.</code></pre>
+
+    <h4>Maintain compatibility</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; This code must work on Python 3.8 and above. Don't use features
+  that were added in Python 3.9 or later (like the | operator for
+  type unions or match/case statements).</code></pre>
+
+    <h4>Stay within a style guide</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Follow PEP 8 style. Use 4-space indentation. Maximum line length
+  is 88 characters (Black formatter style). Use double quotes for
+  strings, not single quotes.</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="phased-work">6.5 How to Ask for Phased Work</h2>
+
+    <p>Large tasks should be broken into phases. This gives you control at each step and prevents Claude from going in the wrong direction for too long.</p>
+
+    <h3>Explicit Phase Instructions</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to add a user dashboard to this web app. Let's do this in phases:
+
+  Phase 1 (now): Create the HTML template for the dashboard page.
+  Don't write any backend code yet. Just the template with placeholder
+  data so I can see the layout.
+
+  Phase 2 (next): We'll add the Flask route and database queries.
+  Phase 3 (later): We'll add interactive charts using Chart.js.
+
+  Start with Phase 1 only. Wait for my approval before moving on.</code></pre>
+
+    <h3>Plan-First Approach</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Before writing any code, create a detailed plan for how you would
+  implement user authentication in this project. List:
+  1. Which files you would create or modify
+  2. What each file would contain
+  3. What order you would create them in
+  4. Any dependencies or prerequisites
+
+  Don't write any code yet. Just the plan.</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>The phrase "Don't write any code yet" is very powerful. It forces Claude to plan and show you its thinking before committing to an implementation. You can correct the plan (which is cheap) instead of rewriting code (which is expensive).</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="avoiding-overwrites">6.6 How to Ask It Not to Overwrite Files</h2>
+
+    <p>One common concern is that Claude might overwrite existing files. Here are ways to prevent this.</p>
+
+    <h3>Create in a New Folder</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a documentation website for this project. Put all files in a
+  new folder called "docs-site/". Don't modify or overwrite any
+  existing files in the project. The docs-site folder should be
+  completely self-contained.</code></pre>
+
+    <h3>Use Different Filenames</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create an improved version of config.py. Don't overwrite the existing
+  config.py. Instead, create it as config_v2.py so I can compare them
+  side by side before deciding which to keep.</code></pre>
+
+    <h3>Explicitly Say "Don't Overwrite"</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add documentation pages to this project. If a file already exists,
+  skip it and move on to the next one. Don't overwrite any existing
+  files under any circumstances.</code></pre>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; Remember</div>
+      <p>Even if Claude proposes to overwrite a file, it will always ask for your permission first (unless you have turned on auto-approve mode). The permission system is your safety net.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="explain-decisions">6.7 How to Ask Claude to Explain Decisions</h2>
+
+    <p>When you want to learn from Claude's work (not just get the code), ask it to explain its reasoning.</p>
+
+    <h3>Explain Why, Not Just What</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Implement a caching layer for the API. After writing the code,
+  explain:
+  1. Why you chose this caching strategy over alternatives
+  2. What tradeoffs are involved
+  3. When this approach might not be the best choice
+  4. How to tune the cache size and expiration</code></pre>
+
+    <h3>Compare Approaches</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I need to implement rate limiting for this API. Don't write code yet.
+  Instead, describe 3 different approaches to rate limiting (e.g.,
+  token bucket, sliding window, fixed window). For each approach,
+  explain the pros, cons, and best use case. Then recommend which
+  one I should use for this specific project and why.</code></pre>
+
+    <h3>Teach Me as You Code</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Write the database migration script. Add comments in the code
+  explaining every SQL statement you use. I'm learning SQL, so
+  explain things like JOIN, INDEX, FOREIGN KEY, and CASCADE as
+  if I've never used them before.</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="beginner-docs">6.8 How to Ask for Beginner-Friendly Documentation</h2>
+
+    <p>If you are creating documentation for beginners, you need to be explicit about the level of detail and the assumptions Claude should make about the reader.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a tutorial for this project that assumes the reader:
+  - Has never used the terminal before
+  - Knows what Python is but has only written simple scripts
+  - Has never used git, pip, or virtual environments
+  - Has never deployed a web application
+
+  For every step, include:
+  - The exact command to type (so they can copy-paste)
+  - What the command does in plain English
+  - What they should see on screen (expected output)
+  - What to do if something goes wrong
+  - A "why" explanation for curious readers
+
+  Never say "simply" or "just" -- those words make beginners feel
+  stupid when they're stuck.</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Telling Claude what words <em>not</em> to use (like "simply" or "obviously") is a surprisingly effective prompt technique. It forces Claude to think about every sentence from the reader's perspective.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="changelog">6.9 How to Ask for a Changelog or Progress Log</h2>
+
+    <p>When working on a project over multiple sessions, keeping track of changes is essential.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; After completing this task, create a CHANGELOG.md entry with:
+  - Today's date
+  - A summary of what was changed
+  - A list of files created or modified
+  - Any breaking changes
+  - Any new dependencies added
+
+  Format it using the "Keep a Changelog" standard.</code></pre>
+
+    <h3>Asking for a Progress Summary</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Summarize everything we've done in this session. List:
+  - Every file created (with a one-line description)
+  - Every file modified (with what was changed)
+  - Every file deleted
+  - Any unfinished tasks or known issues
+  - Suggested next steps</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="folder-structure">6.10 How to Ask for Clean Folder Structure</h2>
+
+    <p>Getting the project structure right from the start prevents messy refactoring later.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create the folder structure for a documentation website with these
+  requirements:
+
+  - All HTML pages go in an "en/" folder (for English)
+  - CSS goes in "assets/css/"
+  - JavaScript goes in "assets/js/"
+  - Images go in "assets/images/"
+  - Each HTML page should reference CSS and JS with relative paths
+    from the en/ folder (e.g., "../assets/css/style.css")
+  - The structure should support adding other languages later
+    (e.g., "zh/" for Chinese)
+
+  Show me the folder tree first, then create the files.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>Here's the proposed folder structure:
+
+project/
++-- assets/
+|   +-- css/
+|   |   +-- style.css
+|   +-- js/
+|   |   +-- main.js
+|   +-- images/
+|       +-- logo.png
++-- en/
+|   +-- index.html
+|   +-- getting-started.html
+|   +-- tutorial.html
++-- zh/                          (future)
+    +-- index.html
+    +-- getting-started.html
+
+All HTML files in en/ will reference:
+- ../assets/css/style.css
+- ../assets/js/main.js
+
+This makes it easy to add zh/ later with the same relative paths.
+
+Shall I create this structure?</code></pre>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="good-prompts">6.11 Good Prompt Examples</h2>
+
+    <p>Here are 12 well-crafted prompts with explanations of why they work. Study these patterns and adapt them to your own needs.</p>
+
+    <h3>Good Prompt 1: Specific file, specific change, specific behavior</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; In calculator.py, modify the divide method to raise a ValueError
+  with the message "Division by zero is not allowed" when the divisor
+  is 0. Currently it raises an unhandled ZeroDivisionError. Don't
+  change any other methods.</code></pre>
+    <p><strong>Why it works:</strong> Specifies the exact file, exact function, exact current behavior, exact desired behavior, and what not to change. Claude has zero ambiguity.</p>
+
+    <h3>Good Prompt 2: Explicit output format</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; List all the API endpoints in this project. For each one, provide:
+  - HTTP method (GET, POST, PUT, DELETE)
+  - URL path
+  - Brief description of what it does
+  - Whether it requires authentication
+
+  Present this as a markdown table.</code></pre>
+    <p><strong>Why it works:</strong> Tells Claude exactly what information to include and how to format it. The result will be a clean, consistent table instead of a rambling paragraph.</p>
+
+    <h3>Good Prompt 3: Context + constraints</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; This project uses Flask 2.x and Python 3.9. Add a rate limiter
+  to the /api/login endpoint that allows a maximum of 5 attempts
+  per IP address per 15-minute window. Use the Flask-Limiter
+  extension. If the limit is exceeded, return a 429 status code
+  with a JSON response: {"error": "Too many login attempts.
+  Try again in 15 minutes."}</code></pre>
+    <p><strong>Why it works:</strong> Provides technology context (Flask version, Python version), specifies the exact rate limit parameters, names the library to use, and defines the exact error response format.</p>
+
+    <h3>Good Prompt 4: Step-by-step instructions</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Perform the following steps in order:
+  1. Read all Python files in the project and identify any functions
+     that don't have docstrings
+  2. Show me the list of undocumented functions (file, function name)
+  3. Wait for my approval before proceeding
+  4. After I approve, add Google-style docstrings to each one</code></pre>
+    <p><strong>Why it works:</strong> Breaks a complex task into numbered steps with a checkpoint (step 3) where you can review before Claude continues.</p>
+
+    <h3>Good Prompt 5: Explicit audience</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Explain how the authentication system in this project works.
+  Write your explanation for a junior developer who understands
+  HTTP basics (requests, responses, status codes) but has never
+  implemented authentication or used JWT tokens before.</code></pre>
+    <p><strong>Why it works:</strong> Defines the exact knowledge level of the reader, so Claude calibrates its explanation appropriately -- not too basic, not too advanced.</p>
+
+    <h3>Good Prompt 6: Negative constraints (what NOT to do)</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a utility module for string operations. Requirements:
+  - Include functions for: slugify, truncate, title_case, strip_html
+  - Use only the Python standard library (no third-party packages)
+  - Don't use regular expressions for strip_html (use html.parser instead)
+  - Don't add a main block or demo code
+  - Don't create any test files (I'll write my own)</code></pre>
+    <p><strong>Why it works:</strong> The "don't" instructions prevent Claude from making common assumptions (like adding demo code or using regex) that do not match what you want.</p>
+
+    <h3>Good Prompt 7: Example-driven</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a date formatting function that works like this:
+
+  format_date("2025-03-15") -> "March 15, 2025"
+  format_date("2025-03-15", short=True) -> "Mar 15, 2025"
+  format_date("2025-03-15", format="DD/MM/YYYY") -> "15/03/2025"
+  format_date("invalid") -> raises ValueError
+  format_date("") -> raises ValueError
+  format_date(None) -> raises TypeError</code></pre>
+    <p><strong>Why it works:</strong> Input/output examples remove all ambiguity about what the function should do. Claude can implement exactly what you specify, including edge cases.</p>
+
+    <h3>Good Prompt 8: Comparison request</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I need to choose between SQLite and PostgreSQL for this project.
+  Don't make a recommendation yet. Instead, create a comparison table
+  with these criteria: setup complexity, performance with 100K rows,
+  concurrent access, backup/restore ease, hosting requirements, and
+  cost. Rate each criterion for both databases.</code></pre>
+    <p><strong>Why it works:</strong> Asks Claude to present information objectively (not make a recommendation), with specific criteria, so you can make an informed decision.</p>
+
+    <h3>Good Prompt 9: Safety-first approach</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to refactor the database module. Before making any changes:
+  1. Check if there are existing tests for the database module
+  2. If there are tests, run them and confirm they all pass
+  3. If there are no tests, write tests for the current behavior first
+  4. Only after we have passing tests, start the refactoring
+  5. After refactoring, run the tests again to verify nothing broke</code></pre>
+    <p><strong>Why it works:</strong> Establishes a safe process that prevents the refactoring from introducing bugs. The test-first approach is a professional best practice.</p>
+
+    <h3>Good Prompt 10: Output specification</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a README.md that follows this exact structure:
+
+  1. Project name as H1 heading
+  2. One-sentence description as a paragraph
+  3. "Features" section with bullet points
+  4. "Quick Start" section with numbered steps and code blocks
+  5. "Configuration" section with a table of environment variables
+  6. "License" section (use MIT license)
+
+  Keep the total length under 200 lines. Use real information from
+  the project code, not placeholder text.</code></pre>
+    <p><strong>Why it works:</strong> Defines the exact document structure, sets a length constraint, and explicitly says to use real information. Claude will follow this blueprint precisely.</p>
+
+    <h3>Good Prompt 11: Iterative refinement</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a CSS stylesheet for the documentation website. Start with
+  just the basic layout (sidebar + main content area). Don't add
+  colors, fonts, or decorations yet. I want to approve the layout
+  first, then we'll add visual styling in the next step.</code></pre>
+    <p><strong>Why it works:</strong> Separates concerns (layout vs. styling) so you can review and approve one aspect at a time. This prevents having to redo visual work if the layout is wrong.</p>
+
+    <h3>Good Prompt 12: Multi-file coordination</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add a "forgot password" feature. This requires changes in multiple files:
+
+  1. models/user.py: Add a password_reset_token field and a method
+     to generate a random token with a 1-hour expiration
+  2. routes/auth.py: Add two new endpoints:
+     - POST /forgot-password (accepts email, sends reset link)
+     - POST /reset-password (accepts token and new password)
+  3. templates/forgot_password.html: A form that asks for email
+  4. templates/reset_password.html: A form that asks for new password
+  5. tests/test_password_reset.py: Tests for the entire flow
+
+  Implement them in this order. Show me each file before moving to
+  the next one.</code></pre>
+    <p><strong>Why it works:</strong> Breaks a cross-cutting feature into file-by-file tasks, specifies the implementation order, and asks for review at each step. This prevents Claude from making inconsistent assumptions across files.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="bad-prompts">6.12 Bad Prompt Examples (and How to Fix Them)</h2>
+
+    <p>Learning from bad prompts is just as valuable as studying good ones. Here are 12 common prompt mistakes with explanations and improved versions.</p>
+
+    <h3>Bad Prompt 1: Too vague</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Make the code better.</code></pre>
+    <p><strong>Why it fails:</strong> "Better" means different things to different people. Faster? More readable? More secure? Better variable names? Claude does not know what aspect to improve or which files to change.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Improve the readability of process_data() in data_handler.py.
+  Break the 80-line function into smaller helper functions, use
+  descriptive variable names instead of single letters, and add
+  docstrings to each new function.</code></pre>
+
+    <h3>Bad Prompt 2: Too broad</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Rewrite the entire project in TypeScript.</code></pre>
+    <p><strong>Why it fails:</strong> Rewriting an entire project is a massive task that will likely produce errors, miss edge cases, and take many iterations. Claude cannot hold the full context of a large project in a single operation.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Let's convert this project from JavaScript to TypeScript
+  one file at a time. Start with utils.js since it has no dependencies
+  on other files. Convert it to TypeScript with proper type annotations.
+  We'll do the other files in future steps.</code></pre>
+
+    <h3>Bad Prompt 3: Ambiguous target</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Fix the bug.</code></pre>
+    <p><strong>Why it fails:</strong> Which bug? In which file? What is the symptom? What is the expected behavior? Claude cannot read your mind.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Fix the bug in routes/checkout.py where the calculate_total
+  function returns 0 when the cart has more than 10 items. The expected
+  behavior is that it sums up all item prices regardless of cart size.
+  The error was introduced in the most recent commit.</code></pre>
+
+    <h3>Bad Prompt 4: Contradictory instructions</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a minimal, simple login page with advanced animations,
+  social media integration, two-factor authentication, and
+  biometric support.</code></pre>
+    <p><strong>Why it fails:</strong> "Minimal and simple" contradicts the long list of advanced features. Claude has to guess which instruction to prioritize.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Create a login page with username/password fields and a
+  submit button. Keep the design clean and simple. No animations
+  or third-party integrations for now -- we'll add those later in
+  separate steps.</code></pre>
+
+    <h3>Bad Prompt 5: No context about the project</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add a database.</code></pre>
+    <p><strong>Why it fails:</strong> What type of database? What data should it store? What ORM should it use? How should it connect? Claude needs context to make good decisions.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Add a SQLite database to this Flask project using SQLAlchemy.
+  Create a database model for tasks with fields: id (auto-increment),
+  title (string, required), status (string, default "pending"),
+  created_at (datetime, auto-set). Put the model in models/task.py
+  and the database initialization in database.py.</code></pre>
+
+    <h3>Bad Prompt 6: Assuming Claude remembers previous sessions</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Continue from where we left off yesterday.</code></pre>
+    <p><strong>Why it fails:</strong> Each Claude Code session starts fresh. Claude has no memory of previous sessions. It does not know what you did yesterday.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: I'm building a blog platform in phases. Phases 1-3 are
+  complete (project setup, database models, and authentication).
+  Read the current codebase to see what's been done. We're starting
+  Phase 4: blog post CRUD operations. Create endpoints for creating,
+  reading, updating, and deleting blog posts.</code></pre>
+
+    <h3>Bad Prompt 7: Multiple unrelated tasks in one prompt</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Fix the login bug, add export to CSV, update the README, change all
+  tabs to spaces, add dark mode to the website, and write tests for
+  the payment module.</code></pre>
+    <p><strong>Why it fails:</strong> Six unrelated tasks in one prompt is a recipe for confusion. Claude may do some well and others poorly, and if something goes wrong, it is hard to know which task caused the issue.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Let's work on one task at a time. First, fix the login bug
+  in routes/auth.py. The bug is: users who have a space in their
+  username can't log in because the username is not being trimmed
+  before the database lookup. Fix this by adding .strip() to the
+  username before querying.</code></pre>
+
+    <h3>Bad Prompt 8: No acceptance criteria</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Make the search faster.</code></pre>
+    <p><strong>Why it fails:</strong> How fast is "faster"? What is the current speed? What is the target? Without measurable criteria, Claude cannot know when the task is done.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: The search_products function in search.py currently takes
+  about 3 seconds when searching 50,000 products. Optimize it to
+  return results in under 500ms. The current approach loops through
+  every product -- consider adding a database index or using a
+  more efficient query pattern.</code></pre>
+
+    <h3>Bad Prompt 9: Giving solutions instead of problems</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add a try-except block around line 42 of data.py.</code></pre>
+    <p><strong>Why it fails:</strong> You are telling Claude the solution without explaining the problem. Maybe a try-except is not the best fix. Maybe the real issue is upstream.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Line 42 of data.py crashes with a KeyError when the input
+  dictionary doesn't contain the "email" key. What's the best way to
+  handle this? Should we add a default value, validate the input
+  earlier, or add error handling at line 42? Recommend the best
+  approach for this specific case.</code></pre>
+
+    <h3>Bad Prompt 10: Unrealistic expectations</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Build me a complete e-commerce platform like Amazon with user
+  accounts, product search, shopping cart, payment processing,
+  order tracking, seller dashboard, recommendation engine, and
+  mobile app.</code></pre>
+    <p><strong>Why it fails:</strong> Amazon took thousands of engineers decades to build. No single prompt (or even many prompts) can replicate that. Claude Code is powerful, but it works best on focused, well-scoped tasks.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Build a simple online store with these features:
+  - A product listing page showing 10 sample products with name,
+    price, and image
+  - A shopping cart that stores items in the browser's localStorage
+  - A checkout page that collects name, email, and address
+    (no real payment processing -- just a confirmation page)
+  Use Python Flask for the backend and plain HTML/CSS for the frontend.</code></pre>
+
+    <h3>Bad Prompt 11: Forgetting to mention existing code</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a User class with name, email, and password fields.</code></pre>
+    <p><strong>Why it fails:</strong> If a User class already exists in your project, Claude might create a duplicate. Or it might use a different ORM than what the project already uses.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Add a "phone_number" field to the existing User class in
+  models/user.py. Use the same patterns as the existing fields
+  (SQLAlchemy column definitions). Make it optional (nullable=True)
+  with a maximum length of 20 characters.</code></pre>
+
+    <h3>Bad Prompt 12: Mixing code and prose without structure</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want something that takes a list and then does sorting but not
+  regular sorting more like custom sorting where you can pass a key
+  function and it should also handle None values by putting them at
+  the end oh and it should be stable and work with any type.</code></pre>
+    <p><strong>Why it fails:</strong> This is a stream-of-consciousness paragraph with no structure. Requirements are mixed together and easy to miss.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Create a function called custom_sort that sorts a list
+  with these requirements:
+
+  1. Accept a list and an optional key function (like Python's sorted)
+  2. Handle None values by placing them at the end of the sorted result
+  3. Use a stable sort algorithm (equal elements keep original order)
+  4. Work with any comparable type (int, str, float, etc.)
+  5. Return a new sorted list (don't modify the original)
+
+  Example:
+    custom_sort([3, None, 1, None, 2]) -> [1, 2, 3, None, None]
+    custom_sort(["banana", None, "apple"]) -> ["apple", "banana", None]</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="patterns-cheatsheet">6.13 Prompt Patterns Quick Reference</h2>
+
+    <p>Here is a reference table of useful prompt phrases you can mix and match:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>What You Want</th>
+          <th>Phrase to Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Get a plan before code</td><td>"Show me your plan first. Don't write any code yet."</td></tr>
+        <tr><td>Limit scope to one file</td><td>"Only modify [filename]. Don't touch any other files."</td></tr>
+        <tr><td>Preserve existing behavior</td><td>"Don't change the function's behavior. Same inputs, same outputs."</td></tr>
+        <tr><td>Create in a safe location</td><td>"Put all new files in a folder called [name]/. Don't overwrite existing files."</td></tr>
+        <tr><td>Get step-by-step work</td><td>"Do this in phases. Complete Phase 1 and wait for my approval."</td></tr>
+        <tr><td>Set the audience level</td><td>"Explain this for someone who has never used [X] before."</td></tr>
+        <tr><td>Get explanations with code</td><td>"Add comments explaining every line of code."</td></tr>
+        <tr><td>Prevent deletions</td><td>"Don't delete any existing functions, even if they seem unused."</td></tr>
+        <tr><td>Request specific format</td><td>"Present this as a markdown table / numbered list / code block."</td></tr>
+        <tr><td>Request verification</td><td>"After making changes, run the tests and show me the results."</td></tr>
+        <tr><td>Compare options</td><td>"Don't choose yet. Show me 3 approaches with pros and cons."</td></tr>
+        <tr><td>Match existing style</td><td>"Follow the coding style used in the rest of this project."</td></tr>
+        <tr><td>Avoid external dependencies</td><td>"Use only the standard library. No third-party packages."</td></tr>
+        <tr><td>Request a dry run</td><td>"Show me the diff of what you would change. Don't apply it yet."</td></tr>
+        <tr><td>Request a progress summary</td><td>"List everything we've done so far and any remaining tasks."</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <h2 id="summary">6.14 Chapter Summary</h2>
+
+    <p>The key principles of effective prompt engineering for Claude Code:</p>
+
+    <ol>
+      <li><strong>Be specific:</strong> Name the exact files, functions, and behaviors you want changed.</li>
+      <li><strong>Define scope:</strong> Tell Claude which files to touch and which to leave alone.</li>
+      <li><strong>Set constraints:</strong> Explicitly state what Claude should NOT do.</li>
+      <li><strong>Give examples:</strong> Input/output examples eliminate ambiguity.</li>
+      <li><strong>Work in phases:</strong> Break large tasks into small, reviewable steps.</li>
+      <li><strong>Ask for plans first:</strong> Review the approach before code is written.</li>
+      <li><strong>Specify the audience:</strong> Tell Claude who will read the output and their knowledge level.</li>
+      <li><strong>Request explanations:</strong> Ask Claude to explain its decisions, not just produce code.</li>
+      <li><strong>Prevent overwrites:</strong> Explicitly say "don't overwrite" and specify new file locations.</li>
+      <li><strong>One task at a time:</strong> Focus each prompt on a single, clear objective.</li>
+    </ol>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; The Golden Rule</div>
+      <p>If your prompt could be interpreted in more than one way, it is not specific enough. Read your prompt back to yourself and ask: "Could a smart but literal-minded assistant misunderstand this?" If yes, add more detail. The few extra seconds you spend writing a clear prompt will save you minutes (or hours) of rework.</p>
+    </div>
+
+    <nav class="page-nav">
+      <a href="05-workflows.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Common Workflows</span>
+      </a>
+      <a href="07-command-reference.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Command Reference</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

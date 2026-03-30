@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>實戰專案 - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/20-hands-on-project.html">EN</a>
+        <a href="../zh/20-hands-on-project.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html" class="active"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>實戰專案</span>
+    </div>
+
+    <h1>第20章：實戰專案 &mdash; 建立並部署一個計算機應用</h1>
+
+    <p>恭喜你走到了最後一章！在這個實戰專案中，你將把本手冊中學到的<strong>所有技能</strong>整合起來，從零開始建立一個網頁計算機應用，使用 Claude Code 輔助開發，然後將它推送到 GitHub 並部署到線上。</p>
+
+    <p>這個專案將涵蓋：</p>
+    <ul>
+      <li>終端機操作和資料夾管理</li>
+      <li>使用 Claude Code 生成程式碼</li>
+      <li>Git 版本控制（初始化、提交、推送）</li>
+      <li>GitHub 儲存庫管理</li>
+      <li>GitHub Pages 部署</li>
+      <li>分支和 Pull Request 工作流</li>
+    </ul>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  專案總覽：
+
+  +------------------+     +------------------+     +------------------+
+  |  步驟 1-4        |     |  步驟 5-8        |     |  步驟 9-12       |
+  |  建立專案        | --> |  改進專案        | --> |  部署和協作      |
+  |                  |     |                  |     |                  |
+  |  - 設定資料夾    |     |  - 改進設計      |     |  - 推送 GitHub   |
+  |  - 生成程式碼    |     |  - 錯誤處理      |     |  - GitHub Pages  |
+  |  - 審查程式碼    |     |  - README        |     |  - 分支 + PR     |
+  |  - 本地測試      |     |  - .gitignore    |     |  - 完成！        |
+  +------------------+     +------------------+     +------------------+
+</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>建議你跟著每個步驟實際操作。閱讀和實做之間有很大的差別 &mdash; 親手操作會讓你學得更好、記得更牢。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="step1">步驟 1：設定專案資料夾和 Git</h2>
+
+    <p><strong>對應章節：</strong>第 3 章（終端基礎）、第 10 章（Git 指南）、第 17 章（CLAUDE.md 指南）</p>
+
+    <p>首先，我們需要建立專案資料夾、初始化 Git 儲存庫，並建立一個 CLAUDE.md 檔案來指導 Claude Code。</p>
+
+    <h3>1.1 建立專案資料夾</h3>
+
+    <p>打開你的終端機，執行以下命令：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 進入你放專案的目錄（根據你的系統調整路徑）
+cd ~/projects
+
+# 建立新的專案資料夾
+mkdir calculator-app
+
+# 進入專案資料夾
+cd calculator-app</code></pre>
+
+    <h3>1.2 初始化 Git 儲存庫</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git init</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Initialized empty Git repository in /home/username/projects/calculator-app/.git/</code></pre>
+
+    <h3>1.3 建立 CLAUDE.md</h3>
+
+    <p>CLAUDE.md 是給 Claude Code 的指導檔案，讓它了解你的專案。在專案根目錄建立這個檔案：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 使用你喜歡的編輯器建立 CLAUDE.md
+# 如果你用 VS Code：
+code CLAUDE.md
+
+# 或使用終端機建立：
+cat > CLAUDE.md << 'EOF'
+# Calculator App
+
+## 專案描述
+這是一個網頁計算機應用，使用純 HTML、CSS 和 JavaScript 建立。
+
+## 技術規格
+- 純前端專案（無後端）
+- 使用原生 HTML5、CSS3、JavaScript（ES6+）
+- 不使用任何框架或函式庫
+- 支援桌面和手機瀏覽器
+
+## 檔案結構
+- index.html - 主頁面
+- style.css - 樣式表
+- script.js - JavaScript 邏輯
+
+## 設計要求
+- 現代化、簡潔的介面設計
+- 支援深色模式
+- 按鈕要有觸覺回饋（hover/active 效果）
+- 響應式設計，適配手機螢幕
+EOF</code></pre>
+
+    <h3>1.4 進行第一次提交</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add CLAUDE.md
+git commit -m "Initial commit: add CLAUDE.md project configuration"</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>[main (root-commit) a1b2c3d] Initial commit: add CLAUDE.md project configuration
+ 1 file changed, 18 insertions(+)
+ create mode 100644 CLAUDE.md</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="step2">步驟 2：使用 Claude Code 建立計算機</h2>
+
+    <p><strong>對應章節：</strong>第 4 章（基礎用法）、第 6 章（提示詞工程）</p>
+
+    <p>現在，讓我們啟動 Claude Code 並請它幫我們建立計算機應用的基礎程式碼。</p>
+
+    <h3>2.1 啟動 Claude Code</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 確保你在專案資料夾中
+pwd
+# 應該顯示：/home/username/projects/calculator-app
+
+# 啟動 Claude Code
+claude</code></pre>
+
+    <h3>2.2 向 Claude 描述你要建立的計算機</h3>
+
+    <p>在 Claude Code 中輸入以下提示詞：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請幫我建立一個網頁計算機應用。需要三個檔案：
+
+1. index.html - 計算機的 HTML 結構
+2. style.css - 計算機的樣式
+3. script.js - 計算機的邏輯
+
+計算機需要包含：
+- 數字按鈕 0-9
+- 運算符按鈕（+、-、×、÷）
+- 等於按鈕（=）
+- 清除按鈕（C）
+- 小數點按鈕（.）
+- 一個顯示螢幕顯示輸入和結果
+- 乾淨的現代化設計</code></pre>
+
+    <p>Claude 會讀取你的 CLAUDE.md 檔案了解專案需求，然後生成三個檔案。</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>好的提示詞要明確、具體。與其說「幫我做一個計算機」，不如列出你需要的具體功能。這就是第 6 章（提示詞工程）中學到的技巧。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="step3">步驟 3：審查生成的程式碼</h2>
+
+    <p><strong>對應章節：</strong>第 8 章（最佳實踐）</p>
+
+    <p>Claude 生成程式碼後，<strong>不要急著接受</strong>。先審查一下生成的檔案。</p>
+
+    <h3>3.1 檢查檔案結構</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 列出專案中的檔案
+ls -la</code></pre>
+
+    <p>你應該看到：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>total 24
+drwxr-xr-x  6 username  staff   192 Mar 30 10:00 .
+drwxr-xr-x  5 username  staff   160 Mar 30 09:50 ..
+drwxr-xr-x 12 username  staff   384 Mar 30 10:00 .git
+-rw-r--r--  1 username  staff   350 Mar 30 09:55 CLAUDE.md
+-rw-r--r--  1 username  staff  1500 Mar 30 10:00 index.html
+-rw-r--r--  1 username  staff  2000 Mar 30 10:00 script.js
+-rw-r--r--  1 username  staff  1800 Mar 30 10:00 style.css</code></pre>
+
+    <h3>3.2 審查重點</h3>
+
+    <p>在 Claude Code 中或使用編輯器查看每個檔案，注意以下幾點：</p>
+
+    <ul>
+      <li><strong>index.html</strong>：
+        <ul>
+          <li>是否包含正確的 HTML5 結構（<code>&lt;!DOCTYPE html&gt;</code>）？</li>
+          <li>是否正確連結了 CSS 和 JavaScript 檔案？</li>
+          <li>按鈕是否都有（0-9、+、-、×、÷、=、C、.）？</li>
+        </ul>
+      </li>
+      <li><strong>style.css</strong>：
+        <ul>
+          <li>設計是否看起來現代化？</li>
+          <li>是否有響應式設計？</li>
+          <li>按鈕是否有 hover 和 active 效果？</li>
+        </ul>
+      </li>
+      <li><strong>script.js</strong>：
+        <ul>
+          <li>計算邏輯是否正確？</li>
+          <li>是否處理了除以零的情況？</li>
+          <li>是否有不安全的 <code>eval()</code> 調用？</li>
+        </ul>
+      </li>
+    </ul>
+
+    <p>你可以在 Claude Code 中詢問：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請解釋 script.js 中的計算邏輯是如何運作的。有沒有任何安全隱患？</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="step4">步驟 4：本地測試</h2>
+
+    <p><strong>對應章節：</strong>第 5 章（常見工作流）</p>
+
+    <p>在瀏覽器中打開計算機來測試它是否正常運作。</p>
+
+    <h3>4.1 打開計算機</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># macOS
+open index.html
+
+# Windows（在 Git Bash 中）
+start index.html
+
+# Linux
+xdg-open index.html</code></pre>
+
+    <h3>4.2 測試清單</h3>
+
+    <p>在瀏覽器中逐一測試以下功能：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>測試項目</th>
+          <th>操作</th>
+          <th>預期結果</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>基本加法</td>
+          <td>按 2 + 3 =</td>
+          <td>顯示 5</td>
+        </tr>
+        <tr>
+          <td>基本減法</td>
+          <td>按 8 - 3 =</td>
+          <td>顯示 5</td>
+        </tr>
+        <tr>
+          <td>基本乘法</td>
+          <td>按 4 × 5 =</td>
+          <td>顯示 20</td>
+        </tr>
+        <tr>
+          <td>基本除法</td>
+          <td>按 10 ÷ 2 =</td>
+          <td>顯示 5</td>
+        </tr>
+        <tr>
+          <td>小數運算</td>
+          <td>按 3.5 + 1.5 =</td>
+          <td>顯示 5</td>
+        </tr>
+        <tr>
+          <td>清除功能</td>
+          <td>按 C</td>
+          <td>螢幕歸零</td>
+        </tr>
+        <tr>
+          <td>除以零</td>
+          <td>按 5 ÷ 0 =</td>
+          <td>顯示錯誤訊息（非 Infinity）</td>
+        </tr>
+        <tr>
+          <td>連續運算</td>
+          <td>按 2 + 3 = + 5 =</td>
+          <td>顯示 10</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>4.3 提交可運作的版本</h3>
+
+    <p>如果測試通過，提交你的程式碼：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add index.html style.css script.js
+git commit -m "Add basic calculator with HTML, CSS, and JavaScript"</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>[main abc1234] Add basic calculator with HTML, CSS, and JavaScript
+ 3 files changed, 180 insertions(+)
+ create mode 100644 index.html
+ create mode 100644 script.js
+ create mode 100644 style.css</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>養成習慣：每完成一個可運作的階段就提交一次。這樣如果之後的修改出了問題，你可以輕鬆回到上一個好的版本。這就是第 10 章中學到的版本控制精髓。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="step5">步驟 5：使用 Claude Code 改進計算機</h2>
+
+    <p><strong>對應章節：</strong>第 5 章（常見工作流）、第 6 章（提示詞工程）</p>
+
+    <p>基礎版本運作正常了，現在讓我們請 Claude 幫我們改進它。</p>
+
+    <h3>5.1 新增更多功能按鈕</h3>
+
+    <p>在 Claude Code 中輸入：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請幫我改進計算機，新增以下按鈕和功能：
+
+1. 百分比按鈕（%）- 計算百分比
+2. 正負號切換按鈕（+/-）- 切換正負數
+3. 退格按鈕（⌫）- 刪除最後一個字元
+4. 括號按鈕（( 和 )）- 支援括號運算
+
+請保持現有的功能不變，只新增上述功能。</code></pre>
+
+    <h3>5.2 改進視覺設計</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請改進計算機的視覺設計：
+
+1. 使用更現代化的配色方案（深色背景，彩色運算符按鈕）
+2. 數字按鈕使用圓角設計
+3. 添加按鈕按下時的動畫效果
+4. 顯示螢幕使用較大的字體，右對齊
+5. 添加一個次要顯示行，顯示完整的運算式
+6. 整體使用 CSS Grid 佈局
+7. 確保在手機上也能正常使用（響應式設計）</code></pre>
+
+    <h3>5.3 新增鍵盤支援</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請新增鍵盤支援，讓使用者可以用鍵盤操作計算機：
+
+- 數字鍵 0-9 對應數字按鈕
+- + - * / 對應運算符
+- Enter 或 = 對應等於
+- Escape 或 Delete 對應清除
+- Backspace 對應退格
+- . 對應小數點
+- ( 和 ) 對應括號
+
+當使用者按下對應的鍵時，計算機上的按鈕也要有視覺回饋效果。</code></pre>
+
+    <h3>5.4 測試並提交改進</h3>
+
+    <p>在瀏覽器中重新測試所有功能：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 重新整理瀏覽器頁面來查看更改
+# 測試完成後提交
+git add index.html style.css script.js
+git commit -m "Improve calculator: modern design, extra buttons, keyboard support"</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="step6">步驟 6：新增錯誤處理</h2>
+
+    <p><strong>對應章節：</strong>第 8 章（最佳實踐）</p>
+
+    <p>一個好的應用需要妥善處理錯誤情況。讓 Claude 幫我們加強錯誤處理。</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請加強計算機的錯誤處理：
+
+1. 除以零時顯示「錯誤：不能除以零」而不是 Infinity 或 NaN
+2. 防止使用者連續輸入多個運算符（例如 ++、+-）
+3. 防止使用者在數字開頭輸入多個零（例如 007）
+4. 防止使用者輸入多個小數點（例如 3.14.5）
+5. 處理運算結果超出安全範圍的情況
+6. 如果運算式不完整就按等於（例如 "5 +"），應該忽略或顯示提示
+7. 結果太長時自動縮小字體或使用科學記號法</code></pre>
+
+    <p>測試錯誤處理：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>測試項目</th>
+          <th>操作</th>
+          <th>預期結果</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>除以零</td>
+          <td>5 ÷ 0 =</td>
+          <td>顯示錯誤訊息</td>
+        </tr>
+        <tr>
+          <td>重複運算符</td>
+          <td>5 + + 3</td>
+          <td>忽略第二個 + 或替換</td>
+        </tr>
+        <tr>
+          <td>多個小數點</td>
+          <td>3 . 1 . 4</td>
+          <td>忽略第二個小數點</td>
+        </tr>
+        <tr>
+          <td>前導零</td>
+          <td>0 0 7</td>
+          <td>顯示 7 而非 007</td>
+        </tr>
+        <tr>
+          <td>不完整運算式</td>
+          <td>5 + =</td>
+          <td>忽略或顯示提示</td>
+        </tr>
+        <tr>
+          <td>超大數字</td>
+          <td>99999999999 × 99999999999 =</td>
+          <td>使用科學記號法或錯誤提示</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 測試通過後提交
+git add script.js
+git commit -m "Add comprehensive error handling for edge cases"</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="step7">步驟 7：生成 README</h2>
+
+    <p><strong>對應章節：</strong>第 4 章（基礎用法）、第 5 章（常見工作流）</p>
+
+    <p>每個好的專案都需要一個 README 檔案。讓 Claude 幫你生成一個。</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請幫我生成一個 README.md 檔案，包含以下內容：
+
+1. 專案標題和簡短描述
+2. 功能列表
+3. 螢幕截圖佔位符（可以之後替換）
+4. 使用方式（如何在本地打開）
+5. 鍵盤快捷鍵列表
+6. 使用的技術（HTML、CSS、JavaScript）
+7. 專案結構說明
+8. 授權條款（MIT License）</code></pre>
+
+    <p>Claude 會生成一個格式良好的 README.md 檔案。審查後提交：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add README.md
+git commit -m "Add README with project documentation"</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="step8">步驟 8：建立 .gitignore</h2>
+
+    <p><strong>對應章節：</strong>第 10 章（Git 指南）</p>
+
+    <p><code>.gitignore</code> 檔案告訴 Git 哪些檔案不應該被追蹤。對於這個專案，我們可以請 Claude 幫忙建立：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請幫我建立一個適合這個純前端專案的 .gitignore 檔案。</code></pre>
+
+    <p>一個典型的前端 .gitignore 可能包含：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 作業系統檔案
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 編輯器設定
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 相依套件
+node_modules/
+
+# 建置輸出
+dist/
+build/
+
+# 環境變數
+.env
+.env.local
+
+# 日誌
+*.log
+npm-debug.log*</code></pre>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .gitignore
+git commit -m "Add .gitignore for frontend project"</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="step9">步驟 9：推送到 GitHub</h2>
+
+    <p><strong>對應章節：</strong>第 11 章（推送到 GitHub）</p>
+
+    <p>現在讓我們把專案推送到 GitHub。</p>
+
+    <h3>9.1 在 GitHub 上建立儲存庫</h3>
+
+    <p>你可以在 GitHub 網站上建立，或使用 gh CLI：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 使用 gh CLI 建立公開儲存庫
+gh repo create calculator-app --public --source=. --remote=origin</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>✓ Created repository username/calculator-app on GitHub
+✓ Added remote origin</code></pre>
+
+    <p>如果你想在 GitHub 網站上手動建立：</p>
+    <ol>
+      <li>登入 <code>github.com</code></li>
+      <li>點擊右上角的 <strong>"+"</strong> &rarr; <strong>"New repository"</strong></li>
+      <li>名稱輸入 <code>calculator-app</code></li>
+      <li>選擇 <strong>Public</strong></li>
+      <li><strong>不要</strong>勾選 "Add a README"（我們已經有了）</li>
+      <li>點擊 <strong>"Create repository"</strong></li>
+      <li>按照頁面上的指示新增 remote：</li>
+    </ol>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git remote add origin https://github.com/你的帳號/calculator-app.git</code></pre>
+
+    <h3>9.2 推送程式碼</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 推送所有提交到 GitHub
+git push -u origin main</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Enumerating objects: 15, done.
+Counting objects: 100% (15/15), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (12/12), done.
+Writing objects: 100% (15/15), 5.23 KiB | 5.23 MiB/s, done.
+Total 15 (delta 3), reused 0 (delta 0)
+remote: Resolving deltas: 100% (3/3), done.
+To github.com:username/calculator-app.git
+ * [new branch]      main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.</code></pre>
+
+    <h3>9.3 驗證</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 在瀏覽器中打開你的 GitHub 儲存庫
+gh repo view --web</code></pre>
+
+    <p>你應該在 GitHub 上看到你的所有檔案和 README 的內容。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="step10">步驟 10：使用 GitHub Pages 部署</h2>
+
+    <p><strong>對應章節：</strong>第 13 章（GitHub Pages）</p>
+
+    <p>讓我們把計算機變成一個任何人都能訪問的線上應用！</p>
+
+    <h3>10.1 啟用 GitHub Pages</h3>
+
+    <p><strong>方法一：在 GitHub 網站上</strong></p>
+    <ol>
+      <li>前往你的儲存庫頁面：<code>github.com/你的帳號/calculator-app</code></li>
+      <li>點擊 <strong>Settings</strong>（設定）標籤頁</li>
+      <li>在左側選單中點擊 <strong>Pages</strong></li>
+      <li>在 "Source" 下，選擇分支 <strong>main</strong></li>
+      <li>資料夾選擇 <strong>/ (root)</strong></li>
+      <li>點擊 <strong>Save</strong></li>
+    </ol>
+
+    <p><strong>方法二：使用 gh CLI</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 使用 gh CLI 啟用 GitHub Pages（從 main 分支的根目錄）
+gh api repos/{owner}/{repo}/pages -X POST -f "source[branch]=main" -f "source[path]=/"</code></pre>
+
+    <h3>10.2 等待部署</h3>
+
+    <p>GitHub Pages 需要 1-3 分鐘來部署你的網站。你可以在 Actions 標籤頁中查看部署進度。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看部署狀態
+gh run list</code></pre>
+
+    <h3>10.3 訪問你的線上計算機</h3>
+
+    <p>部署完成後，你的計算機就可以通過以下 URL 訪問了：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>https://你的帳號.github.io/calculator-app/</code></pre>
+
+    <p>在瀏覽器中打開這個 URL，你應該能看到你的計算機應用，而且<strong>全世界任何人</strong>都可以訪問它！</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>試著在手機上打開這個 URL，測試你的計算機是否在手機上也能正常使用。如果響應式設計正確，它應該能完美適配手機螢幕。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="step11">步驟 11：使用分支和 PR 進行改進</h2>
+
+    <p><strong>對應章節：</strong>第 19 章（分支與 PR）</p>
+
+    <p>計算機已經部署了，但你想新增一個功能：<strong>計算歷史記錄</strong>。讓我們使用專業的分支 + PR 工作流來實現。</p>
+
+    <h3>11.1 建立功能分支</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 確保 main 是最新的
+git checkout main
+git pull origin main
+
+# 建立功能分支
+git checkout -b feature/calculation-history</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Switched to a new branch 'feature/calculation-history'</code></pre>
+
+    <h3>11.2 請 Claude 實作歷史記錄功能</h3>
+
+    <p>在 Claude Code 中輸入：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請幫我在計算機中新增計算歷史記錄功能：
+
+1. 在計算機旁邊（或下方，手機版）新增一個歷史記錄面板
+2. 每次按下等於後，將運算式和結果記錄到歷史中
+3. 歷史記錄顯示格式："2 + 3 = 5"
+4. 最新的記錄顯示在最上方
+5. 新增一個「清除歷史」按鈕
+6. 點擊歷史記錄中的結果可以將該數字載入到計算機
+7. 最多保留 20 筆記錄
+8. 使用 localStorage 保存歷史，頁面重新整理後仍然保留</code></pre>
+
+    <h3>11.3 測試新功能</h3>
+
+    <p>在瀏覽器中測試：</p>
+    <ul>
+      <li>進行幾次計算，確認歷史記錄正常顯示</li>
+      <li>點擊歷史記錄項目，確認數字會載入到計算機</li>
+      <li>重新整理頁面，確認歷史記錄仍然保留</li>
+      <li>測試「清除歷史」按鈕</li>
+      <li>計算超過 20 次，確認只保留最近 20 筆</li>
+    </ul>
+
+    <h3>11.4 提交並推送</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 提交更改
+git add index.html style.css script.js
+git commit -m "Add calculation history with localStorage persistence"
+
+# 推送功能分支到 GitHub
+git push -u origin feature/calculation-history</code></pre>
+
+    <h3>11.5 建立 Pull Request</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>gh pr create --title "Add calculation history feature" --body "## 概述
+新增計算歷史記錄功能。
+
+## 更改內容
+- 在計算機旁邊新增歷史記錄面板
+- 每次運算後自動記錄
+- 使用 localStorage 持久化保存
+- 點擊歷史記錄可載入數值
+- 最多保留 20 筆記錄
+- 新增清除歷史按鈕
+
+## 測試方式
+1. 打開計算機進行幾次運算
+2. 確認歷史記錄正常顯示
+3. 重新整理頁面，確認記錄仍在
+4. 點擊歷史記錄項目測試載入功能
+5. 測試清除歷史按鈕"</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Creating pull request for feature/calculation-history into main in username/calculator-app
+
+https://github.com/username/calculator-app/pull/1</code></pre>
+
+    <h3>11.6 審查並合併 PR</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 在瀏覽器中查看 PR
+gh pr view 1 --web
+
+# 如果一切正常，合併 PR
+gh pr merge 1 --merge --delete-branch</code></pre>
+
+    <h3>11.7 合併後清理</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 切換回 main 並拉取合併後的最新程式碼
+git checkout main
+git pull origin main
+
+# 刪除本地功能分支
+git branch -d feature/calculation-history
+
+# 確認分支已刪除
+git branch</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>* main</code></pre>
+
+    <p>合併的程式碼會自動觸發 GitHub Pages 重新部署。等待 1-3 分鐘後，重新訪問你的線上計算機，你會看到新的歷史記錄功能已經上線了！</p>
+
+    <!-- ============================================================ -->
+    <h2 id="step12">步驟 12：完成！回顧你的旅程</h2>
+
+    <p>恭喜你完成了整個實戰專案！讓我們回顧一下你在這個專案中使用了哪些技能，以及它們對應的章節：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  你的成就：
+
+  ╔══════════════════════════════════════════════════════╗
+  ║                                                      ║
+  ║  你建立了一個完整的網頁計算機應用                      ║
+  ║  它已經上線，全世界都可以使用！                        ║
+  ║                                                      ║
+  ║  URL: https://你的帳號.github.io/calculator-app/      ║
+  ║                                                      ║
+  ╚══════════════════════════════════════════════════════╝
+</code></pre>
+
+    <h3>技能總結對照表</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>步驟</th>
+          <th>你做了什麼</th>
+          <th>對應章節</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>步驟 1</td>
+          <td>使用終端機建立資料夾、初始化 Git、建立 CLAUDE.md</td>
+          <td>第 3 章（終端基礎）、第 10 章（Git 指南）、第 17 章（CLAUDE.md 指南）</td>
+        </tr>
+        <tr>
+          <td>步驟 2</td>
+          <td>使用 Claude Code 生成計算機程式碼</td>
+          <td>第 4 章（基礎用法）、第 6 章（提示詞工程）</td>
+        </tr>
+        <tr>
+          <td>步驟 3</td>
+          <td>審查 Claude 生成的程式碼</td>
+          <td>第 8 章（最佳實踐）</td>
+        </tr>
+        <tr>
+          <td>步驟 4</td>
+          <td>在本地測試計算機功能</td>
+          <td>第 5 章（常見工作流）</td>
+        </tr>
+        <tr>
+          <td>步驟 5</td>
+          <td>請 Claude 改進設計和新增功能</td>
+          <td>第 5 章（常見工作流）、第 6 章（提示詞工程）</td>
+        </tr>
+        <tr>
+          <td>步驟 6</td>
+          <td>新增錯誤處理</td>
+          <td>第 8 章（最佳實踐）</td>
+        </tr>
+        <tr>
+          <td>步驟 7</td>
+          <td>生成 README 文件</td>
+          <td>第 4 章（基礎用法）、第 5 章（常見工作流）</td>
+        </tr>
+        <tr>
+          <td>步驟 8</td>
+          <td>建立 .gitignore</td>
+          <td>第 10 章（Git 指南）</td>
+        </tr>
+        <tr>
+          <td>步驟 9</td>
+          <td>推送專案到 GitHub</td>
+          <td>第 11 章（推送到 GitHub）</td>
+        </tr>
+        <tr>
+          <td>步驟 10</td>
+          <td>使用 GitHub Pages 部署網站</td>
+          <td>第 13 章（GitHub Pages）</td>
+        </tr>
+        <tr>
+          <td>步驟 11</td>
+          <td>使用分支和 PR 新增功能</td>
+          <td>第 19 章（分支與 PR）</td>
+        </tr>
+        <tr>
+          <td>步驟 12</td>
+          <td>回顧和總結</td>
+          <td>全部章節</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <h2 id="next-steps">接下來可以做什麼？</h2>
+
+    <p>你已經掌握了使用 Claude Code 開發和部署專案的完整流程。以下是一些挑戰，讓你繼續練習：</p>
+
+    <h3>改進這個計算機</h3>
+    <ul>
+      <li>新增科學計算功能（sin、cos、tan、log、平方根等）</li>
+      <li>新增深色模式/淺色模式切換</li>
+      <li>新增計算機主題切換（不同配色方案）</li>
+      <li>新增單位轉換功能（長度、重量、溫度等）</li>
+      <li>新增匯率計算功能</li>
+    </ul>
+
+    <h3>建立新的專案</h3>
+    <ul>
+      <li><strong>待辦事項應用</strong> &mdash; 使用 HTML/CSS/JS + localStorage</li>
+      <li><strong>天氣查詢應用</strong> &mdash; 使用天氣 API</li>
+      <li><strong>個人作品集網站</strong> &mdash; 展示你的專案</li>
+      <li><strong>Markdown 筆記應用</strong> &mdash; 即時預覽 Markdown</li>
+      <li><strong>小遊戲</strong> &mdash; 貪吃蛇、俄羅斯方塊、記憶翻牌等</li>
+    </ul>
+
+    <h3>學習更多技術</h3>
+    <ul>
+      <li>學習 CSS 框架（如 Tailwind CSS）</li>
+      <li>學習 JavaScript 框架（如 React、Vue）</li>
+      <li>學習後端開發（如 Node.js、Python Flask）</li>
+      <li>學習資料庫（如 SQLite、PostgreSQL）</li>
+    </ul>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>不管你下一個專案是什麼，流程都是一樣的：建立資料夾 → 初始化 Git → 建立 CLAUDE.md → 用 Claude Code 開發 → 測試 → 提交 → 推送 → 部署。你已經完全掌握了這個流程！</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="summary">總結</h2>
+
+    <p>在這個實戰專案中，你：</p>
+
+    <ul>
+      <li><strong>從零開始</strong>建立了一個完整的網頁計算機應用</li>
+      <li>使用 <strong>Claude Code</strong> 高效地生成和改進程式碼</li>
+      <li>運用了<strong>提示詞工程</strong>技巧來獲得更好的結果</li>
+      <li>遵循了<strong>最佳實踐</strong>進行程式碼審查和錯誤處理</li>
+      <li>使用 <strong>Git</strong> 進行版本控制，保護你的程式碼</li>
+      <li>將專案<strong>推送到 GitHub</strong>，與世界分享</li>
+      <li>使用 <strong>GitHub Pages</strong> 部署了一個線上應用</li>
+      <li>體驗了<strong>分支和 PR</strong> 的專業開發工作流</li>
+    </ul>
+
+    <p>你現在已經具備了使用 Claude Code 進行實際專案開發的所有基礎技能。繼續練習、繼續建立、繼續學習 &mdash; 每一個新專案都會讓你變得更強。</p>
+
+    <p><strong>感謝你閱讀 Claude Code CLI 手冊！祝你編程愉快！</strong></p>
+
+    <nav class="page-nav">
+      <a href="19-branching-pull-requests.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">分支與 PR</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

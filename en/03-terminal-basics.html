@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Basics - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/03-terminal-basics.html" class="active">EN</a>
+        <a href="../zh/03-terminal-basics.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html" class="active"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Terminal Basics</span>
+    </div>
+
+    <h1>Chapter 3: Terminal Basics</h1>
+
+    <p class="chapter-intro">
+      Before you can use Claude Code CLI effectively, you need to be comfortable navigating the terminal. This chapter teaches you every essential terminal command from scratch. Each command is explained in plain language with examples, expected output, and common mistakes to avoid. Both Unix/Mac and Windows equivalents are provided throughout.
+    </p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; Analogy for MATLAB Users</div>
+      <p>
+        If you have used MATLAB's Command Window, you are already familiar with the concept of typing commands and seeing results. The terminal works the same way &mdash; you type a command, press Enter, and see the output. The main difference is that instead of MATLAB functions, you are using system commands that manage files, navigate folders, and run programs.
+      </p>
+    </div>
+
+    <!-- What Is a Terminal -->
+    <section>
+      <h2>What Is a Terminal?</h2>
+
+      <p>
+        A <strong>terminal</strong> (also called a <strong>command line</strong>, <strong>console</strong>, or <strong>shell</strong>) is a text-based interface for interacting with your computer. Instead of clicking icons and menus, you type commands to tell the computer what to do.
+      </p>
+
+      <p>Here is the key vocabulary:</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>What It Means</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Terminal</strong></td>
+            <td>The application/window where you type commands</td>
+          </tr>
+          <tr>
+            <td><strong>Shell</strong></td>
+            <td>The program that interprets your commands (e.g., Bash, PowerShell, Zsh)</td>
+          </tr>
+          <tr>
+            <td><strong>Command</strong></td>
+            <td>An instruction you type for the computer to execute</td>
+          </tr>
+          <tr>
+            <td><strong>Prompt</strong></td>
+            <td>The text shown before your cursor, indicating the terminal is ready for input (e.g., <code>$</code> or <code>C:\&gt;</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Output</strong></td>
+            <td>The text the computer displays after running your command</td>
+          </tr>
+          <tr>
+            <td><strong>Directory</strong></td>
+            <td>Another word for "folder"</td>
+          </tr>
+          <tr>
+            <td><strong>Working directory</strong></td>
+            <td>The folder you are currently "inside" in the terminal</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- How File Paths Work -->
+    <section>
+      <h2>How File Paths Work</h2>
+
+      <p>
+        A <strong>file path</strong> is the address of a file or folder on your computer. Understanding paths is essential for navigating the terminal. There are two types of paths:
+      </p>
+
+      <h3>Absolute Paths</h3>
+      <p>
+        An <strong>absolute path</strong> starts from the root of your file system and specifies the complete location. It always works, no matter where you currently are.
+      </p>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Windows absolute path (uses backslashes)
+C:\Users\nxgs\Documents\my-project\hello.py
+
+# Unix/Mac absolute path (uses forward slashes)
+/home/nxgs/Documents/my-project/hello.py
+
+# Git Bash on Windows (uses forward slashes, different root)
+/c/Users/nxgs/Documents/my-project/hello.py</code></pre>
+
+      <h3>Relative Paths</h3>
+      <p>
+        A <strong>relative path</strong> starts from your current working directory. It is shorter but only works if you are in the right location.
+      </p>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># If you are in C:\Users\nxgs\Documents\my-project\
+
+hello.py              # File in current directory
+exercises/chapter04   # Subfolder inside current directory
+../other-project      # Go up one level, then into other-project</code></pre>
+
+      <h3>Special Path Symbols</h3>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Meaning</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.</code></td>
+            <td>Current directory</td>
+            <td><code>./hello.py</code> means "hello.py in the current directory"</td>
+          </tr>
+          <tr>
+            <td><code>..</code></td>
+            <td>Parent directory (one level up)</td>
+            <td><code>../</code> means "go up one folder"</td>
+          </tr>
+          <tr>
+            <td><code>~</code></td>
+            <td>Home directory (Unix/Mac/Git Bash)</td>
+            <td><code>~/Documents</code> means "Documents folder in your home"</td>
+          </tr>
+          <tr>
+            <td><code>/</code></td>
+            <td>Root directory (Unix/Mac) or path separator</td>
+            <td><code>/usr/local/bin</code></td>
+          </tr>
+          <tr>
+            <td><code>\</code></td>
+            <td>Path separator (Windows)</td>
+            <td><code>C:\Users\nxgs</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Visual Diagram: File System Structure</h3>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>C:\  (or / on Unix)                    &lt;-- Root
+├── Users\
+│   └── nxgs\                          &lt;-- Home directory (~)
+│       ├── Documents\
+│       │   ├── my-project\            &lt;-- A project folder
+│       │   │   ├── hello.py
+│       │   │   ├── utils.py
+│       │   │   └── tests\
+│       │   │       └── test_hello.py
+│       │   └── other-project\
+│       │       └── index.html
+│       ├── Desktop\
+│       └── Downloads\
+├── Program Files\
+└── Windows\</code></pre>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Analogy for MATLAB Users</div>
+        <p>
+          Paths in the terminal work exactly like paths in MATLAB. When you use <code>cd</code> in MATLAB to change your working directory, it is the same concept. And just like MATLAB's <code>pwd</code> function shows your current directory, the terminal has a <code>pwd</code> command that does the same thing.
+        </p>
+      </div>
+    </section>
+
+    <!-- Command: pwd -->
+    <section>
+      <h2>Command: <code>pwd</code> &mdash; Print Working Directory</h2>
+
+      <h3>What It Does</h3>
+      <p>Shows the full path of the folder you are currently in. This is your "you are here" marker.</p>
+
+      <h3>Syntax</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>pwd</code></pre>
+
+      <h3>Windows Equivalent</h3>
+      <p>In Command Prompt (cmd), use <code>cd</code> with no arguments. In PowerShell, both <code>pwd</code> and <code>Get-Location</code> work.</p>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code># PowerShell
+pwd
+# or
+Get-Location</code></pre>
+
+      <h3>Example</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>pwd</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>/c/Users/nxgs/claude-practice</code> (Git Bash on Windows)<br>
+        <code>C:\Users\nxgs\claude-practice</code> (PowerShell/cmd)<br>
+        <code>/home/nxgs/claude-practice</code> (Linux)</p>
+      </div>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li><strong>Mistake:</strong> Thinking you are in one folder when you are actually in another. Always run <code>pwd</code> if you are unsure.</li>
+        <li><strong>Mistake:</strong> Forgetting that Git Bash on Windows shows paths with forward slashes (<code>/c/Users/...</code>) instead of backslashes.</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>Make it a habit to run <code>pwd</code> before running important commands. Knowing your current location prevents accidental file operations in the wrong folder.</p>
+      </div>
+    </section>
+
+    <!-- Command: ls / dir -->
+    <section>
+      <h2>Command: <code>ls</code> / <code>dir</code> &mdash; List Files</h2>
+
+      <h3>What It Does</h3>
+      <p>Lists all files and folders in the current directory (or a specified directory). This is how you "look around" to see what is in a folder.</p>
+
+      <h3>Syntax</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Unix/Mac/Git Bash
+ls                    # List files in current directory
+ls -l                 # List with details (size, date, permissions)
+ls -a                 # List all files, including hidden files
+ls -la                # Combine: details + hidden files
+ls path/to/folder     # List files in a specific folder</code></pre>
+
+      <h3>Windows Equivalents</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code># Command Prompt
+dir                   # List files in current directory
+dir /a                # List all files, including hidden files</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code># PowerShell (ls is an alias for Get-ChildItem)
+ls                    # List files in current directory
+ls -Force             # List all files, including hidden files
+Get-ChildItem         # Full command name</code></pre>
+
+      <h3>Example</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>exercises  hello.py  projects</code></p>
+      </div>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>ls -la</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <pre>total 8
+drwxr-xr-x  5 nxgs nxgs 4096 Mar 30 10:00 .
+drwxr-xr-x 15 nxgs nxgs 4096 Mar 30 09:55 ..
+drwxr-xr-x  2 nxgs nxgs 4096 Mar 30 10:00 .git
+-rw-r--r--  1 nxgs nxgs   24 Mar 30 10:00 .gitignore
+drwxr-xr-x  5 nxgs nxgs 4096 Mar 30 10:00 exercises
+-rw-r--r--  1 nxgs nxgs   44 Mar 30 10:00 hello.py
+drwxr-xr-x  4 nxgs nxgs 4096 Mar 30 10:00 projects</pre>
+      </div>
+
+      <h3>Understanding <code>ls -l</code> Output</h3>
+      <p>Each column in the detailed listing means:</p>
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>drwxr-xr-x  5  nxgs  nxgs  4096  Mar 30 10:00  exercises
+│             │   │     │     │       │            │
+│             │   │     │     │       │            └── Name
+│             │   │     │     │       └── Last modified date
+│             │   │     │     └── Size in bytes
+│             │   │     └── Group
+│             │   └── Owner
+│             └── Number of links
+└── Permissions (d = directory, - = file)</code></pre>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li><strong>Mistake:</strong> Forgetting the <code>-a</code> flag and wondering why you cannot see <code>.git</code> or <code>.gitignore</code> files. Hidden files start with a dot and are invisible by default.</li>
+        <li><strong>Mistake:</strong> On Windows cmd, typing <code>ls</code> instead of <code>dir</code>. The <code>ls</code> command is not available in cmd (but it works in PowerShell and Git Bash).</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>Use <code>ls -la</code> (or <code>dir /a</code> on cmd) when you want to see <em>everything</em> in a folder, including hidden configuration files. Claude Code creates hidden files like <code>.claude</code> in your project, and you will need <code>ls -a</code> to see them.</p>
+      </div>
+    </section>
+
+    <!-- Command: cd -->
+    <section>
+      <h2>Command: <code>cd</code> &mdash; Change Directory</h2>
+
+      <h3>What It Does</h3>
+      <p>Changes your current working directory. This is how you "move" between folders in the terminal.</p>
+
+      <h3>Syntax</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd folder-name        # Move into a subfolder
+cd ..                 # Move up one level (parent folder)
+cd ../..              # Move up two levels
+cd ~                  # Go to home directory (Git Bash, macOS, Linux)
+cd /                  # Go to root directory
+cd /path/to/folder    # Go to a specific folder using absolute path</code></pre>
+
+      <h3>Windows Equivalents</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>cd folder-name        # Move into a subfolder
+cd ..                 # Move up one level
+cd \                  # Go to root of current drive
+cd C:\Users\nxgs      # Go to a specific folder
+cd /d D:\Projects     # Switch to a different drive (note the /d flag)</code></pre>
+
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; Warning</div>
+        <p>In Windows Command Prompt (cmd), <code>cd</code> alone does not change your drive. If you are on <code>C:</code> and want to go to <code>D:\Projects</code>, you must use <code>cd /d D:\Projects</code> or type <code>D:</code> first, then <code>cd Projects</code>.</p>
+      </div>
+
+      <h3>Examples</h3>
+
+      <p>Move into a subfolder:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd exercises
+pwd</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>/c/Users/nxgs/claude-practice/exercises</code></p>
+      </div>
+
+      <p>Move back up to the parent folder:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ..
+pwd</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>/c/Users/nxgs/claude-practice</code></p>
+      </div>
+
+      <p>Go directly to a nested folder:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd exercises/chapter04
+pwd</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>/c/Users/nxgs/claude-practice/exercises/chapter04</code></p>
+      </div>
+
+      <p>Go home:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~
+pwd</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>/c/Users/nxgs</code></p>
+      </div>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li><strong>Mistake:</strong> Typing <code>cd my folder</code> instead of <code>cd "my folder"</code>. If a folder name has spaces, you must wrap it in quotes.</li>
+        <li><strong>Mistake:</strong> Trying to <code>cd</code> into a file instead of a folder. You can only <code>cd</code> into directories.</li>
+        <li><strong>Mistake:</strong> Forgetting to use <code>cd /d</code> in Windows cmd when switching drives.</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>
+          Use <strong>Tab completion</strong> to save typing. Start typing a folder name and press <strong>Tab</strong> &mdash; the terminal will auto-complete the name for you. If there are multiple matches, press Tab twice to see all options. This works in Bash, PowerShell, and most modern terminals.
+        </p>
+      </div>
+    </section>
+
+    <!-- Command: mkdir -->
+    <section>
+      <h2>Command: <code>mkdir</code> &mdash; Make Directory</h2>
+
+      <h3>What It Does</h3>
+      <p>Creates a new folder (directory). You can create one folder or multiple nested folders at once.</p>
+
+      <h3>Syntax</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir folder-name              # Create a single folder
+mkdir -p parent/child/grandchild  # Create nested folders at once</code></pre>
+
+      <h3>Windows Equivalents</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir folder-name              # Works the same in cmd
+md folder-name                 # Shorter alias for mkdir in cmd
+mkdir parent\child\grandchild  # Creates nested folders (no -p needed in cmd)</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir folder-name              # Works in PowerShell
+New-Item -ItemType Directory -Name folder-name  # Full PowerShell command</code></pre>
+
+      <h3>Examples</h3>
+
+      <p>Create a single folder:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir my-new-folder
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>exercises  hello.py  my-new-folder  projects</code></p>
+      </div>
+
+      <p>Create nested folders in one command:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir -p src/components/buttons
+ls src/components/</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>buttons</code></p>
+      </div>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li><strong>Mistake:</strong> Trying to create a folder that already exists. You will get an error like <code>mkdir: cannot create directory: File exists</code>. Use <code>mkdir -p</code> to suppress this error (it silently does nothing if the folder exists).</li>
+        <li><strong>Mistake:</strong> Using spaces in folder names without quotes. <code>mkdir my folder</code> creates <em>two</em> folders: "my" and "folder". Use <code>mkdir "my folder"</code> instead.</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>Avoid spaces in folder and file names. Use hyphens (<code>my-project</code>) or underscores (<code>my_project</code>) instead. This prevents many headaches with quoting and escaping in the terminal.</p>
+      </div>
+    </section>
+
+    <!-- Command: rm / del -->
+    <section>
+      <h2>Command: <code>rm</code> / <code>del</code> &mdash; Remove Files</h2>
+
+      <div class="admonition danger">
+        <div class="admonition-title">&#9762; Danger</div>
+        <p>
+          The <code>rm</code> command permanently deletes files. <strong>There is no Recycle Bin, no Undo, no recovery.</strong> Deleted files are gone forever. Always double-check what you are deleting before pressing Enter. When in doubt, use <code>ls</code> first to see what is in the folder.
+        </p>
+      </div>
+
+      <h3>What It Does</h3>
+      <p>Deletes files or directories. Use with extreme caution.</p>
+
+      <h3>Syntax</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>rm filename             # Delete a single file
+rm file1 file2 file3    # Delete multiple files
+rm -r folder-name       # Delete a folder and all its contents (recursive)
+rm -i filename          # Delete with confirmation prompt (safer)</code></pre>
+
+      <h3>Windows Equivalents</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>del filename             # Delete a single file
+del /p filename          # Delete with confirmation prompt
+rmdir /s folder-name     # Delete a folder and all its contents
+rd /s folder-name        # Same as rmdir /s</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>Remove-Item filename              # Delete a file
+Remove-Item folder-name -Recurse  # Delete a folder and its contents
+rm filename                       # Alias (works in PowerShell)</code></pre>
+
+      <h3>Examples</h3>
+
+      <p>Delete a single file (first, create a test file):</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>echo "test" > temp-file.txt
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>exercises  hello.py  my-new-folder  projects  temp-file.txt</code></p>
+      </div>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>rm temp-file.txt
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>exercises  hello.py  my-new-folder  projects</code></p>
+        <p>The temp-file.txt is gone.</p>
+      </div>
+
+      <p>Delete a folder and everything inside it:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>rm -r my-new-folder
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>exercises  hello.py  projects</code></p>
+      </div>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li><strong>Mistake:</strong> Running <code>rm -r</code> in the wrong directory. Always <code>pwd</code> and <code>ls</code> first.</li>
+        <li><strong>Mistake:</strong> Using <code>rm *</code> (deletes all files in the current directory). This is almost never what you want.</li>
+        <li><strong>Mistake:</strong> Trying <code>rm folder-name</code> without the <code>-r</code> flag. Without <code>-r</code>, <code>rm</code> can only delete files, not directories.</li>
+      </ul>
+
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; Warning</div>
+        <p>
+          <strong>Never, ever run</strong> <code>rm -rf /</code> or <code>rm -rf ~</code>. These commands attempt to delete your entire file system or your entire home directory. They can cause catastrophic, irreversible data loss. If someone on the internet tells you to run such a command, it is a prank &mdash; do not do it.
+        </p>
+      </div>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>Use <code>rm -i</code> (interactive mode) when you are nervous about deleting. It will ask you to confirm each file before deleting it. Better safe than sorry.</p>
+      </div>
+    </section>
+
+    <!-- Command: cp / copy -->
+    <section>
+      <h2>Command: <code>cp</code> / <code>copy</code> &mdash; Copy Files</h2>
+
+      <h3>What It Does</h3>
+      <p>Creates a copy of a file or folder. The original is left unchanged.</p>
+
+      <h3>Syntax</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cp source destination            # Copy a file
+cp -r source-folder dest-folder  # Copy a folder and all its contents
+cp file1 file2 dest-folder/      # Copy multiple files into a folder</code></pre>
+
+      <h3>Windows Equivalents</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>copy source destination              # Copy a file
+xcopy source-folder dest-folder /s   # Copy a folder and its contents
+robocopy source dest /e              # Robust copy (better for large folders)</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>Copy-Item source destination                 # Copy a file
+Copy-Item source-folder dest-folder -Recurse  # Copy a folder
+cp source destination                         # Alias (works in PowerShell)</code></pre>
+
+      <h3>Examples</h3>
+
+      <p>Copy a file:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cp hello.py hello-backup.py
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>exercises  hello-backup.py  hello.py  projects</code></p>
+      </div>
+
+      <p>Copy a folder:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cp -r exercises exercises-backup
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>exercises  exercises-backup  hello-backup.py  hello.py  projects</code></p>
+      </div>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li><strong>Mistake:</strong> Forgetting <code>-r</code> when copying a folder. Without <code>-r</code>, <code>cp</code> cannot copy directories.</li>
+        <li><strong>Mistake:</strong> Accidentally overwriting an existing file. If the destination file already exists, <code>cp</code> will overwrite it silently. Use <code>cp -i</code> for a confirmation prompt.</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>Always make backups before letting Claude Code modify important files. A quick <code>cp myfile.py myfile.py.bak</code> takes one second and can save you from a lot of frustration.</p>
+      </div>
+    </section>
+
+    <!-- Command: mv / move -->
+    <section>
+      <h2>Command: <code>mv</code> / <code>move</code> &mdash; Move / Rename Files</h2>
+
+      <h3>What It Does</h3>
+      <p>Moves a file or folder to a new location. Also used to <strong>rename</strong> files (moving a file to the same folder with a new name is the same as renaming).</p>
+
+      <h3>Syntax</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mv old-name new-name                # Rename a file or folder
+mv file.txt folder/                 # Move a file into a folder
+mv file.txt folder/new-name.txt     # Move and rename at the same time</code></pre>
+
+      <h3>Windows Equivalents</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>move old-name new-name               # Move or rename
+ren old-name new-name                # Rename only (cannot move)</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>Move-Item old-name new-name          # Move or rename
+Rename-Item old-name new-name        # Rename only
+mv old-name new-name                 # Alias (works in PowerShell)</code></pre>
+
+      <h3>Examples</h3>
+
+      <p>Rename a file:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mv hello-backup.py hello-copy.py
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>exercises  exercises-backup  hello-copy.py  hello.py  projects</code></p>
+      </div>
+
+      <p>Move a file into a folder:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mv hello-copy.py exercises/
+ls exercises/</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>chapter04  chapter05  chapter06  hello-copy.py</code></p>
+      </div>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li><strong>Mistake:</strong> Accidentally overwriting a file. If the destination file already exists, <code>mv</code> will overwrite it without warning. Use <code>mv -i</code> for a confirmation prompt.</li>
+        <li><strong>Mistake:</strong> Confusing <code>mv</code> with <code>cp</code>. Remember that <code>mv</code> removes the file from the original location. If you want to keep the original, use <code>cp</code> instead.</li>
+      </ul>
+    </section>
+
+    <!-- Command: cat / type -->
+    <section>
+      <h2>Command: <code>cat</code> / <code>type</code> &mdash; View File Contents</h2>
+
+      <h3>What It Does</h3>
+      <p>Displays the contents of a file in your terminal. Useful for quickly viewing what is inside a file without opening an editor.</p>
+
+      <h3>Syntax</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cat filename          # Display file contents
+cat file1 file2       # Display contents of multiple files
+cat -n filename       # Display with line numbers</code></pre>
+
+      <h3>Windows Equivalents</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>type filename          # Display file contents</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>Get-Content filename   # Display file contents
+cat filename           # Alias (works in PowerShell)
+gc filename            # Another alias</code></pre>
+
+      <h3>Examples</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cat hello.py</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>print('Hello from Claude Code practice!')</code></p>
+      </div>
+
+      <p>Display with line numbers:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cat -n hello.py</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>     1  print('Hello from Claude Code practice!')</code></p>
+      </div>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li><strong>Mistake:</strong> Using <code>cat</code> on a very large file. If the file has thousands of lines, your terminal will flood with text. For large files, use <code>head filename</code> (first 10 lines) or <code>less filename</code> (scrollable view) instead.</li>
+        <li><strong>Mistake:</strong> Using <code>cat</code> on a binary file (like an image or executable). You will see garbled characters and it may mess up your terminal display. If this happens, type <code>reset</code> to fix your terminal.</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>
+          For large files, use these alternatives:
+        </p>
+        <ul>
+          <li><code>head -20 filename</code> &mdash; show the first 20 lines</li>
+          <li><code>tail -20 filename</code> &mdash; show the last 20 lines</li>
+          <li><code>less filename</code> &mdash; open an interactive viewer (press <code>q</code> to quit)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Command: clear / cls -->
+    <section>
+      <h2>Command: <code>clear</code> / <code>cls</code> &mdash; Clear Screen</h2>
+
+      <h3>What It Does</h3>
+      <p>Clears all the text from your terminal screen, giving you a clean slate. It does not delete anything &mdash; it just clears the visual display.</p>
+
+      <h3>Syntax</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Unix/Mac/Git Bash
+clear</code></pre>
+
+      <h3>Windows Equivalents</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>cls</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>cls
+# or
+Clear-Host
+# or
+clear    # Alias (works in PowerShell)</code></pre>
+
+      <h3>Example</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>clear</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p>Your terminal screen becomes blank with just the prompt at the top. All previous commands and output are scrolled out of view (but still accessible by scrolling up in most terminals).</p>
+      </div>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>You can also press <strong>Ctrl+L</strong> as a keyboard shortcut to clear the screen in most terminals. This works in Bash, Git Bash, and many other shells. It is faster than typing <code>clear</code>.</p>
+      </div>
+    </section>
+
+    <!-- Hidden Files -->
+    <section>
+      <h2>Concept: Hidden Files (Dotfiles)</h2>
+
+      <p>
+        On Unix-based systems (including macOS and Git Bash on Windows), any file or folder whose name starts with a dot (<code>.</code>) is considered <strong>hidden</strong>. These files do not show up when you run <code>ls</code> unless you use the <code>-a</code> flag.
+      </p>
+
+      <h3>Common Hidden Files You Will Encounter</h3>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>File/Folder</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.git/</code></td>
+            <td>Git version control data for your project</td>
+          </tr>
+          <tr>
+            <td><code>.gitignore</code></td>
+            <td>Lists files Git should ignore (not track)</td>
+          </tr>
+          <tr>
+            <td><code>.env</code></td>
+            <td>Environment variables (often contains API keys)</td>
+          </tr>
+          <tr>
+            <td><code>.claude/</code></td>
+            <td>Claude Code CLI configuration and data</td>
+          </tr>
+          <tr>
+            <td><code>.bashrc</code></td>
+            <td>Bash shell configuration (runs when Bash starts)</td>
+          </tr>
+          <tr>
+            <td><code>.vscode/</code></td>
+            <td>VS Code workspace settings</td>
+          </tr>
+          <tr>
+            <td><code>.npmrc</code></td>
+            <td>npm configuration</td>
+          </tr>
+          <tr>
+            <td><code>node_modules/</code></td>
+            <td>Not hidden, but often ignored by Git &mdash; contains installed npm packages</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># See hidden files
+ls -a</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>.  ..  .git  .gitignore  exercises  hello.py  projects</code></p>
+        <p>Note the <code>.</code> (current directory) and <code>..</code> (parent directory) entries, plus <code>.git</code> and <code>.gitignore</code>.</p>
+      </div>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Windows Note</div>
+        <p>On Windows, hidden files are controlled by a file attribute rather than the file name. However, when using Git Bash, the Unix convention (dot prefix) applies. In Windows Explorer, you can show hidden files by going to View &gt; Show &gt; Hidden items.</p>
+      </div>
+    </section>
+
+    <!-- File Extensions -->
+    <section>
+      <h2>Concept: File Extensions and What They Mean</h2>
+
+      <p>
+        A <strong>file extension</strong> is the part of the file name after the last dot. It tells you (and the operating system) what type of file it is and how to open it.
+      </p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Extension</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.py</code></td>
+            <td>Python</td>
+            <td>Python source code</td>
+          </tr>
+          <tr>
+            <td><code>.js</code></td>
+            <td>JavaScript</td>
+            <td>JavaScript source code</td>
+          </tr>
+          <tr>
+            <td><code>.ts</code></td>
+            <td>TypeScript</td>
+            <td>TypeScript source code (compiles to JavaScript)</td>
+          </tr>
+          <tr>
+            <td><code>.html</code></td>
+            <td>HTML</td>
+            <td>Web page structure</td>
+          </tr>
+          <tr>
+            <td><code>.css</code></td>
+            <td>CSS</td>
+            <td>Web page styling</td>
+          </tr>
+          <tr>
+            <td><code>.json</code></td>
+            <td>JSON</td>
+            <td>Data format, often used for configuration</td>
+          </tr>
+          <tr>
+            <td><code>.md</code></td>
+            <td>Markdown</td>
+            <td>Formatted text (used for README files)</td>
+          </tr>
+          <tr>
+            <td><code>.txt</code></td>
+            <td>Text</td>
+            <td>Plain text file</td>
+          </tr>
+          <tr>
+            <td><code>.csv</code></td>
+            <td>CSV</td>
+            <td>Comma-separated values (tabular data)</td>
+          </tr>
+          <tr>
+            <td><code>.m</code></td>
+            <td>MATLAB</td>
+            <td>MATLAB script or function</td>
+          </tr>
+          <tr>
+            <td><code>.sh</code></td>
+            <td>Shell script</td>
+            <td>A script of terminal commands</td>
+          </tr>
+          <tr>
+            <td><code>.yaml / .yml</code></td>
+            <td>YAML</td>
+            <td>Configuration data (human-readable format)</td>
+          </tr>
+          <tr>
+            <td><code>.exe</code></td>
+            <td>Executable</td>
+            <td>Windows program (do not open unknown .exe files)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Info</div>
+        <p>File extensions are conventions, not rules. A file named <code>data.txt</code> could technically contain Python code, and a file named <code>script.py</code> could contain plain text. But following conventions makes your files easier to understand and work with.</p>
+      </div>
+    </section>
+
+    <!-- Environment Variables -->
+    <section>
+      <h2>Concept: Environment Variables</h2>
+
+      <p>
+        <strong>Environment variables</strong> are named values stored by your operating system that programs can read. They control system behavior and store configuration. You already used one when setting your <code>ANTHROPIC_API_KEY</code> in Chapter 2.
+      </p>
+
+      <h3>What They Are</h3>
+      <p>
+        Think of environment variables as a set of global settings for your terminal session. Each variable has a <strong>name</strong> (in UPPERCASE by convention) and a <strong>value</strong>.
+      </p>
+
+      <h3>How to View Them</h3>
+
+      <p>See all environment variables:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Git Bash / macOS / Linux
+env
+
+# or just a few important ones:
+echo $HOME
+echo $PATH
+echo $USER</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code># PowerShell - see all
+Get-ChildItem Env:
+
+# See specific ones
+echo $env:USERPROFILE
+echo $env:PATH
+echo $env:USERNAME</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code># Command Prompt - see all
+set
+
+# See a specific one
+echo %USERNAME%
+echo %PATH%</code></pre>
+
+      <h3>Important Environment Variables</h3>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Variable</th>
+            <th>What It Contains</th>
+            <th>Example Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>PATH</code></td>
+            <td>List of folders where the system looks for programs</td>
+            <td><code>/usr/local/bin:/usr/bin:/bin</code></td>
+          </tr>
+          <tr>
+            <td><code>HOME</code> / <code>USERPROFILE</code></td>
+            <td>Your home directory path</td>
+            <td><code>/home/nxgs</code> or <code>C:\Users\nxgs</code></td>
+          </tr>
+          <tr>
+            <td><code>USER</code> / <code>USERNAME</code></td>
+            <td>Your username</td>
+            <td><code>nxgs</code></td>
+          </tr>
+          <tr>
+            <td><code>ANTHROPIC_API_KEY</code></td>
+            <td>Your Claude API key</td>
+            <td><code>sk-ant-api03-...</code></td>
+          </tr>
+          <tr>
+            <td><code>SHELL</code></td>
+            <td>Your default shell program</td>
+            <td><code>/bin/bash</code></td>
+          </tr>
+          <tr>
+            <td><code>EDITOR</code></td>
+            <td>Your default text editor</td>
+            <td><code>code</code> or <code>nano</code> or <code>vim</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>The PATH Variable</h3>
+      <p>
+        <code>PATH</code> is the most important environment variable to understand. When you type a command like <code>node</code> or <code>claude</code>, your system searches through every folder listed in <code>PATH</code> to find the program. If the program is not in any of those folders, you get the dreaded "command not found" error.
+      </p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># View your PATH (Git Bash / macOS / Linux)
+echo $PATH</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>/c/Users/nxgs/AppData/Roaming/npm:/c/Program Files/nodejs:/usr/local/bin:/usr/bin:/bin</code></p>
+        <p>Each folder is separated by a colon (<code>:</code>) on Unix or semicolon (<code>;</code>) on Windows. The system checks these folders from left to right.</p>
+      </div>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>
+          If you install a program but the terminal says "command not found," it usually means the program's folder is not in your <code>PATH</code>. The solution is to add the folder to your <code>PATH</code> environment variable. This was covered in the troubleshooting section of Chapter 2.
+        </p>
+      </div>
+
+      <h3>How to Set an Environment Variable</h3>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Git Bash / macOS / Linux (temporary - current session only)
+export MY_VARIABLE="hello world"
+echo $MY_VARIABLE</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>hello world</code></p>
+      </div>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code># PowerShell (temporary - current session only)
+$env:MY_VARIABLE = "hello world"
+echo $env:MY_VARIABLE</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code># Command Prompt (temporary - current session only)
+set MY_VARIABLE=hello world
+echo %MY_VARIABLE%</code></pre>
+
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; Warning</div>
+        <p>Variables set with <code>export</code>, <code>set</code>, or <code>$env:</code> only last for the current terminal session. When you close the terminal, they are gone. To make them permanent, you need to add them to your shell profile file (like <code>.bashrc</code>) or use Windows System Properties.</p>
+      </div>
+    </section>
+
+    <!-- Quick Reference Table -->
+    <section>
+      <h2>Quick Reference: Command Comparison Table</h2>
+
+      <p>Here is a side-by-side comparison of all the commands covered in this chapter across different environments:</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Git Bash / macOS / Linux</th>
+            <th>PowerShell</th>
+            <th>Command Prompt (cmd)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Print working directory</td>
+            <td><code>pwd</code></td>
+            <td><code>pwd</code> or <code>Get-Location</code></td>
+            <td><code>cd</code> (no arguments)</td>
+          </tr>
+          <tr>
+            <td>List files</td>
+            <td><code>ls</code></td>
+            <td><code>ls</code> or <code>Get-ChildItem</code></td>
+            <td><code>dir</code></td>
+          </tr>
+          <tr>
+            <td>List hidden files</td>
+            <td><code>ls -a</code></td>
+            <td><code>ls -Force</code></td>
+            <td><code>dir /a</code></td>
+          </tr>
+          <tr>
+            <td>Change directory</td>
+            <td><code>cd path</code></td>
+            <td><code>cd path</code></td>
+            <td><code>cd path</code> or <code>cd /d path</code></td>
+          </tr>
+          <tr>
+            <td>Go home</td>
+            <td><code>cd ~</code></td>
+            <td><code>cd ~</code></td>
+            <td><code>cd %USERPROFILE%</code></td>
+          </tr>
+          <tr>
+            <td>Make directory</td>
+            <td><code>mkdir name</code></td>
+            <td><code>mkdir name</code></td>
+            <td><code>mkdir name</code></td>
+          </tr>
+          <tr>
+            <td>Make nested directories</td>
+            <td><code>mkdir -p a/b/c</code></td>
+            <td><code>mkdir a/b/c</code> (auto-creates parents)</td>
+            <td><code>mkdir a\b\c</code> (auto-creates parents)</td>
+          </tr>
+          <tr>
+            <td>Delete file</td>
+            <td><code>rm file</code></td>
+            <td><code>rm file</code> or <code>Remove-Item file</code></td>
+            <td><code>del file</code></td>
+          </tr>
+          <tr>
+            <td>Delete folder</td>
+            <td><code>rm -r folder</code></td>
+            <td><code>rm -Recurse folder</code></td>
+            <td><code>rmdir /s folder</code></td>
+          </tr>
+          <tr>
+            <td>Copy file</td>
+            <td><code>cp src dest</code></td>
+            <td><code>cp src dest</code></td>
+            <td><code>copy src dest</code></td>
+          </tr>
+          <tr>
+            <td>Copy folder</td>
+            <td><code>cp -r src dest</code></td>
+            <td><code>cp -Recurse src dest</code></td>
+            <td><code>xcopy src dest /s</code></td>
+          </tr>
+          <tr>
+            <td>Move / rename</td>
+            <td><code>mv old new</code></td>
+            <td><code>mv old new</code></td>
+            <td><code>move old new</code></td>
+          </tr>
+          <tr>
+            <td>View file</td>
+            <td><code>cat file</code></td>
+            <td><code>cat file</code> or <code>Get-Content file</code></td>
+            <td><code>type file</code></td>
+          </tr>
+          <tr>
+            <td>Clear screen</td>
+            <td><code>clear</code> or Ctrl+L</td>
+            <td><code>cls</code> or <code>Clear-Host</code></td>
+            <td><code>cls</code></td>
+          </tr>
+          <tr>
+            <td>View env variable</td>
+            <td><code>echo $VAR_NAME</code></td>
+            <td><code>echo $env:VAR_NAME</code></td>
+            <td><code>echo %VAR_NAME%</code></td>
+          </tr>
+          <tr>
+            <td>Set env variable</td>
+            <td><code>export VAR=value</code></td>
+            <td><code>$env:VAR = "value"</code></td>
+            <td><code>set VAR=value</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Practice Exercises -->
+    <section>
+      <h2>Practice Exercises</h2>
+
+      <p>Try these exercises to reinforce what you have learned. Each exercise uses only the commands from this chapter.</p>
+
+      <h3>Exercise 1: Navigate and Explore</h3>
+      <ol>
+        <li>Open your terminal.</li>
+        <li>Run <code>pwd</code> to see where you are.</li>
+        <li>Navigate to your home directory with <code>cd ~</code>.</li>
+        <li>List all files (including hidden ones) with <code>ls -la</code>.</li>
+        <li>Navigate to your <code>claude-practice</code> folder.</li>
+        <li>Confirm you are there with <code>pwd</code>.</li>
+      </ol>
+
+      <h3>Exercise 2: Create a File Structure</h3>
+      <ol>
+        <li>Navigate to your <code>claude-practice</code> folder.</li>
+        <li>Create a new folder called <code>terminal-practice</code>.</li>
+        <li>Inside it, create three subfolders: <code>data</code>, <code>scripts</code>, <code>output</code>.</li>
+        <li>Create a file in the <code>scripts</code> folder: <code>echo "print('hello')" > terminal-practice/scripts/greet.py</code></li>
+        <li>View the file contents with <code>cat terminal-practice/scripts/greet.py</code>.</li>
+        <li>Copy the file to the <code>output</code> folder.</li>
+        <li>Verify with <code>ls terminal-practice/output/</code>.</li>
+      </ol>
+
+      <h3>Exercise 3: Clean Up</h3>
+      <ol>
+        <li>Rename <code>terminal-practice/output/greet.py</code> to <code>terminal-practice/output/greet-copy.py</code>.</li>
+        <li>Delete the copy: <code>rm terminal-practice/output/greet-copy.py</code>.</li>
+        <li>Delete the entire <code>terminal-practice</code> folder: <code>rm -r terminal-practice</code>.</li>
+        <li>Verify it is gone with <code>ls</code>.</li>
+      </ol>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>If you make a mistake during the exercises, that is okay. You are working in a practice folder where nothing important can be lost. Mistakes are the best way to learn. Try the command again after checking the syntax.</p>
+      </div>
+    </section>
+
+    <!-- Chapter Summary -->
+    <section>
+      <h2>Chapter Summary</h2>
+      <ul>
+        <li>A <strong>terminal</strong> is a text-based interface for controlling your computer.</li>
+        <li><strong>Absolute paths</strong> specify the full location from the root; <strong>relative paths</strong> are relative to your current directory.</li>
+        <li><code>pwd</code> shows where you are. <code>ls</code> shows what is here. <code>cd</code> moves you to a different folder.</li>
+        <li><code>mkdir</code> creates folders. <code>rm</code> deletes files (permanently &mdash; use with caution).</li>
+        <li><code>cp</code> copies files/folders. <code>mv</code> moves or renames them. <code>cat</code> displays file contents.</li>
+        <li><code>clear</code> cleans your screen. Use Ctrl+L as a shortcut.</li>
+        <li><strong>Hidden files</strong> (dotfiles) start with a dot and are shown with <code>ls -a</code>.</li>
+        <li><strong>File extensions</strong> (like <code>.py</code>, <code>.js</code>, <code>.html</code>) indicate the file type.</li>
+        <li><strong>Environment variables</strong> are system-wide settings. <code>PATH</code> is the most important one &mdash; it controls where the system looks for programs.</li>
+        <li>Use <strong>Tab completion</strong> to save typing and avoid mistakes.</li>
+        <li>When in doubt, <code>pwd</code> and <code>ls</code> first, then act.</li>
+      </ul>
+    </section>
+
+    <!-- Prev/Next Navigation -->
+    <nav class="page-nav">
+      <a href="02-setup.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Setup &amp; Installation</span>
+      </a>
+      <a href="04-fundamentals.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Fundamentals</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

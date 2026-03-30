@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update GitHub - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/12-update-github.html" class="active">EN</a>
+        <a href="../zh/12-update-github.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html" class="active"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Update GitHub</span>
+    </div>
+
+    <h1>Chapter 12: Update GitHub &mdash; The Daily Workflow</h1>
+
+    <p>You have pushed your project to GitHub (Chapter 11). Now you are making changes &mdash; editing files, adding new pages, fixing bugs. How do you get those changes onto GitHub? This chapter teaches you the daily workflow you will use over and over.</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p>This chapter assumes you have already completed the initial push from Chapter 11. Your local repository is connected to GitHub with a remote named "origin" and your branch is named "main."</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="the-daily-cycle">The Daily Update Cycle</h2>
+
+    <p>Every time you want to update GitHub after making changes, you follow this cycle:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  THE DAILY GIT CYCLE
+  ====================
+
+  1. EDIT        Make your changes (edit files, add files, delete files)
+       |
+       v
+  2. STATUS      See what changed               git status
+       |
+       v
+  3. ADD         Stage the changes               git add .
+       |
+       v
+  4. COMMIT      Save a snapshot                 git commit -m "message"
+       |
+       v
+  5. PUSH        Upload to GitHub                git push
+       |
+       v
+  6. VERIFY      Check on github.com            (open browser)
+
+  Repeat this cycle every time you make changes!
+</code></pre>
+
+    <p>Let us walk through each step in detail.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="step-1">Step 1: Make Your Changes</h2>
+
+    <p>This is where you do your actual work. Edit files, create new files, delete files &mdash; whatever you need to do. Use any editor you like (VS Code, Notepad++, Sublime Text, or even Claude Code itself).</p>
+
+    <p>For example, suppose you:</p>
+    <ul>
+      <li>Edited <code>en/index.html</code> to fix a typo</li>
+      <li>Created a new file <code>en/15-cheat-sheet.html</code></li>
+      <li>Updated <code>assets/css/style.css</code> to change a color</li>
+    </ul>
+
+    <p>After making your changes, proceed to Step 2.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="step-2">Step 2: Check What Changed (<code>git status</code>)</h2>
+
+    <p>Before you commit, always check what Git sees. This helps you make sure you are committing the right files.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>On branch main<br>Your branch is up to date with 'origin/main'.<br><br>Changes not staged for commit:<br>&nbsp;&nbsp;(use "git add &lt;file&gt;..." to update what will be committed)<br>&nbsp;&nbsp;(use "git restore &lt;file&gt;..." to discard changes in working directory)<br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:red">modified:&nbsp;&nbsp;&nbsp;en/index.html</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:red">modified:&nbsp;&nbsp;&nbsp;assets/css/style.css</span><br><br>Untracked files:<br>&nbsp;&nbsp;(use "git add &lt;file&gt;..." to include in what will be committed)<br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:red">en/15-cheat-sheet.html</span><br><br>no changes added to commit (use "git add" to track)</code></p></div>
+
+    <p>Understanding the output:</p>
+    <ul>
+      <li><strong>"Changes not staged for commit"</strong> &mdash; Files that Git already knows about that have been edited. They appear in red.</li>
+      <li><strong>"Untracked files"</strong> &mdash; New files that Git has never seen before. They also appear in red.</li>
+      <li><strong>"Changes to be committed"</strong> &mdash; Files that are staged and ready to commit. They appear in green. (We have not staged anything yet, so this section is not shown.)</li>
+    </ul>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>Run <code>git status</code> often! It is completely safe and never changes anything. Think of it as looking at a map before driving &mdash; it shows you where you are and what needs attention.</p></div>
+
+    <p>You can also see the exact changes line-by-line:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># See what lines changed in modified files
+git diff</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output (example)</div><p><code>diff --git a/en/index.html b/en/index.html<br>index 1234567..89abcde 100644<br>--- a/en/index.html<br>+++ b/en/index.html<br>@@ -10,7 +10,7 @@<br> &lt;h1&gt;Welcome to Claude Code CLI Manual&lt;/h1&gt;<br>-&lt;p&gt;This is a beginers guide&lt;/p&gt;<br>+&lt;p&gt;This is a beginners guide&lt;/p&gt;</code></p></div>
+
+    <p>Lines starting with <code>-</code> (red) were removed. Lines starting with <code>+</code> (green) were added. This shows exactly what you changed.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="step-3">Step 3: Stage Your Changes (<code>git add</code>)</h2>
+
+    <p>Now tell Git which changes you want to include in the next commit.</p>
+
+    <h3>Option A: Stage everything (most common)</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .</code></pre>
+
+    <p>The dot (<code>.</code>) means "stage all changes in the current directory and subdirectories." This is the most common approach and works great when you want to commit everything.</p>
+
+    <h3>Option B: Stage specific files</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Stage just one file
+git add en/index.html
+
+# Stage multiple specific files
+git add en/index.html assets/css/style.css
+
+# Stage all files in a specific folder
+git add en/
+
+# Stage all HTML files
+git add *.html</code></pre>
+
+    <p>Use this when you have made changes to many files but only want to commit some of them.</p>
+
+    <h3>Verify what is staged</h3>
+
+    <p>After staging, run <code>git status</code> again to confirm:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>On branch main<br>Your branch is up to date with 'origin/main'.<br><br>Changes to be committed:<br>&nbsp;&nbsp;(use "git restore --staged &lt;file&gt;..." to unstage)<br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:green">modified:&nbsp;&nbsp;&nbsp;en/index.html</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:green">modified:&nbsp;&nbsp;&nbsp;assets/css/style.css</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:green">new file:&nbsp;&nbsp;&nbsp;en/15-cheat-sheet.html</span></code></p></div>
+
+    <p>Now the files appear in green under "Changes to be committed." They are staged and ready.</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>If you staged a file by mistake, you can unstage it without losing your changes:<br><code>git restore --staged filename.html</code></p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="step-4">Step 4: Commit Your Changes (<code>git commit</code>)</h2>
+
+    <p>Now save a snapshot of your staged changes with a descriptive message.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Fix typo on homepage, add cheat sheet page, update header color"</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>[main 8b4e2f1] Fix typo on homepage, add cheat sheet page, update header color<br>&nbsp;3 files changed, 245 insertions(+), 2 deletions(-)<br>&nbsp;create mode 100644 en/15-cheat-sheet.html</code></p></div>
+
+    <p>The output tells you:</p>
+    <ul>
+      <li><code>[main 8b4e2f1]</code> &mdash; The commit was made on the "main" branch, with ID <code>8b4e2f1</code></li>
+      <li><code>3 files changed</code> &mdash; Three files were affected</li>
+      <li><code>245 insertions(+), 2 deletions(-)</code> &mdash; 245 lines were added, 2 were removed</li>
+    </ul>
+
+    <h3 id="good-commit-messages">Writing Good Commit Messages</h3>
+
+    <p>Your commit message should briefly describe <strong>what</strong> you changed and <strong>why</strong>. Future you (or anyone reading the history) should understand the purpose of the commit from the message alone.</p>
+
+    <h4>Good commit messages:</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Fix broken navigation link on chapter 5 page"
+git commit -m "Add troubleshooting section for common errors"
+git commit -m "Update CSS to improve mobile responsiveness"
+git commit -m "Add chapters 10-13 covering Git and GitHub"
+git commit -m "Fix typo: 'beginers' to 'beginners' on index page"
+git commit -m "Remove unused images to reduce repo size"</code></pre>
+
+    <h4>Bad commit messages (avoid these):</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "update"           # Too vague - update what?
+git commit -m "fix"              # Too vague - fix what?
+git commit -m "stuff"            # Meaningless
+git commit -m "asdfgh"           # Just... no
+git commit -m "changes"          # Every commit has changes!
+git commit -m "WIP"              # What is the work in progress?
+git commit -m "fixed the thing"  # What thing?</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p><strong>Commit message formula:</strong> Start with a verb (Add, Fix, Update, Remove, Refactor) + what you changed + (optionally) why.<br><br>Examples:<br>- "Add contact page with email form"<br>- "Fix CSS grid layout on mobile screens"<br>- "Update chapter 3 with new terminal shortcuts"<br>- "Remove deprecated jQuery dependency"</p></div>
+
+    <h3>How often should you commit?</h3>
+
+    <p>Commit after each logical piece of work. Here are some guidelines:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Situation</th>
+          <th>Commit?</th>
+          <th>Example message</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Added a new page</td>
+          <td>Yes</td>
+          <td>"Add glossary page"</td>
+        </tr>
+        <tr>
+          <td>Fixed a single bug</td>
+          <td>Yes</td>
+          <td>"Fix broken link in sidebar"</td>
+        </tr>
+        <tr>
+          <td>Changed a color</td>
+          <td>Yes (or batch with related style changes)</td>
+          <td>"Update color scheme to blue"</td>
+        </tr>
+        <tr>
+          <td>Halfway through a new feature</td>
+          <td>Maybe &mdash; commit what works</td>
+          <td>"Add search bar HTML structure"</td>
+        </tr>
+        <tr>
+          <td>Changed 1 character</td>
+          <td>Yes, if it is a fix</td>
+          <td>"Fix typo in chapter 2 heading"</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <h2 id="step-5">Step 5: Push to GitHub (<code>git push</code>)</h2>
+
+    <p>Now upload your commit(s) to GitHub.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git push</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>Enumerating objects: 9, done.<br>Counting objects: 100% (9/9), done.<br>Delta compression using up to 8 threads<br>Compressing objects: 100% (5/5), done.<br>Writing objects: 100% (5/5), 3.42 KiB | 3.42 MiB/s, done.<br>Total 5 (delta 3), reused 0 (delta 0), pack-reused 0<br>To https://github.com/YOUR-USERNAME/your-repo.git<br>&nbsp;&nbsp;&nbsp;a1b2c3d..8b4e2f1&nbsp;&nbsp;main -&gt; main</code></p></div>
+
+    <p>The last line shows the commit range (<code>a1b2c3d..8b4e2f1</code>) that was uploaded, and confirms the branch (<code>main -&gt; main</code>).</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p>Because you used <code>git push -u origin main</code> during your first push (Chapter 11), Git remembers the default remote and branch. Now you can just type <code>git push</code> without specifying <code>origin main</code> every time.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="step-6">Step 6: Verify on GitHub</h2>
+
+    <p>Open your browser and go to your repository page on GitHub:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>https://github.com/YOUR-USERNAME/your-repo</code></pre>
+
+    <p>You should see:</p>
+    <ul>
+      <li>Your latest commit message at the top of the file list</li>
+      <li>The timestamp showing when the commit was made</li>
+      <li>Any new files you added</li>
+      <li>Updated content in changed files (click on a file to view it)</li>
+    </ul>
+
+    <p>You can also click on the commit count (e.g., "15 commits") to see the full history of all commits.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="complete-example">Complete Example: A Real Update Session</h2>
+
+    <p>Here is what a complete update session looks like, from start to finish. Copy and paste these commands one at a time:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Navigate to your project
+cd C:/Users/nxgs/claude_code/claude_cli_manual
+
+# 1. Check what has changed
+git status
+
+# 2. See the specific line-by-line changes (optional, but helpful)
+git diff
+
+# 3. Stage all changes
+git add .
+
+# 4. Verify what is staged
+git status
+
+# 5. Commit with a descriptive message
+git commit -m "Add Git and GitHub chapters (10-13)"
+
+# 6. Push to GitHub
+git push
+
+# 7. Confirm the push succeeded
+git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output for final git status</div><p><code>On branch main<br>Your branch is up to date with 'origin/main'.<br><br>nothing to commit, working tree clean</code></p></div>
+
+    <p>The message "nothing to commit, working tree clean" and "up to date with 'origin/main'" confirms that everything is committed and pushed. You are done!</p>
+
+    <!-- ============================================================ -->
+    <h2 id="multiple-commits">Making Multiple Commits Before Pushing</h2>
+
+    <p>You do not have to push after every commit. You can make several commits locally and push them all at once.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Edit some files...
+git add .
+git commit -m "Add chapter 10: Git and GitHub guide"
+
+# Edit more files...
+git add .
+git commit -m "Add chapter 11: Push to GitHub"
+
+# Edit even more files...
+git add .
+git commit -m "Add chapter 12: Update GitHub"
+
+# Now push ALL three commits at once
+git push</code></pre>
+
+    <p>All three commits will be uploaded in one push. On GitHub, you will see all three commits in the history.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="viewing-history">Viewing Your Commit History</h2>
+
+    <p>You can view the history of all your commits:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># See commit history (most recent first)
+git log</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>commit 8b4e2f1c3d5a7b9e1f2a3c4d5e6f7a8b9c0d1e2f (HEAD -&gt; main, origin/main)<br>Author: Your Name &lt;your@email.com&gt;<br>Date:&nbsp;&nbsp;&nbsp;Sun Mar 30 14:30:00 2026 +0000<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Fix typo on homepage, add cheat sheet page, update header color<br><br>commit a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0 <br>Author: Your Name &lt;your@email.com&gt;<br>Date:&nbsp;&nbsp;&nbsp;Sat Mar 29 10:00:00 2026 +0000<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Initial commit</code></p></div>
+
+    <p>Press <code>q</code> to exit the log view.</p>
+
+    <p>For a more compact view:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># One-line summary of each commit
+git log --oneline</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>8b4e2f1 (HEAD -&gt; main, origin/main) Fix typo on homepage, add cheat sheet page<br>a1b2c3d Initial commit</code></p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="common-mistakes">Common Mistakes and How to Fix Them</h2>
+
+    <h3 id="mistake-forgot-add">Mistake 1: Forgetting to add files before committing</h3>
+
+    <p>If you run <code>git commit</code> without running <code>git add</code> first, Git will tell you there is nothing to commit:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "My changes"</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output (error)</div><p><code>On branch main<br>Changes not staged for commit:<br>&nbsp;&nbsp;modified:&nbsp;&nbsp;&nbsp;en/index.html<br><br>no changes added to commit</code></p></div>
+
+    <p><strong>Fix:</strong> Stage your files first, then commit again:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .
+git commit -m "My changes"</code></pre>
+
+    <h3 id="mistake-forgot-commit">Mistake 2: Forgetting to commit before pushing</h3>
+
+    <p>If you run <code>git push</code> without committing, Git will say everything is up to date (because there are no new commits to push):</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git push</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>Everything up-to-date</code></p></div>
+
+    <p>This does NOT mean your changes are on GitHub. It means there are no new commits to push.</p>
+
+    <p><strong>Fix:</strong> Stage, commit, then push:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .
+git commit -m "My changes"
+git push</code></pre>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; Warning</div><p>Remember the three steps: <strong>add</strong>, <strong>commit</strong>, <strong>push</strong>. Skipping any step means your changes will not reach GitHub. The most common beginner mistake is going straight from editing to pushing, skipping add and commit.</p></div>
+
+    <h3 id="mistake-push-rejected">Mistake 3: Push rejected because remote has changes</h3>
+
+    <p>If someone else pushed to the same repo (or you edited a file directly on GitHub), your push will be rejected:</p>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Error Output</div><p><code>To https://github.com/YOUR-USERNAME/your-repo.git<br>&nbsp;! [rejected]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main -&gt; main (fetch first)<br>error: failed to push some refs to 'https://github.com/YOUR-USERNAME/your-repo.git'<br>hint: Updates were rejected because the remote contains work that you do not<br>hint: have locally. Integrate the remote changes (e.g., 'git pull ...') before<br>hint: pushing again.</code></p></div>
+
+    <p><strong>Fix:</strong> Pull the remote changes first, then push:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Pull remote changes and put your commits on top
+git pull --rebase origin main
+
+# Now push
+git push</code></pre>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p>The <code>--rebase</code> flag puts your local commits on top of the remote commits, creating a clean, linear history. Without <code>--rebase</code>, Git creates a merge commit, which also works but makes the history messier.</p></div>
+
+    <p>If the pull causes a conflict (both you and the remote changed the same lines in the same file), Git will tell you:</p>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Conflict Output</div><p><code>CONFLICT (content): Merge conflict in en/index.html<br>Automatic merge failed; fix conflicts and then commit the result.</code></p></div>
+
+    <p>To fix a conflict:</p>
+    <ol>
+      <li>Open the conflicted file in your editor</li>
+      <li>Look for conflict markers (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>)</li>
+      <li>Choose which version to keep (or combine them)</li>
+      <li>Remove the conflict markers</li>
+      <li>Stage and commit the resolved file</li>
+    </ol>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  What a conflict looks like in your file:
+
+  &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+  This is your local version of the line
+  =======
+  This is the remote version of the line
+  &gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main</code></pre>
+
+    <p>Choose the version you want, delete the markers, save the file, then:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .
+git commit -m "Resolve merge conflict in index.html"
+git push</code></pre>
+
+    <h3 id="mistake-wrong-message">Mistake 4: Typo in commit message</h3>
+
+    <p>If you just made a commit and realize the message has a typo, you can fix it <strong>only if you have not pushed yet</strong>:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Change the message of the most recent commit (before pushing!)
+git commit --amend -m "Corrected commit message here"</code></pre>
+
+    <div class="admonition danger"><div class="admonition-title">&#9888; Danger</div><p>Do NOT use <code>git commit --amend</code> after you have already pushed! It rewrites history, which causes problems for anyone else working on the repo. If you already pushed, just make a new commit with the correct information.</p></div>
+
+    <h3 id="mistake-committed-wrong-file">Mistake 5: Accidentally committed a file you should not have</h3>
+
+    <p>If you committed a file that should be ignored (but it is not sensitive):</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Remove the file from Git tracking (but keep it on your computer)
+git rm --cached filename.txt
+
+# Add it to .gitignore
+echo "filename.txt" >> .gitignore
+
+# Commit the removal
+git add .
+git commit -m "Remove filename.txt from tracking, add to .gitignore"
+git push</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="full-workflow-diagram">The Complete Daily Workflow Diagram</h2>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  YOUR DAILY GIT WORKFLOW
+  ========================
+
+  Start here
+      |
+      v
+  +-------------------+
+  |   Edit your files  |
+  |   (any editor)     |
+  +-------------------+
+      |
+      v
+  +-------------------+
+  |   git status       |  &lt;-- "What changed?"
+  +-------------------+
+      |
+      v
+  +-------------------+
+  |   git add .        |  &lt;-- "Stage everything"
+  +-------------------+        (or git add specific-file.html)
+      |
+      v
+  +-------------------+
+  |   git status       |  &lt;-- "Is everything staged?" (optional but smart)
+  +-------------------+
+      |
+      v
+  +-------------------+
+  |   git commit       |  &lt;-- "Save snapshot"
+  |   -m "message"     |
+  +-------------------+
+      |
+      v
+  +-------------------+       +-------------------+
+  |   git push         | ---&gt; |   Rejected?       |
+  +-------------------+       |   Run:             |
+      |                       |   git pull --rebase|
+      | Success               |   origin main      |
+      v                       |   Then push again  |
+  +-------------------+       +-------------------+
+  |  Done! Check       |
+  |  github.com        |
+  +-------------------+
+
+  REMEMBER: add -&gt; commit -&gt; push
+  Never skip a step!
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="cheat-sheet">Quick Reference Commands</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Command</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>See what changed</td>
+          <td><code>git status</code></td>
+        </tr>
+        <tr>
+          <td>See line-by-line changes</td>
+          <td><code>git diff</code></td>
+        </tr>
+        <tr>
+          <td>Stage all changes</td>
+          <td><code>git add .</code></td>
+        </tr>
+        <tr>
+          <td>Stage one file</td>
+          <td><code>git add filename.html</code></td>
+        </tr>
+        <tr>
+          <td>Unstage a file</td>
+          <td><code>git restore --staged filename.html</code></td>
+        </tr>
+        <tr>
+          <td>Commit with message</td>
+          <td><code>git commit -m "message"</code></td>
+        </tr>
+        <tr>
+          <td>Push to GitHub</td>
+          <td><code>git push</code></td>
+        </tr>
+        <tr>
+          <td>Pull from GitHub</td>
+          <td><code>git pull</code></td>
+        </tr>
+        <tr>
+          <td>View commit history</td>
+          <td><code>git log --oneline</code></td>
+        </tr>
+        <tr>
+          <td>Undo changes to a file (before staging)</td>
+          <td><code>git restore filename.html</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <h2 id="copy-paste-workflow">Copy-Paste Workflow (Just the Commands)</h2>
+
+    <p>For quick reference, here is the daily workflow you can copy and paste:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Navigate to your project folder
+cd C:/Users/nxgs/claude_code/claude_cli_manual
+
+# Check what has changed
+git status
+
+# Stage all changes
+git add .
+
+# Commit with a descriptive message (change the message!)
+git commit -m "Describe what you changed here"
+
+# Push to GitHub
+git push</code></pre>
+
+    <p>That is it &mdash; four commands after your edits. Run them every time you want to update GitHub.</p>
+
+    <nav class="page-nav">
+      <a href="11-push-to-github.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Push to GitHub</span>
+      </a>
+      <a href="13-github-pages.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">GitHub Pages</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

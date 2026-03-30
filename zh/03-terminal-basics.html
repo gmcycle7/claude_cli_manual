@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>終端基礎 - Claude Code CLI 使用手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI 使用手冊</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/03-terminal-basics.html">EN</a>
+        <a href="../zh/03-terminal-basics.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設定</a></li>
+        <li><a href="03-terminal-basics.html" class="active"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞範本</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>終端基礎</span>
+    </div>
+
+    <h1>第 3 章：終端基礎</h1>
+
+    <p class="chapter-intro">
+      在有效使用 Claude Code CLI 之前，你需要熟練掌握終端導覽。本章從零開始教你每一個必要的終端命令。每個命令都用通俗的語言解釋，配有範例、預期輸出和常見錯誤提醒。全程提供 Unix/Mac 和 Windows 的對應命令。
+    </p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; MATLAB 使用者類比</div>
+      <p>
+        如果你使用過 MATLAB 的命令視窗 (Command Window)，你已經熟悉了輸入命令並查看結果的概念。終端的工作方式完全相同 &mdash; 你輸入一條命令，按 Enter 鍵，然後看到輸出。主要區別在於，你使用的不是 MATLAB 函式，而是管理檔案、導覽資料夾和執行程式的系統命令。
+      </p>
+    </div>
+
+    <!-- What Is a Terminal -->
+    <section>
+      <h2>什麼是終端？</h2>
+
+      <p>
+        <strong>終端 (Terminal)</strong>（也叫<strong>命令列</strong>、<strong>主控台</strong>或 <strong>Shell</strong>）是一個基於文字的與電腦互動的介面。你不是透過點擊圖示和選單來操作，而是輸入命令來告訴電腦該做什麼。
+      </p>
+
+      <p>以下是關鍵術語：</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>術語</th>
+            <th>含義</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>終端 (Terminal)</strong></td>
+            <td>你輸入命令的應用程式/視窗</td>
+          </tr>
+          <tr>
+            <td><strong>Shell</strong></td>
+            <td>解釋你命令的程式（如 Bash、PowerShell、Zsh）</td>
+          </tr>
+          <tr>
+            <td><strong>命令 (Command)</strong></td>
+            <td>你輸入的讓電腦執行的指令</td>
+          </tr>
+          <tr>
+            <td><strong>提示符 (Prompt)</strong></td>
+            <td>游標前顯示的文字，表示終端已準備好接受輸入（如 <code>$</code> 或 <code>C:\&gt;</code>）</td>
+          </tr>
+          <tr>
+            <td><strong>輸出 (Output)</strong></td>
+            <td>執行命令後電腦顯示的文字</td>
+          </tr>
+          <tr>
+            <td><strong>目錄 (Directory)</strong></td>
+            <td>「資料夾」的另一種說法</td>
+          </tr>
+          <tr>
+            <td><strong>工作目錄 (Working Directory)</strong></td>
+            <td>你目前在終端中「所處的」資料夾</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- How File Paths Work -->
+    <section>
+      <h2>檔案路徑的運作原理</h2>
+
+      <p>
+        <strong>檔案路徑 (File Path)</strong> 是檔案或資料夾在電腦上的位址。理解路徑對於在終端中導覽至關重要。路徑有兩種類型：
+      </p>
+
+      <h3>絕對路徑</h3>
+      <p>
+        <strong>絕對路徑 (Absolute Path)</strong> 從檔案系統的根目錄開始，指定完整的位置。無論你目前在哪個位置，絕對路徑始終有效。
+      </p>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Windows 絕對路徑（使用反斜線）
+C:\Users\nxgs\Documents\my-project\hello.py
+
+# Unix/Mac 絕對路徑（使用正斜線）
+/home/nxgs/Documents/my-project/hello.py
+
+# Windows 上的 Git Bash（使用正斜線，不同的根目錄）
+/c/Users/nxgs/Documents/my-project/hello.py</code></pre>
+
+      <h3>相對路徑</h3>
+      <p>
+        <strong>相對路徑 (Relative Path)</strong> 從你目前的工作目錄開始。它更短，但只在你處於正確位置時才有效。
+      </p>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 如果你在 C:\Users\nxgs\Documents\my-project\ 目錄下
+
+hello.py              # 目前目錄中的檔案
+exercises/chapter04   # 目前目錄中的子資料夾
+../other-project      # 上一級目錄，然後進入 other-project</code></pre>
+
+      <h3>特殊路徑符號</h3>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>符號</th>
+            <th>含義</th>
+            <th>範例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.</code></td>
+            <td>目前目錄</td>
+            <td><code>./hello.py</code> 表示「目前目錄中的 hello.py」</td>
+          </tr>
+          <tr>
+            <td><code>..</code></td>
+            <td>父目錄（上一級）</td>
+            <td><code>../</code> 表示「向上一級資料夾」</td>
+          </tr>
+          <tr>
+            <td><code>~</code></td>
+            <td>主目錄（Unix/Mac/Git Bash）</td>
+            <td><code>~/Documents</code> 表示「主目錄中的 Documents 資料夾」</td>
+          </tr>
+          <tr>
+            <td><code>/</code></td>
+            <td>根目錄（Unix/Mac）或路徑分隔符</td>
+            <td><code>/usr/local/bin</code></td>
+          </tr>
+          <tr>
+            <td><code>\</code></td>
+            <td>路徑分隔符（Windows）</td>
+            <td><code>C:\Users\nxgs</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>檔案系統結構示意圖</h3>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>C:\  (Unix 上為 /)                     &lt;-- 根目錄
+├── Users\
+│   └── nxgs\                          &lt;-- 主目錄 (~)
+│       ├── Documents\
+│       │   ├── my-project\            &lt;-- 一個專案資料夾
+│       │   │   ├── hello.py
+│       │   │   ├── utils.py
+│       │   │   └── tests\
+│       │   │       └── test_hello.py
+│       │   └── other-project\
+│       │       └── index.html
+│       ├── Desktop\
+│       └── Downloads\
+├── Program Files\
+└── Windows\</code></pre>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; MATLAB 使用者類比</div>
+        <p>
+          終端中的路徑與 MATLAB 中的路徑運作方式完全相同。當你在 MATLAB 中使用 <code>cd</code> 變更工作目錄時，概念是一樣的。就像 MATLAB 的 <code>pwd</code> 函式顯示目前目錄一樣，終端也有一個 <code>pwd</code> 命令做同樣的事情。
+        </p>
+      </div>
+    </section>
+
+    <!-- Command: pwd -->
+    <section>
+      <h2>命令：<code>pwd</code> &mdash; 顯示目前工作目錄</h2>
+
+      <h3>功能說明</h3>
+      <p>顯示你目前所在資料夾的完整路徑。這是你的「你在這裡」標記。</p>
+
+      <h3>語法</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>pwd</code></pre>
+
+      <h3>Windows 等效命令</h3>
+      <p>在命令提示字元 (cmd) 中，使用不帶參數的 <code>cd</code>。在 PowerShell 中，<code>pwd</code> 和 <code>Get-Location</code> 都可以使用。</p>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code># PowerShell
+pwd
+# 或
+Get-Location</code></pre>
+
+      <h3>範例</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>pwd</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>/c/Users/nxgs/claude-practice</code>（Windows 上的 Git Bash）<br>
+        <code>C:\Users\nxgs\claude-practice</code>（PowerShell/cmd）<br>
+        <code>/home/nxgs/claude-practice</code>（Linux）</p>
+      </div>
+
+      <h3>常見錯誤</h3>
+      <ul>
+        <li><strong>錯誤：</strong>以為自己在某個資料夾中，實際上在另一個資料夾中。如果不確定，隨時執行 <code>pwd</code>。</li>
+        <li><strong>錯誤：</strong>忘記 Windows 上的 Git Bash 使用正斜線顯示路徑（<code>/c/Users/...</code>），而不是反斜線。</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>養成在執行重要命令前先執行 <code>pwd</code> 的習慣。了解目前位置可以防止在錯誤的資料夾中進行意外的檔案操作。</p>
+      </div>
+    </section>
+
+    <!-- Command: ls / dir -->
+    <section>
+      <h2>命令：<code>ls</code> / <code>dir</code> &mdash; 列出檔案</h2>
+
+      <h3>功能說明</h3>
+      <p>列出目前目錄（或指定目錄）中的所有檔案和資料夾。這就是你「環顧四周」查看資料夾內容的方式。</p>
+
+      <h3>語法</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Unix/Mac/Git Bash
+ls                    # 列出目前目錄中的檔案
+ls -l                 # 列出詳細資訊（大小、日期、權限）
+ls -a                 # 列出所有檔案，包括隱藏檔案
+ls -la                # 組合：詳細資訊 + 隱藏檔案
+ls path/to/folder     # 列出指定資料夾中的檔案</code></pre>
+
+      <h3>Windows 等效命令</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code># 命令提示字元
+dir                   # 列出目前目錄中的檔案
+dir /a                # 列出所有檔案，包括隱藏檔案</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code># PowerShell（ls 是 Get-ChildItem 的別名）
+ls                    # 列出目前目錄中的檔案
+ls -Force             # 列出所有檔案，包括隱藏檔案
+Get-ChildItem         # 完整命令名稱</code></pre>
+
+      <h3>範例</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>exercises  hello.py  projects</code></p>
+      </div>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>ls -la</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <pre>total 8
+drwxr-xr-x  5 nxgs nxgs 4096 Mar 30 10:00 .
+drwxr-xr-x 15 nxgs nxgs 4096 Mar 30 09:55 ..
+drwxr-xr-x  2 nxgs nxgs 4096 Mar 30 10:00 .git
+-rw-r--r--  1 nxgs nxgs   24 Mar 30 10:00 .gitignore
+drwxr-xr-x  5 nxgs nxgs 4096 Mar 30 10:00 exercises
+-rw-r--r--  1 nxgs nxgs   44 Mar 30 10:00 hello.py
+drwxr-xr-x  4 nxgs nxgs 4096 Mar 30 10:00 projects</pre>
+      </div>
+
+      <h3>理解 <code>ls -l</code> 輸出</h3>
+      <p>詳細列表中的每一欄含義：</p>
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>drwxr-xr-x  5  nxgs  nxgs  4096  Mar 30 10:00  exercises
+│             │   │     │     │       │            │
+│             │   │     │     │       │            └── 名稱
+│             │   │     │     │       └── 最後修改日期
+│             │   │     │     └── 大小（位元組）
+│             │   │     └── 所屬群組
+│             │   └── 擁有者
+│             └── 連結數
+└── 權限（d = 目錄，- = 檔案）</code></pre>
+
+      <h3>常見錯誤</h3>
+      <ul>
+        <li><strong>錯誤：</strong>忘記 <code>-a</code> 旗標，然後疑惑為什麼看不到 <code>.git</code> 或 <code>.gitignore</code> 檔案。隱藏檔案以點開頭，預設是不可見的。</li>
+        <li><strong>錯誤：</strong>在 Windows cmd 中輸入 <code>ls</code> 而不是 <code>dir</code>。<code>ls</code> 命令在 cmd 中不可用（但在 PowerShell 和 Git Bash 中可以使用）。</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>當你想看到資料夾中的<em>所有內容</em>（包括隱藏的設定檔）時，使用 <code>ls -la</code>（或 cmd 中的 <code>dir /a</code>）。Claude Code 會在你的專案中建立像 <code>.claude</code> 這樣的隱藏檔案，你需要 <code>ls -a</code> 才能看到它們。</p>
+      </div>
+    </section>
+
+    <!-- Command: cd -->
+    <section>
+      <h2>命令：<code>cd</code> &mdash; 切換目錄</h2>
+
+      <h3>功能說明</h3>
+      <p>變更你目前的工作目錄。這就是你在終端中資料夾之間「移動」的方式。</p>
+
+      <h3>語法</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd folder-name        # 進入子資料夾
+cd ..                 # 上移一級（父資料夾）
+cd ../..              # 上移兩級
+cd ~                  # 回到主目錄（Git Bash、macOS、Linux）
+cd /                  # 回到根目錄
+cd /path/to/folder    # 使用絕對路徑進入指定資料夾</code></pre>
+
+      <h3>Windows 等效命令</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>cd folder-name        # 進入子資料夾
+cd ..                 # 上移一級
+cd \                  # 回到目前磁碟機的根目錄
+cd C:\Users\nxgs      # 進入指定資料夾
+cd /d D:\Projects     # 切換到不同的磁碟機（注意 /d 旗標）</code></pre>
+
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; 警告</div>
+        <p>在 Windows 命令提示字元 (cmd) 中，單獨使用 <code>cd</code> 不會變更你的磁碟機。如果你在 <code>C:</code> 磁碟想要切換到 <code>D:\Projects</code>，必須使用 <code>cd /d D:\Projects</code>，或者先輸入 <code>D:</code>，然後再輸入 <code>cd Projects</code>。</p>
+      </div>
+
+      <h3>範例</h3>
+
+      <p>進入子資料夾：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd exercises
+pwd</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>/c/Users/nxgs/claude-practice/exercises</code></p>
+      </div>
+
+      <p>返回上級資料夾：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ..
+pwd</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>/c/Users/nxgs/claude-practice</code></p>
+      </div>
+
+      <p>直接進入巢狀資料夾：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd exercises/chapter04
+pwd</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>/c/Users/nxgs/claude-practice/exercises/chapter04</code></p>
+      </div>
+
+      <p>回到主目錄：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~
+pwd</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>/c/Users/nxgs</code></p>
+      </div>
+
+      <h3>常見錯誤</h3>
+      <ul>
+        <li><strong>錯誤：</strong>輸入 <code>cd my folder</code> 而不是 <code>cd "my folder"</code>。如果資料夾名稱包含空格，必須用引號括起來。</li>
+        <li><strong>錯誤：</strong>嘗試 <code>cd</code> 到一個檔案而不是資料夾。你只能 <code>cd</code> 到目錄中。</li>
+        <li><strong>錯誤：</strong>在 Windows cmd 中切換磁碟機時忘記使用 <code>cd /d</code>。</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>
+          使用 <strong>Tab 自動補全</strong>來節省輸入時間。開始輸入資料夾名稱然後按 <strong>Tab</strong> 鍵 &mdash; 終端會自動補全名稱。如果有多個匹配項，按兩次 Tab 可以查看所有選項。這在 Bash、PowerShell 和大多數現代終端中都有效。
+        </p>
+      </div>
+    </section>
+
+    <!-- Command: mkdir -->
+    <section>
+      <h2>命令：<code>mkdir</code> &mdash; 建立目錄</h2>
+
+      <h3>功能說明</h3>
+      <p>建立一個新的資料夾（目錄）。你可以一次建立一個資料夾或多個巢狀資料夾。</p>
+
+      <h3>語法</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir folder-name              # 建立單個資料夾
+mkdir -p parent/child/grandchild  # 一次建立巢狀資料夾</code></pre>
+
+      <h3>Windows 等效命令</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir folder-name              # 在 cmd 中功能相同
+md folder-name                 # mkdir 在 cmd 中的簡寫
+mkdir parent\child\grandchild  # 建立巢狀資料夾（cmd 中不需要 -p）</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir folder-name              # 在 PowerShell 中可用
+New-Item -ItemType Directory -Name folder-name  # 完整的 PowerShell 命令</code></pre>
+
+      <h3>範例</h3>
+
+      <p>建立單個資料夾：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir my-new-folder
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>exercises  hello.py  my-new-folder  projects</code></p>
+      </div>
+
+      <p>一條命令建立巢狀資料夾：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir -p src/components/buttons
+ls src/components/</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>buttons</code></p>
+      </div>
+
+      <h3>常見錯誤</h3>
+      <ul>
+        <li><strong>錯誤：</strong>嘗試建立已存在的資料夾。你會收到類似 <code>mkdir: cannot create directory: File exists</code> 的錯誤。使用 <code>mkdir -p</code> 可以忽略此錯誤（資料夾存在時靜默不執行任何操作）。</li>
+        <li><strong>錯誤：</strong>資料夾名稱包含空格但沒有用引號括起來。<code>mkdir my folder</code> 會建立<em>兩個</em>資料夾：「my」和「folder」。應該使用 <code>mkdir "my folder"</code>。</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>避免在資料夾和檔案名稱中使用空格。使用連字號（<code>my-project</code>）或底線（<code>my_project</code>）代替。這可以避免許多與引號和跳脫相關的麻煩。</p>
+      </div>
+    </section>
+
+    <!-- Command: rm / del -->
+    <section>
+      <h2>命令：<code>rm</code> / <code>del</code> &mdash; 刪除檔案</h2>
+
+      <div class="admonition danger">
+        <div class="admonition-title">&#9762; 危險</div>
+        <p>
+          <code>rm</code> 命令會永久刪除檔案。<strong>沒有資源回收筒、沒有復原、沒有恢復。</strong>刪除的檔案將永遠消失。按 Enter 鍵之前務必仔細檢查你要刪除什麼。如有疑問，先用 <code>ls</code> 查看資料夾內容。
+        </p>
+      </div>
+
+      <h3>功能說明</h3>
+      <p>刪除檔案或目錄。請極其謹慎地使用。</p>
+
+      <h3>語法</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>rm filename             # 刪除單個檔案
+rm file1 file2 file3    # 刪除多個檔案
+rm -r folder-name       # 刪除資料夾及其所有內容（遞迴）
+rm -i filename          # 帶確認提示的刪除（更安全）</code></pre>
+
+      <h3>Windows 等效命令</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>del filename             # 刪除單個檔案
+del /p filename          # 帶確認提示的刪除
+rmdir /s folder-name     # 刪除資料夾及其所有內容
+rd /s folder-name        # 與 rmdir /s 相同</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>Remove-Item filename              # 刪除檔案
+Remove-Item folder-name -Recurse  # 刪除資料夾及其內容
+rm filename                       # 別名（在 PowerShell 中可用）</code></pre>
+
+      <h3>範例</h3>
+
+      <p>刪除單個檔案（先建立一個測試檔案）：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>echo "test" > temp-file.txt
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>exercises  hello.py  my-new-folder  projects  temp-file.txt</code></p>
+      </div>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>rm temp-file.txt
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>exercises  hello.py  my-new-folder  projects</code></p>
+        <p>temp-file.txt 已被刪除。</p>
+      </div>
+
+      <p>刪除資料夾及其所有內容：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>rm -r my-new-folder
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>exercises  hello.py  projects</code></p>
+      </div>
+
+      <h3>常見錯誤</h3>
+      <ul>
+        <li><strong>錯誤：</strong>在錯誤的目錄中執行 <code>rm -r</code>。務必先執行 <code>pwd</code> 和 <code>ls</code>。</li>
+        <li><strong>錯誤：</strong>使用 <code>rm *</code>（刪除目前目錄中的所有檔案）。這幾乎從來不是你想要的。</li>
+        <li><strong>錯誤：</strong>不帶 <code>-r</code> 旗標使用 <code>rm folder-name</code>。沒有 <code>-r</code> 時，<code>rm</code> 只能刪除檔案，不能刪除目錄。</li>
+      </ul>
+
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; 警告</div>
+        <p>
+          <strong>永遠、永遠不要執行</strong> <code>rm -rf /</code> 或 <code>rm -rf ~</code>。這些命令會嘗試刪除你的整個檔案系統或主目錄。它們可能導致災難性的、不可逆轉的資料遺失。如果網上有人讓你執行這樣的命令，那是惡作劇 &mdash; 千萬不要這樣做。
+        </p>
+      </div>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>當你對刪除操作感到緊張時，使用 <code>rm -i</code>（互動模式）。它會在刪除每個檔案之前要求你確認。安全第一。</p>
+      </div>
+    </section>
+
+    <!-- Command: cp / copy -->
+    <section>
+      <h2>命令：<code>cp</code> / <code>copy</code> &mdash; 複製檔案</h2>
+
+      <h3>功能說明</h3>
+      <p>建立檔案或資料夾的副本。原始檔案保持不變。</p>
+
+      <h3>語法</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cp source destination            # 複製檔案
+cp -r source-folder dest-folder  # 複製資料夾及其所有內容
+cp file1 file2 dest-folder/      # 將多個檔案複製到一個資料夾中</code></pre>
+
+      <h3>Windows 等效命令</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>copy source destination              # 複製檔案
+xcopy source-folder dest-folder /s   # 複製資料夾及其內容
+robocopy source dest /e              # 強大的複製工具（更適合大資料夾）</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>Copy-Item source destination                 # 複製檔案
+Copy-Item source-folder dest-folder -Recurse  # 複製資料夾
+cp source destination                         # 別名（在 PowerShell 中可用）</code></pre>
+
+      <h3>範例</h3>
+
+      <p>複製檔案：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cp hello.py hello-backup.py
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>exercises  hello-backup.py  hello.py  projects</code></p>
+      </div>
+
+      <p>複製資料夾：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cp -r exercises exercises-backup
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>exercises  exercises-backup  hello-backup.py  hello.py  projects</code></p>
+      </div>
+
+      <h3>常見錯誤</h3>
+      <ul>
+        <li><strong>錯誤：</strong>複製資料夾時忘記 <code>-r</code>。沒有 <code>-r</code> 時，<code>cp</code> 無法複製目錄。</li>
+        <li><strong>錯誤：</strong>意外覆寫現有檔案。如果目標檔案已存在，<code>cp</code> 會靜默覆寫。使用 <code>cp -i</code> 獲得確認提示。</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>在讓 Claude Code 修改重要檔案之前，始終做好備份。一個快速的 <code>cp myfile.py myfile.py.bak</code> 只需一秒鐘，卻能讓你避免很多麻煩。</p>
+      </div>
+    </section>
+
+    <!-- Command: mv / move -->
+    <section>
+      <h2>命令：<code>mv</code> / <code>move</code> &mdash; 移動 / 重新命名檔案</h2>
+
+      <h3>功能說明</h3>
+      <p>將檔案或資料夾移動到新位置。也用於<strong>重新命名</strong>檔案（將檔案移動到同一資料夾但使用新名稱就等於重新命名）。</p>
+
+      <h3>語法</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mv old-name new-name                # 重新命名檔案或資料夾
+mv file.txt folder/                 # 將檔案移入資料夾
+mv file.txt folder/new-name.txt     # 移動並同時重新命名</code></pre>
+
+      <h3>Windows 等效命令</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>move old-name new-name               # 移動或重新命名
+ren old-name new-name                # 僅重新命名（不能移動）</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>Move-Item old-name new-name          # 移動或重新命名
+Rename-Item old-name new-name        # 僅重新命名
+mv old-name new-name                 # 別名（在 PowerShell 中可用）</code></pre>
+
+      <h3>範例</h3>
+
+      <p>重新命名檔案：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mv hello-backup.py hello-copy.py
+ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>exercises  exercises-backup  hello-copy.py  hello.py  projects</code></p>
+      </div>
+
+      <p>將檔案移入資料夾：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mv hello-copy.py exercises/
+ls exercises/</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>chapter04  chapter05  chapter06  hello-copy.py</code></p>
+      </div>
+
+      <h3>常見錯誤</h3>
+      <ul>
+        <li><strong>錯誤：</strong>意外覆寫檔案。如果目標檔案已存在，<code>mv</code> 會在不警告的情況下覆寫它。使用 <code>mv -i</code> 獲得確認提示。</li>
+        <li><strong>錯誤：</strong>混淆 <code>mv</code> 和 <code>cp</code>。請記住 <code>mv</code> 會從原始位置移除檔案。如果你想保留原件，請使用 <code>cp</code>。</li>
+      </ul>
+    </section>
+
+    <!-- Command: cat / type -->
+    <section>
+      <h2>命令：<code>cat</code> / <code>type</code> &mdash; 檢視檔案內容</h2>
+
+      <h3>功能說明</h3>
+      <p>在終端中顯示檔案的內容。用於快速查看檔案內容而無需打開編輯器。</p>
+
+      <h3>語法</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cat filename          # 顯示檔案內容
+cat file1 file2       # 顯示多個檔案的內容
+cat -n filename       # 帶行號顯示</code></pre>
+
+      <h3>Windows 等效命令</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>type filename          # 顯示檔案內容</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>Get-Content filename   # 顯示檔案內容
+cat filename           # 別名（在 PowerShell 中可用）
+gc filename            # 另一個別名</code></pre>
+
+      <h3>範例</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cat hello.py</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>print('Hello from Claude Code practice!')</code></p>
+      </div>
+
+      <p>帶行號顯示：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cat -n hello.py</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>     1  print('Hello from Claude Code practice!')</code></p>
+      </div>
+
+      <h3>常見錯誤</h3>
+      <ul>
+        <li><strong>錯誤：</strong>對非常大的檔案使用 <code>cat</code>。如果檔案有數千行，終端會被文字淹沒。對於大檔案，使用 <code>head filename</code>（前 10 行）或 <code>less filename</code>（可捲動查看）代替。</li>
+        <li><strong>錯誤：</strong>對二進位檔案（如圖片或可執行檔）使用 <code>cat</code>。你會看到亂碼字元，可能會弄亂終端顯示。如果發生這種情況，輸入 <code>reset</code> 來修復終端。</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>
+          對於大檔案，使用以下替代方案：
+        </p>
+        <ul>
+          <li><code>head -20 filename</code> &mdash; 顯示前 20 行</li>
+          <li><code>tail -20 filename</code> &mdash; 顯示最後 20 行</li>
+          <li><code>less filename</code> &mdash; 打開互動式檢視器（按 <code>q</code> 退出）</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Command: clear / cls -->
+    <section>
+      <h2>命令：<code>clear</code> / <code>cls</code> &mdash; 清除螢幕</h2>
+
+      <h3>功能說明</h3>
+      <p>清除終端螢幕上的所有文字，給你一個乾淨的介面。它不會刪除任何東西 &mdash; 只是清除視覺顯示。</p>
+
+      <h3>語法</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Unix/Mac/Git Bash
+clear</code></pre>
+
+      <h3>Windows 等效命令</h3>
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>cls</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>cls
+# 或
+Clear-Host
+# 或
+clear    # 別名（在 PowerShell 中可用）</code></pre>
+
+      <h3>範例</h3>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>clear</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p>你的終端螢幕會變為空白，只在頂部顯示提示符。之前所有的命令和輸出都被捲動出視圖（但在大多數終端中仍可透過向上捲動查看）。</p>
+      </div>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>你也可以按 <strong>Ctrl+L</strong> 作為鍵盤快速鍵在大多數終端中清除螢幕。這在 Bash、Git Bash 和許多其他 shell 中都有效。比輸入 <code>clear</code> 更快。</p>
+      </div>
+    </section>
+
+    <!-- Hidden Files -->
+    <section>
+      <h2>概念：隱藏檔案（Dotfiles）</h2>
+
+      <p>
+        在基於 Unix 的系統中（包括 macOS 和 Windows 上的 Git Bash），任何名稱以點（<code>.</code>）開頭的檔案或資料夾都被視為<strong>隱藏</strong>的。這些檔案在執行 <code>ls</code> 時不會顯示，除非你使用 <code>-a</code> 旗標。
+      </p>
+
+      <h3>你會遇到的常見隱藏檔案</h3>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>檔案/資料夾</th>
+            <th>用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.git/</code></td>
+            <td>專案的 Git 版本控制資料</td>
+          </tr>
+          <tr>
+            <td><code>.gitignore</code></td>
+            <td>列出 Git 應忽略（不追蹤）的檔案</td>
+          </tr>
+          <tr>
+            <td><code>.env</code></td>
+            <td>環境變數（通常包含 API 金鑰）</td>
+          </tr>
+          <tr>
+            <td><code>.claude/</code></td>
+            <td>Claude Code CLI 的設定和資料</td>
+          </tr>
+          <tr>
+            <td><code>.bashrc</code></td>
+            <td>Bash shell 設定檔（Bash 啟動時執行）</td>
+          </tr>
+          <tr>
+            <td><code>.vscode/</code></td>
+            <td>VS Code 工作區設定</td>
+          </tr>
+          <tr>
+            <td><code>.npmrc</code></td>
+            <td>npm 設定</td>
+          </tr>
+          <tr>
+            <td><code>node_modules/</code></td>
+            <td>非隱藏檔案，但通常被 Git 忽略 &mdash; 包含已安裝的 npm 套件</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看隱藏檔案
+ls -a</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>.  ..  .git  .gitignore  exercises  hello.py  projects</code></p>
+        <p>注意 <code>.</code>（目前目錄）和 <code>..</code>（父目錄）條目，以及 <code>.git</code> 和 <code>.gitignore</code>。</p>
+      </div>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Windows 說明</div>
+        <p>在 Windows 上，隱藏檔案由檔案屬性控制，而不是檔案名稱。然而，在使用 Git Bash 時，適用 Unix 的慣例（點前綴）。在 Windows 檔案總管中，你可以透過「檢視」&gt;「顯示」&gt;「隱藏的項目」來顯示隱藏檔案。</p>
+      </div>
+    </section>
+
+    <!-- File Extensions -->
+    <section>
+      <h2>概念：副檔名及其含義</h2>
+
+      <p>
+        <strong>副檔名</strong>是檔案名稱中最後一個點之後的部分。它告訴你（和作業系統）檔案是什麼類型以及如何打開它。
+      </p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>副檔名</th>
+            <th>類型</th>
+            <th>說明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.py</code></td>
+            <td>Python</td>
+            <td>Python 原始碼</td>
+          </tr>
+          <tr>
+            <td><code>.js</code></td>
+            <td>JavaScript</td>
+            <td>JavaScript 原始碼</td>
+          </tr>
+          <tr>
+            <td><code>.ts</code></td>
+            <td>TypeScript</td>
+            <td>TypeScript 原始碼（編譯為 JavaScript）</td>
+          </tr>
+          <tr>
+            <td><code>.html</code></td>
+            <td>HTML</td>
+            <td>網頁結構</td>
+          </tr>
+          <tr>
+            <td><code>.css</code></td>
+            <td>CSS</td>
+            <td>網頁樣式</td>
+          </tr>
+          <tr>
+            <td><code>.json</code></td>
+            <td>JSON</td>
+            <td>資料格式，常用於設定</td>
+          </tr>
+          <tr>
+            <td><code>.md</code></td>
+            <td>Markdown</td>
+            <td>格式化文字（用於 README 檔案）</td>
+          </tr>
+          <tr>
+            <td><code>.txt</code></td>
+            <td>文字</td>
+            <td>純文字檔案</td>
+          </tr>
+          <tr>
+            <td><code>.csv</code></td>
+            <td>CSV</td>
+            <td>逗號分隔值（表格資料）</td>
+          </tr>
+          <tr>
+            <td><code>.m</code></td>
+            <td>MATLAB</td>
+            <td>MATLAB 腳本或函式</td>
+          </tr>
+          <tr>
+            <td><code>.sh</code></td>
+            <td>Shell 腳本</td>
+            <td>終端命令腳本</td>
+          </tr>
+          <tr>
+            <td><code>.yaml / .yml</code></td>
+            <td>YAML</td>
+            <td>設定資料（人類可讀格式）</td>
+          </tr>
+          <tr>
+            <td><code>.exe</code></td>
+            <td>可執行檔</td>
+            <td>Windows 程式（不要打開未知的 .exe 檔案）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; 說明</div>
+        <p>副檔名是慣例，不是規則。一個名為 <code>data.txt</code> 的檔案理論上可以包含 Python 程式碼，一個名為 <code>script.py</code> 的檔案也可以包含純文字。但遵循慣例可以讓你的檔案更容易理解和使用。</p>
+      </div>
+    </section>
+
+    <!-- Environment Variables -->
+    <section>
+      <h2>概念：環境變數</h2>
+
+      <p>
+        <strong>環境變數 (Environment Variables)</strong> 是作業系統儲存的命名值，程式可以讀取它們。它們控制系統行為和儲存設定資訊。你在第 2 章設定 <code>ANTHROPIC_API_KEY</code> 時已經使用過一個環境變數了。
+      </p>
+
+      <h3>什麼是環境變數</h3>
+      <p>
+        你可以把環境變數想像成終端工作階段的一組全域設定。每個變數都有一個<strong>名稱</strong>（慣例使用大寫字母）和一個<strong>值</strong>。
+      </p>
+
+      <h3>如何查看它們</h3>
+
+      <p>查看所有環境變數：</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Git Bash / macOS / Linux
+env
+
+# 或只查看幾個重要的：
+echo $HOME
+echo $PATH
+echo $USER</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code># PowerShell - 查看所有
+Get-ChildItem Env:
+
+# 查看特定的
+echo $env:USERPROFILE
+echo $env:PATH
+echo $env:USERNAME</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code># 命令提示字元 - 查看所有
+set
+
+# 查看特定的
+echo %USERNAME%
+echo %PATH%</code></pre>
+
+      <h3>重要的環境變數</h3>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>變數</th>
+            <th>包含的內容</th>
+            <th>範例值</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>PATH</code></td>
+            <td>系統查找程式的資料夾列表</td>
+            <td><code>/usr/local/bin:/usr/bin:/bin</code></td>
+          </tr>
+          <tr>
+            <td><code>HOME</code> / <code>USERPROFILE</code></td>
+            <td>你的主目錄路徑</td>
+            <td><code>/home/nxgs</code> 或 <code>C:\Users\nxgs</code></td>
+          </tr>
+          <tr>
+            <td><code>USER</code> / <code>USERNAME</code></td>
+            <td>你的使用者名稱</td>
+            <td><code>nxgs</code></td>
+          </tr>
+          <tr>
+            <td><code>ANTHROPIC_API_KEY</code></td>
+            <td>你的 Claude API 金鑰</td>
+            <td><code>sk-ant-api03-...</code></td>
+          </tr>
+          <tr>
+            <td><code>SHELL</code></td>
+            <td>你的預設 shell 程式</td>
+            <td><code>/bin/bash</code></td>
+          </tr>
+          <tr>
+            <td><code>EDITOR</code></td>
+            <td>你的預設文字編輯器</td>
+            <td><code>code</code> 或 <code>nano</code> 或 <code>vim</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>PATH 變數</h3>
+      <p>
+        <code>PATH</code> 是最重要的環境變數。當你輸入像 <code>node</code> 或 <code>claude</code> 這樣的命令時，系統會在 <code>PATH</code> 中列出的每個資料夾中搜尋該程式。如果程式不在這些資料夾中，你就會收到令人恐懼的「command not found（命令未找到）」錯誤。
+      </p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看你的 PATH（Git Bash / macOS / Linux）
+echo $PATH</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>/c/Users/nxgs/AppData/Roaming/npm:/c/Program Files/nodejs:/usr/local/bin:/usr/bin:/bin</code></p>
+        <p>每個資料夾在 Unix 上用冒號（<code>:</code>）分隔，在 Windows 上用分號（<code>;</code>）分隔。系統從左到右檢查這些資料夾。</p>
+      </div>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>
+          如果你安裝了一個程式但終端顯示「command not found」，通常意味著該程式的資料夾不在你的 <code>PATH</code> 中。解決方法是將該資料夾新增到你的 <code>PATH</code> 環境變數中。這在第 2 章的故障排除部分有介紹。
+        </p>
+      </div>
+
+      <h3>如何設定環境變數</h3>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Git Bash / macOS / Linux（臨時 - 僅目前工作階段）
+export MY_VARIABLE="hello world"
+echo $MY_VARIABLE</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p><code>hello world</code></p>
+      </div>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code># PowerShell（臨時 - 僅目前工作階段）
+$env:MY_VARIABLE = "hello world"
+echo $env:MY_VARIABLE</code></pre>
+
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code># 命令提示字元（臨時 - 僅目前工作階段）
+set MY_VARIABLE=hello world
+echo %MY_VARIABLE%</code></pre>
+
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; 警告</div>
+        <p>使用 <code>export</code>、<code>set</code> 或 <code>$env:</code> 設定的變數只在目前終端工作階段中有效。當你關閉終端時，它們就消失了。要讓它們永久生效，你需要將它們新增到 shell 設定檔（如 <code>.bashrc</code>）中，或使用 Windows 系統內容設定。</p>
+      </div>
+    </section>
+
+    <!-- Quick Reference Table -->
+    <section>
+      <h2>快速參考：命令對照表</h2>
+
+      <p>以下是本章介紹的所有命令在不同環境下的對比：</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>操作</th>
+            <th>Git Bash / macOS / Linux</th>
+            <th>PowerShell</th>
+            <th>命令提示字元 (cmd)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>顯示工作目錄</td>
+            <td><code>pwd</code></td>
+            <td><code>pwd</code> 或 <code>Get-Location</code></td>
+            <td><code>cd</code>（不帶參數）</td>
+          </tr>
+          <tr>
+            <td>列出檔案</td>
+            <td><code>ls</code></td>
+            <td><code>ls</code> 或 <code>Get-ChildItem</code></td>
+            <td><code>dir</code></td>
+          </tr>
+          <tr>
+            <td>列出隱藏檔案</td>
+            <td><code>ls -a</code></td>
+            <td><code>ls -Force</code></td>
+            <td><code>dir /a</code></td>
+          </tr>
+          <tr>
+            <td>切換目錄</td>
+            <td><code>cd path</code></td>
+            <td><code>cd path</code></td>
+            <td><code>cd path</code> 或 <code>cd /d path</code></td>
+          </tr>
+          <tr>
+            <td>回到主目錄</td>
+            <td><code>cd ~</code></td>
+            <td><code>cd ~</code></td>
+            <td><code>cd %USERPROFILE%</code></td>
+          </tr>
+          <tr>
+            <td>建立目錄</td>
+            <td><code>mkdir name</code></td>
+            <td><code>mkdir name</code></td>
+            <td><code>mkdir name</code></td>
+          </tr>
+          <tr>
+            <td>建立巢狀目錄</td>
+            <td><code>mkdir -p a/b/c</code></td>
+            <td><code>mkdir a/b/c</code>（自動建立父目錄）</td>
+            <td><code>mkdir a\b\c</code>（自動建立父目錄）</td>
+          </tr>
+          <tr>
+            <td>刪除檔案</td>
+            <td><code>rm file</code></td>
+            <td><code>rm file</code> 或 <code>Remove-Item file</code></td>
+            <td><code>del file</code></td>
+          </tr>
+          <tr>
+            <td>刪除資料夾</td>
+            <td><code>rm -r folder</code></td>
+            <td><code>rm -Recurse folder</code></td>
+            <td><code>rmdir /s folder</code></td>
+          </tr>
+          <tr>
+            <td>複製檔案</td>
+            <td><code>cp src dest</code></td>
+            <td><code>cp src dest</code></td>
+            <td><code>copy src dest</code></td>
+          </tr>
+          <tr>
+            <td>複製資料夾</td>
+            <td><code>cp -r src dest</code></td>
+            <td><code>cp -Recurse src dest</code></td>
+            <td><code>xcopy src dest /s</code></td>
+          </tr>
+          <tr>
+            <td>移動 / 重新命名</td>
+            <td><code>mv old new</code></td>
+            <td><code>mv old new</code></td>
+            <td><code>move old new</code></td>
+          </tr>
+          <tr>
+            <td>檢視檔案</td>
+            <td><code>cat file</code></td>
+            <td><code>cat file</code> 或 <code>Get-Content file</code></td>
+            <td><code>type file</code></td>
+          </tr>
+          <tr>
+            <td>清除螢幕</td>
+            <td><code>clear</code> 或 Ctrl+L</td>
+            <td><code>cls</code> 或 <code>Clear-Host</code></td>
+            <td><code>cls</code></td>
+          </tr>
+          <tr>
+            <td>查看環境變數</td>
+            <td><code>echo $VAR_NAME</code></td>
+            <td><code>echo $env:VAR_NAME</code></td>
+            <td><code>echo %VAR_NAME%</code></td>
+          </tr>
+          <tr>
+            <td>設定環境變數</td>
+            <td><code>export VAR=value</code></td>
+            <td><code>$env:VAR = "value"</code></td>
+            <td><code>set VAR=value</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Practice Exercises -->
+    <section>
+      <h2>練習題</h2>
+
+      <p>嘗試以下練習來鞏固所學內容。每個練習只使用本章介紹的命令。</p>
+
+      <h3>練習 1：導覽和探索</h3>
+      <ol>
+        <li>打開終端。</li>
+        <li>執行 <code>pwd</code> 查看你在哪裡。</li>
+        <li>使用 <code>cd ~</code> 導覽到主目錄。</li>
+        <li>使用 <code>ls -la</code> 列出所有檔案（包括隱藏檔案）。</li>
+        <li>導覽到你的 <code>claude-practice</code> 資料夾。</li>
+        <li>用 <code>pwd</code> 確認你在正確的位置。</li>
+      </ol>
+
+      <h3>練習 2：建立檔案結構</h3>
+      <ol>
+        <li>導覽到你的 <code>claude-practice</code> 資料夾。</li>
+        <li>建立一個名為 <code>terminal-practice</code> 的新資料夾。</li>
+        <li>在裡面建立三個子資料夾：<code>data</code>、<code>scripts</code>、<code>output</code>。</li>
+        <li>在 <code>scripts</code> 資料夾中建立一個檔案：<code>echo "print('hello')" > terminal-practice/scripts/greet.py</code></li>
+        <li>使用 <code>cat terminal-practice/scripts/greet.py</code> 查看檔案內容。</li>
+        <li>將檔案複製到 <code>output</code> 資料夾。</li>
+        <li>使用 <code>ls terminal-practice/output/</code> 驗證。</li>
+      </ol>
+
+      <h3>練習 3：清理</h3>
+      <ol>
+        <li>將 <code>terminal-practice/output/greet.py</code> 重新命名為 <code>terminal-practice/output/greet-copy.py</code>。</li>
+        <li>刪除副本：<code>rm terminal-practice/output/greet-copy.py</code>。</li>
+        <li>刪除整個 <code>terminal-practice</code> 資料夾：<code>rm -r terminal-practice</code>。</li>
+        <li>使用 <code>ls</code> 驗證它已被刪除。</li>
+      </ol>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>如果在練習中犯了錯誤，沒關係。你是在練習資料夾中操作，不會遺失任何重要的東西。犯錯是最好的學習方式。檢查語法後再試一次。</p>
+      </div>
+    </section>
+
+    <!-- Chapter Summary -->
+    <section>
+      <h2>章節總結</h2>
+      <ul>
+        <li><strong>終端 (Terminal)</strong> 是一個基於文字的電腦控制介面。</li>
+        <li><strong>絕對路徑</strong>指定從根目錄開始的完整位置；<strong>相對路徑</strong>相對於目前目錄。</li>
+        <li><code>pwd</code> 顯示你在哪裡。<code>ls</code> 顯示這裡有什麼。<code>cd</code> 帶你去另一個資料夾。</li>
+        <li><code>mkdir</code> 建立資料夾。<code>rm</code> 刪除檔案（永久的 &mdash; 謹慎使用）。</li>
+        <li><code>cp</code> 複製檔案/資料夾。<code>mv</code> 移動或重新命名。<code>cat</code> 顯示檔案內容。</li>
+        <li><code>clear</code> 清除螢幕。使用 Ctrl+L 作為快速鍵。</li>
+        <li><strong>隱藏檔案</strong>（dotfiles）以點開頭，用 <code>ls -a</code> 查看。</li>
+        <li><strong>副檔名</strong>（如 <code>.py</code>、<code>.js</code>、<code>.html</code>）表示檔案類型。</li>
+        <li><strong>環境變數</strong>是系統範圍的設定。<code>PATH</code> 是最重要的 &mdash; 它控制系統在哪裡查找程式。</li>
+        <li>使用 <strong>Tab 自動補全</strong>來節省輸入時間並避免錯誤。</li>
+        <li>如有疑問，先執行 <code>pwd</code> 和 <code>ls</code>，再執行操作。</li>
+      </ul>
+    </section>
+
+    <!-- Prev/Next Navigation -->
+    <nav class="page-nav">
+      <a href="02-setup.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">安裝與設定</span>
+      </a>
+      <a href="04-fundamentals.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">基礎用法</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

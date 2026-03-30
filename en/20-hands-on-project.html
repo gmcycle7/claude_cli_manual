@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hands-on Project - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/20-hands-on-project.html" class="active">EN</a>
+        <a href="../zh/20-hands-on-project.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html" class="active"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Hands-on Project</span>
+    </div>
+
+    <h1>Chapter 20: Hands-on Project &mdash; Build &amp; Deploy a Calculator App</h1>
+
+    <p>This is the final chapter of the Claude Code CLI Manual, and it is designed to tie everything together. You will build a simple web-based calculator from scratch, using Claude Code to help you at every step. Then you will push it to GitHub, deploy it with GitHub Pages, and even practice branching and Pull Requests.</p>
+
+    <p>By the end of this project, you will have a working calculator app live on the internet, and you will have practiced nearly every skill taught in this manual.</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505;&#65039; Info</div><p><strong>Time estimate:</strong> About 30&ndash;45 minutes if you follow along at a comfortable pace.<br><strong>Prerequisites:</strong> You should have Git, GitHub CLI (<code>gh</code>), and Claude Code installed and configured. If not, revisit <a href="02-setup.html">Chapter 2: Setup &amp; Installation</a>.</p></div>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  What you will build:
+
+  +-----------------------------------+
+  |          Calculator               |
+  +-----------------------------------+
+  |                                   |
+  |           [ 0 ]                   |
+  |                                   |
+  |   [ 7 ] [ 8 ] [ 9 ] [ &divide; ]       |
+  |   [ 4 ] [ 5 ] [ 6 ] [ &times; ]       |
+  |   [ 1 ] [ 2 ] [ 3 ] [ - ]       |
+  |   [ 0 ] [ . ] [ = ] [ + ]       |
+  |                                   |
+  |   [ C ]  [ &larr; ]                   |
+  +-----------------------------------+
+
+  A simple web calculator: HTML + CSS + JavaScript
+  Deployed live on GitHub Pages
+</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- STEP 1                                                        -->
+    <!-- ============================================================ -->
+    <h2 id="step-1">Step 1: Set Up the Project (5 minutes)</h2>
+
+    <p>First, create a project folder, initialize Git, and set up a CLAUDE.md file so Claude Code knows what you are building.</p>
+
+    <h3>Create the project folder</h3>
+
+    <p>Open your terminal and run:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir calculator-app
+cd calculator-app</code></pre>
+
+    <h3>Initialize Git</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git init</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Initialized empty Git repository in /home/user/calculator-app/.git/</code></p></div>
+
+    <h3>Create a CLAUDE.md file</h3>
+
+    <p>This file tells Claude Code about your project (see <a href="17-claudemd-guide.html">Chapter 17: CLAUDE.md Guide</a>). Create a file called <code>CLAUDE.md</code> in the project root with the following content:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Calculator App
+
+A simple web-based calculator built with HTML, CSS, and JavaScript.
+
+## Project Structure
+- index.html  - Main HTML file
+- style.css   - Styles and layout
+- script.js   - Calculator logic
+
+## Requirements
+- Basic operations: add, subtract, multiply, divide
+- Clear button and backspace button
+- Clean, modern design with rounded buttons
+- Keyboard support for number input
+- Error handling for division by zero</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>You can create this file using any text editor, or ask Claude Code to create it for you once you start a session. The CLAUDE.md file is optional but very helpful &mdash; it gives Claude context about your project so it can give better answers.</p></div>
+
+    <h3>Start Claude Code</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude</code></pre>
+
+    <p>Claude will start up and automatically read your CLAUDE.md file. You should see it acknowledge the project context. You are now ready to start building.</p>
+
+    <!-- ============================================================ -->
+    <!-- STEP 2                                                        -->
+    <!-- ============================================================ -->
+    <h2 id="step-2">Step 2: Ask Claude to Create the Project Structure (2 minutes)</h2>
+
+    <p>Now ask Claude to generate the initial code for the calculator. Type this prompt into Claude Code:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Create a simple web calculator with HTML, CSS, and JavaScript.
+      Create three files: index.html, style.css, and script.js.
+      The calculator should handle basic operations: add, subtract,
+      multiply, and divide. Make the HTML link to the CSS and JS files.</code></pre>
+
+    <p>Claude will create three files in your project folder. When it is done, verify the files were created:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>ls</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>CLAUDE.md&nbsp;&nbsp;index.html&nbsp;&nbsp;script.js&nbsp;&nbsp;style.css</code></p></div>
+
+    <p>You should see four files: the CLAUDE.md you created, plus the three files Claude generated. If any file is missing, ask Claude to create it.</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505;&#65039; Info</div><p>The exact code Claude generates may vary each time. That is perfectly normal. The important thing is that you have a working calculator with HTML for structure, CSS for styling, and JavaScript for logic.</p></div>
+
+    <!-- ============================================================ -->
+    <!-- STEP 3                                                        -->
+    <!-- ============================================================ -->
+    <h2 id="step-3">Step 3: Review the Generated Code (3 minutes)</h2>
+
+    <p>Before moving forward, take a moment to understand what Claude created. Ask Claude to explain the code:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Explain what each file does and how they connect to each other.
+      Keep the explanation simple and beginner-friendly.</code></pre>
+
+    <p>Claude will walk you through:</p>
+
+    <ul>
+      <li><strong>index.html</strong> &mdash; The structure of the calculator (the buttons, the display screen, etc.). It links to the CSS and JS files.</li>
+      <li><strong>style.css</strong> &mdash; The visual design (colors, button sizes, layout, fonts).</li>
+      <li><strong>script.js</strong> &mdash; The logic that makes the calculator actually work (what happens when you click a button, how math operations are performed).</li>
+    </ul>
+
+    <p>Understanding how the files connect is important:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  How the files connect:
+
+  index.html
+    |
+    |--- &lt;link rel="stylesheet" href="style.css"&gt;    (loads the design)
+    |
+    |--- &lt;script src="script.js"&gt;&lt;/script&gt;           (loads the logic)
+    |
+    |--- Button elements like &lt;button&gt;7&lt;/button&gt;     (the actual UI)
+
+  When you open index.html in a browser:
+  1. The browser reads the HTML (structure)
+  2. It loads style.css (applies the design)
+  3. It loads script.js (enables the functionality)
+  4. You see a working calculator!
+</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>Even though Claude generated the code, you should always take a moment to understand it. Ask Claude to explain anything you do not understand. There is no such thing as a bad question when you are learning.</p></div>
+
+    <!-- ============================================================ -->
+    <!-- STEP 4                                                        -->
+    <!-- ============================================================ -->
+    <h2 id="step-4">Step 4: Test Locally (2 minutes)</h2>
+
+    <p>Open the calculator in your browser to see if it works.</p>
+
+    <h3>On Windows</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Open index.html in your default browser
+start index.html</code></pre>
+
+    <h3>On macOS</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>open index.html</code></pre>
+
+    <h3>On Linux</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>xdg-open index.html</code></pre>
+
+    <p>Your browser should open and display the calculator. Try clicking some buttons:</p>
+
+    <ul>
+      <li>Click <strong>2</strong>, then <strong>+</strong>, then <strong>3</strong>, then <strong>=</strong> &mdash; do you see <strong>5</strong>?</li>
+      <li>Try <strong>10 &divide; 2</strong> &mdash; do you see <strong>5</strong>?</li>
+      <li>Try <strong>7 &times; 8</strong> &mdash; do you see <strong>56</strong>?</li>
+    </ul>
+
+    <p>If something does not work or looks wrong, do not worry. You will fix it in the next step.</p>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888;&#65039; Warning</div><p>If you see a blank page, check that all three files (<code>index.html</code>, <code>style.css</code>, <code>script.js</code>) are in the same folder. Also open the browser console (press <code>F12</code>, then click "Console") to check for error messages. Tell Claude about any errors you see.</p></div>
+
+    <!-- ============================================================ -->
+    <!-- STEP 5                                                        -->
+    <!-- ============================================================ -->
+    <h2 id="step-5">Step 5: Ask Claude to Fix and Improve (5 minutes)</h2>
+
+    <p>Now that you have a basic calculator working, let us make it better. Send these prompts to Claude one at a time, testing after each change.</p>
+
+    <h3>Add a Clear button and a Backspace button</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Add a clear button (C) that resets the calculator to zero, and a
+      backspace button that deletes the last digit entered.</code></pre>
+
+    <p>After Claude makes the changes, refresh your browser and test:</p>
+    <ul>
+      <li>Type a number, then click <strong>C</strong> &mdash; does it reset to 0?</li>
+      <li>Type <strong>123</strong>, then click backspace &mdash; does it show <strong>12</strong>?</li>
+    </ul>
+
+    <h3>Make the design more modern</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Make the calculator design more modern. Use rounded buttons, a clean
+      sans-serif font, a subtle shadow on the calculator container, and
+      nice colors for the operator buttons (like orange or blue).</code></pre>
+
+    <p>Refresh the browser. The calculator should look much more polished now.</p>
+
+    <h3>Add keyboard support</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Add keyboard support so I can type numbers and operators using my
+      keyboard. Map the Enter key to equals, Backspace to delete, and
+      Escape to clear.</code></pre>
+
+    <p>Refresh and test:</p>
+    <ul>
+      <li>Click on the calculator page first (so it has focus)</li>
+      <li>Type <strong>5 + 3</strong> on your keyboard, then press <strong>Enter</strong> &mdash; do you see <strong>8</strong>?</li>
+      <li>Press <strong>Escape</strong> &mdash; does it clear to 0?</li>
+      <li>Type a number and press <strong>Backspace</strong> &mdash; does it delete the last digit?</li>
+    </ul>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>Notice how you are building the app iteratively &mdash; starting with a basic version and improving it step by step. This is exactly how professional developers work, and it is the approach recommended in <a href="08-best-practices.html">Chapter 8: Best Practices</a>.</p></div>
+
+    <!-- ============================================================ -->
+    <!-- STEP 6                                                        -->
+    <!-- ============================================================ -->
+    <h2 id="step-6">Step 6: Add Error Handling (3 minutes)</h2>
+
+    <p>A good calculator handles edge cases gracefully. Let us add some error handling.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Add error handling for the following cases:
+      1. Division by zero - show "Cannot divide by zero" instead of Infinity
+      2. Invalid expressions - show "Error" instead of NaN
+      3. Numbers that are too long - limit the display to 12 digits</code></pre>
+
+    <p>Test the error handling:</p>
+    <ul>
+      <li>Try <strong>5 &divide; 0</strong> &mdash; you should see "Cannot divide by zero" (or a similar friendly message), not "Infinity"</li>
+      <li>Type a very long number &mdash; it should stop accepting digits after 12</li>
+    </ul>
+
+    <div class="admonition info"><div class="admonition-title">&#8505;&#65039; Info</div><p>Error handling is an important part of any software project. It is the difference between a professional-feeling app and one that shows confusing technical errors to the user. Even in a simple calculator, handling edge cases makes a big difference.</p></div>
+
+    <!-- ============================================================ -->
+    <!-- STEP 7                                                        -->
+    <!-- ============================================================ -->
+    <h2 id="step-7">Step 7: Generate Documentation (3 minutes)</h2>
+
+    <p>Every good project has documentation. Let us ask Claude to generate a README and add code comments.</p>
+
+    <h3>Create a README</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Create a README.md file for this calculator project. Include:
+      - Project title and description
+      - Features list
+      - How to use it (just open index.html)
+      - Technologies used (HTML, CSS, JavaScript)
+      - A screenshot placeholder</code></pre>
+
+    <p>Claude will create a <code>README.md</code> file. This file is what people see when they visit your repository on GitHub &mdash; it is the "front page" of your project.</p>
+
+    <h3>Add code comments</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Add comments to the JavaScript code explaining the logic. Make the
+      comments beginner-friendly so someone new to JavaScript could
+      understand what each function does.</code></pre>
+
+    <p>Claude will add comments throughout <code>script.js</code>. Good comments explain <em>why</em> the code does something, not just <em>what</em> it does.</p>
+
+    <!-- ============================================================ -->
+    <!-- STEP 8                                                        -->
+    <!-- ============================================================ -->
+    <h2 id="step-8">Step 8: Create a .gitignore File (1 minute)</h2>
+
+    <p>Before committing, create a <code>.gitignore</code> file to tell Git which files to ignore.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Generate a .gitignore file for this web project. Include common
+      entries for macOS, Windows, and editor files.</code></pre>
+
+    <p>Claude will create a <code>.gitignore</code> file that typically includes entries like:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Misc
+*.log
+node_modules/</code></pre>
+
+    <p>This prevents unnecessary files from cluttering your repository. See <a href="10-git-github-guide.html">Chapter 10: Git &amp; GitHub Guide</a> for more about <code>.gitignore</code>.</p>
+
+    <p>At this point, your project folder should look like this:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>ls -la</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>.git/</code><br><code>.gitignore</code><br><code>CLAUDE.md</code><br><code>README.md</code><br><code>index.html</code><br><code>script.js</code><br><code>style.css</code></p></div>
+
+    <!-- ============================================================ -->
+    <!-- STEP 9                                                        -->
+    <!-- ============================================================ -->
+    <h2 id="step-9">Step 9: Push to GitHub (5 minutes)</h2>
+
+    <p>Now let us put your project on GitHub. This follows the process taught in <a href="11-push-to-github.html">Chapter 11: Push to GitHub</a>.</p>
+
+    <h3>Stage all files</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .</code></pre>
+
+    <p>Verify what will be committed:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>On branch main</code><br><br><code>No commits yet</code><br><br><code>Changes to be committed:</code><br><code>&nbsp;&nbsp;(use "git rm --cached &lt;file&gt;..." to unstage)</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;.gitignore</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;CLAUDE.md</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;README.md</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;index.html</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;script.js</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;style.css</code></p></div>
+
+    <h3>Commit</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Initial commit: calculator app with basic operations"</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>[main (root-commit) a1b2c3d] Initial commit: calculator app with basic operations</code><br><code>&nbsp;6 files changed, 250 insertions(+)</code><br><code>&nbsp;create mode 100644 .gitignore</code><br><code>&nbsp;create mode 100644 CLAUDE.md</code><br><code>&nbsp;create mode 100644 README.md</code><br><code>&nbsp;create mode 100644 index.html</code><br><code>&nbsp;create mode 100644 script.js</code><br><code>&nbsp;create mode 100644 style.css</code></p></div>
+
+    <h3>Create a repository on GitHub</h3>
+
+    <p>You can do this from the command line using the GitHub CLI:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Create a public repository on GitHub
+gh repo create calculator-app --public --source=. --remote=origin</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>&#10003; Created repository your-username/calculator-app on GitHub</code><br><code>&nbsp;&nbsp;https://github.com/your-username/calculator-app</code><br><code>&#10003; Added remote https://github.com/your-username/calculator-app.git</code></p></div>
+
+    <p>Or, if you prefer the web interface:</p>
+    <ol>
+      <li>Go to <a href="https://github.com/new" target="_blank">github.com/new</a></li>
+      <li>Repository name: <code>calculator-app</code></li>
+      <li>Keep it public</li>
+      <li>Do <strong>not</strong> add a README, .gitignore, or license (you already have these)</li>
+      <li>Click "Create repository"</li>
+      <li>Copy the commands GitHub shows you to connect your local repo</li>
+    </ol>
+
+    <h3>Push to GitHub</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git push -u origin main</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Enumerating objects: 8, done.</code><br><code>Counting objects: 100% (8/8), done.</code><br><code>Delta compression using up to 8 threads</code><br><code>Compressing objects: 100% (7/7), done.</code><br><code>Writing objects: 100% (8/8), 3.45 KiB | 3.45 MiB/s, done.</code><br><code>Total 8 (delta 0), reused 0 (delta 0)</code><br><code>To https://github.com/your-username/calculator-app.git</code><br><code>&nbsp;* [new branch]&nbsp;&nbsp;&nbsp;&nbsp;main -&gt; main</code><br><code>Branch 'main' set up to track remote branch 'main' from 'origin'.</code></p></div>
+
+    <p>Your code is now on GitHub. Visit <code>https://github.com/your-username/calculator-app</code> to see it. The README.md you created will display automatically on the repository page.</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>You can also ask Claude Code to handle the entire push process for you: "Stage all files, commit with the message 'Initial commit: calculator app', create a public GitHub repo called calculator-app, and push." Claude will run all the commands in sequence.</p></div>
+
+    <!-- ============================================================ -->
+    <!-- STEP 10                                                       -->
+    <!-- ============================================================ -->
+    <h2 id="step-10">Step 10: Deploy with GitHub Pages (3 minutes)</h2>
+
+    <p>Let us make your calculator accessible to anyone on the internet using GitHub Pages (see <a href="13-github-pages.html">Chapter 13: GitHub Pages</a> for the full guide).</p>
+
+    <h3>Enable GitHub Pages</h3>
+
+    <ol>
+      <li>Go to your repository on GitHub: <code>https://github.com/your-username/calculator-app</code></li>
+      <li>Click the <strong>"Settings"</strong> tab</li>
+      <li>In the left sidebar, click <strong>"Pages"</strong> (under "Code and automation")</li>
+      <li>Under "Source", select <strong>"Deploy from a branch"</strong></li>
+      <li>Under "Branch", select <strong>"main"</strong> and <strong>"/ (root)"</strong></li>
+      <li>Click <strong>"Save"</strong></li>
+    </ol>
+
+    <h3>Wait for deployment</h3>
+
+    <p>GitHub takes 1&ndash;3 minutes to build and deploy your site. You can check the status:</p>
+
+    <ol>
+      <li>Go to the <strong>"Actions"</strong> tab in your repository</li>
+      <li>You should see a workflow running called "pages build and deployment"</li>
+      <li>Wait for it to show a green checkmark</li>
+    </ol>
+
+    <h3>Visit your live calculator</h3>
+
+    <p>Once the deployment is complete, your calculator is live at:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>https://your-username.github.io/calculator-app/</code></pre>
+
+    <p>Replace <code>your-username</code> with your actual GitHub username. Open this URL in your browser and try the calculator. It works just like the local version, but now <em>anyone in the world</em> can use it.</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>Share the URL with a friend or family member and ask them to try your calculator. There is something very satisfying about seeing your work live on the internet for the first time.</p></div>
+
+    <!-- ============================================================ -->
+    <!-- STEP 11                                                       -->
+    <!-- ============================================================ -->
+    <h2 id="step-11">Step 11: Make an Improvement Using a Branch (5 minutes)</h2>
+
+    <p>Now let us practice the branching and Pull Request workflow from <a href="19-branching-pull-requests.html">Chapter 19: Branching &amp; PRs</a>. You will add a calculation history feature to the calculator.</p>
+
+    <h3>Make sure you are on main and up to date</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git checkout main
+git pull origin main</code></pre>
+
+    <h3>Create a feature branch</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git checkout -b feature/history</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Switched to a new branch 'feature/history'</code></p></div>
+
+    <h3>Ask Claude to add the feature</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Add a calculation history panel to the calculator. It should:
+      - Appear to the right of (or below) the calculator
+      - Show the last 10 calculations with their results
+      - Have a "Clear History" button
+      - Each entry should show something like "5 + 3 = 8"</code></pre>
+
+    <p>Claude will modify your HTML, CSS, and JavaScript files to add the history feature. Test it in your browser to make sure it works.</p>
+
+    <h3>Stage, commit, and push the branch</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Stage all changes
+git add .
+
+# Commit with a descriptive message
+git commit -m "Add calculation history panel showing last 10 calculations"
+
+# Push the branch to GitHub
+git push -u origin feature/history</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>[feature/history b2c3d4e] Add calculation history panel showing last 10 calculations</code><br><code>&nbsp;3 files changed, 87 insertions(+), 5 deletions(-)</code><br><code>Enumerating objects: 7, done.</code><br><code>...</code><br><code>To https://github.com/your-username/calculator-app.git</code><br><code>&nbsp;* [new branch]&nbsp;&nbsp;feature/history -&gt; feature/history</code></p></div>
+
+    <h3>Create a Pull Request</h3>
+
+    <p>Using the GitHub CLI:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>gh pr create --title "Add calculation history panel" --body "Adds a history panel that shows the last 10 calculations with their results. Includes a Clear History button."</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Creating pull request for feature/history into main in your-username/calculator-app</code><br><br><code>https://github.com/your-username/calculator-app/pull/1</code></p></div>
+
+    <p>Click the URL to see your Pull Request on GitHub. You can review the changes in the "Files changed" tab.</p>
+
+    <h3>Merge the Pull Request</h3>
+
+    <p>Since this is your own project, you can merge it immediately:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Merge the PR from the command line
+gh pr merge 1 --merge</code></pre>
+
+    <p>Or go to the PR page on GitHub and click the green <strong>"Merge pull request"</strong> button, then <strong>"Confirm merge"</strong>.</p>
+
+    <h3>Clean up</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Switch back to main
+git checkout main
+
+# Pull the merged changes
+git pull origin main
+
+# Delete the local branch
+git branch -d feature/history</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Switched to branch 'main'</code><br><code>From https://github.com/your-username/calculator-app</code><br><code>&nbsp;&nbsp; a1b2c3d..c3d4e5f&nbsp;&nbsp;main&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; origin/main</code><br><code>Updating a1b2c3d..c3d4e5f</code><br><code>Fast-forward</code><br><code>...</code><br><code>Deleted branch feature/history (was b2c3d4e).</code></p></div>
+
+    <p>Your improvement is now part of <code>main</code>, and GitHub Pages will automatically redeploy with the new feature. Wait 1&ndash;2 minutes, then visit your live URL to see the history panel on your deployed calculator.</p>
+
+    <!-- ============================================================ -->
+    <!-- STEP 12                                                       -->
+    <!-- ============================================================ -->
+    <h2 id="step-12">Step 12: Celebrate &mdash; You Did It!</h2>
+
+    <p>Take a moment to appreciate what you have accomplished. You have just:</p>
+
+    <ul>
+      <li>Built a fully functional web application from scratch</li>
+      <li>Used Claude Code as your AI coding assistant throughout the process</li>
+      <li>Set up version control with Git</li>
+      <li>Pushed your code to GitHub</li>
+      <li>Deployed a live website with GitHub Pages</li>
+      <li>Practiced branching and Pull Requests</li>
+      <li>Written documentation for your project</li>
+    </ul>
+
+    <p>Your calculator app is now:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  1. On your computer      &rarr;  ~/calculator-app/
+  2. On GitHub              &rarr;  github.com/your-username/calculator-app
+  3. Live on the internet   &rarr;  your-username.github.io/calculator-app/
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="what-you-practiced">What You Practiced</h2>
+
+    <p>Here is a summary of every skill you used in this project, mapped to the chapter where it was taught:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>What You Did</th>
+          <th>Chapter</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Created a project folder, used <code>mkdir</code> and <code>cd</code></td>
+          <td><a href="03-terminal-basics.html">Ch 3: Terminal Basics</a></td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Initialized a Git repository with <code>git init</code></td>
+          <td><a href="10-git-github-guide.html">Ch 10: Git &amp; GitHub Guide</a></td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Created a CLAUDE.md file for project context</td>
+          <td><a href="17-claudemd-guide.html">Ch 17: CLAUDE.md Guide</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Used Claude Code to generate code from a prompt</td>
+          <td><a href="04-fundamentals.html">Ch 4: Fundamentals</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Asked Claude to explain code</td>
+          <td><a href="05-workflows.html">Ch 5: Common Workflows</a></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Gave Claude clear, specific improvement prompts</td>
+          <td><a href="06-prompt-engineering.html">Ch 6: Prompt Engineering</a></td>
+        </tr>
+        <tr>
+          <td>5&ndash;6</td>
+          <td>Iterated on the code in small, testable steps</td>
+          <td><a href="08-best-practices.html">Ch 8: Best Practices</a></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Used <code>git add</code>, <code>git commit</code>, <code>git push</code></td>
+          <td><a href="11-push-to-github.html">Ch 11: Push to GitHub</a></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Deployed with GitHub Pages</td>
+          <td><a href="13-github-pages.html">Ch 13: GitHub Pages</a></td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>Created a branch, pushed it, made a PR, and merged</td>
+          <td><a href="19-branching-pull-requests.html">Ch 19: Branching &amp; PRs</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <h2 id="next-challenges">Next Challenges (Optional)</h2>
+
+    <p>If you want to keep practicing, here are some ideas for extending your calculator. Create a new branch for each one:</p>
+
+    <h3>Challenge 1: Add a theme toggle</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Add a light/dark mode toggle button to the calculator. Save the
+      user's preference in localStorage so it persists when they reload.</code></pre>
+
+    <h3>Challenge 2: Add scientific functions</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Add a row of scientific calculator buttons: square root, percentage,
+      and power (x^y). Make them a different color from the basic operators.</code></pre>
+
+    <h3>Challenge 3: Make it responsive</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Make the calculator fully responsive so it looks good on mobile
+      phones. The buttons should be large enough to tap easily on a
+      touchscreen.</code></pre>
+
+    <h3>Challenge 4: Add sound effects</h3>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Add a subtle click sound when buttons are pressed. Include a mute
+      button to toggle sounds on/off.</code></pre>
+
+    <p>For each challenge, follow the same workflow:</p>
+
+    <ol>
+      <li><code>git checkout main &amp;&amp; git pull origin main</code></li>
+      <li><code>git checkout -b feature/challenge-name</code></li>
+      <li>Ask Claude to implement the feature</li>
+      <li>Test locally</li>
+      <li><code>git add . &amp;&amp; git commit -m "message"</code></li>
+      <li><code>git push -u origin feature/challenge-name</code></li>
+      <li><code>gh pr create --title "title" --body "description"</code></li>
+      <li>Merge the PR</li>
+      <li>Clean up</li>
+    </ol>
+
+    <!-- ============================================================ -->
+    <h2 id="final-words">Final Words</h2>
+
+    <p>You have reached the end of the Claude Code CLI Manual. When you started, terminals, Git, and command-line AI tools might have seemed intimidating. Now you have the skills to:</p>
+
+    <ul>
+      <li>Navigate your computer using the terminal</li>
+      <li>Use Claude Code to generate, explain, and improve code</li>
+      <li>Track your work with Git</li>
+      <li>Share your code on GitHub</li>
+      <li>Deploy live websites with GitHub Pages</li>
+      <li>Collaborate using branches and Pull Requests</li>
+      <li>Resolve merge conflicts</li>
+      <li>Write effective prompts to get the best results from Claude</li>
+    </ul>
+
+    <p>These are real, professional skills that developers use every day. The more you practice, the more natural they will feel. Keep building, keep experimenting, and do not be afraid to make mistakes &mdash; that is how everyone learns.</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>The best way to solidify everything you have learned is to start your own project. Pick something you are interested in &mdash; a personal website, a to-do list app, a game &mdash; and build it using the same workflow from this chapter. Each new project will be easier than the last.</p></div>
+
+    <nav class="page-nav">
+      <a href="19-branching-pull-requests.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Branching &amp; PRs</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

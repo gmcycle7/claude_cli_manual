@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handling Merge Conflicts - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/18-merge-conflicts.html" class="active">EN</a>
+        <a href="../zh/18-merge-conflicts.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html" class="active"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Handling Merge Conflicts</span>
+    </div>
+
+    <h1>Handling Merge Conflicts</h1>
+    <p>Merge conflicts are one of the most intimidating things beginners encounter when using Git. The good news: they are completely normal, they are not dangerous, and once you understand what is happening, they are straightforward to resolve. This chapter walks you through everything you need to know.</p>
+
+    <!-- ===== Section 1: What Is a Merge Conflict? ===== -->
+    <h2>1. What Is a Merge Conflict?</h2>
+
+    <p>A <strong>merge conflict</strong> happens when Git cannot automatically combine changes because two sets of edits touch the <strong>same part of the same file</strong>. Git is very good at merging changes automatically &mdash; if you edited the top of a file and someone else edited the bottom, Git combines both without any trouble. But when two edits overlap on the same lines, Git does not know which version to keep, so it stops and asks you to decide.</p>
+
+    <h3>A simple analogy</h3>
+    <p>Imagine you and a friend are both editing the same Google Doc, but offline. You both change paragraph 3. When you try to combine the two versions, the computer cannot know which paragraph 3 is correct &mdash; yours or your friend's. Maybe yours is better, maybe your friend's is better, or maybe the best version is a combination of both. <strong>That is a merge conflict.</strong> The computer is asking: "I found two different versions of the same section. Which one do you want?"</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Merge conflicts are not errors. They are Git's way of protecting you. Instead of silently picking one version and possibly losing someone's work, Git pauses and asks you to make the decision. This is a safety feature, not a problem.</p>
+    </div>
+
+    <!-- ===== Section 2: When Do Merge Conflicts Happen? ===== -->
+    <h2>2. When Do Merge Conflicts Happen?</h2>
+
+    <p>Merge conflicts can happen in several common scenarios:</p>
+
+    <h3>Scenario 1: You and a collaborator changed the same file</h3>
+    <p>You and your teammate both edited <code>style.css</code>. You changed the header color on line 15 and they changed the header font on line 15. When either of you tries to pull or merge, Git finds the conflict.</p>
+
+    <h3>Scenario 2: Your local changes clash with GitHub changes</h3>
+    <p>You edited <code>index.html</code> on your computer. Meanwhile, you (or someone else) also edited <code>index.html</code> directly on GitHub. When you run <code>git pull</code>, Git finds two different versions of the same lines.</p>
+
+    <h3>Scenario 3: Merging two branches</h3>
+    <p>You have a <code>feature</code> branch and a <code>main</code> branch. Both branches modified the same function in <code>app.js</code>. When you try to merge <code>feature</code> into <code>main</code>, Git cannot automatically reconcile the differences.</p>
+
+    <h3>Scenario 4: Rebasing a branch</h3>
+    <p>When you rebase your branch onto the latest <code>main</code>, Git replays your commits on top of the updated code. If any of your commits touch the same lines that changed in <code>main</code>, you get a conflict.</p>
+
+    <p>The common thread in all these scenarios: <strong>the same lines in the same file were changed in two different ways</strong>.</p>
+
+    <!-- ===== Section 3: What a Merge Conflict Looks Like ===== -->
+    <h2>3. What a Merge Conflict Looks Like</h2>
+
+    <p>When a merge conflict occurs, Git modifies the affected file by inserting special <strong>conflict markers</strong>. Here is what they look like:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+your changes are here
+=======
+their changes are here
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-branch</code></pre>
+
+    <p>Let us break down each part:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Marker</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code></td>
+          <td>The start of the conflict. Everything below this (until the <code>=======</code>) is <strong>your current version</strong> (the branch you are on, usually <code>main</code> or the branch you are merging into).</td>
+        </tr>
+        <tr>
+          <td><code>=======</code></td>
+          <td>The divider between the two conflicting versions.</td>
+        </tr>
+        <tr>
+          <td><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-branch</code></td>
+          <td>The end of the conflict. Everything between <code>=======</code> and this line is <strong>the incoming version</strong> (the branch you are merging from).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>A real-world example</h3>
+    <p>Suppose your <code>index.html</code> file has a heading. On <code>main</code>, you changed it to "Welcome to My Portfolio". On the <code>feature</code> branch, someone changed it to "Welcome to My Website". After attempting to merge, the file looks like this:</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Site&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+  &lt;h1&gt;Welcome to My Portfolio&lt;/h1&gt;
+=======
+  &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature
+  &lt;p&gt;This is my personal page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <p>The rest of the file (the <code>&lt;head&gt;</code>, the <code>&lt;p&gt;</code> tag) is fine &mdash; Git only marks the lines where the two versions disagree.</p>
+
+    <!-- ===== Section 4: Step-by-Step Resolution ===== -->
+    <h2>4. Step-by-Step: How to Resolve a Merge Conflict</h2>
+
+    <p>Follow these steps whenever you encounter a merge conflict.</p>
+
+    <h3>Step 1: Don't panic</h3>
+    <p>Merge conflicts are normal. Your files are not broken. Git has simply paused the merge and is waiting for your instructions. Nothing has been lost &mdash; both versions of the code are right there in the file.</p>
+
+    <h3>Step 2: Run <code>git status</code> to see which files have conflicts</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <p>Expected output:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add &lt;file&gt;..." to mark resolution)
+        both modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")</code></pre>
+
+    <p>The key information is under <strong>"Unmerged paths"</strong>. This tells you exactly which files have conflicts. In this case, only <code>index.html</code> has a conflict.</p>
+
+    <h3>Step 3: Open the conflicted file</h3>
+    <p>Open the file in your text editor. You can use any editor &mdash; VS Code, Notepad, nano, or vim.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Open in VS Code
+code index.html
+
+# Or open in any text editor you prefer
+notepad index.html    # Windows
+nano index.html       # macOS/Linux</code></pre>
+
+    <h3>Step 4: Find the conflict markers</h3>
+    <p>Look for lines starting with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>. In most text editors you can use <strong>Find</strong> (<code>Ctrl+F</code> on Windows, <code>Cmd+F</code> on Mac) and search for <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> to jump to each conflict.</p>
+
+    <p>A file can have multiple conflicts. Always search the entire file to make sure you find and resolve all of them.</p>
+
+    <h3>Step 5: Decide which changes to keep</h3>
+    <p>For each conflict, you have three options:</p>
+
+    <p><strong>Option A: Keep your version only</strong></p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>  &lt;h1&gt;Welcome to My Portfolio&lt;/h1&gt;</code></pre>
+
+    <p><strong>Option B: Keep their version only</strong></p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>  &lt;h1&gt;Welcome to My Website&lt;/h1&gt;</code></pre>
+
+    <p><strong>Option C: Combine both versions</strong></p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>  &lt;h1&gt;Welcome to My Portfolio Website&lt;/h1&gt;</code></pre>
+
+    <p>Choose whichever option makes sense for your project. There is no "right" answer &mdash; it depends on what the code should be.</p>
+
+    <h3>Step 6: Remove the conflict markers</h3>
+    <p>This is critical. You must remove <strong>all three marker lines</strong>:</p>
+    <ul>
+      <li>The <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> line</li>
+      <li>The <code>=======</code> line</li>
+      <li>The <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; branch-name</code> line</li>
+    </ul>
+
+    <p>Your file should look like normal code afterward, with no conflict markers anywhere:</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Site&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to My Portfolio&lt;/h1&gt;
+  &lt;p&gt;This is my personal page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <h3>Step 7: Save the file</h3>
+    <p>Save the file in your editor (<code>Ctrl+S</code> on Windows, <code>Cmd+S</code> on Mac).</p>
+
+    <h3>Step 8: Mark the conflict as resolved with <code>git add</code></h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add index.html</code></pre>
+
+    <p>This tells Git: "I have resolved the conflict in this file." If you had conflicts in multiple files, run <code>git add</code> for each one after resolving it.</p>
+
+    <h3>Step 9: Complete the merge with <code>git commit</code></h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit</code></pre>
+
+    <p>Git will open your default editor with a pre-written merge commit message like:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Merge branch 'feature' into main</code></pre>
+
+    <p>You can keep this default message or edit it. Save and close the editor to complete the commit. If you prefer to write the message directly:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Merge feature branch, resolved heading conflict in index.html"</code></pre>
+
+    <p>Expected output:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>[main abc1234] Merge feature branch, resolved heading conflict in index.html</code></pre>
+
+    <p>The merge is now complete. Your file has the changes you chose, and the commit history records that a merge happened.</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>After resolving a conflict, run <code>git status</code> one more time to confirm everything is clean. You should see <code>nothing to commit, working tree clean</code>.</p>
+    </div>
+
+    <!-- ===== Section 5: Practical Example ===== -->
+    <h2>5. Practical Example: A Complete Walkthrough</h2>
+
+    <p>Let us walk through a complete merge conflict scenario from start to finish. We will create two branches that both modify the same HTML file, then resolve the conflict.</p>
+
+    <h3>Setting up the scenario</h3>
+
+    <p>Start with a simple <code>index.html</code> on the <code>main</code> branch:</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Site&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello World&lt;/h1&gt;
+  &lt;p&gt;Welcome to my website.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;About&lt;/li&gt;
+    &lt;li&gt;Contact&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <h3>Step 1: Create and modify a feature branch</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Create a new branch and switch to it
+git checkout -b update-header
+
+# Edit index.html: change the h1 and add a nav item
+# (After editing, the h1 says "Welcome to My Portfolio"
+#  and the list has a new item "Projects")</code></pre>
+
+    <p>The file on the <code>update-header</code> branch now looks like:</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Site&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to My Portfolio&lt;/h1&gt;
+  &lt;p&gt;Welcome to my website.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;About&lt;/li&gt;
+    &lt;li&gt;Projects&lt;/li&gt;
+    &lt;li&gt;Contact&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Commit the changes
+git add index.html
+git commit -m "Update heading and add Projects nav item"</code></pre>
+
+    <h3>Step 2: Go back to main and make a different change to the same file</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Switch back to main
+git checkout main
+
+# Edit index.html: change the h1 differently and add a different nav item
+# (After editing, the h1 says "My Personal Website"
+#  and the list has a new item "Blog")</code></pre>
+
+    <p>The file on <code>main</code> now looks like:</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Site&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;My Personal Website&lt;/h1&gt;
+  &lt;p&gt;Welcome to my website.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;About&lt;/li&gt;
+    &lt;li&gt;Blog&lt;/li&gt;
+    &lt;li&gt;Contact&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Commit the changes
+git add index.html
+git commit -m "Update heading and add Blog nav item"</code></pre>
+
+    <h3>Step 3: Attempt the merge</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Try to merge the feature branch into main
+git merge update-header</code></pre>
+
+    <p>Expected output:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.</code></pre>
+
+    <p>Git is telling you: "I tried to merge automatically but could not. There are conflicts in <code>index.html</code> that you need to resolve."</p>
+
+    <h3>Step 4: Check status</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <p>Expected output:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add &lt;file&gt;..." to mark resolution)
+        both modified:   index.html</code></pre>
+
+    <h3>Step 5: Open the file and see the conflicts</h3>
+
+    <p>Open <code>index.html</code> in your editor. It now looks like this:</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Site&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+  &lt;h1&gt;My Personal Website&lt;/h1&gt;
+=======
+  &lt;h1&gt;Welcome to My Portfolio&lt;/h1&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; update-header
+  &lt;p&gt;Welcome to my website.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;About&lt;/li&gt;
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+    &lt;li&gt;Blog&lt;/li&gt;
+=======
+    &lt;li&gt;Projects&lt;/li&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; update-header
+    &lt;li&gt;Contact&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <p>There are <strong>two conflicts</strong> in this file:</p>
+    <ol>
+      <li>The <code>&lt;h1&gt;</code> heading: "My Personal Website" vs. "Welcome to My Portfolio"</li>
+      <li>The nav item: "Blog" vs. "Projects"</li>
+    </ol>
+
+    <h3>Step 6: Resolve the conflicts</h3>
+
+    <p>For conflict 1 (the heading), let us combine both ideas. For conflict 2 (the nav items), let us keep <strong>both</strong> items since they are both useful additions.</p>
+
+    <p>Edit the file to look like this (removing all conflict markers):</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Site&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to My Personal Portfolio&lt;/h1&gt;
+  &lt;p&gt;Welcome to my website.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;About&lt;/li&gt;
+    &lt;li&gt;Projects&lt;/li&gt;
+    &lt;li&gt;Blog&lt;/li&gt;
+    &lt;li&gt;Contact&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <h3>Step 7: Stage and commit</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Mark the conflict as resolved
+git add index.html
+
+# Complete the merge
+git commit -m "Merge update-header: combined heading, kept both nav items"</code></pre>
+
+    <p>Expected output:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>[main 7f8e9d0] Merge update-header: combined heading, kept both nav items</code></pre>
+
+    <h3>Step 8: Verify everything is clean</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <p>Expected output:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>On branch main
+nothing to commit, working tree clean</code></pre>
+
+    <p>The merge is complete. Your file has the best of both versions, and Git has a record of the merge in its history.</p>
+
+    <!-- ===== Section 6: How to Prevent Merge Conflicts ===== -->
+    <h2>6. How to Prevent Merge Conflicts</h2>
+
+    <p>While merge conflicts cannot always be avoided, you can significantly reduce how often they happen:</p>
+
+    <h3>Pull before you start working</h3>
+    <p>Always run <code>git pull</code> before making changes. This ensures you are starting from the latest version of the code.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Always do this before starting work
+git pull origin main</code></pre>
+
+    <h3>Communicate with collaborators</h3>
+    <p>If you are working on a team, let others know which files you are editing. A quick message like "I'm updating the header styles in style.css" can prevent two people from editing the same section simultaneously.</p>
+
+    <h3>Work on different files when possible</h3>
+    <p>If you and a teammate both need to make changes, try to work on separate files. Conflicts only happen when the <strong>same lines</strong> of the <strong>same file</strong> are changed.</p>
+
+    <h3>Commit and push frequently</h3>
+    <p>Small, frequent commits reduce the chance of conflicts. If you work for a week without pushing, there is a much higher chance of overlapping changes. Push early and push often.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Good habit: commit and push small changes regularly
+git add .
+git commit -m "Update header styling"
+git push</code></pre>
+
+    <h3>Use feature branches</h3>
+    <p>Instead of everyone working on <code>main</code>, create separate branches for each feature or task. Merge back into <code>main</code> when done. This isolates changes and makes conflicts easier to manage when they do occur.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Create a branch for your work
+git checkout -b feature-new-footer
+
+# Do your work, commit, then merge back
+git checkout main
+git pull origin main
+git merge feature-new-footer</code></pre>
+
+    <h3>Keep branches short-lived</h3>
+    <p>The longer a branch lives, the more time there is for <code>main</code> to change, and the higher the chance of conflicts when you merge. Try to keep feature branches small and merge them within a day or two.</p>
+
+    <!-- ===== Section 7: How to Abort a Merge ===== -->
+    <h2>7. How to Abort a Merge</h2>
+
+    <p>If you run into a merge conflict and decide you are not ready to deal with it, you can <strong>cancel the entire merge</strong> and go back to the state before you attempted it:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git merge --abort</code></pre>
+
+    <p>This command:</p>
+    <ul>
+      <li>Undoes the merge attempt completely</li>
+      <li>Restores all files to their state before the merge</li>
+      <li>Removes all conflict markers from files</li>
+      <li>Returns you to a clean working state</li>
+    </ul>
+
+    <p>Expected output after aborting:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>On branch main
+nothing to commit, working tree clean</code></pre>
+
+    <p>You are back to exactly where you were before the merge. No harm done.</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Aborting a merge is always safe. It does not delete any commits or branches. You can attempt the merge again whenever you are ready. Use this when you need time to understand the conflicts or want to consult with a teammate first.</p>
+    </div>
+
+    <p>Similarly, if you are in the middle of a pull that caused conflicts, you can abort it:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># If git pull caused a merge conflict
+git merge --abort</code></pre>
+
+    <!-- ===== Section 8: Using Claude Code to Resolve Conflicts ===== -->
+    <h2>8. Using Claude Code to Help Resolve Conflicts</h2>
+
+    <p>Claude Code is an excellent tool for understanding and resolving merge conflicts, especially when the conflicting code is complex. Here are some ways to use it:</p>
+
+    <h3>Ask Claude to explain the conflict</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude "I have a merge conflict in index.html. Can you look at the file,
+explain what the two conflicting versions are doing differently,
+and suggest the best resolution?"</code></pre>
+
+    <p>Claude will read the file, identify the conflict markers, explain what each version does, and recommend a resolution.</p>
+
+    <h3>Ask Claude to resolve the conflict</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude "Please resolve the merge conflict in index.html.
+Keep both sets of changes where possible.
+Remove all conflict markers and make sure the file is valid HTML."</code></pre>
+
+    <p>Claude will edit the file, remove the conflict markers, and combine the changes in a way that preserves both sets of modifications.</p>
+
+    <h3>Ask Claude to check for remaining conflicts</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude "Check all files in this project for any remaining merge conflict
+markers (<<<<<<, =======, >>>>>>>). List any files that still have them."</code></pre>
+
+    <p>This is useful after resolving conflicts manually to make sure you did not miss any.</p>
+
+    <h3>Let Claude handle the full workflow</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude "I just ran git merge feature-branch and got conflicts.
+Please:
+1. Check which files have conflicts (git status)
+2. Resolve each conflict by keeping both changes where possible
+3. Stage the resolved files
+4. Show me what the resolved files look like before I commit"</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Even when Claude resolves conflicts for you, always review the result before committing. Open the resolved files and make sure the combined code makes sense and does what you want.</p>
+    </div>
+
+    <!-- ===== Section 9: Common Mistakes ===== -->
+    <h2>9. Common Mistakes and How to Fix Them</h2>
+
+    <h3>Mistake 1: Leaving conflict markers in the file</h3>
+    <p>If you forget to remove the <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, or <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> lines, they become part of your code. In an HTML file, they would show up as visible text on your website. In a JavaScript file, they would cause syntax errors.</p>
+
+    <p><strong>How to check:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Search for any remaining conflict markers in your project
+grep -r "&lt;&lt;&lt;&lt;&lt;&lt;&lt;" .
+grep -r "=======" .
+grep -r "&gt;&gt;&gt;&gt;&gt;&gt;&gt;" .</code></pre>
+
+    <p>If any of these commands produce output, you still have conflict markers that need to be removed.</p>
+
+    <p><strong>How to fix:</strong> Open the file, find the markers, decide which code to keep, remove the markers, and save. Then <code>git add</code> and <code>git commit</code> the corrected file.</p>
+
+    <h3>Mistake 2: Accidentally deleting someone else's work</h3>
+    <p>When resolving a conflict, it is easy to accidentally keep only your changes and delete the other person's work. This usually happens when you quickly delete the "their" version without reading it carefully.</p>
+
+    <p><strong>How to prevent:</strong></p>
+    <ul>
+      <li>Read both versions carefully before deciding what to keep.</li>
+      <li>When in doubt, keep both sets of changes.</li>
+      <li>Ask your teammate what their changes do before removing them.</li>
+    </ul>
+
+    <p><strong>How to fix if it already happened:</strong> If you committed a bad merge, you can look at what the other branch had and manually add those changes back. Or you can reset to before the merge and try again:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># See what the other branch had (before you merged)
+git log --oneline --all
+
+# View the other branch's version of the file
+git show update-header:index.html</code></pre>
+
+    <h3>Mistake 3: Committing without resolving all conflicts</h3>
+    <p>If you stage and commit a file that still has conflict markers, Git will let you do it (it does not check). You end up with broken code in your commit history.</p>
+
+    <p><strong>How to prevent:</strong></p>
+    <ul>
+      <li>Always search the entire file for conflict markers after editing.</li>
+      <li>Run the <code>grep</code> commands shown above before committing.</li>
+      <li>Test your code after resolving conflicts to make sure it works.</li>
+    </ul>
+
+    <h3>Mistake 4: Editing the wrong section</h3>
+    <p>Sometimes people modify the code between the markers incorrectly &mdash; for example, keeping the markers but changing the code between them, or removing the wrong section.</p>
+
+    <p><strong>How to prevent:</strong> Take your time. Read the conflict carefully. The section between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>=======</code> is your version. The section between <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> is theirs. Make sure you know which is which before editing.</p>
+
+    <h3>Mistake 5: Panicking and doing something destructive</h3>
+    <p>When beginners see a merge conflict for the first time, they sometimes panic and run destructive commands like <code>git checkout .</code> or delete the file. This can lose work.</p>
+
+    <p><strong>Remember:</strong></p>
+    <ul>
+      <li>The safest action is always <code>git merge --abort</code> (returns everything to before the merge).</li>
+      <li>Conflict markers do not damage your file &mdash; they are just text that Git inserted.</li>
+      <li>Both versions of the code are preserved in the conflict markers, so nothing is lost.</li>
+      <li>You can always ask Claude Code for help: <em>"I have a merge conflict and I do not know what to do."</em></li>
+    </ul>
+
+    <!-- ===== Quick Reference ===== -->
+    <h2>Quick Reference: Merge Conflict Commands</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Command</th>
+          <th>What It Does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>git status</code></td>
+          <td>Shows which files have conflicts</td>
+        </tr>
+        <tr>
+          <td><code>git diff</code></td>
+          <td>Shows the conflict details in the terminal</td>
+        </tr>
+        <tr>
+          <td><code>git add &lt;file&gt;</code></td>
+          <td>Marks a file's conflicts as resolved</td>
+        </tr>
+        <tr>
+          <td><code>git commit</code></td>
+          <td>Completes the merge after all conflicts are resolved</td>
+        </tr>
+        <tr>
+          <td><code>git merge --abort</code></td>
+          <td>Cancels the merge and restores files to before the merge</td>
+        </tr>
+        <tr>
+          <td><code>git log --oneline --all</code></td>
+          <td>Shows commit history for all branches (helps understand what changed)</td>
+        </tr>
+        <tr>
+          <td><code>git show branch:file</code></td>
+          <td>Shows a file's contents from a specific branch</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <nav class="page-nav">
+      <a href="17-claudemd-guide.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">CLAUDE.md Guide</span>
+      </a>
+      <a href="19-branching-pull-requests.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Branching &amp; PRs</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

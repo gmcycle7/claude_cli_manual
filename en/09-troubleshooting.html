@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troubleshooting - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/09-troubleshooting.html" class="active">EN</a>
+        <a href="../zh/09-troubleshooting.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Troubleshooting</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <h1>Chapter 9: Troubleshooting</h1>
+    <p class="chapter-intro">Something went wrong? Do not panic. This chapter covers every common problem you might encounter with Claude Code CLI, from installation errors to session issues. Each problem is broken down into four parts: what you see (the symptom), why it happens (the cause), how to fix it (step-by-step solution), and how to prevent it in the future.</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Before diving into specific issues, try running <code>/doctor</code> inside a Claude session. It automatically diagnoses many common problems and suggests fixes.</p>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <h2 id="toc">Quick Jump to Your Problem</h2>
+    <ol>
+      <li><a href="#command-not-found">"command not found" error</a></li>
+      <li><a href="#permission-denied">"permission denied" error</a></li>
+      <li><a href="#wrong-directory">Files created in the wrong place</a></li>
+      <li><a href="#broken-node">Broken Node.js environment</a></li>
+      <li><a href="#overwriting-files">Generated files overwriting existing ones</a></li>
+      <li><a href="#losing-context">Large task becoming messy / losing context</a></li>
+      <li><a href="#misunderstanding">Model misunderstanding the task</a></li>
+      <li><a href="#api-key">API key issues</a></li>
+      <li><a href="#rate-limiting">Rate limiting</a></li>
+      <li><a href="#unwanted-changes">Claude making unwanted changes</a></li>
+      <li><a href="#recover-mistakes">How to recover from mistakes</a></li>
+      <li><a href="#npm-errors">"npm ERR!" during installation</a></li>
+      <li><a href="#slow-responses">Slow responses</a></li>
+      <li><a href="#session-disconnects">Session disconnects</a></li>
+      <li><a href="#report-bugs">How to report bugs or get help</a></li>
+    </ol>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 1: COMMAND NOT FOUND                                   -->
+    <!-- ============================================================ -->
+    <h2 id="command-not-found">1. "command not found" Error</h2>
+
+    <h3>Symptom</h3>
+    <p>When you type <code>claude</code> in your terminal, you see an error message like:</p>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>bash: claude: command not found
+
+# Or on Windows:
+'claude' is not recognized as an internal or external command</code></pre>
+
+    <h3>Cause</h3>
+    <p>This happens when your system cannot find the <code>claude</code> program. The most common reasons are:</p>
+    <ul>
+      <li>Claude Code was never installed</li>
+      <li>Claude Code was installed but the install directory is not in your system's PATH</li>
+      <li>Node.js or npm is not installed (Claude Code requires them)</li>
+      <li>The installation failed partway through</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>Step 1:</strong> Check if Node.js is installed:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>node --version
+npm --version</code></pre>
+    <p>If either command fails, install Node.js first from <a href="https://nodejs.org">nodejs.org</a>. Download the LTS (Long Term Support) version.</p>
+
+    <p><strong>Step 2:</strong> Install (or reinstall) Claude Code:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <p><strong>Step 3:</strong> If the install succeeds but <code>claude</code> is still not found, the npm global directory is not in your PATH. Find where npm installs global packages:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Find the global npm bin directory
+npm config get prefix</code></pre>
+    <p>Then add that directory's <code>bin</code> subfolder to your PATH. For example:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># On macOS/Linux - add to your shell config file:
+# For bash (~/.bashrc):
+echo 'export PATH="$(npm config get prefix)/bin:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+
+# For zsh (~/.zshrc):
+echo 'export PATH="$(npm config get prefix)/bin:$PATH"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre>
+
+    <p><strong>Step 4:</strong> Verify the installation:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude --version</code></pre>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Always install Node.js before installing Claude Code</li>
+      <li>Use the LTS version of Node.js for the most stable experience</li>
+      <li>After installation, immediately run <code>claude --version</code> to verify it works</li>
+      <li>If you use a version manager like nvm, make sure you have a default Node version set</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 2: PERMISSION DENIED                                   -->
+    <!-- ============================================================ -->
+    <h2 id="permission-denied">2. "permission denied" Error</h2>
+
+    <h3>Symptom</h3>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>npm ERR! Error: EACCES: permission denied, access '/usr/local/lib/node_modules'
+
+# Or when Claude tries to modify a file:
+Error: EACCES: permission denied, open '/some/path/file.js'</code></pre>
+
+    <h3>Cause</h3>
+    <p>Permission errors occur when:</p>
+    <ul>
+      <li>You are trying to install globally without the right permissions (common on macOS/Linux)</li>
+      <li>Claude is trying to write to a file or directory you do not own</li>
+      <li>The file is read-only or protected by the operating system</li>
+      <li>You are working in a system directory (like <code>/usr</code>, <code>/etc</code>, or <code>C:\Windows</code>)</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>For installation permission errors:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Option 1 (RECOMMENDED): Fix npm permissions
+mkdir -p ~/.npm-global
+npm config set prefix '~/.npm-global'
+echo 'export PATH=~/.npm-global/bin:$PATH' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+
+# Then install without sudo:
+npm install -g @anthropic-ai/claude-code
+
+# Option 2 (Quick fix, not recommended long-term):
+sudo npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Warning</div>
+      <p>Avoid using <code>sudo</code> with npm regularly. It can create permission problems later. Option 1 (changing the npm prefix) is the proper fix.</p>
+    </div>
+
+    <p><strong>For file permission errors during Claude sessions:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check who owns the file
+ls -la problematic-file.js
+
+# If you should own it, take ownership:
+# On macOS/Linux:
+sudo chown $(whoami) problematic-file.js
+
+# Check if the file is read-only:
+ls -la problematic-file.js
+# If it shows r--r--r-- (no write permission), fix it:
+chmod u+w problematic-file.js</code></pre>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Set up npm with a user-owned global directory (Option 1 above) right after installing Node.js</li>
+      <li>Never work in system directories &mdash; always work in your own project folders</li>
+      <li>Verify you have write permissions before starting a Claude session: <code>touch test-file.txt &amp;&amp; rm test-file.txt</code></li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 3: WRONG DIRECTORY                                     -->
+    <!-- ============================================================ -->
+    <h2 id="wrong-directory">3. Files Created in the Wrong Place</h2>
+
+    <h3>Symptom</h3>
+    <p>You asked Claude to create or modify files, but:</p>
+    <ul>
+      <li>The files appeared in your home directory instead of your project folder</li>
+      <li>Files were created in a subdirectory you did not expect</li>
+      <li>Claude says it modified a file, but you cannot find it</li>
+      <li>Your project structure looks different from what you expected</li>
+    </ul>
+
+    <h3>Cause</h3>
+    <p>Claude reads and writes files relative to the directory where you started the session. If you started Claude from the wrong directory, all file operations happen in the wrong place. This can also happen if:</p>
+    <ul>
+      <li>You opened a new terminal tab that defaults to your home directory</li>
+      <li>Claude's working directory changed during the session</li>
+      <li>Your prompt was ambiguous about file locations</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>Step 1:</strong> Find where the files actually went:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Search for recently modified files (macOS/Linux):
+find ~ -name "filename.js" -mmin -30 -type f
+
+# On Windows (PowerShell):
+Get-ChildItem -Path ~ -Recurse -Name "filename.js" -File</code></pre>
+
+    <p><strong>Step 2:</strong> Move the files to the correct location:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Move misplaced files
+mv ~/filename.js ~/projects/my-project/src/filename.js</code></pre>
+
+    <p><strong>Step 3:</strong> Exit Claude and restart from the correct directory:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~/projects/my-project
+pwd    # Verify!
+claude</code></pre>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Always run <code>pwd</code> before starting Claude to confirm your location</li>
+      <li>Use the full safety routine: <code>cd</code>, <code>pwd</code>, <code>ls</code>, then <code>claude</code></li>
+      <li>In your prompts, use explicit paths: "create <code>src/components/Header.js</code>" instead of just "create Header.js"</li>
+      <li>Periodically ask Claude "what directory are we working in?" during long sessions</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 4: BROKEN NODE.JS ENVIRONMENT                         -->
+    <!-- ============================================================ -->
+    <h2 id="broken-node">4. Broken Node.js Environment</h2>
+
+    <h3>Symptom</h3>
+    <p>Various errors that suggest your Node.js installation is corrupted or misconfigured:</p>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>Error: Cannot find module 'some-module'
+node: bad option: --some-flag
+SyntaxError: Unexpected token (suggesting wrong Node version)
+npm WARN engine Unsupported engine</code></pre>
+
+    <h3>Cause</h3>
+    <ul>
+      <li>Multiple versions of Node.js installed and conflicting with each other</li>
+      <li>Node.js version is too old for Claude Code</li>
+      <li>The npm cache is corrupted</li>
+      <li>Global node_modules directory has conflicting packages</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>Step 1:</strong> Check your Node.js version:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>node --version
+# Claude Code requires Node.js 18 or higher
+# If your version is older, you need to update</code></pre>
+
+    <p><strong>Step 2:</strong> Clean the npm cache:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>npm cache clean --force</code></pre>
+
+    <p><strong>Step 3:</strong> If the version is too old, update Node.js:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Using nvm (recommended):
+nvm install --lts
+nvm use --lts
+
+# Or download the latest LTS from nodejs.org and install it</code></pre>
+
+    <p><strong>Step 4:</strong> Reinstall Claude Code:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>npm uninstall -g @anthropic-ai/claude-code
+npm install -g @anthropic-ai/claude-code
+claude --version</code></pre>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Use <a href="https://github.com/nvm-sh/nvm">nvm</a> (Node Version Manager) to manage Node.js versions cleanly</li>
+      <li>Always use the LTS version of Node.js unless you have a specific reason not to</li>
+      <li>Avoid installing Node.js from multiple sources (e.g., both Homebrew and the official installer)</li>
+      <li>Run <code>node --version</code> periodically to make sure you are on a supported version</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 5: OVERWRITING FILES                                   -->
+    <!-- ============================================================ -->
+    <h2 id="overwriting-files">5. Generated Files Overwriting Existing Ones</h2>
+
+    <h3>Symptom</h3>
+    <p>Claude created a new file that replaced an existing file you wanted to keep. Your original code is gone, replaced with Claude's generated version.</p>
+
+    <h3>Cause</h3>
+    <ul>
+      <li>You asked Claude to "create" a file that already existed (Claude replaced it)</li>
+      <li>Claude interpreted your instruction as "replace" rather than "modify"</li>
+      <li>Claude used a file path that collided with an existing file</li>
+      <li>You did not specify that the file already exists and should be modified, not replaced</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>If you are using Git (you should be!):</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># See what changed:
+git diff filename.js
+
+# Restore the original file:
+git checkout -- filename.js
+
+# Or restore it from a specific commit:
+git checkout abc1234 -- filename.js</code></pre>
+
+    <p><strong>If you are NOT using Git:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check if your OS has a backup:
+# macOS: Check Time Machine
+# Windows: Check File History or Previous Versions
+#   Right-click the file > Properties > Previous Versions
+
+# Check if there's a backup file:
+ls -la filename.js*
+# Look for .backup, .bak, or ~ files</code></pre>
+
+    <div class="admonition danger">
+      <div class="admonition-title">&#9760;&#65039; Danger</div>
+      <p>Without Git, recovering overwritten files may be impossible. This is why <strong>using Git before starting Claude is not optional</strong> &mdash; it is essential.</p>
+    </div>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li><strong>Always use Git.</strong> Commit before every Claude session.</li>
+      <li>Be explicit in your prompts: say "modify the existing <code>index.html</code>" instead of "create <code>index.html</code>"</li>
+      <li>If you want Claude to add to a file, say "add to the existing file" or "append to"</li>
+      <li>Before asking Claude to create files, tell it which files already exist: "The following files already exist and should only be modified, not replaced: index.html, style.css, app.js"</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 6: LOSING CONTEXT                                      -->
+    <!-- ============================================================ -->
+    <h2 id="losing-context">6. Large Task Becoming Messy / Losing Context</h2>
+
+    <h3>Symptom</h3>
+    <ul>
+      <li>Claude "forgets" what you discussed earlier in the conversation</li>
+      <li>Claude contradicts its own earlier suggestions</li>
+      <li>Generated code does not match the patterns established earlier</li>
+      <li>Claude starts using different naming conventions or coding styles midway through</li>
+      <li>You get a warning about approaching the context limit</li>
+    </ul>
+
+    <h3>Cause</h3>
+    <p>Every AI model has a context window &mdash; a maximum amount of text it can "remember" at once. As your conversation gets longer, the oldest messages are dropped to make room for new ones. This means Claude gradually loses the context from the beginning of the conversation.</p>
+
+    <h3>Solution</h3>
+    <p><strong>Step 1:</strong> Use <code>/compact</code> to summarize the conversation:</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>/compact focus on the current task, file structure, and coding conventions we established</code></pre>
+
+    <p><strong>Step 2:</strong> If compacting does not help, start a new session with clear context:</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Exit and restart:
+Ctrl+C
+
+# Start a new session with context:
+claude "I'm working on a task manager app. I've already created:
+- src/index.html (main page with task list)
+- src/styles.css (dark theme with #1a2332 and #4a90d9)
+- src/app.js (task add/delete functionality)
+
+Now I need to add: task editing and drag-to-reorder.
+Use the same coding style as the existing files."</code></pre>
+
+    <p><strong>Step 3:</strong> Use your <code>CLAUDE.md</code> to maintain conventions across sessions.</p>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Break large tasks into phases, each in its own session</li>
+      <li>Use <code>/compact</code> proactively every 20-30 messages</li>
+      <li>Maintain a detailed <code>CLAUDE.md</code> so conventions persist across sessions</li>
+      <li>Commit after each completed sub-task so you do not need to redo work</li>
+      <li>Keep individual prompts focused &mdash; one task per prompt</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 7: MISUNDERSTANDING                                    -->
+    <!-- ============================================================ -->
+    <h2 id="misunderstanding">7. Model Misunderstanding the Task</h2>
+
+    <h3>Symptom</h3>
+    <ul>
+      <li>Claude does something completely different from what you asked</li>
+      <li>The output is technically correct but not what you wanted</li>
+      <li>Claude makes assumptions you did not intend</li>
+      <li>Claude uses the wrong technology, library, or approach</li>
+    </ul>
+
+    <h3>Cause</h3>
+    <ul>
+      <li>Your prompt was ambiguous or could be interpreted multiple ways</li>
+      <li>You used jargon or terms that have different meanings in different contexts</li>
+      <li>Claude filled in gaps in your instructions with its own assumptions</li>
+      <li>The conversation context led Claude to focus on the wrong aspect</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>Step 1:</strong> Press Escape to stop Claude if it is heading in the wrong direction.</p>
+
+    <p><strong>Step 2:</strong> Undo the wrong changes:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Undo all changes since last commit:
+git checkout .
+
+# Or undo a specific file:
+git checkout -- src/app.js</code></pre>
+
+    <p><strong>Step 3:</strong> Rephrase your request more specifically:</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># VAGUE (led to misunderstanding):
+"add validation to the form"
+
+# SPECIFIC (clear expectations):
+"add client-side validation to the contact form in contact.html:
+- Name field: required, minimum 2 characters, letters and spaces only
+- Email field: required, must match standard email format
+- Message field: required, minimum 10 characters, maximum 500 characters
+- Show error messages in red (#ff4444) below each field
+- Prevent form submission if any validation fails
+- Use vanilla JavaScript, no libraries"</code></pre>
+
+    <p><strong>Step 4:</strong> If needed, start a fresh session with <code>/clear</code> or a new <code>claude</code> call to remove confusing context.</p>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Be specific in every prompt &mdash; include technology, approach, constraints, and expected behavior</li>
+      <li>Tell Claude what NOT to do (see <a href="08-best-practices.html#do-14">Best Practices DO #14</a>)</li>
+      <li>Ask Claude to explain its plan before implementing: "Before writing code, describe your approach."</li>
+      <li>Use <code>CLAUDE.md</code> to establish project conventions so Claude does not guess</li>
+      <li>Review Claude's changes incrementally instead of letting it make many changes at once</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 8: API KEY ISSUES                                      -->
+    <!-- ============================================================ -->
+    <h2 id="api-key">8. API Key Issues</h2>
+
+    <h3>Symptom</h3>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>Error: Invalid API key
+Error: API key not found
+Error: Authentication failed
+Error: ANTHROPIC_API_KEY environment variable not set</code></pre>
+
+    <h3>Cause</h3>
+    <ul>
+      <li>API key is not set or not set correctly</li>
+      <li>API key has expired or been revoked</li>
+      <li>API key was copied incorrectly (extra spaces, missing characters)</li>
+      <li>Environment variable is set in a different shell session</li>
+      <li>You are using the wrong type of key (e.g., a test key in production)</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>Step 1:</strong> Check if the key is set:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check if the environment variable exists:
+echo $ANTHROPIC_API_KEY
+
+# If it prints nothing, the key is not set</code></pre>
+
+    <p><strong>Step 2:</strong> Set or reset the API key:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Set for the current session:
+export ANTHROPIC_API_KEY="sk-ant-your-key-here"
+
+# Set permanently (add to your shell config):
+# For bash:
+echo 'export ANTHROPIC_API_KEY="sk-ant-your-key-here"' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+
+# For zsh:
+echo 'export ANTHROPIC_API_KEY="sk-ant-your-key-here"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre>
+
+    <p><strong>Step 3:</strong> Verify the key works:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Run a quick test:
+claude -p "say hello"</code></pre>
+
+    <p><strong>Step 4:</strong> If the key is set but still not working, it may be invalid. Log into your <a href="https://console.anthropic.com/">Anthropic Console</a> and:</p>
+    <ul>
+      <li>Verify the key exists and is active</li>
+      <li>Check if the key has been revoked</li>
+      <li>Generate a new key if needed</li>
+      <li>Verify your account has billing set up and credits available</li>
+    </ul>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Set your API key in your shell config file so it persists across sessions</li>
+      <li>Never share your API key or commit it to Git</li>
+      <li>Add <code>.env</code> to your <code>.gitignore</code> file</li>
+      <li>Keep a record of your key in a secure password manager</li>
+      <li>Run <code>/doctor</code> when you first set up Claude Code to catch key issues early</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 9: RATE LIMITING                                       -->
+    <!-- ============================================================ -->
+    <h2 id="rate-limiting">9. Rate Limiting</h2>
+
+    <h3>Symptom</h3>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>Error: Rate limit exceeded. Please wait before making another request.
+Error: 429 Too Many Requests
+Error: You've exceeded your usage limit</code></pre>
+
+    <h3>Cause</h3>
+    <p>Rate limiting means you have sent too many requests in a short time period, or you have exceeded your usage quota. This is a safety mechanism built into the API to prevent abuse and ensure fair access for all users. Common triggers:</p>
+    <ul>
+      <li>Sending many rapid-fire prompts without waiting for responses</li>
+      <li>Running automated scripts that call Claude too frequently</li>
+      <li>Exceeding your plan's monthly usage limit</li>
+      <li>Using very large prompts that consume many tokens quickly</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>Step 1:</strong> Wait. Rate limits are usually temporary (1-5 minutes). Simply pause and try again.</p>
+
+    <p><strong>Step 2:</strong> Check your usage on the <a href="https://console.anthropic.com/">Anthropic Console</a> to see if you have exceeded your quota.</p>
+
+    <p><strong>Step 3:</strong> If you are hitting limits frequently:</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Use /compact to reduce token usage in long conversations:
+/compact
+
+# Use /cost to monitor your usage:
+/cost
+
+# Avoid rapid-fire prompts - wait for each response before sending the next</code></pre>
+
+    <p><strong>Step 4:</strong> If you have exceeded your monthly limit, you may need to upgrade your plan or wait until the next billing cycle.</p>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Use <code>/cost</code> regularly to monitor your usage</li>
+      <li>Use <code>/compact</code> to keep conversations efficient</li>
+      <li>Avoid unnecessary back-and-forth &mdash; put complete instructions in each prompt</li>
+      <li>Use <code>-p</code> mode for quick, one-off questions to avoid long session overhead</li>
+      <li>If automating, add delays between API calls</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 10: UNWANTED CHANGES                                   -->
+    <!-- ============================================================ -->
+    <h2 id="unwanted-changes">10. Claude Making Unwanted Changes</h2>
+
+    <h3>Symptom</h3>
+    <ul>
+      <li>Claude modified files you did not ask it to change</li>
+      <li>Claude deleted code you wanted to keep</li>
+      <li>Claude "improved" things that were working fine</li>
+      <li>Claude changed the coding style of existing code</li>
+      <li>Claude added unnecessary features or dependencies</li>
+    </ul>
+
+    <h3>Cause</h3>
+    <ul>
+      <li>Vague prompts give Claude too much freedom to interpret</li>
+      <li>Claude may "refactor" code it thinks could be better while making other changes</li>
+      <li>Without clear boundaries, Claude may modify related files it thinks need updating</li>
+      <li>Claude does not know which files are sacred unless you tell it</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>Step 1:</strong> Undo the unwanted changes immediately:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># See all changes:
+git diff
+
+# Undo ALL changes:
+git checkout .
+
+# Undo changes to specific files only:
+git checkout -- src/config.js src/database.js
+
+# Keep wanted changes, undo specific files:
+git add src/new-feature.js          # Stage the file you want to keep
+git checkout -- .                    # Undo everything else
+git commit -m "add new feature"     # Commit only the wanted changes</code></pre>
+
+    <p><strong>Step 2:</strong> Re-do the task with clearer boundaries:</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>"Add a search bar to index.html.
+ONLY modify index.html and style.css.
+Do NOT modify any other files.
+Do NOT refactor or change any existing code.
+Only ADD the new search bar feature."</code></pre>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Always specify which files Claude should (and should not) modify</li>
+      <li>Use <code>/review</code> after every change to catch unwanted modifications</li>
+      <li>Add "do NOT modify other files" to your prompts when making targeted changes</li>
+      <li>List protected files in your <code>CLAUDE.md</code></li>
+      <li>Commit frequently so you can undo granularly</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 11: RECOVERING FROM MISTAKES                           -->
+    <!-- ============================================================ -->
+    <h2 id="recover-mistakes">11. How to Recover from Mistakes</h2>
+
+    <h3>Symptom</h3>
+    <p>Something went wrong and you need to go back to a previous state. Maybe Claude made bad changes, a file was deleted, or your project is in a broken state.</p>
+
+    <h3>Git Recovery Commands</h3>
+    <p>Here are the essential Git commands for recovering from mistakes, from least destructive to most destructive:</p>
+
+    <table class="reference-table">
+      <tr>
+        <th>Situation</th>
+        <th>Command</th>
+        <th>What It Does</th>
+      </tr>
+      <tr>
+        <td>See what changed</td>
+        <td><code>git diff</code></td>
+        <td>Shows all uncommitted changes line by line</td>
+      </tr>
+      <tr>
+        <td>Undo changes to one file</td>
+        <td><code>git checkout -- filename.js</code></td>
+        <td>Restores a single file to its last committed state</td>
+      </tr>
+      <tr>
+        <td>Undo ALL uncommitted changes</td>
+        <td><code>git checkout .</code></td>
+        <td>Restores all files to their last committed state</td>
+      </tr>
+      <tr>
+        <td>Undo the last commit (keep changes)</td>
+        <td><code>git reset --soft HEAD~1</code></td>
+        <td>Undoes the commit but keeps all file changes staged</td>
+      </tr>
+      <tr>
+        <td>Undo the last commit (discard changes)</td>
+        <td><code>git reset --hard HEAD~1</code></td>
+        <td>Undoes the commit AND discards all changes</td>
+      </tr>
+      <tr>
+        <td>Go back to a specific commit</td>
+        <td><code>git reset --hard abc1234</code></td>
+        <td>Resets everything to the specified commit (all later changes are lost)</td>
+      </tr>
+      <tr>
+        <td>Recover a deleted file</td>
+        <td><code>git checkout HEAD -- deleted-file.js</code></td>
+        <td>Restores a deleted file from the last commit</td>
+      </tr>
+      <tr>
+        <td>See all previous commits</td>
+        <td><code>git log --oneline</code></td>
+        <td>Lists all commits with their IDs and messages</td>
+      </tr>
+      <tr>
+        <td>Restore a file from a specific commit</td>
+        <td><code>git checkout abc1234 -- file.js</code></td>
+        <td>Gets a specific version of one file without changing anything else</td>
+      </tr>
+    </table>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Warning</div>
+      <p><code>git reset --hard</code> permanently discards changes. Use it only when you are certain you want to lose those changes. Prefer <code>git reset --soft</code> or <code>git checkout</code> when possible.</p>
+    </div>
+
+    <h3>Example Recovery Workflow</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Step 1: See what happened
+git log --oneline -10       # See recent commits
+git status                  # See current state
+git diff                    # See uncommitted changes
+
+# Step 2: Decide what to keep
+# If the last commit was bad:
+git reset --soft HEAD~1     # Undo the commit, keep changes staged
+git diff --staged           # Review the changes
+git checkout -- badfile.js  # Remove the bad changes
+git commit -m "corrected version"  # Re-commit the good changes
+
+# If everything since a certain point is bad:
+git log --oneline           # Find the last good commit
+git reset --hard abc1234    # Go back to that commit
+
+# If only one file is wrong:
+git checkout -- problematic-file.js  # Restore just that file</code></pre>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li><strong>Commit early and often</strong> &mdash; small commits make recovery easy</li>
+      <li><strong>Use descriptive commit messages</strong> so you can find the right commit to restore</li>
+      <li><strong>Create branches for experiments</strong> so you can delete the branch if things go wrong</li>
+      <li><strong>Review before committing</strong> &mdash; use <code>/review</code> and <code>git diff</code></li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 12: NPM ERRORS                                        -->
+    <!-- ============================================================ -->
+    <h2 id="npm-errors">12. "npm ERR!" During Installation</h2>
+
+    <h3>Symptom</h3>
+    <p>Errors during <code>npm install -g @anthropic-ai/claude-code</code>:</p>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>npm ERR! code EACCES
+npm ERR! code ENOENT
+npm ERR! code ERESOLVE
+npm ERR! network request failed
+npm ERR! cb() never called!</code></pre>
+
+    <h3>Cause and Solution by Error Code</h3>
+
+    <p><strong>EACCES (Permission denied):</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Fix npm permissions (see Issue #2 above for full solution)
+mkdir -p ~/.npm-global
+npm config set prefix '~/.npm-global'
+# Add to PATH in your shell config file
+npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <p><strong>ENOENT (File not found):</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Clear npm cache and retry
+npm cache clean --force
+npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <p><strong>ERESOLVE (Dependency conflict):</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Force install (use with caution)
+npm install -g @anthropic-ai/claude-code --force
+
+# Or try with legacy peer deps
+npm install -g @anthropic-ai/claude-code --legacy-peer-deps</code></pre>
+
+    <p><strong>Network errors:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check your internet connection first, then:
+npm cache clean --force
+
+# If behind a proxy:
+npm config set proxy http://your-proxy:port
+npm config set https-proxy http://your-proxy:port
+
+# If using a corporate network, you may need:
+npm config set strict-ssl false    # Not ideal for security, but fixes some corporate firewalls
+
+# Retry the installation
+npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <p><strong>"cb() never called" or other mysterious errors:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Nuclear option: clean everything and start over
+npm cache clean --force
+rm -rf ~/.npm/_cacache
+npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Use Node.js LTS version (most stable)</li>
+      <li>Set up npm permissions correctly from the start</li>
+      <li>Keep a stable internet connection during installation</li>
+      <li>Avoid interrupting installations (do not press Ctrl+C during install)</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 13: SLOW RESPONSES                                     -->
+    <!-- ============================================================ -->
+    <h2 id="slow-responses">13. Slow Responses</h2>
+
+    <h3>Symptom</h3>
+    <ul>
+      <li>Claude takes a very long time (30+ seconds) to start responding</li>
+      <li>Responses stream in very slowly, word by word</li>
+      <li>The session feels sluggish compared to normal</li>
+    </ul>
+
+    <h3>Cause</h3>
+    <ul>
+      <li><strong>Long conversation context:</strong> As a conversation grows, each new message takes longer because Claude must process the entire conversation history</li>
+      <li><strong>Large file inputs:</strong> Piping large files or reading many files increases processing time</li>
+      <li><strong>Server load:</strong> High demand on Anthropic's servers can cause slower responses</li>
+      <li><strong>Network issues:</strong> Slow or unstable internet connection</li>
+      <li><strong>Complex tasks:</strong> Tasks that require Claude to think through many steps take longer</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>Step 1:</strong> Compact the conversation to reduce context size:</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>/compact</code></pre>
+
+    <p><strong>Step 2:</strong> If the conversation is already very long, start a new session.</p>
+
+    <p><strong>Step 3:</strong> Check your internet connection:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Test connection speed:
+ping -c 3 api.anthropic.com
+
+# If you're getting packet loss or high latency,
+# the issue is your network, not Claude.</code></pre>
+
+    <p><strong>Step 4:</strong> For large files, only send the relevant part:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Instead of piping the entire file:
+cat huge-file.js | claude -p "explain this"
+
+# Send just the relevant section:
+sed -n '100,150p' huge-file.js | claude -p "explain this function"</code></pre>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Keep conversations short and focused</li>
+      <li>Use <code>/compact</code> proactively</li>
+      <li>Avoid piping very large files &mdash; reference them by path instead</li>
+      <li>Use a stable, wired internet connection when possible</li>
+      <li>Consider using lighter models for simple tasks</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 14: SESSION DISCONNECTS                                -->
+    <!-- ============================================================ -->
+    <h2 id="session-disconnects">14. Session Disconnects</h2>
+
+    <h3>Symptom</h3>
+    <ul>
+      <li>The Claude session suddenly ends without you pressing Ctrl+C</li>
+      <li>You get a "connection lost" or "session expired" error</li>
+      <li>The terminal returns to the normal prompt unexpectedly</li>
+      <li>Claude stops responding mid-message</li>
+    </ul>
+
+    <h3>Cause</h3>
+    <ul>
+      <li>Internet connection dropped temporarily</li>
+      <li>The session timed out due to inactivity</li>
+      <li>Your computer went to sleep or the terminal app was closed</li>
+      <li>A server-side error occurred</li>
+      <li>Your system ran out of memory</li>
+    </ul>
+
+    <h3>Solution</h3>
+    <p><strong>Step 1:</strong> Check if your files are OK:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check Git status to see what changed:
+git status
+git diff</code></pre>
+
+    <p><strong>Step 2:</strong> Resume the conversation if possible:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Continue the most recent conversation:
+claude --continue
+
+# Or resume a specific conversation:
+claude --resume</code></pre>
+
+    <p><strong>Step 3:</strong> If you cannot resume, start a new session:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Start fresh and provide context about where you left off:
+claude "I was working on [task]. I had completed [what was done].
+I still need to [remaining work]. The relevant files are [files]."</code></pre>
+
+    <h3>Prevention</h3>
+    <ul>
+      <li>Commit frequently so you do not lose progress if a session drops</li>
+      <li>Keep your computer awake during sessions (disable sleep/hibernation)</li>
+      <li>Use a stable internet connection</li>
+      <li>Save important Claude output to files, do not rely on the session history</li>
+      <li>If working on a long task, periodically ask Claude to save progress to a file</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 15: REPORTING BUGS                                     -->
+    <!-- ============================================================ -->
+    <h2 id="report-bugs">15. How to Report Bugs or Get Help</h2>
+
+    <h3>Before Reporting</h3>
+    <p>Before contacting support, try these steps to see if you can resolve the issue yourself:</p>
+    <ol>
+      <li>Run <code>/doctor</code> inside a Claude session to check for known issues</li>
+      <li>Update to the latest version: <code>npm update -g @anthropic-ai/claude-code</code></li>
+      <li>Check this troubleshooting guide for your specific issue</li>
+      <li>Search the <a href="https://github.com/anthropics/claude-code/issues">Claude Code GitHub Issues</a> page</li>
+      <li>Try the solution in a fresh terminal (sometimes environment issues are terminal-specific)</li>
+    </ol>
+
+    <h3>Where to Get Help</h3>
+    <table class="reference-table">
+      <tr>
+        <th>Resource</th>
+        <th>What It's For</th>
+        <th>How to Access</th>
+      </tr>
+      <tr>
+        <td>GitHub Issues</td>
+        <td>Report bugs, request features, search existing issues</td>
+        <td><a href="https://github.com/anthropics/claude-code/issues">github.com/anthropics/claude-code/issues</a></td>
+      </tr>
+      <tr>
+        <td>Anthropic Documentation</td>
+        <td>Official guides, API reference, tutorials</td>
+        <td><a href="https://docs.anthropic.com">docs.anthropic.com</a></td>
+      </tr>
+      <tr>
+        <td>Community Discord</td>
+        <td>Ask questions, get help from other users</td>
+        <td>Check the Anthropic website for community links</td>
+      </tr>
+      <tr>
+        <td>Stack Overflow</td>
+        <td>Technical Q&amp;A from the developer community</td>
+        <td>Search for "claude code cli" tag</td>
+      </tr>
+      <tr>
+        <td>Anthropic Support</td>
+        <td>Account issues, billing, API key problems</td>
+        <td><a href="https://support.anthropic.com">support.anthropic.com</a></td>
+      </tr>
+    </table>
+
+    <h3>How to Write a Good Bug Report</h3>
+    <p>When reporting a bug, include the following information to help the team diagnose and fix it quickly:</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>## Bug Report Template
+
+**Claude Code version:** (run `claude --version`)
+**Node.js version:** (run `node --version`)
+**Operating System:** (e.g., macOS 14.2, Windows 11, Ubuntu 22.04)
+**Shell:** (e.g., bash, zsh, PowerShell)
+
+**What I did:**
+1. Opened terminal
+2. Navigated to my project directory
+3. Ran `claude "add a button to index.html"`
+
+**What I expected:**
+A button to be added to my index.html file.
+
+**What actually happened:**
+Got an error: "[paste the exact error message here]"
+
+**Steps to reproduce:**
+1. Create a new directory with a simple index.html
+2. Run `claude "add a button"`
+3. Observe the error
+
+**Additional context:**
+- This started happening after updating to version X.X.X
+- It works fine when I use `-p` mode
+- Here is the relevant output from `/doctor`: [paste output]</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>The more specific and reproducible your bug report, the faster it will be fixed. "It doesn't work" is not helpful. "Running <code>claude -p 'hello'</code> on macOS 14.2 with Node 20.11 returns error XYZ" is extremely helpful.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- QUICK REFERENCE TABLE                                        -->
+    <!-- ============================================================ -->
+    <h2 id="quick-reference">Quick Reference: Common Problems and Fixes</h2>
+    <p>Use this table for fast lookups when you encounter a problem.</p>
+
+    <table class="reference-table">
+      <tr>
+        <th>Problem</th>
+        <th>Quick Fix</th>
+      </tr>
+      <tr>
+        <td>"command not found"</td>
+        <td><code>npm install -g @anthropic-ai/claude-code</code></td>
+      </tr>
+      <tr>
+        <td>"permission denied" during install</td>
+        <td>Fix npm prefix: <code>npm config set prefix '~/.npm-global'</code></td>
+      </tr>
+      <tr>
+        <td>Files in wrong place</td>
+        <td>Check <code>pwd</code>, move files, restart from correct directory</td>
+      </tr>
+      <tr>
+        <td>Wrong Node.js version</td>
+        <td><code>nvm install --lts &amp;&amp; nvm use --lts</code></td>
+      </tr>
+      <tr>
+        <td>File overwritten</td>
+        <td><code>git checkout -- filename.js</code></td>
+      </tr>
+      <tr>
+        <td>Claude forgetting context</td>
+        <td><code>/compact</code> or start a new session</td>
+      </tr>
+      <tr>
+        <td>Claude misunderstood</td>
+        <td>Press Escape, undo with Git, rephrase more specifically</td>
+      </tr>
+      <tr>
+        <td>API key error</td>
+        <td><code>export ANTHROPIC_API_KEY="sk-ant-..."</code></td>
+      </tr>
+      <tr>
+        <td>Rate limited</td>
+        <td>Wait 1-5 minutes, then use <code>/compact</code></td>
+      </tr>
+      <tr>
+        <td>Unwanted changes</td>
+        <td><code>git checkout .</code> to undo all, or <code>git checkout -- file</code></td>
+      </tr>
+      <tr>
+        <td>npm install errors</td>
+        <td><code>npm cache clean --force</code> and retry</td>
+      </tr>
+      <tr>
+        <td>Slow responses</td>
+        <td><code>/compact</code> or start a new session</td>
+      </tr>
+      <tr>
+        <td>Session disconnect</td>
+        <td><code>claude --continue</code> to resume</td>
+      </tr>
+    </table>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505;&#65039; Remember</div>
+      <p>The two most important safety nets in Claude Code are <strong>Git</strong> (for undoing file changes) and <strong>/compact</strong> (for managing long conversations). If you set up Git before every session and compact regularly during long sessions, you can recover from almost any problem.</p>
+    </div>
+
+    <!-- PAGE NAVIGATION -->
+    <nav class="page-nav">
+      <a href="08-best-practices.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Best Practices</span>
+      </a>
+      <a href="10-git-github-guide.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Git &amp; GitHub Guide</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

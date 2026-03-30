@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Practices - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/08-best-practices.html" class="active">EN</a>
+        <a href="../zh/08-best-practices.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Best Practices</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <h1>Chapter 8: Best Practices</h1>
+    <p class="chapter-intro">Claude Code is a powerful tool, and like any powerful tool, using it well requires good habits. This chapter covers the do's and don'ts that will help you get the best results, avoid common problems, and keep your projects safe. Whether you are a complete beginner or have been using Claude for a while, these practices will save you time and headaches.</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505;&#65039; Info</div>
+      <p>These best practices are based on real-world experience from thousands of Claude Code users. They are not arbitrary rules &mdash; each one addresses a common problem that beginners encounter.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: DO'S                                              -->
+    <!-- ============================================================ -->
+    <h2 id="dos">1. The DO's &mdash; Habits That Lead to Success</h2>
+    <p>Follow these practices to get the most out of Claude Code while keeping your work safe and organized.</p>
+
+    <!-- DO 1 -->
+    <h3 id="do-1">DO #1: Always Work in the Correct Directory</h3>
+    <p>Before starting a Claude Code session, always verify you are in the right project directory. Claude reads and writes files relative to where you started the session. Working from the wrong directory is one of the most common causes of frustration for beginners.</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># GOOD: Navigate to your project first, verify, then start Claude
+cd ~/projects/my-website
+pwd          # Verify: should show /home/yourname/projects/my-website
+ls           # Verify: should show your project files
+claude
+
+# BAD: Starting Claude from a random location
+claude       # Where are we? Who knows!</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Make it a habit: <code>cd</code>, <code>pwd</code>, <code>ls</code>, then <code>claude</code>. Three seconds of verification can save you thirty minutes of cleanup.</p>
+    </div>
+
+    <!-- DO 2 -->
+    <h3 id="do-2">DO #2: Use Git Before Making Changes</h3>
+    <p>Always initialize a Git repository and commit your current state before asking Claude to modify files. This gives you a safety net &mdash; if something goes wrong, you can undo every change with a single command.</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Before your first Claude session in a project:
+cd ~/my-project
+git init
+git add .
+git commit -m "Initial commit before using Claude Code"
+
+# Now it's safe to start Claude
+claude</code></pre>
+    <p>If Claude makes unwanted changes, you can always go back:</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Undo ALL changes since last commit
+git checkout .
+
+# Or undo changes to a specific file
+git checkout -- filename.js</code></pre>
+
+    <!-- DO 3 -->
+    <h3 id="do-3">DO #3: Review Changes Before Accepting</h3>
+    <p>Never blindly accept changes Claude makes. Always review what was modified before committing. Use the <code>/review</code> command inside Claude, or use <code>git diff</code> at the terminal to see exactly what changed.</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Inside Claude session:
+/review
+
+# Or at the terminal after Claude makes changes:
+git diff             # See all changes
+git diff filename.js # See changes to a specific file</code></pre>
+    <p>Look for: unexpected deletions, files you did not ask to be modified, logic that does not match your requirements, and any hard-coded values or credentials.</p>
+
+    <!-- DO 4 -->
+    <h3 id="do-4">DO #4: Be Specific in Your Prompts</h3>
+    <p>The more specific your instructions, the better Claude's output. Vague prompts lead to assumptions that may not match your intentions.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># VAGUE (leads to assumptions):
+"make the website better"
+
+# SPECIFIC (leads to exactly what you want):
+"add a navigation bar to index.html with links to Home, About, and Contact pages.
+Use a horizontal layout with flexbox. Style it with a dark blue background (#1a2332)
+and white text. Make it sticky at the top of the page."</code></pre>
+    <p>Include: what you want, where it should go, what technology or approach to use, and any specific values (colors, sizes, names).</p>
+
+    <!-- DO 5 -->
+    <h3 id="do-5">DO #5: Break Large Tasks into Phases</h3>
+    <p>Do not ask Claude to build an entire application in one prompt. Break your work into small, manageable phases. Complete and verify each phase before moving on.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Instead of: "build me a complete e-commerce website"
+
+# Do this:
+Phase 1: "Create the HTML structure for the homepage with a header, hero section,
+          and product grid."
+  → Review and commit
+
+Phase 2: "Add CSS styling to the homepage. Use a modern, clean design with
+          the color palette #1a2332, #4a90d9, and #ffffff."
+  → Review and commit
+
+Phase 3: "Add a product detail page that shows when you click a product card."
+  → Review and commit
+
+Phase 4: "Add a shopping cart using JavaScript localStorage."
+  → Review and commit</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>A good rule of thumb: each prompt should result in changes you can review in under 5 minutes. If it would take longer to review, the task is too big &mdash; break it down further.</p>
+    </div>
+
+    <!-- DO 6 -->
+    <h3 id="do-6">DO #6: Keep Backups of Important Files</h3>
+    <p>Before asking Claude to modify a critical file, consider making a backup copy. While Git provides version history, a quick backup of the specific file can save time.</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Make a backup before major changes
+cp important-config.json important-config.json.backup
+
+# Or use git stash to save your current state
+git stash push -m "backup before Claude changes"</code></pre>
+
+    <!-- DO 7 -->
+    <h3 id="do-7">DO #7: Use Separate Folders for Generated Content</h3>
+    <p>When Claude generates new files (scripts, components, pages), keep them organized in appropriate directories. Do not let generated files mix with your existing source files without a clear structure.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># GOOD structure:
+my-project/
+├── src/               # Your source code
+│   ├── components/    # Generated and hand-written components
+│   ├── utils/         # Utility functions
+│   └── styles/        # CSS files
+├── tests/             # Generated tests
+├── docs/              # Generated documentation
+└── scripts/           # Generated helper scripts
+
+# BAD: Everything dumped in the root
+my-project/
+├── index.html
+├── helper.py
+├── test1.js
+├── random-script.sh
+├── style.css
+└── ... 50 more files with no organization</code></pre>
+
+    <!-- DO 8 -->
+    <h3 id="do-8">DO #8: Test Changes After Applying Them</h3>
+    <p>After Claude makes changes, always test them before committing. Open the file in a browser, run the script, execute the tests. Do not assume the generated code works perfectly.</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># After Claude modifies your website:
+# Open it in a browser and check
+
+# After Claude writes a Python script:
+python my_script.py
+
+# After Claude modifies tests:
+npm test
+# or
+pytest
+
+# After Claude changes a build config:
+npm run build</code></pre>
+
+    <!-- DO 9 -->
+    <h3 id="do-9">DO #9: Use CLAUDE.md to Give Project Context</h3>
+    <p>Create and maintain a <code>CLAUDE.md</code> file in your project root. This file is read by Claude at the start of every session and gives it essential context about your project.</p>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># CLAUDE.md - Project Context
+
+## Project Overview
+This is a personal portfolio website built with HTML, CSS, and vanilla JavaScript.
+
+## Tech Stack
+- HTML5
+- CSS3 (no frameworks, custom styles)
+- Vanilla JavaScript (no jQuery or React)
+- No build tools needed - just open index.html in a browser
+
+## File Structure
+- index.html - Homepage
+- about.html - About me page
+- projects.html - Project showcase
+- assets/css/style.css - All styles
+- assets/js/main.js - All JavaScript
+
+## Coding Conventions
+- Use 2-space indentation
+- Use semantic HTML elements
+- CSS class names use kebab-case (e.g., .nav-link, .hero-section)
+- JavaScript uses camelCase for variables and functions
+- No inline styles - all CSS goes in style.css
+- Comments in English
+
+## Important Notes
+- The site must work without JavaScript (progressive enhancement)
+- All images must have alt text for accessibility
+- The color palette is: #1a2332 (dark), #4a90d9 (accent), #ffffff (light)
+- Target browsers: Chrome, Firefox, Safari (latest versions)</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Use <code>/init</code> inside a Claude session to auto-generate a starting <code>CLAUDE.md</code>, then customize it with your own details. The more information you put in this file, the fewer corrections you will need to make.</p>
+    </div>
+
+    <!-- DO 10 -->
+    <h3 id="do-10">DO #10: Commit After Every Completed Task</h3>
+    <p>Make frequent, small commits. Each commit should represent one completed task or one logical unit of work. This makes it easy to undo specific changes without losing everything.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Inside Claude session, after completing a task:
+/commit
+
+# Or be explicit about what you're committing:
+"commit these changes with the message 'add responsive navigation bar'"</code></pre>
+    <p>Do not wait until you have made 20 different changes to commit. If something goes wrong on change #15, you will lose changes #1 through #14 when you revert.</p>
+
+    <!-- DO 11 -->
+    <h3 id="do-11">DO #11: Start With a Clear Plan</h3>
+    <p>Before diving into code, ask Claude to help you plan. A few minutes of planning saves hours of rework.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Good opening prompt:
+"I want to build a task manager app. Before writing any code, help me plan:
+1. What pages/screens do I need?
+2. What data structure should I use?
+3. What files should I create?
+4. What order should I build things in?"</code></pre>
+
+    <!-- DO 12 -->
+    <h3 id="do-12">DO #12: Read Error Messages Before Asking for Help</h3>
+    <p>When something goes wrong, read the error message first. Often it tells you exactly what the problem is. If you still need help, share the full error with Claude &mdash; do not paraphrase it.</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># GOOD: Share the exact error
+npm test 2&gt;&amp;1 | claude -p "explain this error and how to fix it"
+
+# BAD: Vague description
+claude "my tests aren't working, fix them"</code></pre>
+
+    <!-- DO 13 -->
+    <h3 id="do-13">DO #13: Use /compact for Long Sessions</h3>
+    <p>During long work sessions, periodically use <code>/compact</code> to summarize the conversation. This prevents Claude from losing context when the conversation exceeds its token limit.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># After completing a major milestone:
+/compact focus on the current task and file changes made
+
+# Good times to compact:
+# - After finishing a feature
+# - When switching sub-tasks
+# - Every 30-40 messages
+# - When Claude seems to forget earlier context</code></pre>
+
+    <!-- DO 14 -->
+    <h3 id="do-14">DO #14: Tell Claude What Not to Do</h3>
+    <p>If there are things Claude should avoid, say so explicitly. Claude responds well to constraints and boundaries.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Good: Set clear boundaries
+"Add a contact form to the page. Do NOT use any JavaScript frameworks.
+Do NOT modify the existing header or footer. Only add the form section
+between the main content and the footer."
+
+"Refactor this function for readability. Do NOT change the function's
+behavior or its parameters. Do NOT rename the function."</code></pre>
+
+    <!-- DO 15 -->
+    <h3 id="do-15">DO #15: Keep Your Claude Code Installation Updated</h3>
+    <p>Regularly update Claude Code to get the latest features, bug fixes, and improvements. Outdated versions may have issues that have already been fixed.</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check your current version
+claude --version
+
+# Update to the latest version
+npm update -g @anthropic-ai/claude-code</code></pre>
+
+    <!-- DO 16 -->
+    <h3 id="do-16">DO #16: Use Version Control Branches for Experiments</h3>
+    <p>When trying something experimental with Claude, create a Git branch first. If the experiment fails, you can simply delete the branch without affecting your main code.</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Create a branch for experimental work
+git checkout -b experiment/new-layout
+
+# Start Claude and experiment freely
+claude "try a completely different layout approach for the homepage"
+
+# If it works: merge it
+git checkout main
+git merge experiment/new-layout
+
+# If it doesn't: delete it
+git checkout main
+git branch -d experiment/new-layout</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: DON'TS                                            -->
+    <!-- ============================================================ -->
+    <h2 id="donts">2. The DON'Ts &mdash; Mistakes to Avoid</h2>
+    <p>These are the most common mistakes beginners make with Claude Code. Avoiding them will save you significant time and frustration.</p>
+
+    <!-- DON'T 1 -->
+    <h3 id="dont-1">DON'T #1: Run Claude on System Directories</h3>
+    <p>Never start Claude Code from system directories like <code>/</code>, <code>/etc</code>, <code>/usr</code>, <code>C:\Windows</code>, or your home directory root. Claude could accidentally modify system files, leading to serious problems.</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># DANGEROUS - Never do this:
+cd /
+claude "organize these files"
+
+cd /etc
+claude "update the configurations"
+
+cd ~
+claude "clean up these files"
+
+# SAFE - Always work in a project directory:
+cd ~/projects/my-website
+claude</code></pre>
+
+    <div class="admonition danger">
+      <div class="admonition-title">&#9760;&#65039; Danger</div>
+      <p>Modifying system files can break your operating system, requiring a full reinstall. Always work inside a dedicated project folder.</p>
+    </div>
+
+    <!-- DON'T 2 -->
+    <h3 id="dont-2">DON'T #2: Accept Changes Without Reviewing</h3>
+    <p>Claude is powerful but not perfect. It can make logical errors, misunderstand requirements, delete important code, or introduce bugs. Always review changes before committing them.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># BAD workflow:
+"build the login system" → /commit → done
+
+# GOOD workflow:
+"build the login system" → /review → read every change → test it → /commit</code></pre>
+
+    <!-- DON'T 3 -->
+    <h3 id="dont-3">DON'T #3: Give Vague Prompts for Critical Code</h3>
+    <p>For code that handles sensitive operations (authentication, payments, database queries, file deletion), never use vague prompts. Be precise about security requirements, edge cases, and error handling.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># DANGEROUS:
+"add a login system"
+
+# SAFE:
+"add a login system with the following requirements:
+- Hash passwords using bcrypt with at least 10 salt rounds
+- Use parameterized queries for database lookups (no string concatenation)
+- Implement rate limiting: max 5 login attempts per IP per 15 minutes
+- Set HTTP-only, secure cookies for session tokens
+- Log failed login attempts with timestamp and IP
+- Return generic error messages (don't reveal if email exists)"</code></pre>
+
+    <!-- DON'T 4 -->
+    <h3 id="dont-4">DON'T #4: Skip Git Commits Between Major Changes</h3>
+    <p>Making many changes without committing is like writing a long document without saving. If something goes wrong, you lose all your work.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># BAD: Making 10 changes, then one commit
+"add navigation" → "add footer" → "add sidebar" → "change colors" →
+"add form" → "fix layout" → "add animation" → "change fonts" →
+"add images" → "fix mobile" → /commit
+
+# GOOD: Commit after each logical change
+"add navigation" → /review → /commit
+"add footer" → /review → /commit
+"add sidebar" → /review → /commit
+...</code></pre>
+
+    <!-- DON'T 5 -->
+    <h3 id="dont-5">DON'T #5: Let Claude Modify Files You Don't Understand</h3>
+    <p>If Claude suggests modifying a configuration file, system file, or any file whose purpose you do not understand, ask Claude to explain the file first. Never let an AI modify something you cannot verify.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># GOOD approach:
+"Before modifying webpack.config.js, explain what each section does
+and what specifically you plan to change and why."
+
+# Then, after understanding:
+"OK, go ahead and make the change you described to the output section."</code></pre>
+
+    <!-- DON'T 6 -->
+    <h3 id="dont-6">DON'T #6: Share API Keys or Secrets in Prompts</h3>
+    <p>Never paste API keys, passwords, tokens, or other secrets into a Claude prompt. While the conversation is private, it is a bad security habit.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># BAD:
+"Set up the database connection with password 'myS3cretP@ss!'"
+
+# GOOD:
+"Set up the database connection using environment variables
+for all credentials. Read the password from process.env.DB_PASSWORD."</code></pre>
+
+    <!-- DON'T 7 -->
+    <h3 id="dont-7">DON'T #7: Ask for Everything in One Prompt</h3>
+    <p>Overloading a single prompt with too many instructions leads to missed requirements, lower-quality output, and harder-to-review changes.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># BAD - too much in one prompt:
+"Build a complete blog with user registration, login, post creation,
+commenting, search, categories, tags, RSS feed, admin panel, dark mode,
+responsive design, and SEO optimization."
+
+# GOOD - one thing at a time:
+"Let's build a blog. Start with the homepage that displays a list
+of blog post titles with dates, using static HTML and CSS."</code></pre>
+
+    <!-- DON'T 8 -->
+    <h3 id="dont-8">DON'T #8: Ignore Warning Messages</h3>
+    <p>When Claude or the terminal shows warnings, read them. Warnings often indicate problems that will become errors later.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># If you see warnings like:
+# "Warning: This will overwrite existing files"
+# "Warning: Approaching context limit"
+# "Warning: Permission may be required"
+
+# STOP and address the warning before continuing!</code></pre>
+
+    <!-- DON'T 9 -->
+    <h3 id="dont-9">DON'T #9: Use Claude as Your Only Backup</h3>
+    <p>Claude's conversation history is not a reliable backup system. If you close the session, the conversation is gone. Always save important information to files and commit to Git.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># BAD: "Claude remembers what I discussed yesterday"
+# (It doesn't - each session starts fresh unless you use --continue)
+
+# GOOD: Commit your work, save notes to files
+/commit
+"Save this architecture plan to docs/architecture.md"</code></pre>
+
+    <!-- DON'T 10 -->
+    <h3 id="dont-10">DON'T #10: Forget to Check the Working Directory Mid-Session</h3>
+    <p>During a long session, Claude may change directories or create files in unexpected locations. Periodically verify where you are.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Periodically ask:
+"What directory are we currently working in?"
+"Where did you create that file? Show me the full path."</code></pre>
+
+    <!-- DON'T 11 -->
+    <h3 id="dont-11">DON'T #11: Run Destructive Commands Without Understanding Them</h3>
+    <p>If Claude suggests running commands like <code>rm -rf</code>, <code>git reset --hard</code>, <code>drop table</code>, or anything that deletes or overwrites data, make sure you understand exactly what it will do before executing it.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Before running any destructive command, ask:
+"Explain what this command does step by step:
+git reset --hard HEAD~3
+
+What will I lose? Is there a safer alternative?"</code></pre>
+
+    <!-- DON'T 12 -->
+    <h3 id="dont-12">DON'T #12: Ignore Token Costs</h3>
+    <p>Long conversations with large files can accumulate costs. Use <code>/cost</code> to monitor your usage and <code>/compact</code> to reduce unnecessary context.</p>
+
+    <!-- DON'T 13 -->
+    <h3 id="dont-13">DON'T #13: Mix Multiple Projects in One Session</h3>
+    <p>Each Claude session should focus on one project. Switching between projects in a single session confuses Claude about which files to modify and which conventions to follow.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># BAD:
+claude
+"fix the bug in project A's login page"
+"now switch to project B and add a footer"
+"go back to project A and update the header"
+
+# GOOD: Separate sessions for separate projects
+cd ~/project-a &amp;&amp; claude "fix the bug in the login page"
+# Exit, then:
+cd ~/project-b &amp;&amp; claude "add a footer"</code></pre>
+
+    <!-- DON'T 14 -->
+    <h3 id="dont-14">DON'T #14: Assume Claude Remembers Previous Sessions</h3>
+    <p>By default, each Claude session starts fresh with no memory of previous sessions. Claude only knows what is in your files, your <code>CLAUDE.md</code>, and what you tell it in the current session.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># BAD: Assuming continuity
+"Continue the work we did yesterday on the dashboard"
+# Claude: "I don't have context about previous sessions..."
+
+# GOOD: Provide context or use --continue
+claude --continue   # Resume the most recent session
+
+# Or provide context:
+"I'm building a dashboard. So far I've created the header, sidebar,
+and main content area. The files are in src/dashboard/. Now I need to
+add the data visualization charts."</code></pre>
+
+    <!-- DON'T 15 -->
+    <h3 id="dont-15">DON'T #15: Use Claude to Handle Sensitive Production Data</h3>
+    <p>Do not pipe real customer data, personal information, medical records, or production database contents into Claude prompts. Use sample data or anonymized data instead.</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># BAD:
+cat production_users.csv | claude -p "analyze this user data"
+
+# GOOD:
+"Generate 20 rows of sample user data with realistic but fake
+names, emails, and addresses. Save it as sample_data.csv.
+Then write a script that analyzes this kind of data."</code></pre>
+
+    <!-- DON'T 16 -->
+    <h3 id="dont-16">DON'T #16: Pipe Claude Output Directly to bash Without Review</h3>
+    <p>Never execute Claude-generated code without looking at it first. Claude might generate something that is logically correct but dangerous in your specific environment.</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># DANGEROUS - never do this:
+claude -p "write a cleanup script" | bash
+
+# SAFE - review first:
+claude -p "write a cleanup script" &gt; cleanup.sh
+cat cleanup.sh                    # Read and understand it
+chmod +x cleanup.sh
+./cleanup.sh                      # Run it after review</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: SAFETY CHECKLIST                                  -->
+    <!-- ============================================================ -->
+    <h2 id="safety-checklist">3. Safety Checklist &mdash; Before Starting Work</h2>
+    <p>Run through this checklist before every Claude Code session, especially on important projects.</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505;&#65039; Pre-Session Safety Checklist</div>
+      <p>Complete each item before starting your work:</p>
+    </div>
+
+    <table class="reference-table">
+      <tr>
+        <th>#</th>
+        <th>Check</th>
+        <th>Command to Verify</th>
+        <th>Why It Matters</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Am I in the correct project directory?</td>
+        <td><code>pwd</code></td>
+        <td>Files will be created/modified in the wrong place if not.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Is Git initialized?</td>
+        <td><code>git status</code></td>
+        <td>You need Git for version control and undo capability.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Is my current work committed?</td>
+        <td><code>git status</code></td>
+        <td>Uncommitted changes may be overwritten by Claude.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Do I have a CLAUDE.md?</td>
+        <td><code>ls CLAUDE.md</code></td>
+        <td>Provides project context so Claude follows your conventions.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Am I on the right Git branch?</td>
+        <td><code>git branch</code></td>
+        <td>Prevents accidental changes to main/production branch.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Is Claude Code up to date?</td>
+        <td><code>claude --version</code></td>
+        <td>Older versions may have bugs or missing features.</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Do I have a clear goal for this session?</td>
+        <td>(mental check)</td>
+        <td>Unfocused sessions waste tokens and produce scattered results.</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>Are there any files I absolutely must not modify?</td>
+        <td>(mental check)</td>
+        <td>Tell Claude about these in your first message or CLAUDE.md.</td>
+      </tr>
+    </table>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: PROJECT ORGANIZATION TIPS                         -->
+    <!-- ============================================================ -->
+    <h2 id="project-organization">4. Project Organization Tips</h2>
+    <p>A well-organized project makes it easier for both you and Claude to work efficiently.</p>
+
+    <h3>Recommended Project Structure</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>my-project/
+├── CLAUDE.md              # Project context for Claude (always at root)
+├── README.md              # Project documentation
+├── .gitignore             # Files Git should ignore
+├── package.json           # Dependencies (if using Node.js)
+│
+├── src/                   # Source code
+│   ├── index.html         # Main entry point
+│   ├── components/        # Reusable components
+│   ├── styles/            # CSS files
+│   ├── scripts/           # JavaScript files
+│   └── utils/             # Helper functions
+│
+├── public/                # Static assets
+│   ├── images/            # Image files
+│   ├── fonts/             # Custom fonts
+│   └── icons/             # Icon files
+│
+├── tests/                 # Test files
+│   ├── unit/              # Unit tests
+│   └── integration/       # Integration tests
+│
+├── docs/                  # Documentation
+│   ├── architecture.md    # System design notes
+│   └── api.md             # API documentation
+│
+└── scripts/               # Build and utility scripts
+    ├── build.sh           # Build script
+    └── deploy.sh          # Deployment script</code></pre>
+
+    <h3>Tips for Keeping Things Organized</h3>
+    <ul>
+      <li><strong>One responsibility per file.</strong> A file called <code>utils.js</code> that does 50 different things is hard to maintain. Split it into <code>date-utils.js</code>, <code>string-utils.js</code>, <code>api-utils.js</code>, and so on.</li>
+      <li><strong>Consistent naming conventions.</strong> Pick a convention and stick with it. Tell Claude what you chose in your <code>CLAUDE.md</code>. For example: <code>kebab-case</code> for files, <code>camelCase</code> for variables, <code>PascalCase</code> for components.</li>
+      <li><strong>Keep generated output separate.</strong> If Claude generates documentation, test files, or build output, have clear directories for each type.</li>
+      <li><strong>Use .gitignore early.</strong> Before your first commit, set up <code>.gitignore</code> to exclude <code>node_modules/</code>, <code>.env</code>, build output, and other files that should not be tracked.</li>
+      <li><strong>Create directories before generating files.</strong> Tell Claude what directory structure you want before asking it to create files. This prevents files from ending up in the wrong place.</li>
+    </ul>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Good first prompt for a new project:
+"Create the following directory structure for my project:
+- src/ for source code
+- src/styles/ for CSS
+- src/scripts/ for JavaScript
+- public/images/ for images
+- tests/ for test files
+
+Then create an index.html in src/ with a basic HTML5 template."</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5: USING CLAUDE.MD EFFECTIVELY                       -->
+    <!-- ============================================================ -->
+    <h2 id="claude-md">5. How to Use CLAUDE.md Effectively</h2>
+    <p>The <code>CLAUDE.md</code> file is your most powerful tool for getting consistent, high-quality results from Claude Code. It acts as a set of standing instructions that Claude reads at the start of every session.</p>
+
+    <h3>What to Include in CLAUDE.md</h3>
+    <table class="reference-table">
+      <tr>
+        <th>Section</th>
+        <th>What to Write</th>
+        <th>Why It Helps</th>
+      </tr>
+      <tr>
+        <td>Project Overview</td>
+        <td>A 2-3 sentence description of what the project does</td>
+        <td>Claude understands the purpose and can make appropriate design decisions</td>
+      </tr>
+      <tr>
+        <td>Tech Stack</td>
+        <td>List all languages, frameworks, libraries, and tools used</td>
+        <td>Claude will use the right syntax and APIs instead of guessing</td>
+      </tr>
+      <tr>
+        <td>File Structure</td>
+        <td>Describe the directory layout and what goes where</td>
+        <td>Claude creates files in the right locations</td>
+      </tr>
+      <tr>
+        <td>Coding Conventions</td>
+        <td>Indentation, naming, comments, formatting rules</td>
+        <td>Generated code matches your existing style</td>
+      </tr>
+      <tr>
+        <td>Build &amp; Run</td>
+        <td>Commands to build, test, and run the project</td>
+        <td>Claude can verify its changes and run tests</td>
+      </tr>
+      <tr>
+        <td>DO NOT Touch</td>
+        <td>Files or directories that should never be modified</td>
+        <td>Prevents accidental changes to critical files</td>
+      </tr>
+      <tr>
+        <td>Known Issues</td>
+        <td>Existing bugs or limitations to be aware of</td>
+        <td>Claude will not try to "fix" intentional behavior</td>
+      </tr>
+      <tr>
+        <td>Dependencies</td>
+        <td>External services, APIs, or tools required</td>
+        <td>Claude understands the full system, not just the code</td>
+      </tr>
+    </table>
+
+    <h3>CLAUDE.md Best Practices</h3>
+    <ul>
+      <li><strong>Keep it concise.</strong> CLAUDE.md is read at the start of every session, consuming tokens. Write enough to be useful, but do not write a novel. Aim for 50-200 lines.</li>
+      <li><strong>Update it regularly.</strong> As your project evolves, update CLAUDE.md. Outdated information is worse than no information because it leads Claude in the wrong direction.</li>
+      <li><strong>Be specific, not generic.</strong> Write "use 2-space indentation" instead of "follow common conventions." Claude needs concrete instructions, not vague guidelines.</li>
+      <li><strong>Include examples.</strong> For coding conventions, show a short example of what good code looks like in your project.</li>
+      <li><strong>List your commands.</strong> Include the exact commands to build, test, lint, and deploy. Claude can then run these to verify its work.</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Think of <code>CLAUDE.md</code> as onboarding documentation for a new team member. If a new developer joined your project, what would they need to know on day one? That is what goes in <code>CLAUDE.md</code>.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 6: WHEN TO STOP AND RESTART                          -->
+    <!-- ============================================================ -->
+    <h2 id="when-to-restart">6. When to Stop and Restart a Conversation</h2>
+    <p>Not every session should last forever. Here are the signs that it is time to end the current session and start a new one.</p>
+
+    <h3>Signs You Should Restart</h3>
+    <table class="reference-table">
+      <tr>
+        <th>Sign</th>
+        <th>What Is Happening</th>
+        <th>What to Do</th>
+      </tr>
+      <tr>
+        <td>Claude is repeating itself</td>
+        <td>The conversation has become circular. Claude is giving the same answers or making the same suggestions.</td>
+        <td>End the session, commit your work, and start fresh with a clear prompt.</td>
+      </tr>
+      <tr>
+        <td>Claude is "forgetting" earlier instructions</td>
+        <td>The context window is full. Older messages are being dropped.</td>
+        <td>Try <code>/compact</code> first. If that does not help, start a new session.</td>
+      </tr>
+      <tr>
+        <td>You are switching to a completely different task</td>
+        <td>Context from the old task is cluttering Claude's understanding of the new task.</td>
+        <td>Commit current work, exit, and start a new session for the new task.</td>
+      </tr>
+      <tr>
+        <td>Claude is making increasingly wrong suggestions</td>
+        <td>Accumulated context may be leading Claude in the wrong direction.</td>
+        <td>Start fresh. Rephrase your requirements more clearly in the new session.</td>
+      </tr>
+      <tr>
+        <td>The <code>/cost</code> command shows very high usage</td>
+        <td>Long sessions accumulate costs. Each message includes all prior context.</td>
+        <td>Commit, exit, start new. The new session resets the token counter.</td>
+      </tr>
+      <tr>
+        <td>You feel lost about what Claude has changed</td>
+        <td>Too many changes without review. You have lost track of the state of your project.</td>
+        <td>Stop, use <code>git diff</code> to review changes, commit or revert, then start fresh.</td>
+      </tr>
+    </table>
+
+    <h3>Good Session Length Guidelines</h3>
+    <ul>
+      <li><strong>Small tasks</strong> (fixing a bug, adding a button): 5-15 minutes, 5-10 messages</li>
+      <li><strong>Medium tasks</strong> (building a feature, refactoring a module): 15-45 minutes, 10-30 messages</li>
+      <li><strong>Large tasks</strong> (building a page, major redesign): Split into multiple sessions of 30-45 minutes each</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>The ideal workflow is: start session, complete one task, commit, exit. Repeat. Short, focused sessions produce better results than marathon sessions that try to do everything at once.</p>
+    </div>
+
+    <h3>How to Restart Gracefully</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Before ending a session:
+1. /review        - See what changed
+2. /commit        - Save your work
+3. /cost          - Note the cost for this session
+4. Ctrl+C         - Exit the session
+
+# Starting the next session:
+cd ~/my-project   - Make sure you're in the right place
+claude            - Start fresh
+"Here's what I need to do next: [clear description]"</code></pre>
+
+    <!-- PAGE NAVIGATION -->
+    <nav class="page-nav">
+      <a href="07-command-reference.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Command Reference</span>
+      </a>
+      <a href="09-troubleshooting.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Troubleshooting</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

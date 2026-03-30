@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常見工作流 - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI 手冊</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/05-workflows.html">EN</a>
+        <a href="../zh/05-workflows.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設定</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html" class="active"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞範本</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>常見工作流</span>
+    </div>
+
+    <h1>第五章：常見工作流</h1>
+
+    <p>本章將引導你完成使用 Claude Code 時會遇到的 10 個完整的真實工作流。每個工作流都有逐步說明，包括你可以直接複製貼上的提示詞、預期輸出、常見陷阱和最佳實踐建議。把本章當作一本食譜：找到與你正在做的事情匹配的工作流，然後按照步驟操作。</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; 如何使用本章</div>
+      <p>你不需要按順序閱讀所有 10 個工作流。瀏覽下面的列表，找到與你目前任務匹配的那個，直接跳轉過去。每個工作流都是獨立完整的。</p>
+    </div>
+
+    <h2>工作流概覽</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>工作流</th>
+          <th>適用場景</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><a href="#wf1">從零開始新專案</a></td><td>你有一個想法但還沒有任何程式碼</td></tr>
+        <tr><td>2</td><td><a href="#wf2">檢查現有程式碼倉庫</a></td><td>你下載或複製了一個專案，想要了解它</td></tr>
+        <tr><td>3</td><td><a href="#wf3">向初學者解釋程式碼庫</a></td><td>你需要教別人（或你自己）一個專案是如何運作的</td></tr>
+        <tr><td>4</td><td><a href="#wf4">為專案產生文件</a></td><td>你的專案缺少 README、文件或 API 參考</td></tr>
+        <tr><td>5</td><td><a href="#wf5">偵錯錯誤</a></td><td>你的程式碼當機或產生了錯誤的輸出</td></tr>
+        <tr><td>6</td><td><a href="#wf6">為現有程式碼新增功能</a></td><td>你想用新功能擴展你的專案</td></tr>
+        <tr><td>7</td><td><a href="#wf7">安全地重構程式碼</a></td><td>你的程式碼能執行但很混亂、很慢或難以維護</td></tr>
+        <tr><td>8</td><td><a href="#wf8">為專案建立教學網站</a></td><td>你想要一個獨立的文件網站</td></tr>
+        <tr><td>9</td><td><a href="#wf9">在套用之前審查更改</a></td><td>你想仔細驗證 Claude 提出的每一個更改</td></tr>
+        <tr><td>10</td><td><a href="#wf10">分階段迭代工作</a></td><td>你的任務太大，無法在一個提示詞中完成</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 1 -->
+    <!-- ============================================================ -->
+    <h2 id="wf1">工作流 1：從零開始新專案</h2>
+
+    <h3>何時使用此工作流</h3>
+    <p>你有一個專案想法（網站、CLI 工具、遊戲、API），但還沒有編寫任何程式碼。你想讓 Claude Code 幫你建構初始結構和第一個可執行的版本。</p>
+
+    <h3>逐步說明</h3>
+
+    <h4>第一步：建立並進入專案資料夾</h4>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir ~/my-projects/task-tracker
+cd ~/my-projects/task-tracker</code></pre>
+
+    <h4>第二步：啟動 Claude Code</h4>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude</code></pre>
+
+    <h4>第三步：詳細描述你的專案</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to create a command-line task tracker in Python. Here are the
+  requirements:
+
+  - Users can add tasks with a title and optional priority (low/medium/high)
+  - Users can list all tasks, filtered by status (pending/done) or priority
+  - Users can mark tasks as done by their ID number
+  - Users can delete tasks
+  - Tasks are stored in a local JSON file called .tasks.json
+  - Each task has: id, title, priority, status, created_at, completed_at
+
+  Create the project structure first. Don't write any code yet, just
+  show me the file/folder layout you plan to create.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; 預期輸出</div>
+      <pre><code>Here's the project structure I propose:
+
+task-tracker/
++-- task_tracker/
+|   +-- __init__.py        # Package marker
+|   +-- cli.py             # Command-line argument parsing
+|   +-- storage.py         # JSON file read/write operations
+|   +-- models.py          # Task data model
++-- tests/
+|   +-- __init__.py
+|   +-- test_cli.py        # Tests for CLI commands
+|   +-- test_storage.py    # Tests for storage operations
+|   +-- test_models.py     # Tests for task model
++-- setup.py               # Package installation config
++-- requirements.txt       # Dependencies
++-- README.md              # Project documentation
+
+Does this look good? Should I proceed with creating these files?</code></pre>
+    </div>
+
+    <h4>第四步：批准結構並請求實作</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Yes, that looks great. Now create all the files with full implementation.
+  Start with models.py, then storage.py, then cli.py. Make sure each file
+  works on its own before moving to the next.</code></pre>
+
+    <h4>第五步：測試結果</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now show me how to run the task tracker. Give me 5 example commands
+  I can try right now to test that everything works.</code></pre>
+
+    <h4>第六步：迭代改進</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Great, it works! Now add color output so that high-priority tasks
+  appear in red, medium in yellow, and low in green. Also add a
+  "stats" command that shows how many tasks are pending vs. completed.</code></pre>
+
+    <h3>可能出現的問題</h3>
+    <ul>
+      <li><strong>目錄錯誤：</strong>如果你忘記先 <code>cd</code> 進入專案資料夾，檔案將被建立在錯誤的位置。</li>
+      <li><strong>描述太模糊：</strong>只說「幫我做一個任務追蹤器」而不指定功能特性，會產生一個通用的結果。要具體說明你想要什麼。</li>
+      <li><strong>試圖一次性建構所有東西：</strong>對於複雜專案，讓 Claude 逐步建構（先結構，然後核心功能，最後是額外功能）。</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 最佳實踐建議</div>
+      <p>在編寫程式碼之前，先讓 Claude 展示計畫。這樣你可以在建立任何檔案之前調整方向。修改計畫比重寫程式碼容易得多。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 2 -->
+    <!-- ============================================================ -->
+    <h2 id="wf2">工作流 2：檢查現有程式碼倉庫</h2>
+
+    <h3>何時使用此工作流</h3>
+    <p>你複製了一個 GitHub 倉庫、下載了一個程式碼壓縮包，或者從同事那裡收到了一個專案。你想快速了解程式碼做什麼、如何組織的，以及從哪裡開始閱讀。</p>
+
+    <h3>逐步說明</h3>
+
+    <h4>第一步：導航到程式碼倉庫</h4>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~/downloaded-projects/some-web-app
+claude</code></pre>
+
+    <h4>第二步：取得高層概覽</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I just cloned this project and I've never seen it before. Give me a
+  complete overview: What does it do? What language and frameworks does
+  it use? What are the main directories and what's in each one? Which
+  files should I read first to understand the project?</code></pre>
+
+    <h4>第三步：理解入口點</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; What is the entry point of this application? When a user runs it,
+  what file executes first and what does it do? Trace the startup
+  sequence step by step.</code></pre>
+
+    <h4>第四步：了解相依性</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; What external packages or libraries does this project depend on?
+  Are there any that require special setup (like a database or
+  API keys)? What do I need to install or configure before I
+  can run this project?</code></pre>
+
+    <h4>第五步：深入了解特定領域</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I'm interested in the authentication system. Explain how user login
+  works in this project. Which files are involved? What happens when
+  a user enters their username and password?</code></pre>
+
+    <h3>預期結果</h3>
+    <p>完成這些步驟後，你將對整個程式碼庫有一個清晰的認知。你將知道專案做什麼、如何組織、使用了什麼技術、如何設定，以及其主要功能在內部是如何運作的。</p>
+
+    <h3>可能出現的問題</h3>
+    <ul>
+      <li><strong>非常大的程式碼倉庫：</strong>包含數千個檔案的專案可能需要 Claude 更長時間來掃描。在第一個問題上要有耐心。</li>
+      <li><strong>壓縮或編譯的程式碼：</strong>如果倉庫包含壓縮的 JavaScript 或編譯的二進位檔案，Claude 可能無法有意義地讀取這些檔案。將你的問題集中在原始碼檔案上。</li>
+      <li><strong>缺少文件：</strong>如果原始專案沒有 README 或註解，Claude 必須從程式碼結構中推斷用途。在這種情況下，它的解釋可能不太確定。</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 最佳實踐建議</div>
+      <p>從宏觀開始（整個專案概覽），然後逐步縮小範圍（特定檔案或函數）。這為 Claude 的後續問題提供了上下文，從而產生更好、更相關的回答。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 3 -->
+    <!-- ============================================================ -->
+    <h2 id="wf3">工作流 3：向初學者解釋程式碼庫</h2>
+
+    <h3>何時使用此工作流</h3>
+    <p>你需要教某人（學生、新團隊成員或你自己）一個程式碼庫是如何運作的。你需要適合初學者的解釋，包含類比、範例，且不假設讀者具備專業知識。</p>
+
+    <h3>逐步說明</h3>
+
+    <h4>第一步：設定上下文</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I need to explain this codebase to someone who has basic programming
+  knowledge (can write loops, functions, and simple classes) but has
+  never worked on a real-world project before. All your explanations
+  should be at that level. Use analogies where helpful.</code></pre>
+
+    <h4>第二步：從大局開始</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Explain what this project does as if you're describing it to someone
+  who has never used it. What problem does it solve? Who uses it?
+  What does it look like when it's running?</code></pre>
+
+    <h4>第三步：用類比解釋架構</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now explain the architecture of this project using a restaurant analogy.
+  Which part is the "kitchen" (where the work happens), which part is
+  the "waiter" (handling requests), which part is the "menu" (what
+  users can do), and which part is the "pantry" (data storage)?</code></pre>
+
+    <h4>第四步：演練使用者旅程</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Walk me through what happens when a user signs up for an account.
+  Start from the moment they click "Sign Up" and follow the request
+  through every file it touches. Explain each step in simple terms.
+  Point out which file handles each step.</code></pre>
+
+    <h4>第五步：建立專案特定術語表</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a glossary of all the important terms and concepts used in
+  this project. For each term, give a one-sentence definition and
+  point to where in the code it appears. Include both technical terms
+  (like "middleware" or "ORM") and project-specific terms (like
+  "widget" or "pipeline").</code></pre>
+
+    <h3>預期結果</h3>
+    <p>你將得到一系列適合初學者的解釋，從「它做什麼？」到「每個部分如何運作？」再到「所有部分如何組合在一起？」，循序漸進地建立理解。</p>
+
+    <h3>可能出現的問題</h3>
+    <ul>
+      <li><strong>解釋太技術化：</strong>如果 Claude 使用了太多術語，提醒它受眾的水準：「記住，這個人不知道什麼是 middleware（中介軟體）。用另一種方式解釋。」</li>
+      <li><strong>長工作階段中遺失上下文：</strong>如果你已經問了很多問題，Claude 可能會開始假設更多的知識。定期提醒它：「簡單地解釋這個，就當我是初學者。」</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 最佳實踐建議</div>
+      <p>讓 Claude 使用類比。現實世界的比較（餐廳、圖書館、郵政服務）能讓抽象的程式碼概念更容易理解。你甚至可以建議使用哪種類比。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 4 -->
+    <!-- ============================================================ -->
+    <h2 id="wf4">工作流 4：為專案產生文件</h2>
+
+    <h3>何時使用此工作流</h3>
+    <p>你的專案沒有文件，或者現有文件已經過時。你需要一個 README、API 文件、安裝指南，或以上所有。</p>
+
+    <h3>逐步說明</h3>
+
+    <h4>第一步：評估目前文件</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Does this project have any existing documentation? Check for README.md,
+  docs/ folder, inline comments, and docstrings. Tell me what exists
+  and what's missing.</code></pre>
+
+    <h4>第二步：產生全面的 README</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a README.md for this project. Include:
+  1. Project name and one-paragraph description
+  2. Badges (build status, version, license)
+  3. Features list
+  4. Prerequisites (what needs to be installed first)
+  5. Installation steps (copy-paste commands)
+  6. Quick start guide (get running in 5 minutes)
+  7. Usage examples with code
+  8. Configuration options
+  9. Project structure (folder tree with descriptions)
+  10. How to run tests
+  11. Contributing guidelines
+  12. License
+
+  Base everything on the actual code in this project.</code></pre>
+
+    <h4>第三步：為所有函數新增文件字串</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Go through every Python file in this project and add Google-style
+  docstrings to every function and class that doesn't already have one.
+  Each docstring should include a description, parameters with types,
+  return value, and at least one usage example.</code></pre>
+
+    <h4>第四步：產生 API 文件</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create an API_REFERENCE.md file that documents every public function
+  and class in this project. Organize it by module. For each function,
+  include the signature, description, parameters, return type,
+  exceptions, and a usage example.</code></pre>
+
+    <h4>第五步：建立安裝指南</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a SETUP_GUIDE.md with detailed instructions for setting up
+  this project on a fresh machine. Include separate sections for
+  Windows, macOS, and Linux. Cover every step from cloning the repo
+  to seeing the app running in a browser. Include troubleshooting
+  tips for common setup problems.</code></pre>
+
+    <h3>預期結果</h3>
+    <p>你的專案將擁有專業品質的文件，包括 README、API 參考、安裝指南，以及帶有完整文件字串的原始碼。</p>
+
+    <h3>可能出現的問題</h3>
+    <ul>
+      <li><strong>通用文件：</strong>如果 Claude 寫的是通用的佔位文字，提醒它要基於實際程式碼：「閱讀原始碼並記錄它實際做的事情，而不是一個典型專案會做的事情。」</li>
+      <li><strong>過時的範例：</strong>如果你後來更改了程式碼，文件不會自動更新。定期重新產生文件。</li>
+      <li><strong>不一致的風格：</strong>如果現有文件使用不同的格式，讓 Claude 匹配：「使用與現有 README 相同的文件風格。」</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 最佳實踐建議</div>
+      <p>讓 Claude 根據它在實際程式碼中讀到的內容產生文件，而不是憑想像編寫。這確保了準確性。你可以透過抽查幾個文件化的函數與其實際實作來驗證。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 5 -->
+    <!-- ============================================================ -->
+    <h2 id="wf5">工作流 5：偵錯錯誤</h2>
+
+    <h3>何時使用此工作流</h3>
+    <p>你的程式碼當機並顯示錯誤訊息、產生了錯誤的輸出，或行為異常。你想讓 Claude Code 找到根本原因並修復它。</p>
+
+    <h3>逐步說明</h3>
+
+    <h4>第一步：提供完整上下文的錯誤資訊</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I'm getting this error when I run my application:
+
+  Traceback (most recent call last):
+    File "app.py", line 45, in handle_request
+      user = db.get_user(user_id)
+    File "database.py", line 78, in get_user
+      return self.cursor.execute(query, (user_id,)).fetchone()
+  sqlite3.OperationalError: no such table: users
+
+  I expected it to return the user data. The error happens when I try
+  to log in. It was working yesterday but broke after I added a new
+  migration script.</code></pre>
+
+    <h4>第二步：讓 Claude 診斷</h4>
+    <p>Claude 會讀取相關檔案，理解錯誤上下文，並解釋出了什麼問題。</p>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; 預期輸出</div>
+      <pre><code>I've analyzed the error and found the issue. Here's what happened:
+
+**Root Cause:** The migration script `migrations/003_add_roles.py` drops
+and recreates the `users` table, but it uses a different table name
+(`app_users` instead of `users`). After running this migration, the
+original `users` table no longer exists.
+
+**File:** migrations/003_add_roles.py, line 12
+
+**The Problem Code:**
+    cursor.execute("DROP TABLE IF EXISTS users")
+    cursor.execute("CREATE TABLE app_users (...)")
+
+**The Fix:** Either:
+1. Change the migration to keep the table name as `users`, OR
+2. Update database.py to use the new table name `app_users`
+
+I recommend option 1 (keep the name consistent). Here's the fix...</code></pre>
+    </div>
+
+    <h4>第三步：審查並套用修復</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Option 1 sounds right. Fix the migration script to keep the table
+  name as "users" and add the roles column to the existing table
+  instead of dropping and recreating it.</code></pre>
+
+    <h4>第四步：驗證修復</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Are there any other places in the code that might reference the wrong
+  table name? Check all files for "app_users" and make sure everything
+  consistently uses "users".</code></pre>
+
+    <h4>第五步：防止未來再次發生</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add a test that verifies all expected database tables exist after
+  running all migrations. This way, if a future migration breaks
+  something, the test will catch it.</code></pre>
+
+    <h3>可能出現的問題</h3>
+    <ul>
+      <li><strong>錯誤資訊不完整：</strong>如果你只分享了部分錯誤訊息，Claude 可能無法找到根本原因。始終包含完整的回溯/堆疊追蹤。</li>
+      <li><strong>症狀與根本原因：</strong>有時 Claude 修復的是症狀而不是根本問題。問一下「這是更深層次問題的症狀嗎？」來確認。</li>
+      <li><strong>環境特定的 Bug：</strong>由作業系統差異、Python 版本差異或缺少環境變數引起的 Bug 可能更難診斷，因為 Claude 看不到你的執行環境。分享你的作業系統、語言版本和相關的環境詳情。</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 最佳實踐建議</div>
+      <p>在分享錯誤時，包括：(1) 完整的錯誤訊息和回溯，(2) 你期望發生什麼，(3) 實際發生了什麼，(4) 最近有什麼變化（新程式碼、新相依性、設定更改），以及 (5) 你已經嘗試了什麼。這與你在 Stack Overflow 上發布好問題時應包含的資訊相同。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 6 -->
+    <!-- ============================================================ -->
+    <h2 id="wf6">工作流 6：為現有程式碼新增功能</h2>
+
+    <h3>何時使用此工作流</h3>
+    <p>你的專案可以執行，但你想新增新功能。也許你想新增搜尋功能、使用者資料、匯出為 CSV、郵件通知或任何其他功能。</p>
+
+    <h3>逐步說明</h3>
+
+    <h4>第一步：清楚地描述功能</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to add an "export to CSV" feature to this task tracker app.
+  Here's what I need:
+
+  - A new command: taskman export [filename]
+  - It should export all tasks to a CSV file
+  - The CSV should have columns: ID, Title, Priority, Status, Created, Completed
+  - If no filename is given, default to "tasks_export_YYYY-MM-DD.csv"
+  - Include a header row
+  - Handle the case where there are no tasks (create an empty CSV with headers)
+
+  Before writing any code, tell me which files you need to modify and
+  what changes you plan to make in each one.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; 預期輸出</div>
+      <pre><code>Here's my implementation plan for the CSV export feature:
+
+**Files to modify:**
+1. `task_tracker/cli.py` - Add a new "export" subcommand
+2. `task_tracker/storage.py` - Add an `export_to_csv()` function
+
+**Files to create:**
+1. `tests/test_export.py` - Tests for the new export feature
+
+**Changes in detail:**
+
+1. **cli.py:**
+   - Add "export" to the argument parser
+   - Add an `export_command()` handler function
+   - Wire it up to the main command dispatcher
+
+2. **storage.py:**
+   - Add `export_to_csv(tasks, filename)` function
+   - Use Python's built-in `csv` module
+   - Handle empty task list gracefully
+   - Generate default filename with today's date
+
+3. **tests/test_export.py:**
+   - Test export with tasks
+   - Test export with no tasks
+   - Test custom filename
+   - Test default filename generation
+
+Shall I proceed with this plan?</code></pre>
+    </div>
+
+    <h4>第二步：批准計畫並讓 Claude 實作</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Yes, proceed. Implement all the changes and create the test file.</code></pre>
+
+    <h4>第三步：審查每個更改的檔案</h4>
+    <p>Claude 會為你展示每個檔案的 diff（差異），並逐個徵求你的批准。仔細審查每個更改。</p>
+
+    <h4>第四步：測試新功能</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Show me the exact commands to test this new export feature.
+  Include adding a few sample tasks first, then exporting, then
+  checking the CSV file content.</code></pre>
+
+    <h4>第五步：處理邊界情況</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; What happens if the user specifies a filename that already exists?
+  Add a check that warns the user and asks for confirmation before
+  overwriting an existing file.</code></pre>
+
+    <h3>可能出現的問題</h3>
+    <ul>
+      <li><strong>破壞現有功能：</strong>新程式碼有時會干擾現有功能。始終讓 Claude 在新增功能後執行現有測試。</li>
+      <li><strong>範圍蔓延：</strong>你可能會忍不住繼續新增「再多一個東西」。保持每個功能請求的聚焦。額外的東西在單獨的步驟中新增。</li>
+      <li><strong>不一致的編碼風格：</strong>新程式碼可能與現有程式碼的風格不匹配。讓 Claude「匹配現有程式碼庫中使用的風格和約定」。</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 最佳實踐建議</div>
+      <p>在 Claude 開始編碼之前，始終先請求一個計畫。審查計畫只需 30 秒；重寫程式碼需要更長時間。如果計畫有誤，你可以在編寫任何程式碼之前就糾正它。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 7 -->
+    <!-- ============================================================ -->
+    <h2 id="wf7">工作流 7：安全地重構程式碼</h2>
+
+    <h3>何時使用此工作流</h3>
+    <p>你的程式碼可以正確執行，但難以閱讀、有重複程式碼、使用了過時的模式或難以維護。你想在不改變程式碼功能的前提下改進其內部結構。</p>
+
+    <h3>逐步說明</h3>
+
+    <h4>第一步：識別需要重構的內容</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Analyze this project for code quality issues. Look for:
+  - Functions that are too long (over 50 lines)
+  - Duplicated code blocks
+  - Deep nesting (if inside if inside if)
+  - Magic numbers (hardcoded values without explanation)
+  - Poor naming (single-letter variables, unclear function names)
+  - Missing error handling
+  - Unused imports or variables
+
+  List each issue with the file name, line number, and a brief description.</code></pre>
+
+    <h4>第二步：確定更改的優先級</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Rank these issues by impact. Which ones would make the biggest
+  improvement to code readability and maintainability? Let's fix
+  the top 3 first.</code></pre>
+
+    <h4>第三步：在重構之前確保有測試</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Before we refactor anything, do we have tests that cover the
+  functions we're about to change? If not, write tests for those
+  functions first. We need them to verify that the refactoring
+  doesn't break anything.</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888; 警告</div>
+      <p>永遠不要在沒有測試的情況下重構。測試是你的安全網。如果你更改了程式碼結構而測試仍然通過，你可以確信行為沒有改變。如果你在沒有測試的情況下重構，就無法知道是否意外破壞了什麼。</p>
+    </div>
+
+    <h4>第四步：一次重構一個問題</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Refactor the process_order function in orders.py. It's 120 lines long.
+  Break it into smaller helper functions with clear names. Each helper
+  should do one thing. Don't change the behavior -- the function should
+  produce the same results as before for the same inputs.</code></pre>
+
+    <h4>第五步：每次重構後驗證</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now run the tests to make sure the refactoring didn't break anything.
+  Show me which tests pass and which fail.</code></pre>
+
+    <h3>預期結果</h3>
+    <p>你的程式碼將更整潔、更易讀、更易維護。函數將更短、更聚焦。重複程式碼將被消除。命名將更清晰。最重要的是，行為將與之前完全相同，並通過測試驗證。</p>
+
+    <h3>可能出現的問題</h3>
+    <ul>
+      <li><strong>沒有測試就重構：</strong>沒有測試，你就無法驗證行為是否保持不變。始終先編寫測試。</li>
+      <li><strong>一次更改太多：</strong>同時重構 10 個東西會讓你很難確定哪個更改破壞了什麼。一次只做一個更改。</li>
+      <li><strong>意外更改行為：</strong>有時「清理」會無意中改變邊界情況的行為。仔細審查 diff 並頻繁執行測試。</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 最佳實踐建議</div>
+      <p>遵循「紅-綠-重構」循環：(1) 編寫在目前程式碼下通過的測試（綠色），(2) 重構程式碼，(3) 再次執行測試確認它們仍然通過（綠色）。如果重構後有測試失敗，說明你意外地改變了行為。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 8 -->
+    <!-- ============================================================ -->
+    <h2 id="wf8">工作流 8：為專案建立教學網站</h2>
+
+    <h3>何時使用此工作流</h3>
+    <p>你想為你的專案建立一個獨立的文件網站、教學網站或使用者手冊。你正在閱讀的這份手冊就是這樣建構的。</p>
+
+    <h3>逐步說明</h3>
+
+    <h4>第一步：規劃網站結構</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to create a documentation website for this project. Put all the
+  website files in a new folder called "docs/" (don't touch any existing
+  project files). Plan the following pages:
+
+  1. index.html - Homepage with project overview and quick links
+  2. getting-started.html - Installation and first-run guide
+  3. tutorial.html - Step-by-step tutorial for beginners
+  4. api-reference.html - All public functions documented
+  5. faq.html - Frequently asked questions
+
+  Also plan for:
+  - A shared CSS file for consistent styling
+  - A sidebar navigation that appears on every page
+  - A dark/light mode toggle
+  - Mobile-responsive design
+
+  Show me the folder structure first. Don't create any files yet.</code></pre>
+
+    <h4>第二步：先建立 CSS</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create the CSS file first. I want a clean, modern design with:
+  - A fixed sidebar on the left (collapsible on mobile)
+  - A main content area that's easy to read (max-width 800px)
+  - Code blocks with syntax highlighting colors and a copy button
+  - Admonition boxes for tips, warnings, and notes
+  - Smooth dark mode support
+  - Good typography (readable fonts, proper line spacing)</code></pre>
+
+    <h4>第三步：建立首頁</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now create the index.html homepage. It should welcome users and
+  provide a quick overview of the project. Include links to all
+  other pages. Make it look professional and inviting.</code></pre>
+
+    <h4>第四步：逐個建立內容頁面</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now create getting-started.html. Read the actual project code to
+  determine the real installation steps, dependencies, and configuration.
+  Include exact commands the user can copy and paste. Show expected
+  output for each step so users know if they're on the right track.</code></pre>
+
+    <h4>第五步：新增互動功能</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a main.js file that handles:
+  - Sidebar toggle on mobile
+  - Dark/light mode toggle (save preference in localStorage)
+  - Copy-to-clipboard buttons on code blocks
+  - Smooth scrolling for anchor links
+  - Highlighting the current page in the sidebar navigation</code></pre>
+
+    <h3>預期結果</h3>
+    <p>你將在 <code>docs/</code> 資料夾中擁有一個完整的、獨立的文件網站。它可以直接在瀏覽器中開啟（不需要伺服器），也可以部署到 GitHub Pages 供公眾存取。</p>
+
+    <h3>可能出現的問題</h3>
+    <ul>
+      <li><strong>覆蓋專案檔案：</strong>確保告訴 Claude 將文件放在單獨的資料夾中。說「不要觸碰任何現有的專案檔案」以確保安全。</li>
+      <li><strong>頁面之間的連結損壞：</strong>如果頁面相互引用，檔案名稱的拼寫錯誤會破壞導航。讓 Claude 驗證所有內部連結。</li>
+      <li><strong>不一致的樣式：</strong>如果你在多個工作階段中建立頁面，樣式可能會出現偏差。讓 Claude 始終使用共享的 CSS 檔案。</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 最佳實踐建議</div>
+      <p>先建立 CSS 和導航結構，然後再填充頁面內容。這確保所有頁面看起來一致。此外，讓 Claude 一次建立一個頁面而不是一次性建立所有頁面，這樣你可以在繼續之前審查每個頁面。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 9 -->
+    <!-- ============================================================ -->
+    <h2 id="wf9">工作流 9：在套用之前審查更改</h2>
+
+    <h3>何時使用此工作流</h3>
+    <p>你想對程式碼的更改保持謹慎。也許你在處理生產程式碼庫，或者你只是想在每個更改發生之前理解它。</p>
+
+    <h3>逐步說明</h3>
+
+    <h4>第一步：先讓 Claude 展示計畫</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want you to add input validation to all API endpoints in routes/.
+  But don't make any changes yet. First, list every file you would
+  modify and describe what changes you would make in each file.
+  Show me the plan and wait for my approval.</code></pre>
+
+    <h4>第二步：審查計畫</h4>
+    <p>仔細閱讀 Claude 的計畫。檢查它是否符合你的需求。如果有什麼看起來不對，在任何程式碼更改之前就糾正它。</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; The plan looks good, but don't modify routes/admin.py. That file
+  has its own validation already. Proceed with the other files only.</code></pre>
+
+    <h4>第三步：逐個檔案套用更改</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Start with routes/auth.py. Show me the exact diff (what lines you
+  will add, change, or remove) and wait for my approval before
+  applying it.</code></pre>
+
+    <h4>第四步：仔細閱讀 diff</h4>
+    <p>當 Claude 向你展示 diff 時，逐行閱讀：</p>
+    <ul>
+      <li>是否有現有功能被無意更改或刪除？</li>
+      <li>新程式碼是否匹配專案的編碼風格？</li>
+      <li>新程式碼是否有未處理的邊界情況？</li>
+      <li>變數名是否清晰一致？</li>
+    </ul>
+
+    <h4>第五步：批准、拒絕或請求修改</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; The validation for the email field looks good, but the password
+  validation is too strict -- it requires a special character but
+  our users complain about that. Change the password validation
+  to require only: at least 8 characters, at least one letter,
+  and at least one number. No special character required.</code></pre>
+
+    <h4>第六步：所有更改套用後驗證</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now that all changes are applied, run the existing tests to make
+  sure nothing is broken. Also, summarize all the changes you made
+  across all files so I have a record of what was changed.</code></pre>
+
+    <h3>預期結果</h3>
+    <p>每個更改在套用之前都會經過你的審查、理解和批准。你將對 Claude 對你程式碼所做的一切擁有完全的控制和可見性。</p>
+
+    <h3>可能出現的問題</h3>
+    <ul>
+      <li><strong>不閱讀就批准：</strong>快速按下 <code>y</code> 很誘人，但這會失去審查的意義。花時間閱讀每個 diff。</li>
+      <li><strong>審查疲勞：</strong>如果更改很多，你可能會感到疲倦並開始走過場。在檔案之間休息一下。</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 最佳實踐建議</div>
+      <p>如果你不熟悉閱讀 diff，從小的更改開始。讓 Claude 一次只更改一個函數。當你越來越熟悉閱讀 diff 後，可以批准更大批量的更改。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 10 -->
+    <!-- ============================================================ -->
+    <h2 id="wf10">工作流 10：分階段迭代工作</h2>
+
+    <h3>何時使用此工作流</h3>
+    <p>你的任務太大或太複雜，無法在一個提示詞中完成。也許你正在建構一個完整的應用程式、建立一個多頁網站，或者進行一次涉及幾十個檔案的大規模重構。你需要將工作分解為可管理的階段。</p>
+
+    <h3>逐步說明</h3>
+
+    <h4>第一步：定義總體目標和階段</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to build a blog platform with Python and Flask. This is a large
+  project, so let's break it into phases. Here's my overall plan:
+
+  Phase 1: Project structure and basic Flask setup
+  Phase 2: Database models (User, Post, Comment)
+  Phase 3: Authentication (register, login, logout)
+  Phase 4: Blog post CRUD (create, read, update, delete)
+  Phase 5: Comments system
+  Phase 6: Frontend templates with a clean design
+  Phase 7: Testing
+  Phase 8: Documentation
+
+  Let's start with Phase 1 only. Don't work ahead. Create just the
+  project structure and a minimal Flask app that shows "Hello World"
+  on the homepage.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; 預期輸出</div>
+      <pre><code>I'll set up Phase 1: Project structure and basic Flask setup.
+
+Here's what I'll create:
+
+blog-platform/
++-- app/
+|   +-- __init__.py         # Flask app factory
+|   +-- config.py           # Configuration settings
+|   +-- routes/
+|       +-- __init__.py
+|       +-- main.py         # Homepage route
++-- tests/
+|   +-- __init__.py
+|   +-- conftest.py         # Test configuration
++-- requirements.txt        # Flask and dependencies
++-- run.py                  # Entry point to start the server
++-- .gitignore              # Files to exclude from git
+
+The homepage will display "Hello World" at http://localhost:5000/
+
+Shall I create these files?</code></pre>
+    </div>
+
+    <h4>第二步：完成第一階段並驗證</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Yes, create all the Phase 1 files. After creating them, show me
+  the exact commands to install dependencies and run the app so I
+  can verify it works.</code></pre>
+
+    <h4>第三步：明確進入下一階段</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Phase 1 is working! I can see "Hello World" in my browser.
+
+  Now let's do Phase 2: Database models. Create the User, Post,
+  and Comment models using SQLAlchemy. Each model should have:
+
+  - User: id, username, email, password_hash, created_at
+  - Post: id, title, content, author_id (foreign key to User),
+    created_at, updated_at
+  - Comment: id, content, author_id, post_id, created_at
+
+  Add proper relationships between the models. Don't touch the
+  routes or templates yet -- we'll do that in later phases.</code></pre>
+
+    <h4>第四步：保持進度記錄</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Before we continue to Phase 3, give me a summary of what we've
+  completed so far. List every file that has been created or modified,
+  and what each one does. This will serve as our progress log.</code></pre>
+
+    <h4>第五步：逐階段繼續</h4>
+    <p>對每個階段重複以下模式：</p>
+    <ol>
+      <li>說明你正在開始哪個階段</li>
+      <li>定義該階段包含什麼（以及<em>不</em>包含什麼）</li>
+      <li>讓 Claude 實作它</li>
+      <li>驗證它是否運作</li>
+      <li>請求進度總結</li>
+      <li>進入下一階段</li>
+    </ol>
+
+    <h4>第六步：處理工作階段中斷</h4>
+    <p>如果你需要關閉 Claude Code 然後稍後回來，開始一個新工作階段並讓 Claude 了解目前狀態：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I'm building a blog platform in phases. I've completed Phases 1-4
+  (project setup, database models, authentication, and blog post CRUD).
+  Read the current codebase to understand what's been done so far.
+  We're now starting Phase 5: Comments system.
+
+  Here's what the comments system needs:
+  - Users can add comments to any post
+  - Comments show the author name and timestamp
+  - Post authors can delete comments on their posts
+  - Comments are displayed in chronological order</code></pre>
+
+    <h3>預期結果</h3>
+    <p>你將逐步建構一個大型、複雜的專案，每個階段在進入下一個之前都經過驗證。最終結果將是一個完整的、可執行的應用程式，具有清晰的架構，因為每個階段都經過了獨立的規劃和審查。</p>
+
+    <h3>可能出現的問題</h3>
+    <ul>
+      <li><strong>遺失進度追蹤：</strong>在長期專案中，很容易忘記已經做了什麼。定期請求進度總結。</li>
+      <li><strong>階段相依性：</strong>後面的階段有時需要重新考慮之前的決定。準備好在第 5 階段發現需求時回去修改第 1 階段的程式碼。</li>
+      <li><strong>工作階段上下文遺失：</strong>每個新的 Claude Code 工作階段都是全新的開始。恢復工作時，始終告訴 Claude 已經完成了什麼以及你在哪個階段。</li>
+      <li><strong>階段內的範圍蔓延：</strong>保持每個階段的聚焦。如果你想到了額外的東西，記下來留給未來的階段，而不是新增到目前階段。</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 最佳實踐建議</div>
+      <p>在開始之前寫下你的階段計畫。這讓你保持聚焦並防止範圍蔓延。在每個階段結束時，驗證一切正常後再繼續。在一個階段中修復問題比在多個階段之間偵錯連鎖問題要容易得多。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="workflow-comparison">選擇合適的工作流</h2>
+
+    <p>以下是一個快速決策指南，幫助你為你的情況選擇合適的工作流：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>如果你想要...</th>
+          <th>使用工作流</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>從零開始建構全新的東西</td><td><a href="#wf1">1：從零開始</a></td></tr>
+        <tr><td>理解不熟悉的程式碼</td><td><a href="#wf2">2：檢查程式碼倉庫</a></td></tr>
+        <tr><td>教別人了解程式碼庫</td><td><a href="#wf3">3：向初學者解釋</a></td></tr>
+        <tr><td>編寫 README、文件或 API 參考</td><td><a href="#wf4">4：產生文件</a></td></tr>
+        <tr><td>修復 Bug 或錯誤</td><td><a href="#wf5">5：偵錯錯誤</a></td></tr>
+        <tr><td>為現有程式碼新增新功能</td><td><a href="#wf6">6：新增功能</a></td></tr>
+        <tr><td>清理混亂的程式碼</td><td><a href="#wf7">7：安全重構</a></td></tr>
+        <tr><td>建構文件網站</td><td><a href="#wf8">8：建立教學網站</a></td></tr>
+        <tr><td>對更改保持格外謹慎</td><td><a href="#wf9">9：套用前審查</a></td></tr>
+        <tr><td>處理大型、多步驟的專案</td><td><a href="#wf10">10：分階段工作</a></td></tr>
+      </tbody>
+    </table>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 關鍵要點</div>
+      <p>你經常會組合使用多個工作流。例如，你可能使用工作流 2（檢查）來理解一個新專案，使用工作流 5（偵錯）來修復發現的問題，使用工作流 6（新增功能）來擴展程式碼，使用工作流 4（文件）來記錄你所做的工作。這些工作流是你可以混合搭配的建構模組。</p>
+    </div>
+
+    <nav class="page-nav">
+      <a href="04-fundamentals.html" class="prev">
+        <span class="nav-label">&#8592; 上一章</span>
+        <span class="nav-title">基礎用法</span>
+      </a>
+      <a href="06-prompt-engineering.html" class="next">
+        <span class="nav-label">下一章 &#8594;</span>
+        <span class="nav-title">提示詞工程</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

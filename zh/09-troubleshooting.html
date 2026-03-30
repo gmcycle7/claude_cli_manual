@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>故障排除 - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/09-troubleshooting.html">EN</a>
+        <a href="../zh/09-troubleshooting.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>故障排除</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <h1>第九章：故障排除</h1>
+    <p class="chapter-intro">出了問題？不要慌張。本章涵蓋了你在使用 Claude Code CLI 時可能遇到的所有常見問題，從安裝錯誤到會話問題。每個問題都分為四個部分：你看到了什麼（症狀）、為什麼會發生（原因）、如何修復（分步解決方案）、以及如何在未來避免。</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>在深入研究具體問題之前，嘗試在 Claude 會話中執行 <code>/doctor</code>。它會自動診斷許多常見問題並建議修復方案。</p>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <h2 id="toc">快速跳轉到你的問題</h2>
+    <ol>
+      <li><a href="#command-not-found">"command not found" 錯誤</a></li>
+      <li><a href="#permission-denied">"permission denied" 錯誤</a></li>
+      <li><a href="#wrong-directory">檔案建立在錯誤的位置</a></li>
+      <li><a href="#broken-node">Node.js 環境損壞</a></li>
+      <li><a href="#overwriting-files">生成的檔案覆蓋了現有檔案</a></li>
+      <li><a href="#losing-context">大型任務變得混亂 / 丟失上下文</a></li>
+      <li><a href="#misunderstanding">模型誤解了任務</a></li>
+      <li><a href="#api-key">API 金鑰問題</a></li>
+      <li><a href="#rate-limiting">速率限制</a></li>
+      <li><a href="#unwanted-changes">Claude 做了不想要的變更</a></li>
+      <li><a href="#recover-mistakes">如何從錯誤中恢復</a></li>
+      <li><a href="#npm-errors">安裝時出現 "npm ERR!"</a></li>
+      <li><a href="#slow-responses">回應緩慢</a></li>
+      <li><a href="#session-disconnects">會話斷開</a></li>
+      <li><a href="#report-bugs">如何報告 bug 或獲取幫助</a></li>
+    </ol>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 1: COMMAND NOT FOUND                                   -->
+    <!-- ============================================================ -->
+    <h2 id="command-not-found">1. "command not found" 錯誤</h2>
+
+    <h3>症狀</h3>
+    <p>當你在終端中輸入 <code>claude</code> 時，看到如下錯誤訊息：</p>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>bash: claude: command not found
+
+# 或在 Windows 上：
+'claude' is not recognized as an internal or external command</code></pre>
+
+    <h3>原因</h3>
+    <p>這是因為你的系統找不到 <code>claude</code> 程式。最常見的原因是：</p>
+    <ul>
+      <li>Claude Code 從未安裝過</li>
+      <li>Claude Code 已安裝但安裝目錄不在系統的 PATH 中</li>
+      <li>Node.js 或 npm 未安裝（Claude Code 需要它們）</li>
+      <li>安裝過程中途失敗</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>第 1 步：</strong>檢查 Node.js 是否已安裝：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>node --version
+npm --version</code></pre>
+    <p>如果任一命令失敗，請先從 <a href="https://nodejs.org">nodejs.org</a> 安裝 Node.js。下載 LTS（長期支援）版本。</p>
+
+    <p><strong>第 2 步：</strong>安裝（或重新安裝）Claude Code：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <p><strong>第 3 步：</strong>如果安裝成功但 <code>claude</code> 仍然找不到，說明 npm 全域目錄不在你的 PATH 中。找到 npm 安裝全域套件的位置：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查找全域 npm bin 目錄
+npm config get prefix</code></pre>
+    <p>然後將該目錄的 <code>bin</code> 子資料夾添加到你的 PATH。例如：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 在 macOS/Linux 上 - 添加到你的 shell 設定檔：
+# 對於 bash (~/.bashrc)：
+echo 'export PATH="$(npm config get prefix)/bin:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+
+# 對於 zsh (~/.zshrc)：
+echo 'export PATH="$(npm config get prefix)/bin:$PATH"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre>
+
+    <p><strong>第 4 步：</strong>驗證安裝：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude --version</code></pre>
+
+    <h3>預防</h3>
+    <ul>
+      <li>始終在安裝 Claude Code 之前先安裝 Node.js</li>
+      <li>使用 Node.js 的 LTS 版本以獲得最穩定的體驗</li>
+      <li>安裝後立即執行 <code>claude --version</code> 驗證是否正常工作</li>
+      <li>如果你使用 nvm 等版本管理器，確保設定了預設的 Node 版本</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 2: PERMISSION DENIED                                   -->
+    <!-- ============================================================ -->
+    <h2 id="permission-denied">2. "permission denied" 錯誤</h2>
+
+    <h3>症狀</h3>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>npm ERR! Error: EACCES: permission denied, access '/usr/local/lib/node_modules'
+
+# 或當 Claude 嘗試修改檔案時：
+Error: EACCES: permission denied, open '/some/path/file.js'</code></pre>
+
+    <h3>原因</h3>
+    <p>權限錯誤發生在以下情況：</p>
+    <ul>
+      <li>你在沒有正確權限的情況下嘗試全域安裝（在 macOS/Linux 上很常見）</li>
+      <li>Claude 嘗試寫入你不擁有的檔案或目錄</li>
+      <li>檔案是唯讀的或受作業系統保護</li>
+      <li>你在系統目錄中工作（如 <code>/usr</code>、<code>/etc</code> 或 <code>C:\Windows</code>）</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>針對安裝權限錯誤：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 選項 1（推薦）：修復 npm 權限
+mkdir -p ~/.npm-global
+npm config set prefix '~/.npm-global'
+echo 'export PATH=~/.npm-global/bin:$PATH' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+
+# 然後不使用 sudo 安裝：
+npm install -g @anthropic-ai/claude-code
+
+# 選項 2（快速修復，不推薦長期使用）：
+sudo npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 警告</div>
+      <p>避免經常使用 <code>sudo</code> 執行 npm。這可能導致後續的權限問題。選項 1（變更 npm 前綴）才是正確的修復方法。</p>
+    </div>
+
+    <p><strong>針對 Claude 會話中的檔案權限錯誤：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查檔案的所有者
+ls -la problematic-file.js
+
+# 如果該檔案應該屬於你，取得所有權：
+# 在 macOS/Linux 上：
+sudo chown $(whoami) problematic-file.js
+
+# 檢查檔案是否為唯讀：
+ls -la problematic-file.js
+# 如果顯示 r--r--r--（沒有寫入權限），修復它：
+chmod u+w problematic-file.js</code></pre>
+
+    <h3>預防</h3>
+    <ul>
+      <li>在安裝 Node.js 後立即設定使用者所有的 npm 全域目錄（上面的選項 1）</li>
+      <li>永遠不要在系統目錄中工作&mdash;&mdash;始終在你自己的專案資料夾中工作</li>
+      <li>在啟動 Claude 會話之前驗證你有寫入權限：<code>touch test-file.txt &amp;&amp; rm test-file.txt</code></li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 3: WRONG DIRECTORY                                     -->
+    <!-- ============================================================ -->
+    <h2 id="wrong-directory">3. 檔案建立在錯誤的位置</h2>
+
+    <h3>症狀</h3>
+    <p>你讓 Claude 建立或修改檔案，但是：</p>
+    <ul>
+      <li>檔案出現在你的主目錄而不是專案資料夾中</li>
+      <li>檔案在你沒有預期到的子目錄中建立</li>
+      <li>Claude 說它修改了一個檔案，但你找不到它</li>
+      <li>你的專案結構與預期不同</li>
+    </ul>
+
+    <h3>原因</h3>
+    <p>Claude 讀寫檔案時以你啟動會話的目錄為基準。如果你從錯誤的目錄啟動 Claude，所有檔案操作都會發生在錯誤的位置。這也可能在以下情況下發生：</p>
+    <ul>
+      <li>你開啟了一個預設為主目錄的新終端分頁</li>
+      <li>Claude 的工作目錄在會話期間發生了變化</li>
+      <li>你的提示詞對檔案位置的描述不夠明確</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>第 1 步：</strong>找到檔案實際去了哪裡：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 搜尋最近修改的檔案（macOS/Linux）：
+find ~ -name "filename.js" -mmin -30 -type f
+
+# 在 Windows（PowerShell）上：
+Get-ChildItem -Path ~ -Recurse -Name "filename.js" -File</code></pre>
+
+    <p><strong>第 2 步：</strong>將檔案移動到正確的位置：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 移動放錯位置的檔案
+mv ~/filename.js ~/projects/my-project/src/filename.js</code></pre>
+
+    <p><strong>第 3 步：</strong>退出 Claude 並從正確的目錄重新啟動：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~/projects/my-project
+pwd    # 驗證！
+claude</code></pre>
+
+    <h3>預防</h3>
+    <ul>
+      <li>啟動 Claude 之前始終執行 <code>pwd</code> 確認你的位置</li>
+      <li>使用完整的安全流程：<code>cd</code>、<code>pwd</code>、<code>ls</code>，然後 <code>claude</code></li>
+      <li>在提示詞中使用明確的路徑：說「create <code>src/components/Header.js</code>」而不僅僅是「create Header.js」</li>
+      <li>在長時間會話中定期問 Claude「我們在哪個目錄工作？」</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 4: BROKEN NODE.JS ENVIRONMENT                         -->
+    <!-- ============================================================ -->
+    <h2 id="broken-node">4. Node.js 環境損壞</h2>
+
+    <h3>症狀</h3>
+    <p>各種表明你的 Node.js 安裝已損壞或設定錯誤的錯誤：</p>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>Error: Cannot find module 'some-module'
+node: bad option: --some-flag
+SyntaxError: Unexpected token (suggesting wrong Node version)
+npm WARN engine Unsupported engine</code></pre>
+
+    <h3>原因</h3>
+    <ul>
+      <li>安裝了多個版本的 Node.js 導致相互衝突</li>
+      <li>Node.js 版本對 Claude Code 來說太舊</li>
+      <li>npm 快取已損壞</li>
+      <li>全域 node_modules 目錄中有衝突的套件</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>第 1 步：</strong>檢查你的 Node.js 版本：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>node --version
+# Claude Code 需要 Node.js 18 或更高版本
+# 如果你的版本更舊，需要更新</code></pre>
+
+    <p><strong>第 2 步：</strong>清理 npm 快取：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>npm cache clean --force</code></pre>
+
+    <p><strong>第 3 步：</strong>如果版本太舊，更新 Node.js：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 使用 nvm（推薦）：
+nvm install --lts
+nvm use --lts
+
+# 或從 nodejs.org 下載最新 LTS 版本並安裝</code></pre>
+
+    <p><strong>第 4 步：</strong>重新安裝 Claude Code：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>npm uninstall -g @anthropic-ai/claude-code
+npm install -g @anthropic-ai/claude-code
+claude --version</code></pre>
+
+    <h3>預防</h3>
+    <ul>
+      <li>使用 <a href="https://github.com/nvm-sh/nvm">nvm</a>（Node 版本管理器）來乾淨地管理 Node.js 版本</li>
+      <li>除非有特殊原因，始終使用 Node.js 的 LTS 版本</li>
+      <li>避免從多個來源安裝 Node.js（例如同時從 Homebrew 和官方安裝程式安裝）</li>
+      <li>定期執行 <code>node --version</code> 確保你在受支援的版本上</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 5: OVERWRITING FILES                                   -->
+    <!-- ============================================================ -->
+    <h2 id="overwriting-files">5. 生成的檔案覆蓋了現有檔案</h2>
+
+    <h3>症狀</h3>
+    <p>Claude 建立了一個新檔案，替換了你想保留的現有檔案。你的原始程式碼消失了，被 Claude 生成的版本取代。</p>
+
+    <h3>原因</h3>
+    <ul>
+      <li>你讓 Claude「建立」了一個已經存在的檔案（Claude 替換了它）</li>
+      <li>Claude 將你的指令理解為「替換」而非「修改」</li>
+      <li>Claude 使用的檔案路徑與現有檔案衝突</li>
+      <li>你沒有說明該檔案已經存在，應該修改而非替換</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>如果你在使用 Git（你應該使用！）：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看變化了什麼：
+git diff filename.js
+
+# 恢復原始檔案：
+git checkout -- filename.js
+
+# 或從特定提交恢復：
+git checkout abc1234 -- filename.js</code></pre>
+
+    <p><strong>如果你沒有使用 Git：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查你的作業系統是否有備份：
+# macOS：檢查 Time Machine
+# Windows：檢查檔案歷史或以前的版本
+#   右鍵檔案 > 屬性 > 以前的版本
+
+# 檢查是否有備份檔案：
+ls -la filename.js*
+# 查找 .backup、.bak 或 ~ 檔案</code></pre>
+
+    <div class="admonition danger">
+      <div class="admonition-title">&#9760;&#65039; 危險</div>
+      <p>不使用 Git 的話，恢復被覆蓋的檔案可能是不可能的。這就是為什麼<strong>在啟動 Claude 之前使用 Git 不是可選的</strong>&mdash;&mdash;而是必不可少的。</p>
+    </div>
+
+    <h3>預防</h3>
+    <ul>
+      <li><strong>始終使用 Git。</strong>在每次 Claude 會話之前提交。</li>
+      <li>在提示詞中保持明確：說「modify the existing <code>index.html</code>」而不是「create <code>index.html</code>」</li>
+      <li>如果你想讓 Claude 添加內容到檔案，說「add to the existing file」或「append to」</li>
+      <li>在讓 Claude 建立檔案之前，告訴它哪些檔案已經存在：「The following files already exist and should only be modified, not replaced: index.html, style.css, app.js」</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 6: LOSING CONTEXT                                      -->
+    <!-- ============================================================ -->
+    <h2 id="losing-context">6. 大型任務變得混亂 / 丟失上下文</h2>
+
+    <h3>症狀</h3>
+    <ul>
+      <li>Claude「忘記」了你們之前在對話中討論的內容</li>
+      <li>Claude 與之前自己的建議矛盾</li>
+      <li>生成的程式碼不符合之前建立的模式</li>
+      <li>Claude 在進行到一半時開始使用不同的命名規範或編碼風格</li>
+      <li>你收到了接近上下文限制的警告</li>
+    </ul>
+
+    <h3>原因</h3>
+    <p>每個 AI 模型都有一個上下文視窗（context window）&mdash;&mdash;它能同時「記住」的最大文字量。隨著對話越來越長，最早的訊息會被丟棄以為新訊息騰出空間。這意味著 Claude 會逐漸失去對話開始時的上下文。</p>
+
+    <h3>解決方案</h3>
+    <p><strong>第 1 步：</strong>使用 <code>/compact</code> 總結對話：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>/compact focus on the current task, file structure, and coding conventions we established</code></pre>
+
+    <p><strong>第 2 步：</strong>如果壓縮沒有幫助，用清晰的上下文開始新會話：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 退出並重新啟動：
+Ctrl+C
+
+# 用上下文開始新會話：
+claude "I'm working on a task manager app. I've already created:
+- src/index.html (main page with task list)
+- src/styles.css (dark theme with #1a2332 and #4a90d9)
+- src/app.js (task add/delete functionality)
+
+Now I need to add: task editing and drag-to-reorder.
+Use the same coding style as the existing files."</code></pre>
+
+    <p><strong>第 3 步：</strong>使用你的 <code>CLAUDE.md</code> 在不同會話之間維持編碼規範。</p>
+
+    <h3>預防</h3>
+    <ul>
+      <li>將大型任務分階段進行，每個階段使用自己的會話</li>
+      <li>每 20-30 條訊息主動使用 <code>/compact</code></li>
+      <li>維護詳細的 <code>CLAUDE.md</code>，使規範在不同會話間持久保持</li>
+      <li>每完成一個子任務就提交，這樣你不需要重做工作</li>
+      <li>保持每個提示詞的專注性&mdash;&mdash;每個提示詞一個任務</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 7: MISUNDERSTANDING                                    -->
+    <!-- ============================================================ -->
+    <h2 id="misunderstanding">7. 模型誤解了任務</h2>
+
+    <h3>症狀</h3>
+    <ul>
+      <li>Claude 做了與你要求的完全不同的事情</li>
+      <li>輸出在技術上是正確的，但不是你想要的</li>
+      <li>Claude 做了你沒有打算的假設</li>
+      <li>Claude 使用了錯誤的技術、程式庫或方法</li>
+    </ul>
+
+    <h3>原因</h3>
+    <ul>
+      <li>你的提示詞含糊不清或可以有多種解讀</li>
+      <li>你使用了在不同上下文中有不同含義的術語</li>
+      <li>Claude 用自己的假設填補了你指令中的空白</li>
+      <li>對話上下文使 Claude 關注了錯誤的方面</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>第 1 步：</strong>如果 Claude 走偏方向，按 Escape 停止。</p>
+
+    <p><strong>第 2 步：</strong>撤銷錯誤的變更：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 撤銷上次提交以來的所有變更：
+git checkout .
+
+# 或撤銷特定檔案：
+git checkout -- src/app.js</code></pre>
+
+    <p><strong>第 3 步：</strong>更具體地重新表述你的請求：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 模糊（導致誤解）：
+"add validation to the form"
+
+# 具體（明確的期望）：
+"add client-side validation to the contact form in contact.html:
+- Name field: required, minimum 2 characters, letters and spaces only
+- Email field: required, must match standard email format
+- Message field: required, minimum 10 characters, maximum 500 characters
+- Show error messages in red (#ff4444) below each field
+- Prevent form submission if any validation fails
+- Use vanilla JavaScript, no libraries"</code></pre>
+
+    <p><strong>第 4 步：</strong>如果需要，用 <code>/clear</code> 或新的 <code>claude</code> 呼叫開始全新會話，以消除令人困惑的上下文。</p>
+
+    <h3>預防</h3>
+    <ul>
+      <li>在每個提示詞中保持具體&mdash;&mdash;包含技術、方法、約束和預期行為</li>
+      <li>告訴 Claude 不要做什麼（參見<a href="08-best-practices.html#do-14">最佳實踐 應做 #14</a>）</li>
+      <li>讓 Claude 在實作之前先解釋它的計劃：「Before writing code, describe your approach.」</li>
+      <li>使用 <code>CLAUDE.md</code> 建立專案規範，這樣 Claude 就不需要猜測</li>
+      <li>增量審查 Claude 的變更，而不是讓它一次做很多變更</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 8: API KEY ISSUES                                      -->
+    <!-- ============================================================ -->
+    <h2 id="api-key">8. API 金鑰問題</h2>
+
+    <h3>症狀</h3>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>Error: Invalid API key
+Error: API key not found
+Error: Authentication failed
+Error: ANTHROPIC_API_KEY environment variable not set</code></pre>
+
+    <h3>原因</h3>
+    <ul>
+      <li>API 金鑰未設定或設定不正確</li>
+      <li>API 金鑰已過期或被撤銷</li>
+      <li>API 金鑰複製不正確（多餘的空格、缺少字元）</li>
+      <li>環境變數在不同的 Shell 會話中設定</li>
+      <li>你使用了錯誤類型的金鑰（例如在生產環境中使用測試金鑰）</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>第 1 步：</strong>檢查金鑰是否已設定：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查環境變數是否存在：
+echo $ANTHROPIC_API_KEY
+
+# 如果什麼都沒列印，說明金鑰未設定</code></pre>
+
+    <p><strong>第 2 步：</strong>設定或重設 API 金鑰：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 為當前會話設定：
+export ANTHROPIC_API_KEY="sk-ant-your-key-here"
+
+# 永久設定（添加到你的 shell 設定檔）：
+# 對於 bash：
+echo 'export ANTHROPIC_API_KEY="sk-ant-your-key-here"' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+
+# 對於 zsh：
+echo 'export ANTHROPIC_API_KEY="sk-ant-your-key-here"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre>
+
+    <p><strong>第 3 步：</strong>驗證金鑰是否有效：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 執行快速測試：
+claude -p "say hello"</code></pre>
+
+    <p><strong>第 4 步：</strong>如果金鑰已設定但仍然不工作，它可能無效。登入你的 <a href="https://console.anthropic.com/">Anthropic 控制台</a>並：</p>
+    <ul>
+      <li>驗證金鑰存在且處於活躍狀態</li>
+      <li>檢查金鑰是否已被撤銷</li>
+      <li>如有需要，生成新金鑰</li>
+      <li>驗證你的帳戶已設定帳單且有可用額度</li>
+    </ul>
+
+    <h3>預防</h3>
+    <ul>
+      <li>在你的 shell 設定檔中設定 API 金鑰，使其在不同會話間持久儲存</li>
+      <li>永遠不要分享你的 API 金鑰或將其提交到 Git</li>
+      <li>將 <code>.env</code> 添加到你的 <code>.gitignore</code> 檔案中</li>
+      <li>將金鑰記錄儲存在安全的密碼管理器中</li>
+      <li>首次設定 Claude Code 時執行 <code>/doctor</code> 以儘早發現金鑰問題</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 9: RATE LIMITING                                       -->
+    <!-- ============================================================ -->
+    <h2 id="rate-limiting">9. 速率限制</h2>
+
+    <h3>症狀</h3>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>Error: Rate limit exceeded. Please wait before making another request.
+Error: 429 Too Many Requests
+Error: You've exceeded your usage limit</code></pre>
+
+    <h3>原因</h3>
+    <p>速率限制意味著你在短時間內發送了太多請求，或者你已經超出了使用配額。這是 API 內建的安全機制，用於防止濫用並確保所有使用者的公平存取。常見觸發原因：</p>
+    <ul>
+      <li>在不等待回應的情況下快速連續發送大量提示詞</li>
+      <li>執行呼叫 Claude 過於頻繁的自動化腳本</li>
+      <li>超出你計劃的月使用量限制</li>
+      <li>使用消耗大量 token 的超大提示詞</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>第 1 步：</strong>等待。速率限制通常是暫時的（1-5 分鐘）。簡單地暫停然後重試。</p>
+
+    <p><strong>第 2 步：</strong>在 <a href="https://console.anthropic.com/">Anthropic 控制台</a>檢查你的使用情況，看看是否已超出配額。</p>
+
+    <p><strong>第 3 步：</strong>如果你頻繁觸及限制：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 使用 /compact 減少長對話中的 token 使用量：
+/compact
+
+# 使用 /cost 監控你的使用量：
+/cost
+
+# 避免快速連續發送提示詞 - 等待每個回應完成後再發送下一個</code></pre>
+
+    <p><strong>第 4 步：</strong>如果你已超出月度限制，你可能需要升級計劃或等到下一個計費週期。</p>
+
+    <h3>預防</h3>
+    <ul>
+      <li>定期使用 <code>/cost</code> 監控你的使用量</li>
+      <li>使用 <code>/compact</code> 保持對話高效</li>
+      <li>避免不必要的來回交流&mdash;&mdash;在每個提示詞中放入完整的指令</li>
+      <li>對快速的一次性問題使用 <code>-p</code> 模式，以避免長會話的開銷</li>
+      <li>如果進行自動化，在 API 呼叫之間添加延遲</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 10: UNWANTED CHANGES                                   -->
+    <!-- ============================================================ -->
+    <h2 id="unwanted-changes">10. Claude 做了不想要的變更</h2>
+
+    <h3>症狀</h3>
+    <ul>
+      <li>Claude 修改了你沒有要求它修改的檔案</li>
+      <li>Claude 刪除了你想保留的程式碼</li>
+      <li>Claude「改進」了原本執行良好的東西</li>
+      <li>Claude 變更了現有程式碼的編碼風格</li>
+      <li>Claude 添加了不必要的功能或依賴</li>
+    </ul>
+
+    <h3>原因</h3>
+    <ul>
+      <li>模糊的提示詞給了 Claude 太大的自由解讀空間</li>
+      <li>Claude 可能在做其他變更時「重構」它認為可以改進的程式碼</li>
+      <li>沒有明確的邊界，Claude 可能修改它認為需要更新的相關檔案</li>
+      <li>除非你告訴 Claude，否則它不知道哪些檔案是不可觸碰的</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>第 1 步：</strong>立即撤銷不想要的變更：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看所有變更：
+git diff
+
+# 撤銷所有變更：
+git checkout .
+
+# 只撤銷特定檔案的變更：
+git checkout -- src/config.js src/database.js
+
+# 保留想要的變更，撤銷特定檔案：
+git add src/new-feature.js          # 暫存你想保留的檔案
+git checkout -- .                    # 撤銷其他所有變更
+git commit -m "add new feature"     # 只提交想要的變更</code></pre>
+
+    <p><strong>第 2 步：</strong>用更清晰的邊界重新執行任務：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>"Add a search bar to index.html.
+ONLY modify index.html and style.css.
+Do NOT modify any other files.
+Do NOT refactor or change any existing code.
+Only ADD the new search bar feature."</code></pre>
+
+    <h3>預防</h3>
+    <ul>
+      <li>始終指明 Claude 應該（和不應該）修改哪些檔案</li>
+      <li>每次變更後使用 <code>/review</code> 來發現不想要的修改</li>
+      <li>在進行針對性變更時，在提示詞中添加「do NOT modify other files」</li>
+      <li>在你的 <code>CLAUDE.md</code> 中列出受保護的檔案</li>
+      <li>頻繁提交，這樣你可以細粒度地撤銷</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 11: RECOVERING FROM MISTAKES                           -->
+    <!-- ============================================================ -->
+    <h2 id="recover-mistakes">11. 如何從錯誤中恢復</h2>
+
+    <h3>症狀</h3>
+    <p>出了問題，你需要回到之前的狀態。也許 Claude 做了不好的變更，檔案被刪除，或者你的專案處於損壞狀態。</p>
+
+    <h3>Git 恢復命令</h3>
+    <p>以下是從錯誤中恢復的基本 Git 命令，按從最不具破壞性到最具破壞性排列：</p>
+
+    <table class="reference-table">
+      <tr>
+        <th>場景</th>
+        <th>命令</th>
+        <th>功能說明</th>
+      </tr>
+      <tr>
+        <td>查看變化了什麼</td>
+        <td><code>git diff</code></td>
+        <td>逐行顯示所有未提交的變更</td>
+      </tr>
+      <tr>
+        <td>撤銷單個檔案的變更</td>
+        <td><code>git checkout -- filename.js</code></td>
+        <td>將單個檔案恢復到上次提交的狀態</td>
+      </tr>
+      <tr>
+        <td>撤銷所有未提交的變更</td>
+        <td><code>git checkout .</code></td>
+        <td>將所有檔案恢復到上次提交的狀態</td>
+      </tr>
+      <tr>
+        <td>撤銷上次提交（保留變更）</td>
+        <td><code>git reset --soft HEAD~1</code></td>
+        <td>撤銷提交但保留所有檔案變更處於暫存狀態</td>
+      </tr>
+      <tr>
+        <td>撤銷上次提交（丟棄變更）</td>
+        <td><code>git reset --hard HEAD~1</code></td>
+        <td>撤銷提交並丟棄所有變更</td>
+      </tr>
+      <tr>
+        <td>回到特定提交</td>
+        <td><code>git reset --hard abc1234</code></td>
+        <td>將所有內容重置為指定的提交（之後的所有變更都會丟失）</td>
+      </tr>
+      <tr>
+        <td>恢復已刪除的檔案</td>
+        <td><code>git checkout HEAD -- deleted-file.js</code></td>
+        <td>從上次提交中恢復已刪除的檔案</td>
+      </tr>
+      <tr>
+        <td>查看所有之前的提交</td>
+        <td><code>git log --oneline</code></td>
+        <td>列出所有提交及其 ID 和訊息</td>
+      </tr>
+      <tr>
+        <td>從特定提交恢復檔案</td>
+        <td><code>git checkout abc1234 -- file.js</code></td>
+        <td>獲取某個檔案的特定版本而不變更其他內容</td>
+      </tr>
+    </table>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 警告</div>
+      <p><code>git reset --hard</code> 會永久丟棄變更。只有當你確定要丟失這些變更時才使用它。儘可能優先使用 <code>git reset --soft</code> 或 <code>git checkout</code>。</p>
+    </div>
+
+    <h3>範例恢復工作流</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 第 1 步：查看發生了什麼
+git log --oneline -10       # 查看最近的提交
+git status                  # 查看當前狀態
+git diff                    # 查看未提交的變更
+
+# 第 2 步：決定保留什麼
+# 如果上次提交有問題：
+git reset --soft HEAD~1     # 撤銷提交，保留暫存的變更
+git diff --staged           # 審查變更
+git checkout -- badfile.js  # 移除不好的變更
+git commit -m "corrected version"  # 重新提交好的變更
+
+# 如果某個時間點之後的所有內容都有問題：
+git log --oneline           # 找到最後一個好的提交
+git reset --hard abc1234    # 回到那個提交
+
+# 如果只有一個檔案有問題：
+git checkout -- problematic-file.js  # 只恢復那個檔案</code></pre>
+
+    <h3>預防</h3>
+    <ul>
+      <li><strong>儘早且頻繁提交</strong>&mdash;&mdash;小提交使恢復變得容易</li>
+      <li><strong>使用描述性的提交訊息</strong>，這樣你可以找到正確的提交來恢復</li>
+      <li><strong>為實驗建立分支</strong>，這樣如果出了問題可以直接刪除分支</li>
+      <li><strong>提交前審查</strong>&mdash;&mdash;使用 <code>/review</code> 和 <code>git diff</code></li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 12: NPM ERRORS                                        -->
+    <!-- ============================================================ -->
+    <h2 id="npm-errors">12. 安裝時出現 "npm ERR!"</h2>
+
+    <h3>症狀</h3>
+    <p>執行 <code>npm install -g @anthropic-ai/claude-code</code> 時出現錯誤：</p>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>npm ERR! code EACCES
+npm ERR! code ENOENT
+npm ERR! code ERESOLVE
+npm ERR! network request failed
+npm ERR! cb() never called!</code></pre>
+
+    <h3>原因及各錯誤代碼的解決方案</h3>
+
+    <p><strong>EACCES（權限被拒絕）：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 修復 npm 權限（完整解決方案請參見問題 #2）
+mkdir -p ~/.npm-global
+npm config set prefix '~/.npm-global'
+# 將其添加到你的 shell 設定檔的 PATH 中
+npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <p><strong>ENOENT（檔案未找到）：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 清理 npm 快取並重試
+npm cache clean --force
+npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <p><strong>ERESOLVE（依賴衝突）：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 強制安裝（謹慎使用）
+npm install -g @anthropic-ai/claude-code --force
+
+# 或嘗試使用舊版對等依賴模式
+npm install -g @anthropic-ai/claude-code --legacy-peer-deps</code></pre>
+
+    <p><strong>網路錯誤：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 先檢查你的網路連線，然後：
+npm cache clean --force
+
+# 如果在代理後面：
+npm config set proxy http://your-proxy:port
+npm config set https-proxy http://your-proxy:port
+
+# 如果使用企業網路，你可能需要：
+npm config set strict-ssl false    # 對安全性不太理想，但可以修復某些企業防火牆問題
+
+# 重試安裝
+npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <p><strong>"cb() never called" 或其他神秘錯誤：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 終極方案：清理所有內容然後重新開始
+npm cache clean --force
+rm -rf ~/.npm/_cacache
+npm install -g @anthropic-ai/claude-code</code></pre>
+
+    <h3>預防</h3>
+    <ul>
+      <li>使用 Node.js LTS 版本（最穩定）</li>
+      <li>從一開始就正確設定 npm 權限</li>
+      <li>安裝期間保持穩定的網路連線</li>
+      <li>避免中斷安裝過程（安裝期間不要按 Ctrl+C）</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 13: SLOW RESPONSES                                     -->
+    <!-- ============================================================ -->
+    <h2 id="slow-responses">13. 回應緩慢</h2>
+
+    <h3>症狀</h3>
+    <ul>
+      <li>Claude 需要很長時間（30 秒以上）才開始回應</li>
+      <li>回應非常緩慢地逐字流出</li>
+      <li>會話感覺比正常情況要卡頓</li>
+    </ul>
+
+    <h3>原因</h3>
+    <ul>
+      <li><strong>對話上下文過長：</strong>隨著對話增長，每條新訊息需要更長時間，因為 Claude 必須處理整個對話歷史</li>
+      <li><strong>大檔案輸入：</strong>透過管道傳入大檔案或讀取多個檔案會增加處理時間</li>
+      <li><strong>伺服器負載：</strong>Anthropic 伺服器的高需求可能導致回應變慢</li>
+      <li><strong>網路問題：</strong>緩慢或不穩定的網路連線</li>
+      <li><strong>複雜任務：</strong>需要 Claude 思考多個步驟的任務需要更長時間</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>第 1 步：</strong>壓縮對話以減少上下文大小：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>/compact</code></pre>
+
+    <p><strong>第 2 步：</strong>如果對話已經很長，開始新會話。</p>
+
+    <p><strong>第 3 步：</strong>檢查你的網路連線：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 測試連線速度：
+ping -c 3 api.anthropic.com
+
+# 如果你看到丟包或高延遲，
+# 問題出在你的網路而不是 Claude。</code></pre>
+
+    <p><strong>第 4 步：</strong>對於大檔案，只發送相關部分：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 不要透過管道傳送整個檔案：
+cat huge-file.js | claude -p "explain this"
+
+# 只發送相關部分：
+sed -n '100,150p' huge-file.js | claude -p "explain this function"</code></pre>
+
+    <h3>預防</h3>
+    <ul>
+      <li>保持對話簡短和專注</li>
+      <li>主動使用 <code>/compact</code></li>
+      <li>避免透過管道傳送很大的檔案&mdash;&mdash;改為透過路徑引用它們</li>
+      <li>儘可能使用穩定的有線網路連線</li>
+      <li>考慮對簡單任務使用較輕量的模型</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 14: SESSION DISCONNECTS                                -->
+    <!-- ============================================================ -->
+    <h2 id="session-disconnects">14. 會話斷開</h2>
+
+    <h3>症狀</h3>
+    <ul>
+      <li>Claude 會話在你沒有按 Ctrl+C 的情況下突然結束</li>
+      <li>你收到「connection lost」或「session expired」錯誤</li>
+      <li>終端意外返回到普通提示符</li>
+      <li>Claude 在訊息中途停止回應</li>
+    </ul>
+
+    <h3>原因</h3>
+    <ul>
+      <li>網路連線暫時斷開</li>
+      <li>由於不活動導致會話逾時</li>
+      <li>你的電腦進入了睡眠狀態或終端應用程式被關閉</li>
+      <li>伺服器端發生了錯誤</li>
+      <li>你的系統記憶體不足</li>
+    </ul>
+
+    <h3>解決方案</h3>
+    <p><strong>第 1 步：</strong>檢查你的檔案是否正常：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查 Git 狀態以查看變化了什麼：
+git status
+git diff</code></pre>
+
+    <p><strong>第 2 步：</strong>如果可能的話恢復對話：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 繼續最近的對話：
+claude --continue
+
+# 或恢復特定的對話：
+claude --resume</code></pre>
+
+    <p><strong>第 3 步：</strong>如果無法恢復，開始新會話：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 重新開始並提供關於你在哪裡中斷的上下文：
+claude "I was working on [task]. I had completed [what was done].
+I still need to [remaining work]. The relevant files are [files]."</code></pre>
+
+    <h3>預防</h3>
+    <ul>
+      <li>頻繁提交，這樣如果會話斷開你不會丟失進度</li>
+      <li>在會話期間保持電腦處於喚醒狀態（停用睡眠/休眠）</li>
+      <li>使用穩定的網路連線</li>
+      <li>將重要的 Claude 輸出儲存到檔案，不要依賴會話歷史</li>
+      <li>如果處理長時間任務，定期讓 Claude 將進度儲存到檔案</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- ISSUE 15: REPORTING BUGS                                     -->
+    <!-- ============================================================ -->
+    <h2 id="report-bugs">15. 如何報告 Bug 或獲取幫助</h2>
+
+    <h3>報告之前</h3>
+    <p>在聯繫支援之前，嘗試以下步驟看看是否能自行解決問題：</p>
+    <ol>
+      <li>在 Claude 會話中執行 <code>/doctor</code> 檢查已知問題</li>
+      <li>更新到最新版本：<code>npm update -g @anthropic-ai/claude-code</code></li>
+      <li>查閱本故障排除指南中關於你具體問題的部分</li>
+      <li>搜尋 <a href="https://github.com/anthropics/claude-code/issues">Claude Code GitHub Issues</a> 頁面</li>
+      <li>在全新的終端中嘗試解決方案（有時環境問題是特定終端的）</li>
+    </ol>
+
+    <h3>獲取幫助的途徑</h3>
+    <table class="reference-table">
+      <tr>
+        <th>資源</th>
+        <th>用途</th>
+        <th>如何存取</th>
+      </tr>
+      <tr>
+        <td>GitHub Issues</td>
+        <td>報告 bug、請求功能、搜尋現有問題</td>
+        <td><a href="https://github.com/anthropics/claude-code/issues">github.com/anthropics/claude-code/issues</a></td>
+      </tr>
+      <tr>
+        <td>Anthropic 文件</td>
+        <td>官方指南、API 參考、教學</td>
+        <td><a href="https://docs.anthropic.com">docs.anthropic.com</a></td>
+      </tr>
+      <tr>
+        <td>社群 Discord</td>
+        <td>提問、從其他使用者獲取幫助</td>
+        <td>查看 Anthropic 網站獲取社群連結</td>
+      </tr>
+      <tr>
+        <td>Stack Overflow</td>
+        <td>來自開發者社群的技術問答</td>
+        <td>搜尋「claude code cli」標籤</td>
+      </tr>
+      <tr>
+        <td>Anthropic 支援</td>
+        <td>帳戶問題、帳單、API 金鑰問題</td>
+        <td><a href="https://support.anthropic.com">support.anthropic.com</a></td>
+      </tr>
+    </table>
+
+    <h3>如何寫一份好的 Bug 報告</h3>
+    <p>報告 bug 時，請包含以下資訊以幫助團隊快速診斷和修復：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>## Bug Report Template
+
+**Claude Code version:** (run `claude --version`)
+**Node.js version:** (run `node --version`)
+**Operating System:** (e.g., macOS 14.2, Windows 11, Ubuntu 22.04)
+**Shell:** (e.g., bash, zsh, PowerShell)
+
+**What I did:**
+1. Opened terminal
+2. Navigated to my project directory
+3. Ran `claude "add a button to index.html"`
+
+**What I expected:**
+A button to be added to my index.html file.
+
+**What actually happened:**
+Got an error: "[paste the exact error message here]"
+
+**Steps to reproduce:**
+1. Create a new directory with a simple index.html
+2. Run `claude "add a button"`
+3. Observe the error
+
+**Additional context:**
+- This started happening after updating to version X.X.X
+- It works fine when I use `-p` mode
+- Here is the relevant output from `/doctor`: [paste output]</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>你的 bug 報告越具體和可重現，修復就越快。「不工作了」不是有幫助的資訊。「在 macOS 14.2 上使用 Node 20.11 執行 <code>claude -p 'hello'</code> 返回錯誤 XYZ」則非常有幫助。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- QUICK REFERENCE TABLE                                        -->
+    <!-- ============================================================ -->
+    <h2 id="quick-reference">快速參考：常見問題及修復方法</h2>
+    <p>遇到問題時使用此表格快速查找。</p>
+
+    <table class="reference-table">
+      <tr>
+        <th>問題</th>
+        <th>快速修復</th>
+      </tr>
+      <tr>
+        <td>"command not found"</td>
+        <td><code>npm install -g @anthropic-ai/claude-code</code></td>
+      </tr>
+      <tr>
+        <td>安裝時 "permission denied"</td>
+        <td>修復 npm 前綴：<code>npm config set prefix '~/.npm-global'</code></td>
+      </tr>
+      <tr>
+        <td>檔案在錯誤的位置</td>
+        <td>檢查 <code>pwd</code>，移動檔案，從正確的目錄重新啟動</td>
+      </tr>
+      <tr>
+        <td>錯誤的 Node.js 版本</td>
+        <td><code>nvm install --lts &amp;&amp; nvm use --lts</code></td>
+      </tr>
+      <tr>
+        <td>檔案被覆蓋</td>
+        <td><code>git checkout -- filename.js</code></td>
+      </tr>
+      <tr>
+        <td>Claude 遺忘上下文</td>
+        <td><code>/compact</code> 或開始新會話</td>
+      </tr>
+      <tr>
+        <td>Claude 誤解了</td>
+        <td>按 Escape，用 Git 撤銷，更具體地重新表述</td>
+      </tr>
+      <tr>
+        <td>API 金鑰錯誤</td>
+        <td><code>export ANTHROPIC_API_KEY="sk-ant-..."</code></td>
+      </tr>
+      <tr>
+        <td>速率限制</td>
+        <td>等待 1-5 分鐘，然後使用 <code>/compact</code></td>
+      </tr>
+      <tr>
+        <td>不想要的變更</td>
+        <td><code>git checkout .</code> 撤銷全部，或 <code>git checkout -- file</code></td>
+      </tr>
+      <tr>
+        <td>npm 安裝錯誤</td>
+        <td><code>npm cache clean --force</code> 然後重試</td>
+      </tr>
+      <tr>
+        <td>回應緩慢</td>
+        <td><code>/compact</code> 或開始新會話</td>
+      </tr>
+      <tr>
+        <td>會話斷開</td>
+        <td><code>claude --continue</code> 恢復</td>
+      </tr>
+    </table>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505;&#65039; 請記住</div>
+      <p>Claude Code 中最重要的兩個安全網是 <strong>Git</strong>（用於撤銷檔案變更）和 <strong>/compact</strong>（用於管理長對話）。如果你在每次會話前設定 Git 並在長會話中定期壓縮，你幾乎可以從任何問題中恢復。</p>
+    </div>
+
+    <!-- PAGE NAVIGATION -->
+    <nav class="page-nav">
+      <a href="08-best-practices.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">最佳實踐</span>
+      </a>
+      <a href="10-git-github-guide.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">Git 和 GitHub 指南</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

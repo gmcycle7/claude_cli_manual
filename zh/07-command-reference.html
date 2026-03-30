@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>命令參考 - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/07-command-reference.html">EN</a>
+        <a href="../zh/07-command-reference.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>命令參考</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <h1>第七章：命令參考</h1>
+    <p class="chapter-intro">這是你查閱 Claude Code CLI 中每一個命令、標誌（flag）、斜線命令（slash command）和鍵盤快捷鍵的速查手冊。建議收藏本頁面&mdash;&mdash;你會經常回來查看。每個條目都包含完整語法、通俗易懂的說明、實際使用範例，以及初學者最常犯的錯誤。</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>你不需要一次記住所有命令。先從 <code>claude</code>、<code>claude "prompt"</code> 以及斜線命令 <code>/help</code> 和 <code>/clear</code> 開始。等你熟悉之後再逐步擴展你的工具箱。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: STARTING CLAUDE CODE                              -->
+    <!-- ============================================================ -->
+    <h2 id="starting-claude">1. 啟動 Claude Code</h2>
+    <p>你可以透過三種主要方式從終端啟動 Claude Code。每種方式適用於不同的場景。</p>
+
+    <!-- Command: claude -->
+    <h3 id="cmd-claude">1.1 <code>claude</code> &mdash; 互動模式</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>claude</code></td></tr>
+      <tr><th>功能說明</th><td>在終端中打開一個持久的互動式聊天會話。你輸入訊息，Claude 回覆，對話持續進行直到你退出。Claude 可以讀寫檔案、執行命令，並記住你們討論的全部上下文。</td></tr>
+      <tr><th>使用場景</th><td>當你有一個需要反覆交流的持續任務時使用&mdash;&mdash;例如，逐步構建一個功能、除錯問題或探索程式碼庫。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 先進入你的專案目錄，然後啟動 Claude
+cd ~/my-project
+claude</code></pre>
+
+    <p>進入會話後，你會看到一個提示符，可以自然地輸入：</p>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; What files are in this project?
+
+Claude: I can see the following files in your project directory:
+  - index.html
+  - style.css
+  - app.js
+  - package.json
+  ...</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>從錯誤的目錄啟動 <code>claude</code>。Claude 讀寫檔案時以你啟動會話的目錄為基準。如果你從主目錄（home folder）而不是專案目錄執行 <code>claude</code>，Claude 可能會在錯誤的位置建立檔案或找不到你的程式碼。<strong>請務必先 <code>cd</code> 到你的專案資料夾。</strong></p>
+    </div>
+
+    <!-- Command: claude "prompt" -->
+    <h3 id="cmd-claude-prompt">1.2 <code>claude "prompt"</code> &mdash; 單次提問模式</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>claude "your question or instruction here"</code></td></tr>
+      <tr><th>功能說明</th><td>向 Claude 發送一條初始提示詞（prompt），然後進入互動式會話。Claude 會先回覆你的提示，然後等待後續訊息。</td></tr>
+      <tr><th>使用場景</th><td>當你想直接帶著一個開場指令開始任務，但仍然需要後續互動時使用。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 讓 Claude 解釋一個檔案，然後繼續對話
+claude "explain the structure of index.html"</code></pre>
+
+    <p><strong>另一個範例&mdash;&mdash;開始一個程式設計任務：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude "add a dark mode toggle button to my website"</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>忘記給提示詞加引號。如果你輸入 <code>claude add a dark mode toggle</code> 而不加引號，Shell 可能會將某些單詞解釋為標誌或單獨的參數，導致意外行為。<strong>請始終用雙引號包裹你的提示詞。</strong></p>
+    </div>
+
+    <!-- Command: claude -p "prompt" -->
+    <h3 id="cmd-claude-p">1.3 <code>claude -p "prompt"</code> &mdash; 列印模式（非互動式）</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>claude -p "your question or instruction here"</code></td></tr>
+      <tr><th>功能說明</th><td>向 Claude 發送一條提示，將回覆列印到終端（stdout），然後立即退出。沒有互動會話&mdash;&mdash;Claude 回答一次後你就回到普通的 Shell 提示符。這有時被稱為「無頭」（headless）或「管道」（pipe）模式。</td></tr>
+      <tr><th>使用場景</th><td>當你需要一個快速的一次性答案且不需要後續交流時使用。它對腳本編寫也非常重要&mdash;&mdash;你可以將 Claude 的輸出捕獲到變數中或透過管道傳遞給其他命令。</td></tr>
+    </table>
+
+    <p><strong>範例&mdash;&mdash;快速提問：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 獲取快速回答，無需進入互動模式
+claude -p "what does the useState hook do in React?"</code></pre>
+
+    <p><strong>範例&mdash;&mdash;在腳本中使用：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將 Claude 的解釋儲存到檔案
+claude -p "write a Python function to check if a number is prime" &gt; prime.py
+
+# 在管道中使用
+claude -p "list 10 common HTTP status codes" | head -5</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>混淆 <code>-p</code> 模式和互動模式。在 <code>-p</code> 模式下，Claude 無法向你提出澄清性問題或等待後續指令。如果你的任務需要來回交流，請使用普通的 <code>claude</code> 或 <code>claude "prompt"</code>。</p>
+    </div>
+
+    <!-- Quick comparison table -->
+    <h3 id="mode-comparison">1.4 模式快速對比</h3>
+    <table class="reference-table">
+      <tr>
+        <th>模式</th>
+        <th>命令</th>
+        <th>互動式？</th>
+        <th>最適用於</th>
+      </tr>
+      <tr>
+        <td>互動模式</td>
+        <td><code>claude</code></td>
+        <td>是</td>
+        <td>持續任務、探索、多步驟工作</td>
+      </tr>
+      <tr>
+        <td>單次提問</td>
+        <td><code>claude "prompt"</code></td>
+        <td>是（第一次回覆後）</td>
+        <td>帶著特定任務開始會話</td>
+      </tr>
+      <tr>
+        <td>列印模式</td>
+        <td><code>claude -p "prompt"</code></td>
+        <td>否</td>
+        <td>快速回答、腳本編寫、自動化</td>
+      </tr>
+    </table>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: SLASH COMMANDS (IN-SESSION)                       -->
+    <!-- ============================================================ -->
+    <h2 id="slash-commands">2. 斜線命令（會話內使用）</h2>
+    <p>斜線命令是你在互動式 Claude Code 會話<em>內部</em>輸入的特殊命令。它們以斜線（<code>/</code>）開頭，用於控制會話本身&mdash;&mdash;它們不是發送給 AI 的提示詞。可以把它們看作是控制面板上的按鈕。</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505;&#65039; 資訊</div>
+      <p>斜線命令只能在活躍的 Claude Code 會話內使用（在你執行 <code>claude</code> 或 <code>claude "prompt"</code> 之後）。它們在普通終端提示符下不起作用。</p>
+    </div>
+
+    <!-- /help -->
+    <h3 id="cmd-help">2.1 <code>/help</code> &mdash; 會話內幫助</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>/help</code></td></tr>
+      <tr><th>功能說明</th><td>直接在會話中顯示所有可用斜線命令和鍵盤快捷鍵的列表。這是你的內建速查表。</td></tr>
+      <tr><th>使用場景</th><td>當你忘記某個命令或想查看有哪些選項時使用。隨時都可以使用&mdash;&mdash;它不消耗 token，也不會打斷你的對話。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /help
+
+Available commands:
+  /help      - Show this help message
+  /clear     - Clear conversation history
+  /compact   - Compact conversation to save context
+  /cost      - Show token usage and cost
+  /doctor    - Check for common issues
+  /init      - Initialize project with CLAUDE.md
+  /review    - Review recent changes
+  /commit    - Commit changes with a message
+  ...</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>在普通終端提示符下（Claude 會話外部）使用 <code>/help</code>。斜線命令只能在活躍的會話內使用。如果你在啟動會話之前需要幫助，請使用 <code>claude --help</code>（注意是雙橫線）。</p>
+    </div>
+
+    <!-- /clear -->
+    <h3 id="cmd-clear">2.2 <code>/clear</code> &mdash; 清除對話</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>/clear</code></td></tr>
+      <tr><th>功能說明</th><td>清除當前對話中的所有先前訊息。Claude 將不再記得你們討論過的任何內容。就像在不退出並重新進入的情況下開始一個全新的會話。</td></tr>
+      <tr><th>使用場景</th><td>當你切換到完全不同的任務時、當對話變得混亂時、或者當 Claude 似乎「卡」在聊天中早期的過時上下文時。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /clear
+
+Conversation cleared. Starting fresh.</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>想用 <code>/compact</code> 時卻用了 <code>/clear</code>。清除會銷毀所有上下文&mdash;&mdash;Claude 會忘記一切。如果你只是想在保留對話重要部分的同時釋放 token 空間，請使用 <code>/compact</code>（見下文）。</p>
+    </div>
+
+    <!-- /compact -->
+    <h3 id="cmd-compact">2.3 <code>/compact</code> &mdash; 壓縮對話</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>/compact</code> 或 <code>/compact [instructions]</code></td></tr>
+      <tr><th>功能說明</th><td>將當前對話進行總結，以減少使用的 token 數量，同時保留最重要的上下文。這有助於你在長時間會話中保持在上下文限制之內。你可以選擇性地提供說明，告訴 Claude 在總結時應關注哪些內容。</td></tr>
+      <tr><th>使用場景</th><td>在長時間會話中，當你注意到 Claude 開始遺忘早期細節時使用，或者當你收到接近上下文限制的警告時使用。在繼續之前「存檔」你的進度時也很有用。</td></tr>
+    </table>
+
+    <p><strong>範例&mdash;&mdash;基本壓縮：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /compact
+
+Conversation compacted. Key context preserved.
+Token usage reduced from 45,000 to 8,000.</code></pre>
+
+    <p><strong>範例&mdash;&mdash;帶指令的壓縮：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /compact focus on the database schema changes we discussed
+
+Conversation compacted with focus on database schema context.</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>等太久才壓縮。如果你等到達到上下文限制時才壓縮，Claude 可能在壓縮之前就已經丟失了重要上下文。養成在長時間會話中主動壓縮的習慣&mdash;&mdash;特別是在開始新階段的工作之前。</p>
+    </div>
+
+    <!-- /cost -->
+    <h3 id="cmd-cost">2.4 <code>/cost</code> &mdash; 顯示 Token 使用量</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>/cost</code></td></tr>
+      <tr><th>功能說明</th><td>顯示當前會話已使用的 token 數量和預估費用。這有助於你追蹤 API 使用情況，避免帳單上出現意外。</td></tr>
+      <tr><th>使用場景</th><td>在會話期間定期檢查使用情況、在開始大型任務之前、或者當你想了解一次對話的費用時。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /cost
+
+Session Cost Summary:
+  Input tokens:  12,450
+  Output tokens:  3,200
+  Total cost:    $0.23
+  Messages:      14</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>在長時間會話中忽視 token 使用量。持續數百條訊息的對話可能累積可觀的費用。定期檢查 <code>/cost</code> 並使用 <code>/compact</code> 來控制使用量。</p>
+    </div>
+
+    <!-- /doctor -->
+    <h3 id="cmd-doctor">2.5 <code>/doctor</code> &mdash; 診斷問題</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>/doctor</code></td></tr>
+      <tr><th>功能說明</th><td>對你的 Claude Code 安裝和環境執行一系列診斷檢查。它會查找常見問題，如缺少 API 金鑰、版本過舊、設定損壞、網路問題和權限問題。</td></tr>
+      <tr><th>使用場景</th><td>當某些功能不正常時&mdash;&mdash;Claude 沒有回應、出錯或行為異常。可以把它看作是對你的設置進行健康檢查。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /doctor
+
+Running diagnostics...
+  [PASS] API key configured
+  [PASS] Network connectivity
+  [PASS] Node.js version (v20.11.0)
+  [PASS] Claude Code version (latest)
+  [WARN] CLAUDE.md not found in project root
+
+All checks passed with 1 warning.</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>跳過 <code>/doctor</code> 而試圖手動除錯問題。在花時間上網搜尋解決方案之前，先執行 <code>/doctor</code>&mdash;&mdash;它通常能立即找到問題所在。</p>
+    </div>
+
+    <!-- /init -->
+    <h3 id="cmd-init">2.6 <code>/init</code> &mdash; 初始化 CLAUDE.md</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>/init</code></td></tr>
+      <tr><th>功能說明</th><td>在你的專案根目錄建立一個 <code>CLAUDE.md</code> 檔案。這個檔案告訴 Claude 關於你的專案的資訊&mdash;&mdash;專案結構、編碼規範、使用的技術以及任何特殊說明。Claude 會在每次會話開始時自動讀取此檔案。</td></tr>
+      <tr><th>使用場景</th><td>在新專案的開始階段使用，或者當你發現 Claude 總是犯同樣的錯誤，因為它不了解你的專案規範時使用。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /init
+
+I'll analyze your project and create a CLAUDE.md file...
+
+Created CLAUDE.md with the following sections:
+  - Project overview
+  - Tech stack (React, TypeScript, Tailwind CSS)
+  - File structure
+  - Build commands
+  - Coding conventions</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>在 Claude 建立初始 <code>CLAUDE.md</code> 後，你應該檢查並添加或編輯資訊。這個檔案越準確，Claude 在未來的每次會話中就越能理解你的專案。</p>
+    </div>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>從不自訂生成的 <code>CLAUDE.md</code>。自動生成的版本只是一個起點。你應該添加自己的偏好、編碼標準以及專案中 Claude 應該知道的任何特殊情況。</p>
+    </div>
+
+    <!-- /review -->
+    <h3 id="cmd-review">2.7 <code>/review</code> &mdash; 審查變更</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>/review</code></td></tr>
+      <tr><th>功能說明</th><td>顯示 Claude 在當前會話期間所做的所有檔案變更的摘要。包括新建立的檔案、修改的檔案以及具體的變更內容。它幫助你在接受或提交變更之前了解發生了什麼。</td></tr>
+      <tr><th>使用場景</th><td>在提交變更之前、結束會話之前，或者當你想查看 Claude 所做工作的摘要時使用。這是一個必不可少的安全步驟。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /review
+
+Changes in this session:
+  Modified: src/App.js (added dark mode toggle)
+  Modified: src/styles.css (added dark mode styles)
+  Created:  src/hooks/useDarkMode.js (new custom hook)
+
+Would you like me to explain any of these changes?</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>在未審查的情況下直接提交變更。務必在 <code>/commit</code> 之前執行 <code>/review</code>。這讓你有機會發現不需要的變更、了解被修改的內容，並在儲存到 Git 歷史之前進行修正。</p>
+    </div>
+
+    <!-- /commit -->
+    <h3 id="cmd-commit">2.8 <code>/commit</code> &mdash; 提交變更</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>/commit</code></td></tr>
+      <tr><th>功能說明</th><td>使用 Claude 所做的所有變更建立一個 Git 提交。Claude 會根據會話期間完成的工作自動生成描述性提交訊息。你的專案必須是一個 Git 倉庫才能使用此功能。</td></tr>
+      <tr><th>使用場景</th><td>在完成一個任務或達到一個里程碑之後使用。適合提交的時機：完成一個功能之後、修復一個 bug 之後、重構之後，或者開始新任務之前。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /commit
+
+Committing changes with message:
+  "Add dark mode toggle with persistent user preference"
+
+  3 files changed, 45 insertions(+), 2 deletions(-)
+  [main abc1234] Add dark mode toggle with persistent user preference</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>在使用 <code>/commit</code> 之前忘記初始化 Git。如果你的專案不是 Git 倉庫，提交將會失敗。在第一次會話之前在專案目錄中執行 <code>git init</code>，或者讓 Claude 幫你完成，只需說「初始化一個 git 倉庫」即可。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: KEYBOARD SHORTCUTS                                -->
+    <!-- ============================================================ -->
+    <h2 id="keyboard-shortcuts">3. 鍵盤快捷鍵</h2>
+    <p>這些鍵盤快捷鍵在活躍的 Claude Code 會話中有效。它們讓你無需輸入斜線命令即可控制會話。</p>
+
+    <table class="reference-table">
+      <tr>
+        <th>快捷鍵</th>
+        <th>操作</th>
+        <th>使用時機</th>
+        <th>詳細說明</th>
+      </tr>
+      <tr>
+        <td><kbd>Escape</kbd></td>
+        <td>取消當前操作</td>
+        <td>當 Claude 正在生成回覆而你想停止時</td>
+        <td>停止當前生成但不退出會話。當 Claude 走偏方向或生成你不需要的內容時很有用。</td>
+      </tr>
+      <tr>
+        <td><kbd>Ctrl + C</kbd></td>
+        <td>退出會話</td>
+        <td>當你完成工作並想返回普通終端時</td>
+        <td>立即結束 Claude Code 會話。對話中未提交的內容會丟失，但 Claude 已經寫入磁碟的檔案變更會保留。</td>
+      </tr>
+      <tr>
+        <td><kbd>Tab</kbd></td>
+        <td>接受建議</td>
+        <td>當 Claude 提供建議或自動補全選項時</td>
+        <td>接受當前的建議或自動補全。類似於許多程式碼編輯器中 Tab 鍵的工作方式。</td>
+      </tr>
+    </table>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p><kbd>Escape</kbd> 是你的「取消進行中操作」按鈕。如果 Claude 開始寫不是你想要的程式碼，立即按 Escape，然後澄清你的指令。這可以節省 token 和時間。</p>
+    </div>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>想按 <kbd>Escape</kbd> 卻按了 <kbd>Ctrl + C</kbd>。<kbd>Ctrl + C</kbd> 會退出整個會話，而 <kbd>Escape</kbd> 只會取消當前回覆。如果你不小心退出了，只需再次執行 <code>claude</code> 即可開始新會話（但請注意之前的對話上下文會丟失）。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: FLAGS AND OPTIONS                                 -->
+    <!-- ============================================================ -->
+    <h2 id="flags-options">4. 標誌和選項</h2>
+    <p>標誌（Flag）是你在啟動 <code>claude</code> 命令時添加的額外選項。它們會修改 Claude 的行為方式。標誌總是以單橫線（<code>-</code>）或雙橫線（<code>--</code>）開頭。</p>
+
+    <!-- --model -->
+    <h3 id="flag-model">4.1 <code>--model</code> &mdash; 選擇模型</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>claude --model &lt;model-name&gt;</code> 或 <code>claude --model &lt;model-name&gt; "prompt"</code></td></tr>
+      <tr><th>功能說明</th><td>選擇會話使用的 AI 模型。不同模型具有不同的能力、速度和費用。預設情況下，Claude Code 使用最新推薦的模型。</td></tr>
+      <tr><th>使用場景</th><td>當你想使用特定模型版本以保持一致性時，或者當你想嘗試更新或不同的模型時。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 使用特定模型啟動會話
+claude --model claude-sonnet-4-20250514
+
+# 與提示詞組合使用
+claude --model claude-sonnet-4-20250514 "explain this codebase"
+
+# 與列印模式組合使用
+claude --model claude-sonnet-4-20250514 -p "what is 2+2?"</code></pre>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505;&#65039; 資訊</div>
+      <p>可用的模型名稱會隨著 Anthropic 發布新版本而變化。請查閱 Anthropic 官方文件獲取最新的可用模型列表。</p>
+    </div>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>拼錯模型名稱。模型名稱是精確的字串&mdash;&mdash;一個拼寫錯誤就會導致錯誤。請從文件中複製貼上模型名稱以避免錯誤。</p>
+    </div>
+
+    <!-- --output-format json -->
+    <h3 id="flag-output-format">4.2 <code>--output-format json</code> &mdash; JSON 輸出</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>claude -p "prompt" --output-format json</code></td></tr>
+      <tr><th>功能說明</th><td>讓 Claude 以結構化 JSON 格式而非純文字返回回覆。這對於腳本編寫、自動化以及將 Claude Code 整合到其他工具或管道中非常有用。</td></tr>
+      <tr><th>使用場景</th><td>當你編寫需要以程式方式解析 Claude 輸出的腳本時，或者當你需要結構化資料而非散文時使用。</td></tr>
+    </table>
+
+    <p><strong>範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 獲取結構化 JSON 輸出
+claude -p "list the files in this project with their sizes" --output-format json</code></pre>
+
+    <p><strong>輸出範例：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">json</span><button class="copy-btn">&#9776; Copy</button></div><code>{
+  "result": "...",
+  "cost_usd": 0.02,
+  "input_tokens": 1234,
+  "output_tokens": 567,
+  "duration_ms": 3200
+}</code></pre>
+
+    <p><strong>範例&mdash;&mdash;在腳本中使用 JSON 輸出：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 使用 jq 解析 result 欄位
+claude -p "list 5 color hex codes" --output-format json | jq '.result'
+
+# 儲存完整的回應中繼資料
+claude -p "analyze this code" --output-format json &gt; analysis.json</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>在沒有 <code>-p</code>（列印模式）的情況下使用 <code>--output-format json</code>。JSON 輸出格式專為非互動式使用而設計。它與 <code>-p</code> 模式配合最佳。在互動模式下，輸出格式標誌可能不會按預期工作。</p>
+    </div>
+
+    <!-- Common flags table -->
+    <h3 id="all-flags">4.3 所有常用標誌</h3>
+    <table class="reference-table">
+      <tr>
+        <th>標誌</th>
+        <th>縮寫</th>
+        <th>描述</th>
+        <th>範例</th>
+      </tr>
+      <tr>
+        <td><code>--help</code></td>
+        <td><code>-h</code></td>
+        <td>顯示幫助資訊並列出所有可用標誌</td>
+        <td><code>claude --help</code></td>
+      </tr>
+      <tr>
+        <td><code>--print</code></td>
+        <td><code>-p</code></td>
+        <td>列印模式&mdash;&mdash;回覆一次後退出</td>
+        <td><code>claude -p "hello"</code></td>
+      </tr>
+      <tr>
+        <td><code>--model</code></td>
+        <td></td>
+        <td>指定使用的 AI 模型</td>
+        <td><code>claude --model claude-sonnet-4-20250514</code></td>
+      </tr>
+      <tr>
+        <td><code>--output-format</code></td>
+        <td></td>
+        <td>設定輸出格式（text、json、stream-json）</td>
+        <td><code>claude -p "hi" --output-format json</code></td>
+      </tr>
+      <tr>
+        <td><code>--version</code></td>
+        <td><code>-v</code></td>
+        <td>顯示已安裝的 Claude Code 版本</td>
+        <td><code>claude --version</code></td>
+      </tr>
+      <tr>
+        <td><code>--verbose</code></td>
+        <td></td>
+        <td>顯示詳細日誌和除錯資訊</td>
+        <td><code>claude --verbose</code></td>
+      </tr>
+      <tr>
+        <td><code>--max-turns</code></td>
+        <td></td>
+        <td>限制非互動模式下的代理（agentic）輪次數</td>
+        <td><code>claude -p "task" --max-turns 5</code></td>
+      </tr>
+      <tr>
+        <td><code>--system-prompt</code></td>
+        <td></td>
+        <td>提供自訂系統提示詞（僅在列印模式下可用）</td>
+        <td><code>claude -p "task" --system-prompt "You are a code reviewer."</code></td>
+      </tr>
+      <tr>
+        <td><code>--allowedTools</code></td>
+        <td></td>
+        <td>限制 Claude 可以使用的工具</td>
+        <td><code>claude --allowedTools "Read,Write"</code></td>
+      </tr>
+      <tr>
+        <td><code>--resume</code></td>
+        <td><code>-r</code></td>
+        <td>恢復之前的對話</td>
+        <td><code>claude --resume</code></td>
+      </tr>
+      <tr>
+        <td><code>--continue</code></td>
+        <td><code>-c</code></td>
+        <td>繼續最近的對話</td>
+        <td><code>claude --continue</code></td>
+      </tr>
+    </table>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5: PIPING AND INPUT REDIRECTION                      -->
+    <!-- ============================================================ -->
+    <h2 id="pipes">5. 使用管道（Pipe）</h2>
+    <p>Claude Code 最強大的功能之一是能夠透過 Unix 管道接收其他命令的輸入。這讓你可以將檔案內容、命令輸出或任何文字直接傳入 Claude。</p>
+
+    <h3 id="pipe-basics">5.1 基本管道用法</h3>
+    <table class="reference-table">
+      <tr><th>語法</th><td><code>command | claude "prompt"</code> 或 <code>command | claude -p "prompt"</code></td></tr>
+      <tr><th>功能說明</th><td>將任何命令的輸出連同你的提示詞一起發送給 Claude 作為上下文。Claude 隨後可以分析、解釋、修改或總結該內容。</td></tr>
+      <tr><th>使用場景</th><td>當你想讓 Claude 分析現有檔案、解釋錯誤訊息、審查程式碼或處理其他命令的任何文字輸出時使用。</td></tr>
+    </table>
+
+    <p><strong>範例&mdash;&mdash;解釋檔案：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將檔案透過管道傳給 Claude 進行解釋
+cat app.py | claude -p "explain what this code does"</code></pre>
+
+    <p><strong>範例&mdash;&mdash;分析錯誤日誌：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將錯誤輸出透過管道傳給 Claude 進行除錯幫助
+npm run build 2&gt;&amp;1 | claude -p "explain these errors and how to fix them"</code></pre>
+
+    <p><strong>範例&mdash;&mdash;審查 Git diff：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將 diff 透過管道傳給 Claude 進行程式碼審查
+git diff | claude -p "review these changes and suggest improvements"</code></pre>
+
+    <p><strong>範例&mdash;&mdash;處理多個檔案：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 合併多個檔案並發送給 Claude
+cat src/index.js src/utils.js | claude -p "find any bugs in these files"</code></pre>
+
+    <h3 id="pipe-advanced">5.2 進階管道用法</h3>
+
+    <p><strong>將 Claude 與其他命令串聯：</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 生成程式碼並直接儲存到檔案
+claude -p "write a Python script to rename files in bulk" &gt; rename_files.py
+
+# 生成後立即執行
+claude -p "write a bash one-liner to find large files" | bash
+
+# 將 Claude 的輸出透過管道傳給另一個工具
+claude -p "generate test data as CSV, 10 rows" | head -5</code></pre>
+
+    <div class="admonition danger">
+      <div class="admonition-title">&#9760;&#65039; 危險</div>
+      <p>將 Claude 的輸出直接透過管道傳給 <code>bash</code> 或任何命令執行器時要格外小心。先不使用管道執行以審查生成的命令，確認輸出安全後再添加管道。切勿盲目執行 AI 生成的命令。</p>
+    </div>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; 常見錯誤</div>
+      <p>將非常大的檔案透過管道傳給 Claude。輸入有 token 限制，過大的檔案可能被截斷或導致錯誤。對於大檔案，請在互動式會話中讓 Claude 使用其檔案讀取功能直接讀取，或者只傳入相關部分。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 6: SLASH COMMANDS OVERVIEW TABLE                     -->
+    <!-- ============================================================ -->
+    <h2 id="slash-overview">6. 斜線命令完整概覽</h2>
+    <p>以下是所有可用斜線命令的快速參考表。在會話中可以隨時查閱。</p>
+
+    <table class="reference-table">
+      <tr>
+        <th>命令</th>
+        <th>用途</th>
+        <th>保留上下文？</th>
+        <th>需要 Git？</th>
+      </tr>
+      <tr>
+        <td><code>/help</code></td>
+        <td>顯示可用命令和快捷鍵</td>
+        <td>不適用</td>
+        <td>否</td>
+      </tr>
+      <tr>
+        <td><code>/clear</code></td>
+        <td>清除所有對話歷史</td>
+        <td>否&mdash;&mdash;所有內容被清除</td>
+        <td>否</td>
+      </tr>
+      <tr>
+        <td><code>/compact</code></td>
+        <td>總結對話以節省 token</td>
+        <td>是&mdash;&mdash;保留關鍵上下文</td>
+        <td>否</td>
+      </tr>
+      <tr>
+        <td><code>/cost</code></td>
+        <td>顯示 token 使用量和費用</td>
+        <td>不適用</td>
+        <td>否</td>
+      </tr>
+      <tr>
+        <td><code>/doctor</code></td>
+        <td>診斷安裝和設定問題</td>
+        <td>不適用</td>
+        <td>否</td>
+      </tr>
+      <tr>
+        <td><code>/init</code></td>
+        <td>建立 CLAUDE.md 專案檔案</td>
+        <td>不適用</td>
+        <td>否</td>
+      </tr>
+      <tr>
+        <td><code>/review</code></td>
+        <td>審查本次會話中的變更</td>
+        <td>不適用</td>
+        <td>推薦</td>
+      </tr>
+      <tr>
+        <td><code>/commit</code></td>
+        <td>將變更提交到 Git</td>
+        <td>不適用</td>
+        <td>是</td>
+      </tr>
+    </table>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 7: QUICK REFERENCE CARD                              -->
+    <!-- ============================================================ -->
+    <h2 id="quick-reference">7. 快速參考卡片</h2>
+    <p>列印此部分或在瀏覽器中保持開啟狀態，以便快速查閱。</p>
+
+    <h3>啟動會話</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 互動模式
+claude
+
+# 帶提示詞的單次提問
+claude "your task here"
+
+# 列印模式（無互動）
+claude -p "your question here"
+
+# 恢復上次對話
+claude --continue
+
+# 選擇特定模型
+claude --model claude-sonnet-4-20250514
+
+# 獲取 JSON 輸出
+claude -p "task" --output-format json</code></pre>
+
+    <h3>會話內操作</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>/help       顯示所有命令
+/clear      重新開始（清除上下文）
+/compact    總結以節省 token
+/cost       檢查 token 使用量和費用
+/doctor     診斷問題
+/init       建立 CLAUDE.md
+/review     查看變更內容
+/commit     將變更儲存到 Git</code></pre>
+
+    <h3>鍵盤快捷鍵</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Escape      取消當前回覆
+Ctrl+C      退出會話
+Tab         接受建議</code></pre>
+
+    <h3>管道和重新導向</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將檔案發送給 Claude
+cat file.py | claude -p "explain this"
+
+# 儲存 Claude 的輸出
+claude -p "write a script" &gt; script.sh
+
+# 分析錯誤
+npm test 2&gt;&amp;1 | claude -p "fix these test failures"
+
+# 審查 git 變更
+git diff | claude -p "code review please"</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 8: UNDERSTANDING COMMAND STRUCTURE                   -->
+    <!-- ============================================================ -->
+    <h2 id="command-structure">8. 理解命令結構</h2>
+    <p>每個 Claude Code 命令都遵循以下通用模式：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>claude [flags] ["prompt"]
+
+其中：
+  claude          基礎命令（始終必需）
+  [flags]         可選修飾符，如 -p、--model、--output-format
+  ["prompt"]      可選的初始訊息（用引號括起來）</code></pre>
+
+    <p><strong>順序很重要：</strong>標誌通常放在提示詞之前。以下是正確和錯誤的範例：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 正確 - 標誌在提示詞之前
+claude -p "explain this code"
+claude --model claude-sonnet-4-20250514 "build a website"
+claude -p --output-format json "list files"
+
+# 也正確 - 標誌也可以放在後面
+claude "explain this" --model claude-sonnet-4-20250514
+
+# 不正確 - 將 -p 放在提示詞之後可能會出問題
+# claude "explain this" -p     # 可能無法按預期工作</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>不確定時，將標誌緊跟在 <code>claude</code> 之後，提示詞放在最後。這種順序最可靠也最易讀。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 9: COMBINING COMMANDS                                -->
+    <!-- ============================================================ -->
+    <h2 id="combining">9. 有效組合命令</h2>
+    <p>以下是經驗豐富的使用者常用的一些強大組合：</p>
+
+    <h3>日常工作流組合</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 每天開始時：檢查專案狀態
+cd ~/my-project
+claude "what changed since yesterday? check git log"
+
+# 在會話內：
+# /review    - 查看變更內容
+# /cost      - 檢查使用量
+# /compact   - 對話過長時使用
+# /commit    - 任務完成時使用</code></pre>
+
+    <h3>快速分析組合</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 不進入互動模式直接分析程式碼庫
+claude -p "summarize the architecture of this project" --output-format json &gt; architecture.json
+
+# 審查特定檔案
+cat src/database.py | claude -p "find potential SQL injection vulnerabilities"
+
+# 快速程式碼生成
+claude -p "write unit tests for the login function in auth.js" &gt; auth.test.js</code></pre>
+
+    <h3>除錯組合</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 捕獲並分析錯誤
+npm test 2&gt;&amp;1 | claude -p "explain each failing test and suggest fixes"
+
+# 除錯特定錯誤
+python app.py 2&gt;&amp;1 | claude -p "why is this crashing?"
+
+# 分析日誌
+tail -100 server.log | claude -p "are there any errors or warnings?"</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>將 <code>-p</code> 模式與 Shell 腳本結合，可以自動化重複性分析。例如，你可以編寫一個腳本，執行測試套件，將失敗資訊透過管道傳給 Claude 進行分析，然後將報告儲存到檔案&mdash;&mdash;整個過程無需人工干預。</p>
+    </div>
+
+    <!-- PAGE NAVIGATION -->
+    <nav class="page-nav">
+      <a href="06-prompt-engineering.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">提示詞工程</span>
+      </a>
+      <a href="08-best-practices.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">最佳實踐</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

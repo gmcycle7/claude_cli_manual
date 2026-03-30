@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>簡介 - Claude Code CLI 使用手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI 使用手冊</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/01-introduction.html">EN</a>
+        <a href="../zh/01-introduction.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html" class="active"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設定</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞範本</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>簡介</span>
+    </div>
+
+    <h1>第 1 章：Claude Code CLI 簡介</h1>
+
+    <p class="chapter-intro">
+      在本章中，你將了解 Claude Code CLI 是什麼、它能解決什麼問題、什麼時候以及為什麼使用它，以及它與其他與 Claude 互動方式的區別。讀完本章後，你將對這個工具的功能和適用情境有一個清晰的認識。
+    </p>
+
+    <!-- What Is Claude Code CLI -->
+    <section>
+      <h2>什麼是 Claude Code CLI？</h2>
+
+      <p>
+        <strong>Claude Code CLI</strong> 是 Anthropic 建立的命令列介面 (CLI) 工具。它允許你直接在終端中與 Claude &mdash; Anthropic 的 AI 助手 &mdash; 進行互動。你不需要打開瀏覽器在聊天視窗中輸入，而是直接在你編寫和執行程式碼的終端中輸入命令和提示詞。
+      </p>
+
+      <p>
+        以下是一種簡單的理解方式：
+      </p>
+
+      <ul>
+        <li><strong>Claude</strong> 是 AI &mdash; 理解你的問題並產生回覆的「大腦」。</li>
+        <li><strong>CLI</strong> 代表「命令列介面 (Command-Line Interface)」 &mdash; 意味著你透過輸入文字命令與它互動（無需滑鼠點擊或圖形視窗）。</li>
+        <li><strong>Claude Code CLI</strong> 將兩者結合：它是一個基於文字的工具，讓你向 Claude 提問、給它指令、接收回覆，一切都在終端內完成。</li>
+      </ul>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; MATLAB 使用者類比</div>
+        <p>
+          你可以把 Claude Code CLI 想像成 MATLAB 的<strong>命令視窗 (Command Window)</strong>，但不是執行 MATLAB 函式，而是與 AI 助手對話。就像你在 MATLAB 中輸入 <code>help plot</code> 來了解一個函式一樣，你可以向 Claude Code 輸入問題並獲得詳細的、上下文相關的回答。區別在於 Claude 理解自然語言 &mdash; 你不需要記住特殊的語法。
+        </p>
+      </div>
+
+      <p>
+        當你在專案資料夾中啟動 Claude Code CLI 時，它可以看到你的檔案、理解你的專案結構，並提供與你的具體程式碼相關的幫助。它不只是一個通用聊天機器人 &mdash; 它是一個了解你工作空間的程式設計助手。
+      </p>
+
+      <h3>一個快速範例</h3>
+      <p>以下是一個典型互動的樣子。你打開終端，導覽到專案資料夾，然後啟動 Claude Code：</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd my-project
+claude</code></pre>
+
+      <p>Claude Code 啟動並顯示提示符。你輸入一個問題：</p>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You: Explain what the main.py file does in simple terms</code></pre>
+
+      <p>Claude 讀取你的 <code>main.py</code> 檔案並回覆一個清晰的解釋，例如：</p>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p>
+          main.py 檔案是你應用程式的進入點。以下是它的逐步說明：<br><br>
+          1. 它匯入了 Flask Web 框架<br>
+          2. 它建立了一個 Web 應用實例<br>
+          3. 它定義了兩個路由（URL）：首頁 "/" 和關於頁面 "/about"<br>
+          4. 每個路由都有一個回傳 HTML 內容的函式<br>
+          5. 在底部，它在連接埠 5000 上啟動了 Web 伺服器<br><br>
+          簡而言之，這個檔案建立了一個包含兩個頁面的簡單網站。
+        </p>
+      </div>
+
+      <p>就是這麼簡單。沒有複雜的設定，沒有特殊的語法 &mdash; 只需提問就能獲得有用的回答。</p>
+    </section>
+
+    <!-- What Problems Does It Solve -->
+    <section>
+      <h2>它能解決什麼問題？</h2>
+
+      <p>每個開發者 &mdash; 無論是初學者還是專家 &mdash; 都會遇到需要幫助的情況。Claude Code CLI 旨在協助解決以下常見挑戰：</p>
+
+      <h3>1. 程式碼產生</h3>
+      <p>
+        你知道<em>想要</em>建構什麼，但不確定<em>如何</em>編寫程式碼。Claude 可以根據自然語言描述為你產生程式碼。
+      </p>
+      <p><strong>範例：</strong>「建立一個 Python 函式，讀取 CSV 檔案並回傳第二欄的平均值。」</p>
+
+      <h3>2. 除錯</h3>
+      <p>
+        你遇到一個毫無頭緒的錯誤訊息。與其花 30 分鐘在 Stack Overflow 上搜尋，你可以將錯誤貼給 Claude，讓它解釋哪裡出了問題以及如何修復。
+      </p>
+      <p><strong>範例：</strong>「我收到 TypeError: list indices must be integers or slices, not str 錯誤。這是我的程式碼：[貼上程式碼]。哪裡出了問題？」</p>
+
+      <h3>3. 重構</h3>
+      <p>
+        你的程式碼能執行，但很混亂、重複或難以閱讀。Claude 可以建議更簡潔、更高效的方式來編寫相同的邏輯。
+      </p>
+      <p><strong>範例：</strong>「將這個函式重構為使用列表推導式，而不是 for 迴圈。」</p>
+
+      <h3>4. 文件編寫</h3>
+      <p>
+        編寫註解、文件字串 (docstring) 和 README 檔案雖然枯燥但很重要。Claude 可以為你的程式碼產生清晰的文件。
+      </p>
+      <p><strong>範例：</strong>「為 utils.py 中的所有函式加入文件字串。」</p>
+
+      <h3>5. 程式碼解釋</h3>
+      <p>
+        你正在閱讀別人的程式碼（或幾個月前自己寫的程式碼），完全不知道它在做什麼。Claude 可以用通俗的語言逐行解釋。
+      </p>
+      <p><strong>範例：</strong>「解釋這個正規表達式的作用：<code>^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$</code>」</p>
+
+      <h3>6. 學習新技術</h3>
+      <p>
+        你想學習一門新的程式語言、框架或函式庫，但不知道從哪裡開始。Claude 可以用適合你經驗水準的範例來教你。
+      </p>
+      <p><strong>範例：</strong>「我會 Python 但剛接觸 JavaScript。請解釋 JavaScript 中的函式是如何運作的，並與 Python 進行對比。」</p>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; MATLAB 使用者類比</div>
+        <p>
+          如果你曾經使用過 MATLAB 的 <code>doc</code> 命令來查看函式的用法，Claude Code CLI 就像擁有一個無限耐心的文件系統 &mdash; 它不僅能展示範例，還能為你編寫程式碼、除錯腳本，並用通俗的語言解釋錯誤訊息。
+        </p>
+      </div>
+    </section>
+
+    <!-- When to Use It -->
+    <section>
+      <h2>什麼時候使用它</h2>
+
+      <p>Claude Code CLI 自然地融入你日常工作流的許多環節。以下是最常見的使用情境：</p>
+
+      <h3>日常編碼</h3>
+      <ul>
+        <li>你正在建構一個功能，需要編寫樣板程式碼（重複性的設定程式碼）。</li>
+        <li>你遇到了一個錯誤，想要快速的解釋和修復方案。</li>
+        <li>你想為現有程式碼加入錯誤處理、輸入驗證或日誌記錄。</li>
+        <li>你需要寫一個函式，但不確定使用哪種演算法最好。</li>
+      </ul>
+
+      <h3>學習過程中</h3>
+      <ul>
+        <li>你正在學習一門新的程式語言，想看範例。</li>
+        <li>你讀了一個教程但不理解某個概念 &mdash; Claude 可以用不同的方式解釋。</li>
+        <li>你想透過產生適合你水準的程式設計挑戰來練習。</li>
+        <li>你想在使用某個函式庫或框架之前了解它是如何運作的。</li>
+      </ul>
+
+      <h3>提高效率</h3>
+      <ul>
+        <li>你需要為現有程式碼編寫單元測試，但覺得寫測試很枯燥。</li>
+        <li>你想快速產生 README 檔案或 API 文件。</li>
+        <li>你需要將程式碼從一種語言轉換為另一種（例如 Python 轉 JavaScript）。</li>
+        <li>你想在分享程式碼之前審查自己的程式碼，尋找潛在的錯誤或改進空間。</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>
+          使用 Claude Code CLI 的最佳時機是當你知道<em>想要什麼</em>但不知道<em>怎麼做</em>的時候，或者當你有能運作的程式碼但想讓它更好的時候。它是一個思考夥伴，而不是理解力的替代品。
+        </p>
+      </div>
+    </section>
+
+    <!-- What It Is Good At -->
+    <section>
+      <h2>Claude Code CLI 擅長什麼</h2>
+
+      <p>Claude Code CLI 在某些類型的任務上表現出色。以下是詳細分析：</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>任務</th>
+            <th>如何幫助你</th>
+            <th>範例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>產生樣板程式碼</strong></td>
+            <td>為常見模式建立起始程式碼，無需從頭輸入</td>
+            <td>「建立一個包含三個路由的基本 Express.js 伺服器」</td>
+          </tr>
+          <tr>
+            <td><strong>解釋程式碼</strong></td>
+            <td>閱讀你的程式碼並用通俗語言解釋每個部分的功能</td>
+            <td>「解釋這個 React 元件做了什麼」</td>
+          </tr>
+          <tr>
+            <td><strong>除錯</strong></td>
+            <td>分析錯誤訊息和你的程式碼，找出並修復 bug</td>
+            <td>「為什麼這個函式回傳 None 而不是一個列表？」</td>
+          </tr>
+          <tr>
+            <td><strong>編寫測試</strong></td>
+            <td>為你的函式產生單元測試、整合測試或測試資料</td>
+            <td>「為 calculate_tax 函式編寫 pytest 測試」</td>
+          </tr>
+          <tr>
+            <td><strong>編寫文件</strong></td>
+            <td>建立註解、文件字串、README 檔案和 API 文件</td>
+            <td>「為這個專案產生一個 README.md」</td>
+          </tr>
+          <tr>
+            <td><strong>重構</strong></td>
+            <td>改進現有程式碼，使其更簡潔、更快或更易讀</td>
+            <td>「簡化這個巢狀的 if-else 鏈」</td>
+          </tr>
+          <tr>
+            <td><strong>程式碼轉換</strong></td>
+            <td>在程式語言之間翻譯程式碼</td>
+            <td>「將這個 Python 腳本轉換為 JavaScript」</td>
+          </tr>
+          <tr>
+            <td><strong>回答問題</strong></td>
+            <td>解釋程式設計概念、最佳實踐和設計模式</td>
+            <td>「Python 中列表和元組有什麼區別？」</td>
+          </tr>
+          <tr>
+            <td><strong>檔案操作</strong></td>
+            <td>可以直接讀取、建立、編輯和管理專案中的檔案</td>
+            <td>「為 app.py 中的所有函式加入錯誤處理」</td>
+          </tr>
+          <tr>
+            <td><strong>Git 操作</strong></td>
+            <td>可以執行 git 命令、建立提交，並幫助進行版本控制</td>
+            <td>「用描述性訊息提交所有變更」</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; MATLAB 使用者類比</div>
+        <p>
+          在 MATLAB 中，你可能會使用 <code>help</code> 命令、搜尋文件瀏覽器或使用編輯器中的程式碼範本。Claude Code CLI 將所有這些功能合而為一，而且它還能<em>為你編寫</em>程式碼，而不僅僅是展示範例。
+        </p>
+      </div>
+    </section>
+
+    <!-- What It Is NOT Good At -->
+    <section>
+      <h2>Claude Code CLI 不擅長什麼</h2>
+
+      <p>同樣重要的是了解它的侷限性。Claude Code CLI 功能強大，但它不是萬能的。以下是它<strong>無法</strong>做到或<strong>不適合</strong>的事情：</p>
+
+      <h3>1. 即時資料</h3>
+      <p>
+        Claude 無法存取即時資料。它不能告訴你今天的股價、當前的天氣或最新的新聞。它的知識有一個截止日期，並且不會即時瀏覽網際網路。
+      </p>
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; 警告</div>
+        <p>如果你向 Claude 詢問關於最近發生的事件、訓練截止日期之後發佈的函式庫版本或即時系統狀態的資訊，答案可能已過時或不正確。請始終驗證對時間敏感的資訊。</p>
+      </div>
+
+      <h3>2. 執行圖形介面應用程式</h3>
+      <p>
+        Claude Code CLI 在終端中工作。它無法打開圖形視窗、內嵌顯示圖片、執行桌面應用程式或與滑鼠互動。如果任務需要圖形介面，Claude 可以給你操作說明，但無法替你完成。
+      </p>
+
+      <h3>3. 直接存取網際網路</h3>
+      <p>
+        Claude 無法存取網站、發送 HTTP 請求、從 URL 下載檔案或代表你與 Web API 互動。它可以<em>編寫</em>執行這些操作的程式碼，但無法自己<em>執行</em>網路操作。
+      </p>
+
+      <h3>4. 替代你的理解</h3>
+      <p>
+        這可能是最重要的侷限性。Claude 可以產生正確的程式碼，但如果你不理解它做了什麼，後續的維護、修改或除錯將會很困難。<strong>請把 Claude 當作學習工具，而不是柺杖。</strong>
+      </p>
+      <div class="admonition danger">
+        <div class="admonition-title">&#9762; 危險</div>
+        <p>
+          永遠不要盲目地將 Claude（或任何 AI）產生的程式碼複製貼上到生產系統中，而不理解它做了什麼。始終閱讀產生的程式碼，讓 Claude 解釋你不理解的部分，並進行徹底的測試。
+        </p>
+      </div>
+
+      <h3>5. 保證正確性</h3>
+      <p>
+        Claude 能力很強，但並非萬無一失。它可能會犯錯，尤其是在處理複雜邏輯、邊界情況或小眾函式庫時。始終測試產生的程式碼，並運用你自己的判斷力。
+      </p>
+
+      <h3>6. 處理專有或機密資料</h3>
+      <p>
+        當你向 Claude 發送提示詞時，內容會被傳輸到 Anthropic 的伺服器進行處理。不要在提示詞中發送機密密碼、API 金鑰、專有演算法或敏感個人資料。
+      </p>
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; 警告</div>
+        <p>永遠不要在提示詞中包含密碼、秘密 API 金鑰或高度敏感的專有資料。雖然 Anthropic 有嚴格的隱私政策，但最佳做法是將秘密資訊排除在 AI 互動之外。</p>
+      </div>
+
+      <h3>侷限性總結</h3>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>侷限性</th>
+            <th>為什麼重要</th>
+            <th>替代方案</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>無即時資料</td>
+            <td>關於當前事件的回答可能是錯誤的</td>
+            <td>透過官方管道驗證</td>
+          </tr>
+          <tr>
+            <td>無圖形介面</td>
+            <td>無法打開視窗或點擊按鈕</td>
+            <td>僅在終端中使用該工具</td>
+          </tr>
+          <tr>
+            <td>無網際網路存取</td>
+            <td>無法擷取網頁或呼叫 API</td>
+            <td>使用 Claude 編寫程式碼，然後自己執行</td>
+          </tr>
+          <tr>
+            <td>不保證正確</td>
+            <td>可能產生 bug 或錯誤邏輯</td>
+            <td>始終審查和測試產生的程式碼</td>
+          </tr>
+          <tr>
+            <td>不能替代學習</td>
+            <td>你仍然需要理解你的程式碼</td>
+            <td>讓 Claude 解釋，而不僅僅是產生</td>
+          </tr>
+          <tr>
+            <td>隱私問題</td>
+            <td>提示詞會發送到外部伺服器</td>
+            <td>永遠不要包含機密或敏感資料</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- How It Differs from the Web Chat -->
+    <section>
+      <h2>它與網頁聊天介面有何不同</h2>
+
+      <p>
+        你可能已經透過 <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> 的網頁介面熟悉了 Claude。雖然網頁聊天和 Claude Code CLI 使用相同的底層 AI 模型，但它們是為不同目的設計的。以下是對比：
+      </p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>功能</th>
+            <th>網頁聊天 (claude.ai)</th>
+            <th>Claude Code CLI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>介面</strong></td>
+            <td>圖形化網頁瀏覽器</td>
+            <td>基於文字的終端</td>
+          </tr>
+          <tr>
+            <td><strong>主要用途</strong></td>
+            <td>一般問題、寫作、分析</td>
+            <td>編碼任務、檔案操作、開發</td>
+          </tr>
+          <tr>
+            <td><strong>檔案存取</strong></td>
+            <td>手動上傳檔案</td>
+            <td>自動讀取專案中的檔案</td>
+          </tr>
+          <tr>
+            <td><strong>檔案編輯</strong></td>
+            <td>無法編輯你的檔案</td>
+            <td>可以直接建立、編輯和刪除檔案</td>
+          </tr>
+          <tr>
+            <td><strong>命令執行</strong></td>
+            <td>無法執行命令</td>
+            <td>可以執行 shell 命令（經你許可）</td>
+          </tr>
+          <tr>
+            <td><strong>專案上下文</strong></td>
+            <td>不了解你的專案</td>
+            <td>理解你的專案結構和檔案</td>
+          </tr>
+          <tr>
+            <td><strong>Git 整合</strong></td>
+            <td>無</td>
+            <td>可以執行 git 命令、建立提交等</td>
+          </tr>
+          <tr>
+            <td><strong>設定要求</strong></td>
+            <td>只需瀏覽器和帳戶</td>
+            <td>需要 Node.js、npm 和 CLI 安裝</td>
+          </tr>
+          <tr>
+            <td><strong>費用模式</strong></td>
+            <td>訂閱制（Claude Pro）或免費版</td>
+            <td>透過 API 金鑰按量付費</td>
+          </tr>
+          <tr>
+            <td><strong>最適合</strong></td>
+            <td>快速提問、腦力激盪、寫作</td>
+            <td>實際編碼、專案工作、自動化</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>
+          當你想進行隨意對話、腦力激盪或提出一般性問題時，使用網頁聊天。當你正在積極進行編碼專案工作，並希望 Claude 直接與你的檔案和終端互動時，使用 Claude Code CLI。
+        </p>
+      </div>
+
+      <h3>核心優勢：專案感知能力</h3>
+      <p>
+        最大的區別在於 Claude Code CLI 具有<strong>專案感知能力</strong>。當你在專案資料夾中啟動它時，它可以：
+      </p>
+      <ul>
+        <li>檢視專案中的所有檔案</li>
+        <li>讀取檔案內容以理解你的程式碼</li>
+        <li>建立新檔案（如測試、設定檔或文件）</li>
+        <li>編輯現有檔案（修復 bug、新增功能、重構）</li>
+        <li>執行命令（安裝套件、執行測試、啟動伺服器）</li>
+        <li>理解檔案之間的關係</li>
+      </ul>
+      <p>
+        這種專案感知能力意味著 Claude 可以給你更相關、更準確的幫助，而在網頁聊天中，你需要手動複製貼上程式碼並解釋你的專案結構。
+      </p>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; MATLAB 使用者類比</div>
+        <p>
+          網頁聊天和 Claude Code CLI 之間的區別，類似於線上閱讀 MATLAB 文件與使用 MATLAB IDE 中<strong>整合說明</strong>之間的區別。線上文件很有用，但整合說明了解你當前的工作空間、變數和腳本。Claude Code CLI 就像擁有那種整合的、上下文感知的說明 &mdash; 但由 AI 驅動。
+        </p>
+      </div>
+    </section>
+
+    <!-- Key Concepts -->
+    <section>
+      <h2>需要理解的關鍵概念</h2>
+
+      <p>在你繼續進行安裝之前，以下是你在整本手冊中會遇到的幾個關鍵概念：</p>
+
+      <h3>提示詞 (Prompt)</h3>
+      <p>
+        <strong>提示詞</strong>是你輸入的與 Claude 溝通的文字。它可以是一個問題、一條指令或對你想要的東西的描述。編寫好的提示詞是一項技能 &mdash; 第 6 章將詳細介紹這方面的內容。
+      </p>
+
+      <h3>上下文 (Context)</h3>
+      <p>
+        <strong>上下文</strong>是 Claude 在產生回覆時可用的資訊。在 Claude Code CLI 中，上下文包括你的提示詞、對話歷史以及專案中的檔案。更多的上下文通常會帶來更好的回答。
+      </p>
+
+      <h3>Token</h3>
+      <p>
+        <strong>Token</strong> 是 AI 模型用來衡量文字的單位。一個 token 大約是 4 個英文字元或約 0.75 個英文單詞。你的輸入（提示詞）和 Claude 的輸出（回覆）都會消耗 token。API 使用費用按 token 數量計算。
+      </p>
+
+      <h3>API 金鑰 (API Key)</h3>
+      <p>
+        <strong>API 金鑰</strong>是一串用於向 Anthropic 伺服器證明你身分的秘密字元。你需要一個 API 金鑰才能使用 Claude Code CLI。它就像密碼一樣 &mdash; 請保密，不要公開分享。
+      </p>
+
+      <h3>工作階段 (Session)</h3>
+      <p>
+        <strong>工作階段</strong>是與 Claude Code 的一次對話。當你使用 <code>claude</code> 命令啟動 Claude Code 時，你就開始了一個新的工作階段。Claude 會記住同一個工作階段中討論的內容，但在新工作階段中會重新開始。
+      </p>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; MATLAB 使用者類比</div>
+        <p>
+          Claude Code 中的工作階段就像 MATLAB 的工作空間 (Workspace)。當你打開 MATLAB 時，工作空間是空的。隨著你的工作，變數會逐漸累積。當你關閉 MATLAB 時，工作空間就消失了（除非你儲存它）。類似地，Claude 對你對話的記憶只在工作階段持續期間存在。
+        </p>
+      </div>
+    </section>
+
+    <!-- What to Expect -->
+    <section>
+      <h2>接下來的內容</h2>
+
+      <p>現在你已經了解了 Claude Code CLI 是什麼以及它能做什麼，以下是接下來的內容：</p>
+
+      <ol>
+        <li><strong>第 2 章（安裝與設定）</strong>將指導你安裝所需的一切，並讓 Claude Code 在你的電腦上執行。</li>
+        <li><strong>第 3 章（終端基礎）</strong>將確保你熟悉日常使用的終端命令。</li>
+        <li><strong>第 4 章（基礎用法）</strong>將教你有效使用 Claude Code 的核心技能。</li>
+      </ol>
+
+      <p>慢慢來，不要著急。目標是建立扎實的基礎，讓你能夠自信且有效地在工作中使用 Claude Code CLI。</p>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>
+          如果你已經熟悉終端操作，只想安裝 Claude Code，可以直接跳到<a href="02-setup.html">第 2 章：安裝與設定</a>。你隨時可以回到<a href="03-terminal-basics.html">第 3 章：終端基礎</a>複習。
+        </p>
+      </div>
+    </section>
+
+    <!-- Chapter Summary -->
+    <section>
+      <h2>章節總結</h2>
+      <ul>
+        <li>Claude Code CLI 是 Anthropic 開發的基於終端的 AI 編碼助手。</li>
+        <li>它可以幫助程式碼產生、除錯、重構、文件編寫、程式碼解釋和學習。</li>
+        <li>最適合用於日常編碼、學習新技術和提高工作效率。</li>
+        <li>它不擅長即時資料、圖形介面操作、網際網路存取，也無法替代你對程式碼的理解。</li>
+        <li>與網頁聊天相比，Claude Code CLI 具有專案感知能力 &mdash; 它可以讀取、編輯和建立專案中的檔案。</li>
+        <li>需要記住的關鍵概念：提示詞、上下文、token、API 金鑰和工作階段。</li>
+        <li>始終在用於生產環境之前審查和測試 AI 產生的程式碼。</li>
+      </ul>
+    </section>
+
+    <!-- Prev/Next Navigation -->
+    <nav class="page-nav">
+      <a href="index.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">首頁</span>
+      </a>
+      <a href="02-setup.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">安裝與設定</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

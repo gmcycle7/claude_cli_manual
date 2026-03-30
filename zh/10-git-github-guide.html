@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git &amp; GitHub 指南 - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/10-git-github-guide.html">EN</a>
+        <a href="../zh/10-git-github-guide.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html" class="active"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>Git &amp; GitHub 指南</span>
+    </div>
+
+    <h1>第10章：Git &amp; GitHub &mdash; 完全入門指南</h1>
+
+    <p>如果你從未使用過 Git 或 GitHub，本章就是為你準備的。我們將從零開始，通過簡單的類比、清晰的定義和直觀的圖表來幫助你理解。讀完本章後，你將掌握將程式碼分享到全世界所需的每一個概念。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="what-is-version-control">什麼是版本控制？</h2>
+
+    <p>想像你正在寫一篇研究論文。你可能會像這樣保存不同版本：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>paper_v1.docx
+paper_v2.docx
+paper_v2_final.docx
+paper_v2_final_REAL.docx
+paper_v2_final_REAL_submitted.docx</code></pre>
+
+    <p>這是最基本的版本控制形式 &mdash; 保存副本以便回退到早期版本。但這種方式很混亂、容易混淆，而且佔用大量空間。</p>
+
+    <p><strong>版本控制</strong>（Version Control）是一種系統，它隨時間跟蹤你對檔案所做的每一項更改，這樣你就可以：</p>
+
+    <ul>
+      <li>隨時回退到任何以前的版本</li>
+      <li>確切地查看什麼被更改了、什麼時候更改的、為什麼更改</li>
+      <li>與他人協作而不會覆蓋彼此的工作</li>
+      <li>安全地進行實驗而不用擔心破壞任何東西</li>
+    </ul>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>如果你使用過 MATLAB，可以把版本控制想像成 MATLAB "比較"功能的超級增強版。Git 不需要手動比較兩個檔案，而是自動跟蹤專案中每個檔案的每一次更改。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="what-is-git">什麼是 Git？</h2>
+
+    <p><strong>Git</strong> 是一個免費的開源版本控制工具，執行在你的電腦上。它由 Linus Torvalds（Linux 的創造者）於2005年創建。</p>
+
+    <p>可以把 Git 想像成一個<strong>超級保存按鈕</strong>。它不僅僅保存檔案的當前狀態，Git 會記住你<em>曾經</em>做過的每一次保存。你可以隨時跳轉回任何保存點。</p>
+
+    <h3>Git 的關鍵特點：</h3>
+    <ul>
+      <li>它是一個執行在你的電腦上（本地）的<strong>命令列工具</strong></li>
+      <li>它可以<strong>離線</strong>工作 &mdash; 你不需要聯網就能使用 Git</li>
+      <li>它跟蹤專案資料夾中<strong>所有檔案</strong>的更改</li>
+      <li>它是<strong>行業標準</strong> &mdash; 幾乎所有軟體專案都使用 Git</li>
+      <li>它是<strong>免費</strong>的，可在 Windows、macOS 和 Linux 上使用</li>
+    </ul>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p>Git 將資料存儲在專案內一個名為 <code>.git</code> 的隱藏資料夾中。你永遠不需要打開或編輯這個資料夾 &mdash; Git 會自動管理它。如果你刪除了 <code>.git</code> 資料夾，你將丟失所有版本歷史記錄（但會保留當前檔案）。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="what-is-github">什麼是 GitHub？</h2>
+
+    <p><strong>GitHub</strong> 是一個網站（github.com），用於線上存儲 Git 倉庫。可以把它想像成<strong>專為程式碼設計的 Google Drive</strong>。</p>
+
+    <h3>GitHub 提供的功能：</h3>
+    <ul>
+      <li><strong>線上備份</strong> &mdash; 你的程式碼安全地存儲在雲端</li>
+      <li><strong>分享</strong> &mdash; 其他人可以查看、下載和貢獻你的程式碼</li>
+      <li><strong>協作</strong> &mdash; 多人可以在同一專案上工作</li>
+      <li><strong>免費網站託管</strong> &mdash; 你可以直接從 GitHub 發佈網站（見第13章）</li>
+      <li><strong>作品集</strong> &mdash; 你的 GitHub 個人資料可以向潛在雇主或合作者展示你的工作</li>
+    </ul>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>GitHub 並不是唯一的 Git 託管服務。替代方案包括 GitLab、Bitbucket 和 Gitea。但 GitHub 是目前最受歡迎的，擁有超過1億開發者。本指南將使用 GitHub。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="git-vs-github">Git 與 GitHub &mdash; 有什麼區別？</h2>
+
+    <p>這是初學者最常見的困惑之一。以下是關鍵區別：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Git</th>
+          <th>GitHub</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>它是什麼？</strong></td>
+          <td>一個工具（軟體）</td>
+          <td>一個網站（服務）</td>
+        </tr>
+        <tr>
+          <td><strong>在哪裡執行？</strong></td>
+          <td>在你的電腦上</td>
+          <td>在網際網路上</td>
+        </tr>
+        <tr>
+          <td><strong>需要聯網嗎？</strong></td>
+          <td>不需要</td>
+          <td>需要</td>
+        </tr>
+        <tr>
+          <td><strong>做什麼用？</strong></td>
+          <td>跟蹤檔案的更改</td>
+          <td>線上存儲和分享 Git 倉庫</td>
+        </tr>
+        <tr>
+          <td><strong>可以單獨使用嗎？</strong></td>
+          <td>可以 &mdash; Git 可以獨立工作</td>
+          <td>不可以 &mdash; GitHub 需要 Git</td>
+        </tr>
+        <tr>
+          <td><strong>費用？</strong></td>
+          <td>免費</td>
+          <td>公開倉庫免費</td>
+        </tr>
+        <tr>
+          <td><strong>類比</strong></td>
+          <td>Microsoft Word（應用程式）</td>
+          <td>OneDrive / Google Drive（雲端）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>簡而言之：<strong>Git 是工具。GitHub 是使用 Git 的雲服務。</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  你的電腦                             網際網路
+ +-----------------+                   +------------------+
+ |                 |    git push       |                  |
+ |   Git（本地）    | ---------------&gt; |   GitHub（雲端）   |
+ |                 |                   |                  |
+ |  跟蹤更改       |    git pull       |  存儲和分享       |
+ |  創建提交       | &lt;--------------- |  你的程式碼       |
+ |  離線工作       |                   |  線上             |
+ +-----------------+                   +------------------+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="core-concepts">Git 核心概念詳解</h2>
+
+    <p>讓我們逐一瞭解每個重要的 Git 概念。不用擔心要記住所有內容 &mdash; 你可以隨時回到這個部分作為參考。</p>
+
+    <!-- ---- Repository ---- -->
+    <h3 id="repository">倉庫（Repository / Repo）</h3>
+
+    <p><strong>倉庫</strong>（通常縮寫為 "repo"）就是一個<strong>被 Git 跟蹤的專案資料夾</strong>。</p>
+
+    <p><strong>類比：</strong>把倉庫想像成一個相簿。相簿（倉庫）包含你所有的照片（檔案），並記錄每張照片何時添加以及做了哪些更改。</p>
+
+    <p>當你在資料夾內執行 <code>git init</code> 時，一個普通資料夾就變成了 Git 倉庫。這會創建一個隱藏的 <code>.git</code> 資料夾來存儲所有版本歷史。</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  普通資料夾：                  Git 倉庫：
+  my-project/                    my-project/
+    index.html                     .git/          &lt;-- 隱藏資料夾（版本歷史）
+    style.css                      index.html
+    script.js                      style.css
+                                   script.js</code></pre>
+
+    <p>倉庫有兩種類型：</p>
+    <ul>
+      <li><strong>本地倉庫</strong>（Local Repository） &mdash; 在你電腦上的倉庫</li>
+      <li><strong>遠端倉庫</strong>（Remote Repository） &mdash; 在 GitHub（或其他託管服務）上的倉庫</li>
+    </ul>
+
+    <!-- ---- Commit ---- -->
+    <h3 id="commit">提交（Commit）</h3>
+
+    <p><strong>提交</strong>（Commit）是在特定時刻對你的專案進行的一次<strong>保存的快照（檢查點）</strong>。</p>
+
+    <p><strong>類比：</strong>想像你在玩電子遊戲。提交就像一個存檔點。你可以隨時載入任何存檔點，回到遊戲的那個確切狀態。</p>
+
+    <p>每次提交包含：</p>
+    <ul>
+      <li>該時刻所有被跟蹤檔案的快照</li>
+      <li>一條描述更改內容的<strong>提交訊息</strong>（由你編寫）</li>
+      <li>一個<strong>唯一標識符</strong>（一串長字元，例如 <code>a3f8b2c</code>）</li>
+      <li><strong>作者</strong>（誰做的提交）</li>
+      <li>一個<strong>時間戳</strong>（何時做的提交）</li>
+    </ul>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  提交歷史（最新的在最上面）：
+
+  提交 #4  "添加聯繫頁面"              &lt;-- 你在這裡
+  提交 #3  "修復標題中的拼寫錯誤"
+  提交 #2  "添加 CSS 樣式"
+  提交 #1  "初始提交"                  &lt;-- 起點</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>頻繁提交！每次提交應該代表一個邏輯上的更改。可以把它想像成每寫完一段就保存文件，而不是寫完整本書才保存。</p></div>
+
+    <!-- ---- Staging Area ---- -->
+    <h3 id="staging-area">暫存區（Staging Area / Index）</h3>
+
+    <p><strong>暫存區</strong>是一個準備區域，你在這裡選擇<strong>哪些更改要包含在下一次提交中</strong>。</p>
+
+    <p><strong>類比：</strong>想像你在為旅行打包行李箱。暫存區就像在把衣服放進行李箱之前，先把它們攤在床上。你挑選哪些要放進去（暫存），然後把行李箱打包好（提交）。</p>
+
+    <p>這是一個三步流程：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  步驟1：編輯檔案       步驟2：暫存檔案       步驟3：提交
+  （工作目錄）           （暫存區）             （倉庫）
+
+  +------------------+     +------------------+     +------------------+
+  |                  |     |                  |     |                  |
+  |  你正常編輯      | --&gt; |  你選擇要        | --&gt; |  快照被永久      |
+  |  你的檔案        |     |  包含的內容      |     |  保存             |
+  |                  |     |                  |     |                  |
+  +------------------+     +------------------+     +------------------+
+
+        git add                                         git commit</code></pre>
+
+    <p>為什麼暫存區存在？因為有時你修改了10個檔案但只想提交其中3個。暫存區讓你可以有選擇性地提交。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 暫存特定檔案
+git add index.html
+git add style.css
+
+# 或暫存所有更改的檔案
+git add .
+
+# 然後只提交已暫存的內容
+git commit -m "Update homepage and styling"</code></pre>
+
+    <!-- ---- Branch ---- -->
+    <h3 id="branch">分支（Branch）</h3>
+
+    <p><strong>分支</strong>是你專案的一個<strong>平行副本，你可以在其中安全地進行實驗</strong>而不影響主版本。</p>
+
+    <p><strong>類比：</strong>想像你在寫一部小說。分支就像複印你的手稿來嘗試一個新結局。如果你喜歡這個新結局，你可以替換原稿。如果你不喜歡，你扔掉副本，原稿完好無損。</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>          提交 1 --- 提交 2 --- 提交 3        （main 分支）
+                                       \
+                                        --- 提交 4 --- 提交 5  （feature 分支）
+
+  "main" 分支是你的穩定版本。
+  "feature" 分支是你進行實驗的地方。
+  如果實驗成功，你將它合併回 main。</code></pre>
+
+    <p>關於分支的常見知識：</p>
+    <ul>
+      <li>預設分支叫做 <strong>main</strong>（以前叫 "master"）</li>
+      <li>你可以創建任意數量的分支</li>
+      <li>分支是輕量級的 &mdash; 它們不會複製所有檔案，只跟蹤差異</li>
+      <li>大多數初學者只需要使用 <code>main</code> 分支即可</li>
+    </ul>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p>對於這個文件網站專案，你可能只需要使用 <code>main</code> 分支。當你與團隊合作或進行複雜專案時，分支會更加有用。</p></div>
+
+    <!-- ---- Remote ---- -->
+    <h3 id="remote">遠端（Remote）</h3>
+
+    <p><strong>遠端</strong>（Remote）是到你的倉庫的線上副本的一個<strong>連接（連結）</strong>，通常在 GitHub 上。</p>
+
+    <p><strong>類比：</strong>遠端就像你的雲端存儲的書籤。它告訴 Git "這是線上副本所在的位置。"</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看你的遠端
+git remote -v
+
+# 示例輸出：
+# origin  https://github.com/yourname/my-project.git (fetch)
+# origin  https://github.com/yourname/my-project.git (push)</code></pre>
+
+    <!-- ---- Origin ---- -->
+    <h3 id="origin">Origin</h3>
+
+    <p><strong>origin</strong> 只是你的<strong>主要遠端的預設名稱</strong>。當你將本地倉庫連接到 GitHub 時，Git 按照慣例將該連接命名為 "origin"。</p>
+
+    <p><strong>類比：</strong>它就像你手機裡的聯繫人名稱。"origin" 是名稱，GitHub URL 是電話號碼。你可以給它取任何名字，但 "origin" 是標準做法。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 這會添加一個名為 "origin" 的遠端，指向你的 GitHub 倉庫
+git remote add origin https://github.com/yourname/my-project.git
+
+# "origin" 只是一個名稱。你可以叫它任何名字：
+git remote add mybackup https://github.com/yourname/my-project.git
+# 但按照慣例大家都使用 "origin"，所以你也應該這樣做。</code></pre>
+
+    <!-- ---- Push ---- -->
+    <h3 id="push">推送（Push）</h3>
+
+    <p><strong>推送</strong>（Push）意味著將你的<strong>本地提交上傳到遠端倉庫</strong>（如 GitHub）。</p>
+
+    <p><strong>類比：</strong>推送就像將檔案上傳到 Google Drive。你的本地副本保持不變，同時雲端也有了一份。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將你的提交推送到 GitHub
+git push origin main
+
+# 這表示："將我的提交推送到名為 'origin' 的遠端，在名為 'main' 的分支上"</code></pre>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  你的電腦                     GitHub
+  +-----------+   git push         +-----------+
+  | 提交 1    | ----------------&gt; | 提交 1    |
+  | 提交 2    |                    | 提交 2    |
+  | 提交 3    |                    | 提交 3    |
+  +-----------+                    +-----------+</code></pre>
+
+    <!-- ---- Pull ---- -->
+    <h3 id="pull">拉取（Pull）</h3>
+
+    <p><strong>拉取</strong>（Pull）意味著從遠端倉庫<strong>下載更改</strong>到你的本地副本。</p>
+
+    <p><strong>類比：</strong>拉取就像從 Google Drive 同步檔案到你的電腦。雲端版本有更新，你下載它們。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 從 GitHub 下載並合併更改
+git pull origin main</code></pre>
+
+    <p>你需要拉取的情況：</p>
+    <ul>
+      <li>其他人推送了更改到 GitHub</li>
+      <li>你直接在 GitHub 網站上編輯了檔案</li>
+      <li>你在另一台電腦上操作了同一個倉庫</li>
+    </ul>
+
+    <!-- ---- Clone ---- -->
+    <h3 id="clone">克隆（Clone）</h3>
+
+    <p><strong>克隆</strong>（Clone）意味著從 GitHub <strong>下載倉庫的完整副本</strong>到你的電腦。</p>
+
+    <p><strong>類比：</strong>克隆就像從 Google Drive 下載整個資料夾。你會獲得所有檔案以及完整的版本歷史記錄。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 克隆一個倉庫
+git clone https://github.com/username/repo-name.git
+
+# 這會創建一個名為 "repo-name" 的新資料夾，包含所有檔案</code></pre>
+
+    <p>克隆會自動：</p>
+    <ul>
+      <li>下載所有檔案</li>
+      <li>下載完整的提交歷史</li>
+      <li>設置名為 "origin" 的遠端，指向 GitHub URL</li>
+    </ul>
+
+    <!-- ---- .gitignore ---- -->
+    <h3 id="gitignore">.gitignore</h3>
+
+    <p><code>.gitignore</code> 檔案告訴 Git <strong>哪些檔案和資料夾要忽略</strong> &mdash; 不應該被跟蹤或上傳的檔案。</p>
+
+    <p><strong>類比：</strong>它就像你行李箱的"不要打包"清單。某些物品永遠不應該放進行李箱。</p>
+
+    <p>常見的需要忽略的內容：</p>
+    <ul>
+      <li><code>node_modules/</code> &mdash; 下載的函式庫檔案（可以重新下載）</li>
+      <li><code>.env</code> &mdash; 包含密碼或 API 密鑰的檔案（安全風險！）</li>
+      <li><code>.DS_Store</code> &mdash; macOS 系統檔案（在其他電腦上沒用）</li>
+      <li><code>Thumbs.db</code> &mdash; Windows 縮略圖快取檔案</li>
+      <li><code>*.log</code> &mdash; 不需要的日誌檔案</li>
+    </ul>
+
+    <p>示例 <code>.gitignore</code> 檔案：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 作業系統檔案
+.DS_Store
+Thumbs.db
+
+# 編輯器檔案
+.vscode/
+*.swp
+
+# 依賴項
+node_modules/
+
+# 環境檔案（包含密鑰！）
+.env
+.env.local
+
+# 日誌檔案
+*.log</code></pre>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; 警告</div><p>永遠不要提交包含密碼、API 密鑰或其他機密資訊的檔案。一旦某些內容被提交到 Git，它將永遠成為歷史記錄的一部分 &mdash; 即使你之後刪除了該檔案。始終在第一次提交之前將敏感檔案添加到 <code>.gitignore</code> 中。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="complete-workflow">完整的 Git 工作流 &mdash; 視覺化圖表</h2>
+
+    <p>以下是在典型工作流中這些概念如何組合在一起的：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  完整的 GIT 工作流
+  ==================
+
+  1. 工作目錄               2. 暫存區               3. 本地倉庫            4. 遠端倉庫
+     （你的檔案）              （準備區域）             （保存的歷史）         （GitHub）
+
+  +-------------------+       +------------------+     +------------------+    +------------------+
+  |                   |       |                  |     |                  |    |                  |
+  |  編輯檔案         | ---&gt;  |  選擇要提交      | --&gt; |  保存快照        | -&gt; |  上傳到          |
+  |  創建檔案         |       |  的檔案          |     |  （提交）         |    |  GitHub          |
+  |  刪除檔案         |       |                  |     |                  |    |                  |
+  +-------------------+       +------------------+     +------------------+    +------------------+
+
+       你在這裡工作             git add                  git commit              git push
+
+                                                                                git pull
+                              &lt;-----------------------------------------------------------+
+                                                                          （從 GitHub 下載）
+
+
+  典型的每日流程：
+  ================
+
+  編輯檔案  --&gt;  git add .  --&gt;  git commit -m "message"  --&gt;  git push origin main
+     |                |                    |                            |
+     v                v                    v                            v
+  做出更改       暫存更改           保存檢查點                  上傳到 GitHub
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="real-example">實際示例：從頭到尾</h2>
+
+    <p>讓我們通過一個完整的示例來串聯所有內容。假設你正在創建一個簡單的網站。</p>
+
+    <h3>步驟1：創建專案並初始化 Git</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 為你的專案創建一個資料夾
+mkdir my-website
+cd my-website
+
+# 初始化 Git（將此資料夾變為倉庫）
+git init</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>Initialized empty Git repository in /Users/you/my-website/.git/</code></p></div>
+
+    <h3>步驟2：創建一些檔案</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 創建一個 HTML 檔案（通常你會使用編輯器）
+echo "&lt;h1&gt;Hello World&lt;/h1&gt;" &gt; index.html</code></pre>
+
+    <h3>步驟3：檢查狀態</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>On branch main<br><br>No commits yet<br><br>Untracked files:<br>&nbsp;&nbsp;(use "git add &lt;file&gt;..." to include in what will be committed)<br>&nbsp;&nbsp;&nbsp;&nbsp;index.html<br><br>nothing added to commit but untracked files present (use "git add" to track)</code></p></div>
+
+    <p>Git 看到了 <code>index.html</code>，但還沒有跟蹤它。它是"未跟蹤"狀態。</p>
+
+    <h3>步驟4：暫存檔案</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add index.html</code></pre>
+
+    <h3>步驟5：提交（保存快照）</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Add homepage with hello world"</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>[main (root-commit) a3f8b2c] Add homepage with hello world<br>&nbsp;1 file changed, 1 insertion(+)<br>&nbsp;create mode 100644 index.html</code></p></div>
+
+    <h3>步驟6：連接到 GitHub 並推送</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 添加一個名為 "origin" 的遠端，指向你的 GitHub 倉庫
+git remote add origin https://github.com/yourname/my-website.git
+
+# 將分支重命名為 "main"（如果還沒有的話）
+git branch -M main
+
+# 推送到 GitHub
+git push -u origin main</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>Enumerating objects: 3, done.<br>Counting objects: 100% (3/3), done.<br>Writing objects: 100% (3/3), 234 bytes | 234.00 KiB/s, done.<br>Total 3 (delta 0), reused 0 (delta 0)<br>To https://github.com/yourname/my-website.git<br>&nbsp;* [new branch]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main -&gt; main<br>Branch 'main' set up to track remote branch 'main' from 'origin'.</code></p></div>
+
+    <p>完成了！你的程式碼現在已經在 GitHub 上了。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="mental-model">心智模型 &mdash; 像 Git 一樣思考</h2>
+
+    <p>以下是一個可以記在腦中的總結圖表：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  把 GIT 想像成一台相機
+  ======================
+
+  1. EDIT（編輯）  = 佈置場景（編輯你的檔案）
+  2. ADD（添加）   = 取景構圖（選擇要捕捉的內容）
+  3. COMMIT（提交）= 拍照（保存快照）
+  4. PUSH（推送）  = 上傳到雲端（分享到 GitHub）
+
+  每張"照片"（提交）都會永久保存。你可以隨時回去
+  查看你曾經拍過的任何一張照片。
+
+
+  關係圖
+  =======
+
+  Repository（倉庫）   = 你的整個相簿
+  Commit（提交）        = 相簿中的一張照片
+  Branch（分支）        = 用於實驗的獨立相簿
+  Remote（遠端）        = 雲端備份服務
+  Origin               = 你的雲備份帳戶名稱
+  Push（推送）          = 上傳照片到雲端
+  Pull（拉取）          = 從雲端下載照片
+  Clone（克隆）         = 複製別人的整個相簿
+  .gitignore           = 永遠不拍照的物品清單
+  Staging（暫存）       = 決定下一步要拍哪些物品
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="common-questions">常見初學者問題</h2>
+
+    <h3>問：使用 GitHub 必須使用 Git 嗎？</h3>
+    <p><strong>是的。</strong>GitHub 建立在 Git 之上。你在電腦上使用 Git 命令與 GitHub 互動。</p>
+
+    <h3>問：可以不用 GitHub 而單獨使用 Git 嗎？</h3>
+    <p><strong>可以。</strong>Git 完全可以獨立執行，僅在你的本地電腦上工作。GitHub 是可選的 &mdash; 它只是增加了雲備份和分享功能。</p>
+
+    <h3>問：推送之前必須先提交嗎？</h3>
+    <p><strong>是的。</strong>推送上傳的是提交。如果你沒有提交任何內容，就沒有東西可以推送。</p>
+
+    <h3>問：可以撤銷一次提交嗎？</h3>
+    <p><strong>可以，</strong>但會比較複雜。對於初學者來說，最安全的方法是創建一個新的提交來撤銷更改，而不是嘗試刪除舊的提交。</p>
+
+    <h3>問：應該多久提交一次？</h3>
+    <p>每當你完成一小段邏輯上獨立的工作時就提交。一些指導原則：</p>
+    <ul>
+      <li>添加了一個新頁面？提交。</li>
+      <li>修復了一個 bug？提交。</li>
+      <li>更改了樣式？提交。</li>
+      <li>不要等到你在20個檔案中做了50處更改才提交 &mdash; 要更頻繁地提交。</li>
+    </ul>
+
+    <h3>問：如果我搞砸了怎麼辦？</h3>
+    <p>這就是 Git 的美妙之處 &mdash; 你總是可以回退到以前的提交。你的歷史記錄是安全的。我們將在後續章節的故障排除部分介紹恢復技術。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="whats-next">下一步</h2>
+
+    <p>現在你已經理解了這些概念，是時候付諸實踐了。在下一章中，我們將逐步講解如何將你的專案推送到 GitHub &mdash; 包含三個完整的場景和完整的故障排除。</p>
+
+    <nav class="page-nav">
+      <a href="09-troubleshooting.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">故障排除</span>
+      </a>
+      <a href="11-push-to-github.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">推送到 GitHub</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

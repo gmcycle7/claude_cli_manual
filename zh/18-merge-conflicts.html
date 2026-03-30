@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合併衝突 - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/18-merge-conflicts.html">EN</a>
+        <a href="../zh/18-merge-conflicts.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html" class="active"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>合併衝突</span>
+    </div>
+
+    <h1>合併衝突</h1>
+    <p>合併衝突（merge conflict）是使用 Git 時最容易讓人緊張的情境之一，尤其對初學者來說。但其實它並不可怕 &mdash; 合併衝突只是 Git 在告訴您：「有兩個人修改了同一個地方，我不知道該保留哪個版本，需要您來決定。」本章將帶您完整了解合併衝突是什麼、為什麼會發生、如何一步步解決，以及如何預防。</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>合併衝突是正常的開發過程，不是錯誤。即使是經驗豐富的開發者也經常遇到合併衝突。學會解決它們是使用 Git 的重要技能。</p>
+    </div>
+
+    <!-- ===== 什麼是合併衝突 ===== -->
+    <h2>什麼是合併衝突？</h2>
+
+    <p>當 Git 嘗試將兩個分支的變更合併在一起，但發現兩個分支都修改了同一個檔案的同一個位置時，Git 無法自動決定應該保留哪個版本的變更。這時候，Git 會停下來並標記這些衝突的位置，等待您手動解決。</p>
+
+    <p>您可以把它想像成這個場景：</p>
+    <ul>
+      <li>您和同事各自影印了同一份文件</li>
+      <li>您在第 5 段把「紅色」改成了「藍色」</li>
+      <li>同事在同一段把「紅色」改成了「綠色」</li>
+      <li>現在要把兩份修改合併成一份 &mdash; 第 5 段應該是「藍色」還是「綠色」？</li>
+      <li>沒有人能自動決定，需要有人來做這個判斷</li>
+    </ul>
+
+    <p>這就是合併衝突 &mdash; Git 需要您來做最後的決定。</p>
+
+    <!-- ===== 什麼時候會發生 ===== -->
+    <h2>什麼時候會發生合併衝突？</h2>
+
+    <p>合併衝突通常在以下幾種情況下發生：</p>
+
+    <h3>1. 合併分支時（git merge）</h3>
+    <p>當您將一個分支合併到另一個分支，而兩個分支都修改了同一個檔案的同一部分時：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 您在 main 分支上，想把 feature 分支合併進來
+git merge feature-branch</code></pre>
+
+    <h3>2. 拉取遠端變更時（git pull）</h3>
+    <p>當您的本機分支和遠端分支都有新的提交，並且修改了同一個位置時：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 拉取遠端的最新變更
+git pull origin main</code></pre>
+
+    <h3>3. 變基時（git rebase）</h3>
+    <p>當您將分支重新基於另一個分支的最新提交時：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將當前分支重新基於 main 的最新提交
+git rebase main</code></pre>
+
+    <h3>4. 揀選提交時（git cherry-pick）</h3>
+    <p>當您將另一個分支的某個提交套用到當前分支，而該提交修改了同一位置時：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將特定提交套用到當前分支
+git cherry-pick abc1234</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>如果兩個分支修改的是<strong>不同的檔案</strong>，或是同一個檔案的<strong>不同部分</strong>，Git 通常可以自動合併，不會產生衝突。衝突只會在修改了<strong>同一個檔案的同一個位置</strong>時才會發生。</p>
+    </div>
+
+    <!-- ===== 衝突標記 ===== -->
+    <h2>衝突標記長什麼樣子？</h2>
+
+    <p>當合併衝突發生時，Git 會在有衝突的檔案中插入特殊的標記，清楚地顯示兩個版本的差異。這些標記看起來像這樣：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>這裡是沒有衝突的程式碼，保持不變。
+
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+這是您當前分支（HEAD）中的版本。
+這裡的內容是您在當前分支上所做的修改。
+=======
+這是要合併進來的分支中的版本。
+這裡的內容是另一個分支上所做的修改。
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-branch
+
+這裡是衝突區域之後的程式碼，也保持不變。</code></pre>
+
+    <p>讓我們仔細看看每個標記的含義：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>標記</th>
+          <th>含義</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code></td>
+          <td>衝突區域的開始。<code>HEAD</code> 指的是您當前所在的分支。這個標記下面的內容是您當前分支的版本。</td>
+        </tr>
+        <tr>
+          <td><code>=======</code></td>
+          <td>分隔線。上面是當前分支的版本，下面是要合併進來的分支的版本。</td>
+        </tr>
+        <tr>
+          <td><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-branch</code></td>
+          <td>衝突區域的結束。<code>feature-branch</code> 是要合併進來的分支名稱。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>一個檔案中可能有多個衝突區域。每個衝突區域都會有自己的一組 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>、<code>=======</code>、<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> 標記。</p>
+
+    <!-- ===== 逐步解決 ===== -->
+    <h2>逐步解決合併衝突</h2>
+
+    <p>下面是解決合併衝突的完整步驟，按照順序操作就可以了。</p>
+
+    <h3>步驟 1：不要驚慌</h3>
+    <p>看到衝突提示時，首先要知道：<strong>您的程式碼沒有丟失</strong>。Git 已經保留了兩個版本的所有內容，它只是需要您來決定最終的結果。沒有什麼會被自動刪除或覆蓋。</p>
+    <p>您會看到類似這樣的訊息：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.</code></pre>
+    <p>這個訊息只是在告訴您哪些檔案有衝突，並請您手動解決。</p>
+
+    <h3>步驟 2：查看哪些檔案有衝突</h3>
+    <p>使用 <code>git status</code> 查看所有有衝突的檔案：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+    <p>輸出中，有衝突的檔案會標記為「both modified」（雙方都已修改）：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add &lt;file&gt;..." to mark resolution)
+        both modified:   index.html
+        both modified:   src/styles.css</code></pre>
+
+    <h3>步驟 3：開啟有衝突的檔案，找到衝突標記</h3>
+    <p>用您喜歡的編輯器開啟有衝突的檔案，搜尋 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> 標記。每個 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> 到對應的 <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> 之間就是一個衝突區域。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 在終端中搜尋衝突標記
+grep -n "&lt;&lt;&lt;&lt;&lt;&lt;&lt;" index.html</code></pre>
+
+    <h3>步驟 4：決定保留哪些變更</h3>
+    <p>對於每個衝突區域，您有四種選擇：</p>
+    <ol>
+      <li><strong>只保留您的版本</strong>（HEAD 部分）&mdash; 刪除另一個分支的變更</li>
+      <li><strong>只保留對方的版本</strong>（另一個分支的部分）&mdash; 刪除您的變更</li>
+      <li><strong>保留兩者</strong> &mdash; 同時保留兩個版本的內容</li>
+      <li><strong>寫一個全新的版本</strong> &mdash; 結合兩邊的想法，寫出更好的版本</li>
+    </ol>
+
+    <h3>步驟 5：移除衝突標記並編輯內容</h3>
+    <p>最重要的一步：移除所有衝突標記（<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>、<code>=======</code>、<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>），只留下您想要的最終內容。</p>
+    <p>例如，原始衝突：</p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+&lt;h1&gt;歡迎來到我的網站&lt;/h1&gt;
+=======
+&lt;h1&gt;歡迎使用我們的應用程式&lt;/h1&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-branch</code></pre>
+
+    <p><strong>選擇一：保留您的版本</strong></p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;h1&gt;歡迎來到我的網站&lt;/h1&gt;</code></pre>
+
+    <p><strong>選擇二：保留對方的版本</strong></p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;h1&gt;歡迎使用我們的應用程式&lt;/h1&gt;</code></pre>
+
+    <p><strong>選擇三：保留兩者</strong></p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;h1&gt;歡迎來到我的網站&lt;/h1&gt;
+&lt;h1&gt;歡迎使用我們的應用程式&lt;/h1&gt;</code></pre>
+
+    <p><strong>選擇四：寫一個全新的版本</strong></p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;h1&gt;歡迎來到我們的網站&lt;/h1&gt;</code></pre>
+
+    <h3>步驟 6：將解決的檔案加入暫存區</h3>
+    <p>解決完所有衝突後，使用 <code>git add</code> 將檔案標記為已解決：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將已解決的檔案加入暫存區
+git add index.html
+git add src/styles.css
+
+# 或者一次加入所有已解決的檔案
+git add .</code></pre>
+
+    <h3>步驟 7：完成合併提交</h3>
+    <p>所有衝突都解決後，建立合併提交：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Git 會自動生成合併提交訊息
+git commit</code></pre>
+    <p>Git 會自動為合併提交生成一個預設的提交訊息，類似「Merge branch 'feature-branch' into main」。您可以接受這個預設訊息，或者修改它以提供更多背景資訊。</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>在解決衝突後、提交前，記得測試您的程式碼，確保合併後的版本能正常運作。有時候即使每個衝突都正確解決了，組合在一起也可能導致邏輯問題。</p>
+    </div>
+
+    <!-- ===== 實際範例 ===== -->
+    <h2>實際範例</h2>
+
+    <p>讓我們透過一個完整的範例來練習解決合併衝突。</p>
+
+    <h3>場景描述</h3>
+    <p>假設您有一個簡單的網頁專案。您在 <code>main</code> 分支上修改了導覽列的連結，同時您的同事在 <code>update-nav</code> 分支上也修改了同一個導覽列。</p>
+
+    <h3>第一步：您在 main 分支上的修改</h3>
+    <p>您修改了 <code>index.html</code> 中的導覽列：</p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;nav&gt;
+  &lt;a href="/"&gt;首頁&lt;/a&gt;
+  &lt;a href="/about"&gt;關於我們&lt;/a&gt;
+  &lt;a href="/contact"&gt;聯繫方式&lt;/a&gt;
+  &lt;a href="/blog"&gt;部落格&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+    <h3>第二步：同事在 update-nav 分支上的修改</h3>
+    <p>同事也修改了導覽列，但改法不同：</p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;nav class="main-nav"&gt;
+  &lt;a href="/"&gt;首頁&lt;/a&gt;
+  &lt;a href="/about"&gt;關於我們&lt;/a&gt;
+  &lt;a href="/services"&gt;服務項目&lt;/a&gt;
+  &lt;a href="/contact"&gt;聯繫方式&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+    <h3>第三步：嘗試合併</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git merge update-nav</code></pre>
+    <p>Git 顯示衝突：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.</code></pre>
+
+    <h3>第四步：查看衝突內容</h3>
+    <p>開啟 <code>index.html</code>，看到衝突標記：</p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+&lt;nav&gt;
+  &lt;a href="/"&gt;首頁&lt;/a&gt;
+  &lt;a href="/about"&gt;關於我們&lt;/a&gt;
+  &lt;a href="/contact"&gt;聯繫方式&lt;/a&gt;
+  &lt;a href="/blog"&gt;部落格&lt;/a&gt;
+&lt;/nav&gt;
+=======
+&lt;nav class="main-nav"&gt;
+  &lt;a href="/"&gt;首頁&lt;/a&gt;
+  &lt;a href="/about"&gt;關於我們&lt;/a&gt;
+  &lt;a href="/services"&gt;服務項目&lt;/a&gt;
+  &lt;a href="/contact"&gt;聯繫方式&lt;/a&gt;
+&lt;/nav&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; update-nav</code></pre>
+
+    <h3>第五步：分析差異</h3>
+    <p>仔細比較兩個版本：</p>
+    <ul>
+      <li>您的版本：沒有 class，加了「部落格」連結</li>
+      <li>同事的版本：加了 <code>class="main-nav"</code>，加了「服務項目」連結</li>
+      <li>兩個版本都保留了「首頁」、「關於我們」和「聯繫方式」</li>
+    </ul>
+
+    <h3>第六步：解決衝突</h3>
+    <p>您決定結合兩個版本的優點 &mdash; 保留同事的 class，加入雙方新增的連結：</p>
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;nav class="main-nav"&gt;
+  &lt;a href="/"&gt;首頁&lt;/a&gt;
+  &lt;a href="/about"&gt;關於我們&lt;/a&gt;
+  &lt;a href="/services"&gt;服務項目&lt;/a&gt;
+  &lt;a href="/contact"&gt;聯繫方式&lt;/a&gt;
+  &lt;a href="/blog"&gt;部落格&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+    <h3>第七步：完成合併</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add index.html
+git commit -m "Merge update-nav: combine nav links and class"</code></pre>
+    <p>衝突解決完畢！導覽列現在既有 class，又包含了兩邊新增的連結。</p>
+
+    <!-- ===== 預防合併衝突 ===== -->
+    <h2>如何預防合併衝突</h2>
+
+    <p>雖然合併衝突無法完全避免，但以下做法可以大大減少它們發生的頻率：</p>
+
+    <h3>1. 經常拉取最新變更</h3>
+    <p>養成經常執行 <code>git pull</code> 的習慣，讓您的本機分支與遠端保持同步。拉取的間隔越短，衝突的範圍就越小，解決起來也越容易。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 每天開始工作前先拉取最新變更
+git pull origin main</code></pre>
+
+    <h3>2. 使用小而頻繁的提交</h3>
+    <p>與其一次性提交大量變更，不如做小而頻繁的提交。這樣即使發生衝突，衝突的範圍也會很小，解決起來更簡單。</p>
+
+    <h3>3. 與團隊成員溝通</h3>
+    <p>如果您知道同事正在修改某個檔案，盡量避免同時修改同一個檔案的同一部分。簡單的溝通可以避免很多衝突。</p>
+
+    <h3>4. 使用分支策略</h3>
+    <p>每個功能使用獨立的分支，完成後儘快合併到主分支。分支存在的時間越長，發生衝突的可能性就越大。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 建立功能分支
+git checkout -b feature/add-search
+
+# 開發完成後，先更新 main
+git checkout main
+git pull origin main
+
+# 然後合併您的分支
+git merge feature/add-search</code></pre>
+
+    <h3>5. 模組化程式碼</h3>
+    <p>將程式碼拆分成小的、獨立的檔案和模組。如果每個功能在不同的檔案中，不同的人修改不同的功能時就不容易產生衝突。</p>
+
+    <!-- ===== 放棄合併 ===== -->
+    <h2>放棄合併：git merge --abort</h2>
+
+    <p>如果合併衝突看起來太複雜，或者您不確定如何解決，您可以隨時放棄合併，回到合併之前的狀態：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 放棄合併，回到合併前的狀態
+git merge --abort</code></pre>
+    <p>這個命令會取消整個合併操作，將您的工作目錄恢復到執行 <code>git merge</code> 之前的狀態。您的所有檔案都會回到原來的樣子，就好像合併從未發生過一樣。</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p><code>git merge --abort</code> 只在合併衝突尚未解決時有效。如果您已經執行了 <code>git commit</code> 完成了合併提交，就無法使用此命令了。但不用擔心，您仍然可以使用 <code>git revert</code> 來撤銷合併提交。</p>
+    </div>
+
+    <p>同樣地，如果您在變基（rebase）過程中遇到衝突，可以使用：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 放棄變基操作
+git rebase --abort</code></pre>
+
+    <!-- ===== 使用 Claude Code 幫助解決衝突 ===== -->
+    <h2>使用 Claude Code 幫助解決合併衝突</h2>
+
+    <p>Claude Code 可以幫助您理解和解決合併衝突。以下是一些實用的方法：</p>
+
+    <h3>讓 Claude 解釋衝突</h3>
+    <p>當您遇到看不懂的衝突時，可以請 Claude 幫忙解釋：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>我在 index.html 中遇到了合併衝突。請幫我看一下衝突的內容，
+解釋兩個版本的差異，並建議如何解決。</code></pre>
+
+    <h3>讓 Claude 幫忙解決衝突</h3>
+    <p>您可以直接讓 Claude 幫您解決衝突：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請幫我解決所有檔案中的合併衝突。保留兩邊的功能變更，
+確保合併後的程式碼能正常運作。</code></pre>
+
+    <h3>讓 Claude 檢查解決結果</h3>
+    <p>解決衝突後，讓 Claude 幫您檢查結果是否正確：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>我剛剛解決了合併衝突。請檢查修改後的檔案，確認：
+1. 所有衝突標記（<<<<<<< ======= >>>>>>>）都已移除
+2. 程式碼邏輯是正確的
+3. 沒有遺漏任何重要的變更</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>在解決複雜的合併衝突時，Claude Code 特別有用。它可以分析兩個版本的程式碼，理解每個版本的意圖，然後建議一個結合兩邊優點的解決方案。這比手動逐行比較要快得多。</p>
+    </div>
+
+    <!-- ===== 常見錯誤 ===== -->
+    <h2>常見錯誤</h2>
+
+    <p>以下是解決合併衝突時的常見錯誤，以及如何避免它們：</p>
+
+    <h3>1. 忘記移除衝突標記</h3>
+    <p><strong>錯誤：</strong>解決衝突時只修改了程式碼內容，但忘記刪除 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>、<code>=======</code>、<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> 標記。</p>
+    <p><strong>後果：</strong>這些標記會出現在您的程式碼中，導致語法錯誤或應用程式崩潰。</p>
+    <p><strong>預防：</strong>解決完衝突後，搜尋檔案中的 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>，確保沒有遺漏的衝突標記。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 搜尋所有檔案中是否還有衝突標記
+grep -r "&lt;&lt;&lt;&lt;&lt;&lt;&lt;" .
+grep -r "=======" .
+grep -r "&gt;&gt;&gt;&gt;&gt;&gt;&gt;" .</code></pre>
+
+    <h3>2. 只保留自己的版本</h3>
+    <p><strong>錯誤：</strong>每次遇到衝突都直接選擇自己的版本，完全丟棄另一個分支的變更。</p>
+    <p><strong>後果：</strong>同事的工作被覆蓋，功能丟失，可能需要重新開發。</p>
+    <p><strong>預防：</strong>仔細閱讀兩邊的變更，理解每個版本的意圖，做出明智的選擇。如果不確定，和寫另一個版本的人討論。</p>
+
+    <h3>3. 不測試就提交</h3>
+    <p><strong>錯誤：</strong>解決完衝突後直接提交，沒有先測試程式碼。</p>
+    <p><strong>後果：</strong>合併後的程式碼可能有邏輯錯誤。例如，兩邊各新增了一個函式，但合併後這兩個函式的名稱衝突了。</p>
+    <p><strong>預防：</strong>解決完衝突後，先執行測試、建置或至少快速瀏覽一下程式碼，確認沒有問題再提交。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 解決衝突後，先測試
+npm test          # 執行測試
+npm run build     # 確認能正常建置
+npm run lint      # 檢查程式碼風格
+
+# 一切正常後再提交
+git add .
+git commit</code></pre>
+
+    <h3>4. 混淆 HEAD 的含義</h3>
+    <p><strong>錯誤：</strong>不知道 <code>HEAD</code> 和另一個分支名稱分別代表什麼，隨意選擇一個版本。</p>
+    <p><strong>預防：</strong>記住：<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> 永遠是您當前所在的分支（您執行合併命令的分支），<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; branch-name</code> 是要合併進來的分支。</p>
+
+    <h3>5. 在髒工作目錄中嘗試合併</h3>
+    <p><strong>錯誤：</strong>在有未提交的變更時嘗試合併。</p>
+    <p><strong>後果：</strong>可能導致更複雜的衝突，或者未提交的變更與合併混在一起，難以區分。</p>
+    <p><strong>預防：</strong>在合併之前，確保您的工作目錄是乾淨的（沒有未提交的變更）。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 先提交或暫存您的變更
+git stash          # 暫時儲存未提交的變更
+
+# 進行合併
+git merge feature-branch
+
+# 合併完成後，恢復暫存的變更
+git stash pop</code></pre>
+
+    <!-- ===== 快速參考 ===== -->
+    <h2>快速參考</h2>
+
+    <p>以下是解決合併衝突相關的常用命令：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>命令</th>
+          <th>用途</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>git status</code></td>
+          <td>查看哪些檔案有衝突</td>
+        </tr>
+        <tr>
+          <td><code>git diff</code></td>
+          <td>查看衝突的具體內容</td>
+        </tr>
+        <tr>
+          <td><code>git add &lt;file&gt;</code></td>
+          <td>標記檔案的衝突已解決</td>
+        </tr>
+        <tr>
+          <td><code>git commit</code></td>
+          <td>完成合併提交</td>
+        </tr>
+        <tr>
+          <td><code>git merge --abort</code></td>
+          <td>放棄合併，回到合併前的狀態</td>
+        </tr>
+        <tr>
+          <td><code>git rebase --abort</code></td>
+          <td>放棄變基，回到變基前的狀態</td>
+        </tr>
+        <tr>
+          <td><code>git log --merge</code></td>
+          <td>查看導致衝突的提交</td>
+        </tr>
+        <tr>
+          <td><code>git stash</code></td>
+          <td>暫時儲存未提交的變更</td>
+        </tr>
+        <tr>
+          <td><code>git stash pop</code></td>
+          <td>恢復暫存的變更</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <nav class="page-nav">
+      <a href="17-claudemd-guide.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">CLAUDE.md 指南</span>
+      </a>
+      <a href="19-branching-pull-requests.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">分支與 PR</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分支與 Pull Request - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/19-branching-pull-requests.html">EN</a>
+        <a href="../zh/19-branching-pull-requests.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html" class="active"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>分支與 Pull Request</span>
+    </div>
+
+    <h1>第19章：分支與 Pull Request</h1>
+
+    <p>到目前為止，你所有的工作都在 <code>main</code> 分支上完成。這就像只有一份文件，每次修改都直接寫在上面。如果改壞了怎麼辦？如果你想嘗試一個新功能但不確定是否可行呢？</p>
+
+    <p>這一章將教你兩個強大的概念：<strong>分支</strong>（Branches）讓你安全地進行實驗，<strong>Pull Request</strong>（簡稱 PR）讓你在合併更改前進行審查。這是專業開發團隊每天都在使用的工作流程。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="part1">第一部分：分支（Branches）</h2>
+
+    <!-- ============================================================ -->
+    <h3 id="what-are-branches">什麼是分支？</h3>
+
+    <p>想像你正在寫一本書。你有一份完成的手稿（<code>main</code> 分支）。現在你想嘗試重寫第三章，但你不確定新版本是否更好。</p>
+
+    <p>你會怎麼做？你會<strong>複製一份手稿</strong>，在副本上修改。如果新版本好，就用它替換原稿；如果不好，直接扔掉副本，原稿完好無損。</p>
+
+    <p>Git 的<strong>分支</strong>就是這個概念。分支是你程式碼的一個平行副本，你可以在上面自由修改、實驗，而不會影響主程式碼。</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  沒有分支（所有更改直接在 main 上）：
+
+  main: A --- B --- C --- D --- E   （如果 D 壞了，所有人都受影響）
+
+
+  使用分支（在獨立分支上開發）：
+
+  main:    A --- B --- C ----------- F   （main 始終穩定）
+                        \           /
+  feature:               D --- E ---     （在分支上開發，測試沒問題後再合併）
+</code></pre>
+
+    <p>上面的圖示中：</p>
+    <ul>
+      <li><code>main</code> 分支始終保持穩定、可用的狀態</li>
+      <li>新功能在 <code>feature</code> 分支上開發（D 和 E 提交）</li>
+      <li>開發完成並測試通過後，<code>feature</code> 分支被<strong>合併</strong>回 <code>main</code>（F 提交）</li>
+      <li>如果 <code>feature</code> 分支的程式碼有問題，可以直接刪除分支，<code>main</code> 不受影響</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3 id="why-use-branches">為什麼要使用分支？</h3>
+
+    <ol>
+      <li><strong>安全實驗</strong> &mdash; 嘗試新想法而不破壞正在運作的程式碼</li>
+      <li><strong>同時開發多個功能</strong> &mdash; 每個功能有自己的分支，互不干擾</li>
+      <li><strong>程式碼審查</strong> &mdash; 在合併前讓其他人（或自己）檢查更改</li>
+      <li><strong>保持 main 分支乾淨</strong> &mdash; <code>main</code> 永遠是穩定、可部署的版本</li>
+      <li><strong>輕鬆回退</strong> &mdash; 如果分支上的更改不好，直接刪除分支即可</li>
+    </ol>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>即使你是獨自開發的個人專案，使用分支也是一個好習慣。它能保護你的 <code>main</code> 分支不被未完成或有問題的程式碼影響。</p></div>
+
+    <!-- ============================================================ -->
+    <h3 id="branch-commands">分支相關命令</h3>
+
+    <h4>查看所有分支</h4>
+
+    <p>使用 <code>git branch</code> 查看本地所有分支。目前所在的分支前面會有一個星號 <code>*</code>。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git branch</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>* main</code></pre>
+
+    <p>如果只有一個分支，你會只看到 <code>main</code>。星號 <code>*</code> 表示你目前在這個分支上。</p>
+
+    <h4>建立新分支</h4>
+
+    <p>有兩種方式建立新分支：</p>
+
+    <p><strong>方法一：建立分支並切換到它（推薦）</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 使用 checkout -b（經典方法，適用於所有 Git 版本）
+git checkout -b feature/add-dark-mode</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Switched to a new branch 'feature/add-dark-mode'</code></pre>
+
+    <p><strong>方法二：使用 git switch（較新的方法）</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 使用 switch -c（Git 2.23+ 版本）
+git switch -c feature/add-dark-mode</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Switched to a new branch 'feature/add-dark-mode'</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p><code>git checkout -b</code> 和 <code>git switch -c</code> 做的是完全相同的事情：建立新分支並切換到它。<code>git switch</code> 是較新的命令，更直觀，但 <code>git checkout -b</code> 在所有 Git 版本中都可用。本手冊兩種都會使用。</p></div>
+
+    <p>現在再次查看分支：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git branch</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>* feature/add-dark-mode
+  main</code></pre>
+
+    <p>星號現在在 <code>feature/add-dark-mode</code> 前面，表示你已經切換到新分支了。</p>
+
+    <h4>切換分支</h4>
+
+    <p>在已有的分支之間切換：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 切換回 main 分支
+git checkout main
+
+# 或使用較新的語法
+git switch main</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Switched to branch 'main'</code></pre>
+
+    <h4>刪除分支</h4>
+
+    <p>當分支已經合併且不再需要時，可以刪除它：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 刪除已合併的分支（安全）
+git branch -d feature/add-dark-mode</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Deleted branch feature/add-dark-mode (was abc1234).</code></pre>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 強制刪除未合併的分支（小心使用！）
+git branch -D feature/failed-experiment</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Deleted branch feature/failed-experiment (was def5678).</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p><code>-d</code>（小寫）只會刪除已經合併的分支，是安全的。<code>-D</code>（大寫）會強制刪除分支，即使它還沒有合併。使用 <code>-D</code> 前請確認你不需要那個分支上的程式碼了。</p></div>
+
+    <h4>查看所有分支（包含遠端）</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看本地和遠端的所有分支
+git branch -a</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>* main
+  feature/add-dark-mode
+  remotes/origin/main
+  remotes/origin/feature/add-dark-mode</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="branch-workflow">完整的分支工作流程</h3>
+
+    <p>以下是使用分支開發新功能的標準流程：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  完整的分支工作流程：
+
+  1. 建立新分支        git checkout -b feature/xxx
+  2. 進行更改          （編輯檔案）
+  3. 提交更改          git add . && git commit -m "描述"
+  4. 推送分支到遠端    git push -u origin feature/xxx
+  5. 建立 Pull Request （在 GitHub 上或用 gh CLI）
+  6. 審查和合併 PR     （在 GitHub 上合併）
+  7. 切換回 main      git checkout main
+  8. 拉取最新更改      git pull
+  9. 刪除本地分支      git branch -d feature/xxx
+</code></pre>
+
+    <p>讓我們一步步走過這個流程：</p>
+
+    <h4>步驟 1：確保 main 是最新的</h4>
+
+    <p>在建立新分支之前，先確保你的 <code>main</code> 分支是最新的：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 切換到 main 分支
+git checkout main
+
+# 拉取最新的更改
+git pull origin main</code></pre>
+
+    <h4>步驟 2：建立並切換到新分支</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git checkout -b feature/add-contact-page</code></pre>
+
+    <h4>步驟 3：進行你的更改</h4>
+
+    <p>在新分支上編輯、新增、刪除檔案。你的所有更改只存在於這個分支上。</p>
+
+    <h4>步驟 4：提交更改</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .
+git commit -m "Add contact page with form and map"</code></pre>
+
+    <h4>步驟 5：推送分支到遠端</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># -u 設定上游追蹤，之後只需 git push 即可
+git push -u origin feature/add-contact-page</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 1.23 KiB | 1.23 MiB/s, done.
+Total 3 (delta 2), reused 0 (delta 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+remote:
+remote: Create a pull request for 'feature/add-contact-page' on GitHub by visiting:
+remote:      https://github.com/username/repo/pull/new/feature/add-contact-page
+remote:
+To github.com:username/repo.git
+ * [new branch]      feature/add-contact-page -> feature/add-contact-page
+Branch 'feature/add-contact-page' set up to track remote branch 'feature/add-contact-page' from 'origin'.</code></pre>
+
+    <p>注意 Git 會在輸出中提供一個建立 Pull Request 的連結，非常方便！</p>
+
+    <h4>步驟 6：建立 Pull Request</h4>
+
+    <p>這一步將在下一部分詳細介紹。</p>
+
+    <h4>步驟 7：合併後清理</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 切換回 main
+git checkout main
+
+# 拉取已合併的最新程式碼
+git pull origin main
+
+# 刪除本地分支
+git branch -d feature/add-contact-page
+
+# 刪除遠端分支（如果 GitHub 沒有自動刪除）
+git push origin --delete feature/add-contact-page</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="naming-conventions">分支命名慣例</h3>
+
+    <p>好的分支名稱能讓人一眼看出這個分支是做什麼的。以下是常見的命名慣例：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>前綴</th>
+          <th>用途</th>
+          <th>範例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>feature/</code></td>
+          <td>新功能</td>
+          <td><code>feature/add-search</code>、<code>feature/user-login</code></td>
+        </tr>
+        <tr>
+          <td><code>bugfix/</code></td>
+          <td>修復 Bug</td>
+          <td><code>bugfix/fix-header-overlap</code>、<code>bugfix/broken-link</code></td>
+        </tr>
+        <tr>
+          <td><code>docs/</code></td>
+          <td>文件更新</td>
+          <td><code>docs/update-readme</code>、<code>docs/add-api-docs</code></td>
+        </tr>
+        <tr>
+          <td><code>hotfix/</code></td>
+          <td>緊急修復</td>
+          <td><code>hotfix/security-patch</code>、<code>hotfix/crash-on-login</code></td>
+        </tr>
+        <tr>
+          <td><code>refactor/</code></td>
+          <td>程式碼重構</td>
+          <td><code>refactor/cleanup-css</code>、<code>refactor/split-components</code></td>
+        </tr>
+        <tr>
+          <td><code>test/</code></td>
+          <td>新增測試</td>
+          <td><code>test/add-unit-tests</code>、<code>test/e2e-checkout</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>命名規則：</strong></p>
+    <ul>
+      <li>使用小寫字母</li>
+      <li>用連字號 <code>-</code> 分隔單詞（不用空格或底線）</li>
+      <li>保持簡短但有描述性</li>
+      <li>使用前綴分類（<code>feature/</code>、<code>bugfix/</code> 等）</li>
+    </ul>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 好的分支名稱
+git checkout -b feature/add-dark-mode
+git checkout -b bugfix/fix-mobile-menu
+git checkout -b docs/update-installation-guide
+
+# 不好的分支名稱
+git checkout -b my-branch          # 太模糊
+git checkout -b FEATURE_NEW_STUFF  # 大寫且用底線
+git checkout -b f                  # 毫無意義</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="part2">第二部分：Pull Request（PR）</h2>
+
+    <!-- ============================================================ -->
+    <h3 id="what-are-prs">什麼是 Pull Request？</h3>
+
+    <p>Pull Request（拉取請求，簡稱 PR）是一種在將分支合併到 <code>main</code> 之前<strong>提出更改建議並進行審查</strong>的機制。</p>
+
+    <p>你可以把 PR 想成：</p>
+    <blockquote>
+      <p>"嗨，我在分支上做了一些更改。請看一下，如果覺得沒問題，就把它合併到主程式碼裡吧。"</p>
+    </blockquote>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  Pull Request 的流程：
+
+  1. 你在分支上做了更改
+  2. 你推送分支到 GitHub
+  3. 你建立一個 Pull Request（"我想把這些更改合併到 main"）
+  4. 審查者查看你的更改
+      - 他們可能留下評論或建議
+      - 你可能需要做一些修改
+  5. 審查者批准 PR
+  6. PR 被合併到 main
+  7. 分支被刪除（已完成使命）
+</code></pre>
+
+    <p><strong>為什麼不直接合併？</strong></p>
+    <ul>
+      <li><strong>品質控制</strong> &mdash; 在合併前有機會發現問題</li>
+      <li><strong>知識分享</strong> &mdash; 團隊成員可以了解程式碼的更改</li>
+      <li><strong>討論空間</strong> &mdash; 可以在 PR 上討論實作方式</li>
+      <li><strong>更改歷史</strong> &mdash; PR 記錄了為什麼做出特定更改</li>
+      <li><strong>自動檢查</strong> &mdash; 可以設定自動化測試在合併前執行</li>
+    </ul>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>即使是個人專案，建立 PR 也是有價值的。它給你一個機會在合併前回顧自己的更改，而且 PR 會留下完整的更改記錄。</p></div>
+
+    <!-- ============================================================ -->
+    <h3 id="create-pr-github">在 GitHub 網站上建立 PR</h3>
+
+    <p>推送分支後，你可以在 GitHub 網站上建立 PR：</p>
+
+    <ol>
+      <li>
+        <strong>前往你的儲存庫頁面</strong>
+        <p>在瀏覽器中打開 <code>https://github.com/你的帳號/你的儲存庫</code></p>
+      </li>
+      <li>
+        <strong>你會看到一個黃色提示</strong>
+        <p>GitHub 會自動偵測到你最近推送了一個新分支，並顯示一個黃色的提示橫幅：</p>
+        <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>feature/add-contact-page had recent pushes less than a minute ago
+                                        [Compare & pull request]</code></pre>
+        <p>點擊 <strong>"Compare &amp; pull request"</strong> 按鈕。</p>
+      </li>
+      <li>
+        <strong>填寫 PR 資訊</strong>
+        <ul>
+          <li><strong>標題</strong>：簡短描述你做了什麼（例如 "Add contact page with form"）</li>
+          <li><strong>描述</strong>：詳細說明更改的內容、原因、測試方式等</li>
+          <li><strong>Reviewers</strong>：選擇審查者（個人專案可以跳過）</li>
+          <li><strong>Labels</strong>：新增標籤分類（如 "enhancement"、"bug" 等）</li>
+        </ul>
+      </li>
+      <li>
+        <strong>點擊 "Create pull request"</strong>
+        <p>PR 就建立好了！你可以在 PR 頁面上看到你所有的提交和更改的檔案。</p>
+      </li>
+    </ol>
+
+    <p><strong>撰寫好的 PR 描述的建議：</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>## 概述
+新增了聯絡頁面，包含聯絡表單和嵌入式地圖。
+
+## 更改內容
+- 新增 contact.html 頁面
+- 新增聯絡表單（姓名、電子郵件、訊息欄位）
+- 嵌入 Google Maps 地圖
+- 在導覽列新增「聯絡我們」連結
+
+## 測試方式
+1. 在瀏覽器中打開 contact.html
+2. 填寫表單欄位
+3. 確認表單驗證正常運作
+4. 確認地圖正確顯示
+
+## 螢幕截圖
+（如果有 UI 更改，在這裡貼上截圖）</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="create-pr-cli">使用 gh CLI 建立 PR</h3>
+
+    <p>如果你安裝了 GitHub CLI（<code>gh</code>），可以直接在終端機中建立 PR，更快更方便：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 確保你在功能分支上
+git branch
+# 應該顯示 * feature/add-contact-page
+
+# 建立 PR
+gh pr create --title "Add contact page with form" --body "## 概述
+新增了聯絡頁面，包含聯絡表單和嵌入式地圖。
+
+## 更改內容
+- 新增 contact.html 頁面
+- 新增聯絡表單
+- 嵌入 Google Maps 地圖"</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Creating pull request for feature/add-contact-page into main in username/repo
+
+https://github.com/username/repo/pull/1</code></pre>
+
+    <p><strong>其他有用的 gh pr 命令：</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 互動式建立（會一步步問你）
+gh pr create
+
+# 列出所有 PR
+gh pr list
+
+# 查看特定 PR 的詳情
+gh pr view 1
+
+# 在瀏覽器中打開 PR
+gh pr view 1 --web
+
+# 檢查 PR 的狀態（CI 檢查等）
+gh pr checks 1</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="review-merge">審查和合併 PR</h3>
+
+    <h4>審查 PR</h4>
+
+    <p>在 GitHub 的 PR 頁面上，你可以：</p>
+    <ul>
+      <li><strong>Files changed</strong> 標籤頁 &mdash; 查看所有更改的檔案和具體的修改內容</li>
+      <li><strong>在特定行留下評論</strong> &mdash; 點擊行號旁邊的 <code>+</code> 按鈕</li>
+      <li><strong>提出建議的修改</strong> &mdash; 使用 "Suggest changes" 功能</li>
+      <li><strong>批准或要求更改</strong> &mdash; 點擊 "Review changes" 按鈕，選擇 "Approve" 或 "Request changes"</li>
+    </ul>
+
+    <p>使用 gh CLI 審查：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看 PR 的差異
+gh pr diff 1
+
+# 批准 PR
+gh pr review 1 --approve
+
+# 要求更改
+gh pr review 1 --request-changes --body "請修復表單驗證的問題"</code></pre>
+
+    <h4>合併 PR</h4>
+
+    <p>當 PR 被批准後，可以合併它：</p>
+
+    <p><strong>在 GitHub 網站上：</strong></p>
+    <ol>
+      <li>前往 PR 頁面</li>
+      <li>確認所有檢查都通過（綠色勾號）</li>
+      <li>點擊 <strong>"Merge pull request"</strong> 按鈕</li>
+      <li>點擊 <strong>"Confirm merge"</strong></li>
+      <li>（可選）點擊 <strong>"Delete branch"</strong> 刪除已合併的分支</li>
+    </ol>
+
+    <p><strong>使用 gh CLI：</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 合併 PR
+gh pr merge 1
+
+# 合併後自動刪除分支
+gh pr merge 1 --delete-branch
+
+# 使用 squash 合併（將所有提交合併成一個）
+gh pr merge 1 --squash --delete-branch</code></pre>
+
+    <p>預期輸出：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Merging pull request #1 (Add contact page with form)
+Deleted branch feature/add-contact-page</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="after-merge">合併後的清理工作</h3>
+
+    <p>PR 合併後，你需要清理本地環境：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 1. 切換回 main 分支
+git checkout main
+
+# 2. 拉取包含已合併更改的最新 main
+git pull origin main
+
+# 3. 刪除本地的功能分支（已合併，不再需要）
+git branch -d feature/add-contact-page
+
+# 4. 清理已刪除的遠端分支的本地追蹤
+git fetch --prune</code></pre>
+
+    <p>預期輸出（git pull）：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>From github.com:username/repo
+   abc1234..def5678  main       -> origin/main
+Updating abc1234..def5678
+Fast-forward
+ contact.html | 85 +++++++++++++++++++++++++++++++
+ index.html   |  1 +
+ 2 files changed, 86 insertions(+)
+ create mode 100644 contact.html</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="common-mistakes">常見錯誤和解決方法</h3>
+
+    <h4>錯誤 1：忘記切換分支就開始修改</h4>
+
+    <p>你開始寫程式碼了，然後才發現自己還在 <code>main</code> 分支上！</p>
+
+    <p><strong>解決方法（如果還沒提交）：</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將未提交的更改暫存起來
+git stash
+
+# 建立並切換到新分支
+git checkout -b feature/my-new-feature
+
+# 恢復暫存的更改
+git stash pop</code></pre>
+
+    <p>現在你的更改就在新分支上了，<code>main</code> 保持乾淨。</p>
+
+    <h4>錯誤 2：直接在 main 上開發</h4>
+
+    <p>你一直在 <code>main</code> 上提交程式碼，但現在想把這些更改移到分支上。</p>
+
+    <p><strong>解決方法（如果已經提交但還沒推送）：</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 建立新分支（會帶走所有提交）
+git branch feature/my-changes
+
+# 將 main 重設回遠端的狀態
+git reset --hard origin/main
+
+# 切換到新分支
+git checkout feature/my-changes</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p><code>git reset --hard</code> 是一個有破壞性的操作，會丟棄所有未提交的更改。在執行之前，確保你已經建立了新分支來保存你的提交，或者已經備份了重要的更改。</p></div>
+
+    <h4>錯誤 3：沒有先拉取就建立分支</h4>
+
+    <p>你的 <code>main</code> 分支落後於遠端，然後基於舊的 <code>main</code> 建立了新分支。這可能在之後造成合併衝突。</p>
+
+    <p><strong>預防方法：</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 養成好習慣：建立新分支前先拉取
+git checkout main
+git pull origin main
+git checkout -b feature/new-feature   # 現在基於最新的 main 建立分支</code></pre>
+
+    <h4>錯誤 4：推送到錯誤的分支</h4>
+
+    <p>你不小心把功能分支的程式碼推送到了 <code>main</code>。</p>
+
+    <p><strong>預防方法：推送前總是檢查你在哪個分支上：</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 推送前先檢查目前分支
+git branch        # 看看 * 在哪裡
+git status        # 也會顯示目前分支名稱</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="claude-code-branches">使用 Claude Code 處理分支</h3>
+
+    <p>Claude Code 非常適合搭配分支工作流使用。以下是一些實用的方式：</p>
+
+    <h4>讓 Claude 幫你建立分支和提交</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>你（在 Claude Code 中）：
+"建立一個新的功能分支叫 feature/add-footer，然後在所有 HTML 頁面中新增一個統一的頁尾。"
+
+Claude 會：
+1. 執行 git checkout -b feature/add-footer
+2. 修改所有 HTML 檔案
+3. 提交更改
+4. 告訴你下一步該做什麼</code></pre>
+
+    <h4>讓 Claude 幫你建立 PR</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>你（在 Claude Code 中）：
+"推送目前的分支到 GitHub，並建立一個 Pull Request。"
+
+Claude 會：
+1. 執行 git push -u origin feature/add-footer
+2. 使用 gh pr create 建立 PR
+3. 提供 PR 的連結給你</code></pre>
+
+    <h4>讓 Claude 幫你審查和處理 PR 的回饋</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>你（在 Claude Code 中）：
+"查看 PR #3 的評論，並按照審查者的建議進行修改。"
+
+Claude 會：
+1. 讀取 PR 的評論
+2. 根據回饋修改程式碼
+3. 提交並推送更新
+4. 回覆 PR 評論</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>在 CLAUDE.md 中加入你的分支命名慣例和 PR 模板，Claude 就會遵循你的團隊規範來建立分支和 PR。例如：<code>分支命名規則：feature/xxx、bugfix/xxx、docs/xxx</code>。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="quick-reference">分支與 PR 快速參考</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>操作</th>
+          <th>命令</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>查看所有分支</td>
+          <td><code>git branch</code></td>
+        </tr>
+        <tr>
+          <td>建立並切換到新分支</td>
+          <td><code>git checkout -b 分支名稱</code></td>
+        </tr>
+        <tr>
+          <td>切換到已有的分支</td>
+          <td><code>git checkout 分支名稱</code></td>
+        </tr>
+        <tr>
+          <td>推送分支到遠端</td>
+          <td><code>git push -u origin 分支名稱</code></td>
+        </tr>
+        <tr>
+          <td>刪除已合併的分支</td>
+          <td><code>git branch -d 分支名稱</code></td>
+        </tr>
+        <tr>
+          <td>強制刪除分支</td>
+          <td><code>git branch -D 分支名稱</code></td>
+        </tr>
+        <tr>
+          <td>建立 PR（CLI）</td>
+          <td><code>gh pr create --title "標題" --body "描述"</code></td>
+        </tr>
+        <tr>
+          <td>列出所有 PR</td>
+          <td><code>gh pr list</code></td>
+        </tr>
+        <tr>
+          <td>合併 PR</td>
+          <td><code>gh pr merge PR編號 --delete-branch</code></td>
+        </tr>
+        <tr>
+          <td>查看 PR 差異</td>
+          <td><code>gh pr diff PR編號</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <h2 id="summary">總結</h2>
+
+    <ul>
+      <li><strong>分支</strong>是程式碼的平行副本，讓你安全地進行開發和實驗</li>
+      <li><strong>main 分支</strong>應該始終保持穩定可用的狀態</li>
+      <li>新功能、Bug 修復等都應該在<strong>獨立的分支</strong>上進行</li>
+      <li><strong>Pull Request</strong>是在合併更改前進行審查的機制</li>
+      <li>PR 提供了<strong>程式碼審查、討論和品質控制</strong>的空間</li>
+      <li>使用有意義的<strong>分支命名慣例</strong>（<code>feature/</code>、<code>bugfix/</code>、<code>docs/</code>）</li>
+      <li>合併後記得<strong>清理</strong>：刪除分支、拉取最新的 main</li>
+      <li><strong>Claude Code</strong>可以幫你自動化整個分支和 PR 工作流程</li>
+    </ul>
+
+    <p>下一章是全書的最終章 &mdash; 一個完整的實戰專案，將你在所有章節中學到的知識整合起來！</p>
+
+    <nav class="page-nav">
+      <a href="18-merge-conflicts.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">合併衝突</span>
+      </a>
+      <a href="20-hands-on-project.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">實戰專案</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

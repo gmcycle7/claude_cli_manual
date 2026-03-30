@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>術語表 - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/16-glossary.html">EN</a>
+        <a href="../zh/16-glossary.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設定</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端機基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html" class="active"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>術語表</span>
+    </div>
+
+    <h1>術語表</h1>
+    <p>本手冊中使用的所有技術術語的字母順序參考。每個定義都用通俗易懂的語言編寫。如果您在閱讀任何章節時遇到不熟悉的詞彙，請隨時回到這裡查找。</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>使用瀏覽器的搜尋功能（Windows/Linux 上按 <code>Ctrl + F</code>，Mac 上按 <code>Cmd + F</code>）可以快速跳轉到本頁上的任何術語。</p>
+    </div>
+
+    <!-- ===== A ===== -->
+    <h2>A</h2>
+
+    <h3 id="api">API（應用程式介面）</h3>
+    <p><strong>含義：</strong>Application Programming Interface（應用程式介面）。一組規則，允許不同的軟體程式相互通訊。可以把它想像成餐廳裡的服務員 &mdash; 您（程式）告訴服務員（API）您想要什麼，服務員從廚房（伺服器）把東西端回來。</p>
+    <p><strong>範例：</strong>Claude Code 使用 Anthropic 的 API 將您的提示詞發送到 Claude 模型並接收回應。當您輸入提示詞時，CLI 透過 API 發送它並顯示結果。</p>
+
+    <h3 id="api-key">API Key（API 金鑰）</h3>
+    <p><strong>含義：</strong>使用 API 時用於標識您身份的唯一密碼。它像一個密碼一樣證明您有權使用該服務。API 金鑰不應公開分享或提交到 Git。</p>
+    <p><strong>範例：</strong>要使用 Claude Code，您需要一個 Anthropic API 金鑰。它看起來像 <code>sk-ant-api03-xxxxx...</code>，並作為環境變數設定在您的電腦上。</p>
+
+    <h3 id="argument">Argument（引數）</h3>
+    <p><strong>含義：</strong>您提供給命令或函式的一條資訊，用於告訴它要處理什麼或如何執行。引數跟在終端機中命令名稱的後面。</p>
+    <p><strong>範例：</strong>在 <code>claude -p "explain this code"</code> 中，文字 <code>"explain this code"</code> 就是引數。它告訴 Claude Code 要執行什麼提示詞。</p>
+
+    <h3 id="authentication">Authentication（身份驗證）</h3>
+    <p><strong>含義：</strong>向系統證明您身份的過程。它在授予您存取權限之前回答「您是誰？」這個問題。常見的方法包括密碼、API 金鑰和 SSH 金鑰。</p>
+    <p><strong>範例：</strong>當您第一次執行 <code>claude</code> 時，它會要求您使用 Anthropic 帳戶登入。此身份驗證步驟驗證您擁有有效的帳戶和 API 存取權限。</p>
+
+    <!-- ===== B ===== -->
+    <h2>B</h2>
+
+    <h3 id="bash">Bash</h3>
+    <p><strong>含義：</strong>macOS 和 Linux 上使用的命令列 Shell 程式。它是解譯和執行您在終端機中輸入的命令的程式。Bash 代表 "Bourne Again SHell"。</p>
+    <p><strong>範例：</strong>當您在 Mac 上開啟終端機並輸入 <code>ls</code> 來列出檔案時，Bash 就是理解該命令並顯示檔案列表的程式。</p>
+
+    <h3 id="branch">Branch（分支）</h3>
+    <p><strong>含義：</strong>Git 中程式碼的並行版本。分支允許您在不影響主程式碼的情況下開發新功能或修復問題。可以把它想像成複製一篇文章來嘗試不同的結尾 &mdash; 原版保持安全，而您可以自由實驗。</p>
+    <p><strong>範例：</strong>您建立一個名為 <code>feature-login</code> 的分支來建構登入頁面。與此同時，<code>main</code> 分支保持不變。當登入頁面準備好後，您將該分支合併回 <code>main</code>。</p>
+
+    <h3 id="build">Build（建置）</h3>
+    <p><strong>含義：</strong>將原始碼轉換為可以執行或部署的格式的過程。這可能涉及編譯、打包、壓縮或轉換您的程式碼。</p>
+    <p><strong>範例：</strong>React 專案使用 <code>npm run build</code> 來編譯 JSX 並將所有 JavaScript 檔案打包成瀏覽器可以理解的最佳化檔案。</p>
+
+    <!-- ===== C ===== -->
+    <h2>C</h2>
+
+    <h3 id="cli">CLI（命令列介面）</h3>
+    <p><strong>含義：</strong>Command Line Interface（命令列介面）。一種透過輸入文字命令而不是點擊圖形視窗中的按鈕來與程式互動的方式。Claude Code 是一個 CLI 工具 &mdash; 您透過在終端機中輸入命令來使用它。</p>
+    <p><strong>範例：</strong>您不需要帶按鈕的視覺化應用程式，而是在終端機中輸入 <code>claude "explain this project"</code>。CLI 讀取您的命令並以文字形式回應。</p>
+
+    <h3 id="clone">Clone（克隆）</h3>
+    <p><strong>含義：</strong>從遠端位置（如 GitHub）將 Git 倉庫的完整副本建立到本機電腦上。克隆會下載所有檔案、所有提交歷史和所有分支。</p>
+    <p><strong>範例：</strong><code>git clone https://github.com/user/project.git</code> 將整個專案下載到您的電腦上，這樣您就可以在本機進行開發了。</p>
+
+    <h3 id="commit">Commit（提交）</h3>
+    <p><strong>含義：</strong>程式碼在特定時間點的快照，儲存在 Git 中。每次提交都有一個唯一的 ID 和一條描述變更內容的訊息。提交建立了專案歷史的時間線，您可以瀏覽和回退到任何時間點。</p>
+    <p><strong>範例：</strong>修復一個 bug 後，您執行 <code>git commit -m "Fix login button not responding on mobile"</code> 來儲存該變更並附上描述性訊息。</p>
+
+    <h3 id="configuration">Configuration（組態）</h3>
+    <p><strong>含義：</strong>控制程式行為的設定。組態可以儲存在檔案中（如 <code>.eslintrc.json</code> 或 <code>CLAUDE.md</code>）、環境變數中或命令列旗標中。</p>
+    <p><strong>範例：</strong>Claude Code 讀取專案根目錄中名為 <code>CLAUDE.md</code> 的檔案來取得專案專用的指令，如 "always use TypeScript"（始終使用 TypeScript）或 "follow the existing code style"（遵循現有的程式碼風格）。</p>
+
+    <h3 id="console">Console（主控台）</h3>
+    <p><strong>含義：</strong>終端機或命令列的另一種叫法。它是您輸入命令和查看輸出的文字介面。在 Web 開發中，"console" 也指瀏覽器的開發者工具面板，您可以在其中查看 JavaScript 輸出和錯誤。</p>
+    <p><strong>範例：</strong>「開啟您的主控台並輸入 <code>claude</code>」意味著「開啟您的終端機應用程式並輸入 claude 這個詞。」</p>
+
+    <h3 id="context">Context（上下文）</h3>
+    <p><strong>含義：</strong>對話中 Claude Code 可用的資訊。這包括您的提示詞、Claude 的回應、它讀取的檔案內容以及來自 CLAUDE.md 的任何指令。更多的上下文有助於 Claude 給出更好的答案，但有一個限制（上下文視窗）。</p>
+    <p><strong>範例：</strong>當您要求 Claude Code "fix the bug in utils.js"（修復 utils.js 中的 bug）時，它會讀取該檔案來取得關於您程式碼的上下文，然後再建議修復方案。</p>
+
+    <!-- ===== D ===== -->
+    <h2>D</h2>
+
+    <h3 id="dependency">Dependency（相依套件）</h3>
+    <p><strong>含義：</strong>您的專案需要使用的外部函式庫或套件。相依套件是其他人編寫的程式碼，您的專案使用它們而不是從頭編寫所有內容。</p>
+    <p><strong>範例：</strong>如果您的 Node.js 專案使用 Express 作為 Web 伺服器，那麼 Express 就是一個相依套件。它列在您的 <code>package.json</code> 檔案中，並透過 <code>npm install</code> 安裝。</p>
+
+    <h3 id="deploy">Deploy（部署）</h3>
+    <p><strong>含義：</strong>將您的專案放到伺服器或託管平台上，使使用者可以存取它。部署是將您的程式碼從「在我的電腦上可以執行」變為「任何人都可以在網際網路上存取它」的步驟。</p>
+    <p><strong>範例：</strong>您將網站部署到 GitHub Pages，這樣任何人都可以透過 <code>https://yourusername.github.io/project-name</code> 存取它。</p>
+
+    <h3 id="diff">Diff（差異對比）</h3>
+    <p><strong>含義：</strong>顯示檔案兩個版本之間差異的比較。新增的行通常以綠色和 <code>+</code> 號顯示，刪除的行以紅色和 <code>-</code> 號顯示。</p>
+    <p><strong>範例：</strong>在提交之前執行 <code>git diff</code> 可以顯示您具體變更了什麼，這樣您就可以在儲存之前審查自己的工作。</p>
+
+    <h3 id="directory">Directory（目錄）</h3>
+    <p><strong>含義：</strong>資料夾的另一種叫法。目錄包含檔案和其他目錄（子目錄）。在終端機中，您使用 <code>cd</code> 命令在目錄之間導覽。</p>
+    <p><strong>範例：</strong><code>cd my-project/src</code> 將您移動到 <code>my-project</code> 目錄下的 <code>src</code> 目錄中。</p>
+
+    <h3 id="dotfile">Dotfile（點檔案）</h3>
+    <p><strong>含義：</strong>檔案名稱以句點（點）開頭的檔案，如 <code>.gitignore</code> 或 <code>.env</code>。在 macOS 和 Linux 上，點檔案預設是隱藏的。它們通常用作設定檔。</p>
+    <p><strong>範例：</strong>檔案 <code>.gitignore</code> 告訴 Git 要忽略哪些檔案。檔案 <code>.env</code> 儲存環境變數。它們都是點檔案，因為檔案名稱以句點開頭。</p>
+
+    <!-- ===== E ===== -->
+    <h2>E</h2>
+
+    <h3 id="environment-variable">Environment Variable（環境變數）</h3>
+    <p><strong>含義：</strong>儲存在作業系統環境中的命名值，程式可以讀取它。環境變數用於將設定、金鑰和組態儲存在程式碼之外，這樣您就不必將它們寫死在程式碼中。</p>
+    <p><strong>範例：</strong>您的 Anthropic API 金鑰作為環境變數儲存：<code>ANTHROPIC_API_KEY=sk-ant-...</code>。Claude Code 讀取此變數來驗證您的請求。</p>
+
+    <h3 id="extension">Extension（副檔名）</h3>
+    <p><strong>含義：</strong>檔案名稱中最後一個句點之後的部分，用於指示檔案類型。副檔名幫助您的電腦（和您）知道檔案中包含什麼類型的內容。</p>
+    <p><strong>範例：</strong>在 <code>style.css</code> 中，副檔名是 <code>.css</code>，表明它是一個 CSS 樣式表。在 <code>app.js</code> 中，副檔名是 <code>.js</code>，表明它是一個 JavaScript 檔案。</p>
+
+    <!-- ===== F ===== -->
+    <h2>F</h2>
+
+    <h3 id="fatal-error">Fatal Error（致命錯誤）</h3>
+    <p><strong>含義：</strong>嚴重到程式無法繼續執行而必須停止的錯誤。致命錯誤會立即使程式崩潰，不同於警告（warning），警告允許程式繼續執行。</p>
+    <p><strong>範例：</strong>如果 Git 找不到 <code>.git</code> 資料夾，它會顯示 <code>fatal: not a git repository</code>。這意味著命令根本無法執行，您需要初始化一個倉庫或導覽到正確的目錄。</p>
+
+    <h3 id="flag">Flag（旗標/選項）</h3>
+    <p><strong>含義：</strong>新增到命令中以變更其行為的選項。旗標通常以單短橫線（<code>-</code>）或雙短橫線（<code>--</code>）開頭。它們就像開關一樣，用於開啟或關閉功能。</p>
+    <p><strong>範例：</strong>在 <code>claude -p "prompt"</code> 中，<code>-p</code> 旗標告訴 Claude Code 以列印模式執行（單次回應，無互動會話）。沒有此旗標，它將啟動互動式對話。</p>
+
+    <h3 id="fork">Fork（複刻）</h3>
+    <p><strong>含義：</strong>他人 GitHub 倉庫的個人副本，存在於您的 GitHub 帳戶中。複刻（Fork）允許您在不影響原始專案的情況下進行實驗性變更。如果您做了改進，可以提交拉取請求（Pull Request）將其分享回去。</p>
+    <p><strong>範例：</strong>您複刻一個開源專案以新增您需要的功能。您的複刻版本在 <code>github.com/your-username/project</code>，而原始版本在 <code>github.com/original-author/project</code>。</p>
+
+    <!-- ===== G ===== -->
+    <h2>G</h2>
+
+    <h3 id="git">Git</h3>
+    <p><strong>含義：</strong>一個版本控制系統，用於追蹤檔案隨時間的變化。Git 允許您儲存工作的快照（提交），回退到之前的版本，以及與他人協作而不會覆蓋彼此的變更。</p>
+    <p><strong>範例：</strong>您使用 <code>git init</code> 開始追蹤專案，使用 <code>git add</code> 和 <code>git commit</code> 儲存變更，使用 <code>git log</code> 查看所有變更的歷史記錄。</p>
+
+    <h3 id="github">GitHub</h3>
+    <p><strong>含義：</strong>用於託管 Git 倉庫的網站和雲端服務。GitHub 為 Git 提供了視覺化介面，並提供了額外的功能，如問題追蹤（Issues）、拉取請求（Pull Requests）和用於託管網站的 GitHub Pages。</p>
+    <p><strong>範例：</strong>您將本機 Git 倉庫推送到 GitHub，這樣您的程式碼就可以線上備份，其他人可以查看、下載或貢獻程式碼。</p>
+
+    <h3 id="github-pages">GitHub Pages</h3>
+    <p><strong>含義：</strong>GitHub 提供的免費託管服務，可以將倉庫變成一個線上網站。它直接從您的倉庫提供靜態檔案（HTML、CSS、JavaScript）。</p>
+    <p><strong>範例：</strong>您在倉庫設定中啟用 GitHub Pages，您的網站就可以透過 <code>https://yourusername.github.io/repository-name/</code> 存取了。</p>
+
+    <h3 id="gitignore">.gitignore</h3>
+    <p><strong>含義：</strong>一個特殊檔案，告訴 Git 要忽略（不追蹤）哪些檔案和資料夾。列在 <code>.gitignore</code> 中的檔案不會出現在 <code>git status</code> 中，也不會被包含在提交中。</p>
+    <p><strong>範例：</strong>您將 <code>node_modules/</code> 和 <code>.env</code> 新增到 <code>.gitignore</code> 中，這樣相依套件和金鑰就不會被意外上傳到 GitHub。</p>
+
+    <!-- ===== H ===== -->
+    <h2>H</h2>
+
+    <h3 id="head">HEAD（頭指標）</h3>
+    <p><strong>含義：</strong>Git 中的一個指標，指向您目前查看的提交。HEAD 通常指向您正在工作的分支上的最新提交。它就像一個書籤，標記著「您在這裡」的位置。</p>
+    <p><strong>範例：</strong>當您執行 <code>git log</code> 時，您會看到最近一次提交旁邊的 <code>(HEAD -> main)</code>，表明您在 <code>main</code> 分支的該提交位置。</p>
+
+    <h3 id="hosting">Hosting（託管）</h3>
+    <p><strong>含義：</strong>將您的網站或應用程式儲存在伺服器上，使其他人可以透過網際網路存取它的服務。託管提供商保持伺服器 24/7 運作，確保您的網站始終可用。</p>
+    <p><strong>範例：</strong>GitHub Pages 為靜態網站提供免費託管。其他流行的託管服務包括 Vercel、Netlify 和 AWS。</p>
+
+    <h3 id="http-https">HTTP / HTTPS</h3>
+    <p><strong>含義：</strong>HyperText Transfer Protocol（超文字傳輸協定）。Web 瀏覽器和伺服器用來通訊的一套規則。HTTPS 是加密版本，對傳輸的資料進行加密，防止被他人讀取。</p>
+    <p><strong>範例：</strong>當您造訪 <code>https://github.com</code> 時，您的瀏覽器使用 HTTPS 安全地載入頁面。瀏覽器網址列中的鎖圖示表示正在使用 HTTPS。</p>
+
+    <!-- ===== I ===== -->
+    <h2>I</h2>
+
+    <h3 id="index-staging-area">Index / Staging Area（索引/暫存區）</h3>
+    <p><strong>含義：</strong>Git 中您在提交之前準備變更的區域。當您執行 <code>git add</code> 時，檔案會移動到暫存區（索引）。只有暫存的檔案才會包含在下一次提交中。這讓您可以精確選擇要提交哪些變更。</p>
+    <p><strong>範例：</strong>您變更了三個檔案但只想提交兩個。您執行 <code>git add file1.js file2.js</code> 只暫存這兩個檔案。第三個檔案保持未暫存狀態，不會成為提交的一部分。</p>
+
+    <h3 id="initialize">Initialize（初始化）</h3>
+    <p><strong>含義：</strong>第一次設定某個東西。在 Git 中，初始化會建立一個新的倉庫。在專案中，初始化可能意味著建立基本的資料夾結構和設定檔。</p>
+    <p><strong>範例：</strong><code>git init</code> 透過在目前資料夾中建立一個隱藏的 <code>.git</code> 目錄來初始化新的 Git 倉庫，該目錄儲存所有版本控制資料。</p>
+
+    <!-- ===== J ===== -->
+    <h2>J</h2>
+
+    <h3 id="json">JSON</h3>
+    <p><strong>含義：</strong>JavaScript Object Notation（JavaScript 物件表示法）。一種用於儲存和交換結構化資料的標準文字格式。JSON 使用鍵值對，既可人類閱讀也可機器解析。它是 Web 開發中最常見的資料格式之一。</p>
+    <p><strong>範例：</strong><code>package.json</code> 檔案以 JSON 格式包含專案資訊：<code>{"name": "my-project", "version": "1.0.0"}</code>。</p>
+
+    <!-- ===== L ===== -->
+    <h2>L</h2>
+
+    <h3 id="linter">Linter（程式碼檢查工具）</h3>
+    <p><strong>含義：</strong>一種在不執行程式碼的情況下分析程式碼中潛在錯誤、樣式問題和可疑模式的工具。Linter 強制執行編碼標準並儘早發現錯誤。</p>
+    <p><strong>範例：</strong>ESLint 是一種流行的 JavaScript 程式碼檢查工具。它可能會警告您某個變數已宣告但從未使用，或者您忘記了分號。</p>
+
+    <h3 id="local">Local（本機）</h3>
+    <p><strong>含義：</strong>在您自己的電腦上，與伺服器或網際網路上相對。當您在本機處理程式碼時，檔案存在於您的機器上。當您想要分享時，將它們推送到遠端位置（如 GitHub）。</p>
+    <p><strong>範例：</strong>「在本機執行專案」意味著在您自己的電腦上啟動應用程式，這樣您就可以在瀏覽器中透過 <code>http://localhost:3000</code> 進行測試。</p>
+
+    <!-- ===== M ===== -->
+    <h2>M</h2>
+
+    <h3 id="main-master">Main / Master（主分支）</h3>
+    <p><strong>含義：</strong>Git 倉庫的預設主分支。它包含專案的正式、穩定版本。GitHub 上建立的新倉庫使用 <code>main</code> 作為預設分支名稱（較舊的倉庫可能仍使用 <code>master</code>）。</p>
+    <p><strong>範例：</strong>您從 <code>main</code> 建立功能分支，當功能完成並測試後，將其合併回 <code>main</code>。</p>
+
+    <h3 id="markdown">Markdown</h3>
+    <p><strong>含義：</strong>一種輕量級文字格式化語言，使用簡單的符號來建立格式化文字。Markdown 檔案使用 <code>.md</code> 副檔名。它廣泛用於 README 檔案、文件以及 GitHub 等平台上的寫作。</p>
+    <p><strong>範例：</strong>在 Markdown 中，<code># Heading</code> 建立標題，<code>**bold**</code> 使文字加粗，<code>- item</code> 建立項目符號。GitHub 會自動將 Markdown 檔案渲染為格式化的 HTML。</p>
+
+    <h3 id="merge">Merge（合併）</h3>
+    <p><strong>含義：</strong>將一個 Git 分支的變更合併到另一個分支中。合併將您在單獨分支上所做的工作整合到目標分支中。如果兩個分支修改了相同的行，您會遇到合併衝突，需要手動解決。</p>
+    <p><strong>範例：</strong>完成 <code>feature-login</code> 的工作後，您切換到 <code>main</code> 並執行 <code>git merge feature-login</code> 將登入功能合併到主程式碼庫中。</p>
+
+    <h3 id="module">Module（模組）</h3>
+    <p><strong>含義：</strong>一段獨立的程式碼，可以被其他程式碼匯入和使用。模組透過將程式碼拆分為單獨的檔案來幫助組織程式碼，每個檔案負責一個特定的任務。</p>
+    <p><strong>範例：</strong>在 JavaScript 中，您可能有一個 <code>utils.js</code> 模組匯出輔助函式。其他檔案可以使用 <code>import { formatDate } from './utils.js'</code> 來使用這些函式。</p>
+
+    <!-- ===== N ===== -->
+    <h2>N</h2>
+
+    <h3 id="node-js">Node.js</h3>
+    <p><strong>含義：</strong>一個執行環境，允許您在 Web 瀏覽器之外執行 JavaScript。安裝和執行 Claude Code 需要 Node.js，因為 Claude Code 是用 JavaScript 建構的，作為 Node.js 程式執行。</p>
+    <p><strong>範例：</strong>您從 <code>nodejs.org</code> 安裝 Node.js，它會為您提供 <code>node</code> 和 <code>npm</code> 命令。然後您就可以使用 <code>npm install -g @anthropic-ai/claude-code</code> 安裝 Claude Code 了。</p>
+
+    <h3 id="npm">npm（Node 套件管理器）</h3>
+    <p><strong>含義：</strong>Node Package Manager（Node 套件管理器）。隨 Node.js 一起提供的工具，用於安裝、管理和共享 JavaScript 套件（函式庫）。npm 也指發布套件的線上登錄檔。</p>
+    <p><strong>範例：</strong><code>npm install express</code> 下載 Express 函式庫並將其新增到您的專案中。<code>npm install -g @anthropic-ai/claude-code</code> 在您的系統上全域安裝 Claude Code。</p>
+
+    <!-- ===== O ===== -->
+    <h2>O</h2>
+
+    <h3 id="origin">Origin（遠端源）</h3>
+    <p><strong>含義：</strong>Git 為您克隆或連接的遠端倉庫提供的預設名稱。它是一個簡寫別名，這樣您就不必每次都輸入完整的 URL。大多數專案有一個名為 "origin" 的遠端倉庫。</p>
+    <p><strong>範例：</strong><code>git push origin main</code> 將您的提交推送到暱稱為 "origin" 的遠端倉庫（即您的 GitHub 倉庫）的 <code>main</code> 分支。</p>
+
+    <!-- ===== P ===== -->
+    <h2>P</h2>
+
+    <h3 id="package">Package（套件）</h3>
+    <p><strong>含義：</strong>已發布供他人使用的程式碼捆綁包。套件是可重用的函式庫，您可以安裝它們而不是從頭編寫功能。在 Node.js 中，套件透過 npm 管理。</p>
+    <p><strong>範例：</strong><code>express</code>、<code>react</code> 和 <code>@anthropic-ai/claude-code</code> 都是 npm 套件。每個套件解決一個特定的問題，讓您不必自己從頭建構。</p>
+
+    <h3 id="path">PATH（路徑環境變數）</h3>
+    <p><strong>含義：</strong>一個包含目錄列表的環境變數。當您在終端機中輸入命令時，系統會逐個搜尋 PATH 中列出的目錄以找到要執行的程式。如果程式不在 PATH 目錄中，終端機會提示 "command not found"（命令未找到）。</p>
+    <p><strong>範例：</strong>當您輸入 <code>claude</code> 時，終端機會搜尋 PATH 中列出的目錄以找到 Claude Code 可執行檔。如果 Node.js 安裝正確，npm 的全域目錄就在您的 PATH 中。</p>
+
+    <h3 id="permission">Permission（權限）</h3>
+    <p><strong>含義：</strong>控制誰或什麼可以存取、讀取、寫入或執行檔案的規則。在 Claude Code 中，權限控制 Claude 在會話期間允許使用哪些工具（如檔案寫入、Shell 命令）。</p>
+    <p><strong>範例：</strong>當 Claude Code 想要寫入檔案時，它會首先請求您的許可。您可以批准或拒絕該操作。您也可以在組態中預先批准某些工具。</p>
+
+    <h3 id="pipeline">Pipeline（流水線）</h3>
+    <p><strong>含義：</strong>程式碼經歷的一系列自動化步驟，通常包括建置、測試和部署。流水線在您推送程式碼時自動執行，確保每次變更在到達使用者之前都經過測試。</p>
+    <p><strong>範例：</strong>GitHub Actions 上的 CI/CD 流水線可能在您每次推送程式碼時執行測試。如果測試通過，它會自動將更新的網站部署到 GitHub Pages。</p>
+
+    <h3 id="prompt">Prompt（提示詞）</h3>
+    <p><strong>含義：</strong>您給 Claude Code（或任何 AI）的文字指令。提示詞告訴 AI 您想讓它做什麼。更好、更具體的提示詞會帶來更好的結果。在終端機上下文中，"prompt" 也指終端機顯示的表示已準備好接受輸入的文字（如 <code>$</code> 或 <code>></code>）。</p>
+    <p><strong>範例：</strong><code>claude -p "explain what this project does"</code> 向 Claude Code 發送提示詞 "explain what this project does"。</p>
+
+    <h3 id="pull">Pull（拉取）</h3>
+    <p><strong>含義：</strong>從遠端倉庫（如 GitHub）下載變更並將其合併到本機分支。拉取使您的本機副本與其他人推送的內容保持同步。</p>
+    <p><strong>範例：</strong>每天早上開始工作前，您執行 <code>git pull</code> 來取得隊友們昨晚推送到 GitHub 的任何變更。</p>
+
+    <h3 id="pull-request">Pull Request（拉取請求）</h3>
+    <p><strong>含義：</strong>GitHub 上的一個請求，要求將一個分支的變更合併到另一個分支。拉取請求（PR）讓團隊成員在合併到主分支之前審查您的程式碼、討論變更並批准它們。</p>
+    <p><strong>範例：</strong>推送 <code>feature-login</code> 分支後，您在 GitHub 上建立一個拉取請求，要求將其合併到 <code>main</code>。您的隊友審查程式碼並批准合併。</p>
+
+    <h3 id="push">Push（推送）</h3>
+    <p><strong>含義：</strong>將您的本機提交上傳到遠端倉庫（如 GitHub）。推送可以與他人分享您的變更並線上備份您的工作。</p>
+    <p><strong>範例：</strong>在本機進行多次提交後，您執行 <code>git push</code> 將它們一次性全部上傳到 GitHub。</p>
+
+    <!-- ===== R ===== -->
+    <h2>R</h2>
+
+    <h3 id="readme">README</h3>
+    <p><strong>含義：</strong>位於專案根目錄中的文字檔案（通常是 <code>README.md</code>），解釋專案是什麼、如何安裝以及如何使用。GitHub 會自動在倉庫主頁上顯示 README。</p>
+    <p><strong>範例：</strong>一個好的 README 包括專案名稱、描述、安裝說明、使用範例和貢獻相關的資訊。</p>
+
+    <h3 id="remote">Remote（遠端）</h3>
+    <p><strong>含義：</strong>託管在伺服器上（如 GitHub）的 Git 倉庫版本，與您電腦上的本機副本相對。遠端倉庫允許您共享程式碼並與他人協作。</p>
+    <p><strong>範例：</strong>當您執行 <code>git remote -v</code> 時，您會看到遠端倉庫的 URL。預設的遠端通常名為 "origin"，指向您的 GitHub 倉庫。</p>
+
+    <h3 id="repository">Repository（倉庫）</h3>
+    <p><strong>含義：</strong>專案的儲存位置，包含所有檔案、資料夾以及 Git 追蹤的完整變更歷史。通常縮寫為 "repo"。倉庫可以在本機電腦上存在，也可以在 GitHub 上遠端存在。</p>
+    <p><strong>範例：</strong>您使用 <code>git init</code> 建立倉庫。您專案的倉庫不僅包含目前檔案，還包含曾經提交過的每個檔案的每個版本。</p>
+
+    <h3 id="root">Root（根目錄）</h3>
+    <p><strong>含義：</strong>專案或檔案系統的頂級目錄。專案根目錄是包含所有專案檔案和子目錄的主資料夾。<code>package.json</code>、<code>README.md</code> 和 <code>.gitignore</code> 等檔案通常位於此處。</p>
+    <p><strong>範例：</strong>如果您的專案位於 <code>/home/user/my-project/</code>，那就是專案根目錄。像 <code>CLAUDE.md</code> 這樣的檔案應該放在這個根目錄中，以便 Claude Code 可以找到它們。</p>
+
+    <h3 id="runtime">Runtime（執行環境）</h3>
+    <p><strong>含義：</strong>程式執行的環境。執行環境為您的程式碼執行提供必要的基礎設施（記憶體管理、I/O 操作等）。</p>
+    <p><strong>範例：</strong>Node.js 是 Claude Code 的執行環境。就像 Web 瀏覽器是前端 JavaScript 的執行環境一樣，Node.js 是伺服器端 JavaScript 應用程式的執行環境。</p>
+
+    <!-- ===== S ===== -->
+    <h2>S</h2>
+
+    <h3 id="script">Script（腳本）</h3>
+    <p><strong>含義：</strong>包含一系列可作為程式執行的命令或程式碼的檔案。腳本自動化原本需要手動逐步執行的任務。</p>
+    <p><strong>範例：</strong>一個 <code>deploy.sh</code> 腳本可能依次執行 <code>git pull</code>、<code>npm install</code>、<code>npm run build</code> 和 <code>npm start</code>，用一個命令自動化整個部署過程。</p>
+
+    <h3 id="shell">Shell</h3>
+    <p><strong>含義：</strong>在終端機內執行並解譯您命令的程式。常見的 Shell 包括 Bash、Zsh（現代 macOS 的預設 Shell）、PowerShell（Windows）和 Fish。Shell 是理解 <code>cd</code>、<code>ls</code> 和 <code>claude</code> 等命令的程式。</p>
+    <p><strong>範例：</strong>當您在 Mac 上開啟終端機時，預設使用的是 Zsh Shell。您可以透過輸入 <code>echo $SHELL</code> 來檢查您正在使用哪個 Shell。</p>
+
+    <h3 id="ssh">SSH（安全外殼協定）</h3>
+    <p><strong>含義：</strong>Secure Shell（安全外殼協定）。一種安全連接遠端電腦和服務的協定。在 Git 的上下文中，SSH 金鑰提供了一種安全的方式來與 GitHub 進行身份驗證，無需每次都輸入密碼。</p>
+    <p><strong>範例：</strong>您可以設定 SSH 金鑰並將其新增到 GitHub 帳戶，這樣 <code>git push</code> 和 <code>git pull</code> 就可以在不要求輸入使用者名稱和密碼的情況下運作。</p>
+
+    <h3 id="staging">Staging（暫存）</h3>
+    <p><strong>含義：</strong>選擇哪些變更要包含在下一次 Git 提交中的過程。暫存就像在快遞發出之前將物品放入箱子 &mdash; 您精確選擇放入什麼。只有暫存的變更才會被提交。</p>
+    <p><strong>範例：</strong>您修改了五個檔案但只想提交三個。您使用 <code>git add file1.js file2.js file3.js</code> 只暫存這三個檔案，然後提交。其他兩個檔案保持未暫存狀態。</p>
+
+    <h3 id="static-site">Static Site（靜態網站）</h3>
+    <p><strong>含義：</strong>由固定的 HTML、CSS 和 JavaScript 檔案組成的網站，按原樣提供，無需任何伺服器端處理。靜態網站簡單、快速且易於託管（例如在 GitHub Pages 上）。</p>
+    <p><strong>範例：</strong>這個文件網站就是一個靜態網站。每個頁面都是預先建置的 HTML 檔案。不涉及資料庫或伺服器端語言。</p>
+
+    <h3 id="status">Status（狀態）</h3>
+    <p><strong>含義：</strong>Git 工作目錄的目前狀態。執行 <code>git status</code> 顯示哪些檔案被修改、哪些已暫存準備提交，以及哪些是未追蹤的（Git 還不知道的新檔案）。</p>
+    <p><strong>範例：</strong>執行 <code>git status</code> 可能顯示："modified: index.html"（已修改但未暫存）、"new file: about.html"（已暫存，準備提交）和 "untracked: temp.txt"（Git 未追蹤此檔案）。</p>
+
+    <!-- ===== T ===== -->
+    <h2>T</h2>
+
+    <h3 id="terminal">Terminal（終端機）</h3>
+    <p><strong>含義：</strong>提供文字介面與電腦互動的應用程式。您輸入命令並查看文字輸出。在 macOS 上稱為 Terminal，在 Windows 上您可以使用命令提示字元、PowerShell 或 Windows Terminal。</p>
+    <p><strong>範例：</strong>您開啟終端機，使用 <code>cd my-project</code> 導覽到專案資料夾，然後執行 <code>claude</code> 啟動 Claude Code。</p>
+
+    <h3 id="token">Token（權杖/Token）</h3>
+    <p><strong>含義：</strong>在 AI 上下文中，Token 是 AI 模型處理的一小段文字（大約 3-4 個字元或約一個單詞的 3/4）。AI 模型一次可以處理的 Token 數量有上限（上下文視窗）。在 GitHub 上下文中，Token 是類似於密碼的身份驗證憑證。</p>
+    <p><strong>範例：</strong>當 Claude Code 顯示您使用了 "50,000 tokens" 時，這意味著對話中處理的文字總量（您的提示詞加上回應）大約是 37,500 個英文單詞。</p>
+
+    <h3 id="type-checking">Type Checking（類型檢查）</h3>
+    <p><strong>含義：</strong>驗證程式碼中的值是否與預期的類型（字串、數字、布林值等）匹配的過程。類型檢查在程式碼執行之前捕獲錯誤。TypeScript 為 JavaScript 新增了類型檢查功能。</p>
+    <p><strong>範例：</strong>如果一個函式期望接收數字但收到了字串，類型檢查器會在您執行程式碼之前將其標記為錯誤，防止潛在的 bug。</p>
+
+    <!-- ===== U ===== -->
+    <h2>U</h2>
+
+    <h3 id="url">URL（統一資源定位符）</h3>
+    <p><strong>含義：</strong>Uniform Resource Locator（統一資源定位符）。網際網路上資源的地址。URL 指定協定（http 或 https）、網域名稱和特定資源的路徑。</p>
+    <p><strong>範例：</strong><code>https://github.com/yourusername/my-project</code> 是指向您 GitHub 倉庫的 URL。<code>https://yourusername.github.io/my-project/</code> 是您 GitHub Pages 網站的 URL。</p>
+
+    <!-- ===== V ===== -->
+    <h2>V</h2>
+
+    <h3 id="version-control">Version Control（版本控制）</h3>
+    <p><strong>含義：</strong>一種記錄檔案隨時間變化的系統，以便您以後可以調出特定版本。版本控制讓您可以復原錯誤、比較變更並與他人協作。Git 是最流行的版本控制系統。</p>
+    <p><strong>範例：</strong>沒有版本控制時，您可能會將檔案儲存為 <code>project_v1.zip</code>、<code>project_v2_final.zip</code>、<code>project_v2_final_REAL.zip</code>。使用 Git，您只需提交變更，就可以回到歷史中的任何一個時間點。</p>
+
+    <!-- ===== W ===== -->
+    <h2>W</h2>
+
+    <h3 id="working-directory">Working Directory（工作目錄）</h3>
+    <p><strong>含義：</strong>使用終端機時您目前所在的資料夾。所有相對檔案路徑都從工作目錄解析。在 Git 中，工作目錄是您專案檔案所在的位置（區別於暫存區或提交歷史）。</p>
+    <p><strong>範例：</strong>如果您的工作目錄是 <code>/home/user/my-project</code>，當您執行 <code>claude</code> 時，Claude Code 會在該資料夾中啟動並可以看到專案中的所有檔案。您可以透過輸入 <code>pwd</code> 來檢查工作目錄。</p>
+
+    <!-- ===== Y ===== -->
+    <h2>Y</h2>
+
+    <h3 id="yaml">YAML</h3>
+    <p><strong>含義：</strong>YAML Ain't Markup Language。一種人類可讀的資料格式，常用於設定檔。YAML 使用縮排來表示結構（而不是花括號或方括號），使其易於閱讀和編寫。</p>
+    <p><strong>範例：</strong>GitHub Actions 工作流使用 YAML 編寫。一個簡單的工作流檔案可能以 <code>name: Deploy</code> 開頭，後面跟著縮排的行來指定何時執行和執行什麼步驟。</p>
+
+    <nav class="page-nav">
+      <a href="15-cheat-sheet.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">速查表</span>
+      </a>
+      <a href="17-claudemd-guide.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">CLAUDE.md 指南</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

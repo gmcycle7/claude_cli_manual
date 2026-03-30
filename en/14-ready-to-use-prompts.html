@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ready-to-Use Prompts - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/14-ready-to-use-prompts.html" class="active">EN</a>
+        <a href="../zh/14-ready-to-use-prompts.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html" class="active"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Ready-to-Use Prompts</span>
+    </div>
+
+    <h1>Ready-to-Use Prompts</h1>
+
+    <p>This page contains <strong>30 copy-paste prompts</strong> that you can use directly with Claude Code. Each prompt is ready to go &mdash; just copy it, paste it into your terminal after running <code>claude</code>, and customize the parts in square brackets <code>[like this]</code> if needed.</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Click the <strong>Copy</strong> button on any prompt card to copy the full prompt text to your clipboard. Replace anything inside <code>[square brackets]</code> with your own details before sending.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 1: UNDERSTANDING CODE -->
+    <!-- ============================================================ -->
+    <h2>Understanding Code</h2>
+    <p>Use these prompts when you want Claude Code to help you understand a codebase, a file, a function, or an error message.</p>
+
+    <!-- Prompt 1 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">1. Explain This Project to a Beginner</span>
+        <span class="prompt-category">Understanding Code</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Look at this entire project and explain it to me like I'm a beginner.
+What does this project do? What language and frameworks does it use?
+What are the main features? How is the code organized?
+Please use simple language and avoid jargon where possible.</code></pre>
+        <p class="text-muted text-small">When to use: When you open a new project for the first time and want a high-level overview. Works great for open-source projects you just cloned.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 2 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">2. Explain the Folder Structure</span>
+        <span class="prompt-category">Understanding Code</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>List the folder structure of this project and explain what each
+folder and important file does. Focus on the files that a new
+developer would need to understand first. Present it as a tree
+diagram with short descriptions next to each item.</code></pre>
+        <p class="text-muted text-small">When to use: When you need to navigate an unfamiliar project and want to know where things live. Especially helpful for large projects with many directories.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 3 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">3. Explain a Specific File or Function</span>
+        <span class="prompt-category">Understanding Code</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Read the file [path/to/file.js] and explain what it does.
+Break down each function, what parameters it takes, what it returns,
+and how the functions relate to each other. Explain it in simple
+terms that a beginner would understand.</code></pre>
+        <p class="text-muted text-small">When to use: When you are looking at a specific file and cannot understand what the code does. Replace <code>[path/to/file.js]</code> with the actual file path.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 4 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">4. What Does This Error Mean?</span>
+        <span class="prompt-category">Understanding Code</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>I got this error when running my project:
+
+[Paste your full error message here]
+
+Explain what this error means in simple language. What caused it?
+How do I fix it? Show me the exact steps and any code changes needed.</code></pre>
+        <p class="text-muted text-small">When to use: Whenever you see an error message you do not understand. Paste the complete error including the stack trace for the best results.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 2: CODE GENERATION -->
+    <!-- ============================================================ -->
+    <h2>Code Generation</h2>
+    <p>Use these prompts to have Claude Code write new code files for you from scratch.</p>
+
+    <!-- Prompt 5 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">5. Create a Python Script</span>
+        <span class="prompt-category">Code Generation</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Create a Python file called [filename.py] that does the following:
+[Describe what you want the script to do]
+
+Requirements:
+- Add clear comments explaining each section
+- Include error handling for common issues
+- Add a main() function as the entry point
+- Print helpful messages so the user knows what is happening</code></pre>
+        <p class="text-muted text-small">When to use: When you need a new Python script. Replace the bracketed sections with your specific needs. Example: "Create a Python file called scraper.py that downloads all images from a given URL."</p>
+      </div>
+    </div>
+
+    <!-- Prompt 6 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">6. Generate a REST API with Express</span>
+        <span class="prompt-category">Code Generation</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Create a REST API using Express.js with the following endpoints:
+- GET /api/[resource] - list all items
+- GET /api/[resource]/:id - get one item by ID
+- POST /api/[resource] - create a new item
+- PUT /api/[resource]/:id - update an item
+- DELETE /api/[resource]/:id - delete an item
+
+Use an in-memory array for data storage. Include proper error
+handling, input validation, and appropriate HTTP status codes.
+Add comments explaining each part. Create a package.json with
+the needed dependencies.</code></pre>
+        <p class="text-muted text-small">When to use: When you need a quick backend API. Replace <code>[resource]</code> with your data type, for example "users", "products", or "tasks".</p>
+      </div>
+    </div>
+
+    <!-- Prompt 7 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">7. Create an HTML Page with a Form</span>
+        <span class="prompt-category">Code Generation</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Create an HTML page with a [type] form that includes:
+- [List the fields you need, e.g., name, email, phone, message]
+- Proper labels and placeholder text for each field
+- Client-side validation (required fields, email format, etc.)
+- A clean, modern design using only HTML and CSS (no frameworks)
+- A responsive layout that works on mobile
+- A success message shown after submission
+
+Put the CSS in a style tag in the head. Make it look professional.</code></pre>
+        <p class="text-muted text-small">When to use: When you need a quick HTML form page. Replace <code>[type]</code> with "contact", "registration", "survey", etc. and list the specific fields you need.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 8 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">8. Create a Configuration File</span>
+        <span class="prompt-category">Code Generation</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Create a [config file type] configuration file for this project.
+Look at what tools and frameworks the project uses and generate
+an appropriate config with sensible defaults and helpful comments
+explaining each option.
+
+[Examples of config file types: .eslintrc.json, tsconfig.json,
+ .prettierrc, webpack.config.js, docker-compose.yml, nginx.conf]</code></pre>
+        <p class="text-muted text-small">When to use: When you need a configuration file but are not sure what options to set. Claude Code will analyze your project and create a config that makes sense for your setup.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 3: DOCUMENTATION -->
+    <!-- ============================================================ -->
+    <h2>Documentation</h2>
+    <p>Use these prompts to generate documentation, READMEs, and tutorials for your projects.</p>
+
+    <!-- Prompt 9 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">9. Generate a README for This Project</span>
+        <span class="prompt-category">Documentation</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Analyze this entire project and create a comprehensive README.md file.
+Include these sections:
+
+- Project title and a one-line description
+- A longer description of what the project does
+- Features list
+- Prerequisites (what needs to be installed first)
+- Installation steps (exact commands to run)
+- Usage instructions with examples
+- Project structure overview
+- Contributing guidelines
+- License information
+
+Make it professional and well-formatted with proper Markdown.</code></pre>
+        <p class="text-muted text-small">When to use: When your project needs a README before sharing it on GitHub. This prompt creates a complete, professional README based on your actual code.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 10 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">10. Add Docstrings to All Functions</span>
+        <span class="prompt-category">Documentation</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Read the file [path/to/file] and add clear docstrings or JSDoc
+comments to every function that is missing them. Each docstring
+should include:
+- A brief description of what the function does
+- @param tags for each parameter with type and description
+- @returns tag describing what the function returns
+- @throws tag if the function can throw errors
+
+Do not change any of the actual code logic, only add documentation.</code></pre>
+        <p class="text-muted text-small">When to use: When you have working code that lacks documentation. This is safe to use because it only adds comments without changing any logic.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 11 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">11. Generate API Documentation</span>
+        <span class="prompt-category">Documentation</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Look at all the API routes/endpoints in this project and create
+an API documentation file called API.md. For each endpoint include:
+
+- HTTP method and URL path
+- Description of what it does
+- Request parameters (query, path, body) with types
+- Example request (curl command)
+- Example response (JSON)
+- Possible error responses and status codes
+
+Organize endpoints by resource/category.</code></pre>
+        <p class="text-muted text-small">When to use: When you have a backend API and need to document all available endpoints for other developers or for your own reference.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 12 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">12. Create a Tutorial Website</span>
+        <span class="prompt-category">Documentation</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Create a tutorial website for this project in a new folder called
+"docs/". The website should include:
+- An index.html homepage with project overview
+- A getting-started.html page with installation and setup
+- A usage-guide.html page with detailed examples
+- A style.css file with a clean, readable design
+
+Use only plain HTML and CSS (no frameworks). Make it look
+professional and ensure it works on mobile devices. Include
+navigation between pages.</code></pre>
+        <p class="text-muted text-small">When to use: When you want to create a documentation website that can be hosted on GitHub Pages. This creates a standalone site that works without any build tools.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 4: DEBUGGING & FIXING -->
+    <!-- ============================================================ -->
+    <h2>Debugging &amp; Fixing</h2>
+    <p>Use these prompts when something is broken and you need help finding and fixing the problem.</p>
+
+    <!-- Prompt 13 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">13. Debug This Error</span>
+        <span class="prompt-category">Debugging &amp; Fixing</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>I'm getting this error when I run [command you ran]:
+
+[Paste the complete error message and stack trace here]
+
+Please:
+1. Explain what this error means
+2. Find the root cause in my code
+3. Fix the issue
+4. Explain what you changed and why
+5. Suggest how to prevent this type of error in the future</code></pre>
+        <p class="text-muted text-small">When to use: When your code throws an error and you need both a fix and an explanation. Always paste the complete error message including the stack trace for best results.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 14 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">14. Fix a Function That Returns Wrong Results</span>
+        <span class="prompt-category">Debugging &amp; Fixing</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>The function [function name] in [file path] is not working correctly.
+
+What it should do: [describe expected behavior]
+What it actually does: [describe actual/wrong behavior]
+
+Example: When I call it with [input], I expect [expected output]
+but I get [actual output] instead.
+
+Please find the bug, fix it, and explain what was wrong.</code></pre>
+        <p class="text-muted text-small">When to use: When a function runs without errors but produces incorrect results. The more specific you are about expected vs. actual behavior, the faster Claude Code can find the bug.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 15 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">15. Find and Fix Security Vulnerabilities</span>
+        <span class="prompt-category">Debugging &amp; Fixing</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Review this entire project for security vulnerabilities. Check for:
+- SQL injection risks
+- Cross-site scripting (XSS) vulnerabilities
+- Hardcoded passwords, API keys, or secrets
+- Insecure dependencies
+- Missing input validation
+- Improper error handling that leaks sensitive info
+- Insecure file permissions or path handling
+
+For each issue found, explain the risk and fix it.
+Prioritize by severity (critical, high, medium, low).</code></pre>
+        <p class="text-muted text-small">When to use: Before deploying a project or sharing it publicly. This is a thorough security review that catches common vulnerabilities beginners often miss.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 16 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">16. Fix All Lint and Type Errors</span>
+        <span class="prompt-category">Debugging &amp; Fixing</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Run the linter and type checker for this project and fix all
+errors and warnings. For each fix, briefly explain what was wrong.
+
+If there is no linter configured, suggest and set up an appropriate
+one (ESLint for JavaScript/TypeScript, flake8 or ruff for Python,
+etc.) with sensible default rules, then fix all issues.</code></pre>
+        <p class="text-muted text-small">When to use: When you want to clean up code quality issues across your project. This catches style problems, potential bugs, and type mismatches all at once.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 5: REFACTORING -->
+    <!-- ============================================================ -->
+    <h2>Refactoring</h2>
+    <p>Use these prompts to improve your code structure without changing what it does.</p>
+
+    <!-- Prompt 17 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">17. Refactor Without Changing Behavior</span>
+        <span class="prompt-category">Refactoring</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Refactor the file [path/to/file] to improve code quality without
+changing any functionality. Focus on:
+- Removing duplicated code
+- Improving variable and function names
+- Simplifying complex logic
+- Breaking long functions into smaller ones
+- Adding helpful comments where the logic is not obvious
+
+Before and after, the code should behave exactly the same way.
+Explain each change you make and why it improves the code.</code></pre>
+        <p class="text-muted text-small">When to use: When your code works but is messy, hard to read, or hard to maintain. Safe to use because it preserves all existing behavior.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 18 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">18. Convert to Modern Syntax</span>
+        <span class="prompt-category">Refactoring</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Update the file [path/to/file] to use modern syntax and best
+practices. For JavaScript/TypeScript this means:
+- var -> const/let
+- Regular functions -> arrow functions where appropriate
+- Callbacks -> async/await
+- String concatenation -> template literals
+- require() -> import/export (if using modules)
+
+For Python this means:
+- f-strings instead of .format() or % formatting
+- Type hints on function signatures
+- Walrus operator where it simplifies code
+- pathlib instead of os.path
+
+Keep the same behavior. Explain each modernization.</code></pre>
+        <p class="text-muted text-small">When to use: When you have older code that works but uses outdated patterns. Modernizing makes the code easier to read and maintain.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 19 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">19. Split a Large File into Modules</span>
+        <span class="prompt-category">Refactoring</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>The file [path/to/large-file] has grown too large and does too
+many things. Please:
+1. Analyze the file and identify logical groups of functionality
+2. Split it into separate, well-named module files
+3. Set up proper imports/exports between the modules
+4. Update any other files that import from the original file
+5. Make sure everything still works after the split
+
+Explain your reasoning for how you grouped the code.</code></pre>
+        <p class="text-muted text-small">When to use: When a single file has grown past 200-300 lines and contains multiple unrelated pieces of functionality. Splitting makes each piece easier to find and maintain.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 20 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">20. Improve Error Handling</span>
+        <span class="prompt-category">Refactoring</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Review the file [path/to/file] and improve the error handling.
+For every operation that could fail (file I/O, network requests,
+parsing, database queries, user input), make sure there is:
+- A try/catch block (or appropriate error handling pattern)
+- A clear, helpful error message for the user
+- Proper logging of the actual error for debugging
+- Graceful degradation instead of crashing
+
+Do not change the happy-path logic, only add or improve
+error handling around it.</code></pre>
+        <p class="text-muted text-small">When to use: When your code works in ideal conditions but crashes when something unexpected happens. Good error handling is what separates prototypes from production code.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 6: TESTING -->
+    <!-- ============================================================ -->
+    <h2>Testing</h2>
+    <p>Use these prompts to create tests for your code and ensure everything works correctly.</p>
+
+    <!-- Prompt 21 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">21. Write Unit Tests</span>
+        <span class="prompt-category">Testing</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Write comprehensive unit tests for the file [path/to/file].
+For each function, create tests that cover:
+- Normal/expected inputs (happy path)
+- Edge cases (empty strings, zero, null, very large numbers)
+- Error cases (invalid input, missing parameters)
+- Boundary conditions
+
+Use [testing framework, e.g., Jest, pytest, unittest] and follow
+its conventions. Add descriptive test names that explain what each
+test verifies. Include setup and teardown if needed.</code></pre>
+        <p class="text-muted text-small">When to use: When you need tests for a specific module. Replace the testing framework with the one your project uses (Jest for JavaScript, pytest for Python, etc.).</p>
+      </div>
+    </div>
+
+    <!-- Prompt 22 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">22. Write Integration Tests</span>
+        <span class="prompt-category">Testing</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Write integration tests for this project that test how different
+parts of the system work together. Focus on:
+- API endpoint tests (request -> response)
+- Database operations (create, read, update, delete)
+- Authentication and authorization flows
+- File upload/download workflows
+- Any multi-step processes
+
+Use [testing framework] and set up any test fixtures or mock
+data needed. Each test should be independent and clean up after
+itself.</code></pre>
+        <p class="text-muted text-small">When to use: After you have unit tests and want to verify that different parts of your application work together correctly. Integration tests catch bugs that unit tests miss.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 23 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">23. Generate Test Data</span>
+        <span class="prompt-category">Testing</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Look at my data models/schemas and generate realistic test data.
+Create:
+- A seed file that populates the database with sample records
+- At least 20 realistic entries with varied data
+- Data that covers normal cases and edge cases
+- Proper relationships between related data (if applicable)
+
+Format the data as [JSON / SQL INSERT statements / a seed script]
+that I can run to populate my development database. Make the data
+look realistic (real-looking names, emails, addresses, etc.) but
+clearly fake.</code></pre>
+        <p class="text-muted text-small">When to use: When you need sample data for development or testing. Realistic test data helps you catch formatting issues and UI problems that you would miss with dummy data like "test123".</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 7: PROJECT SETUP -->
+    <!-- ============================================================ -->
+    <h2>Project Setup</h2>
+    <p>Use these prompts to set up, organize, and prepare your project.</p>
+
+    <!-- Prompt 24 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">24. Generate a .gitignore</span>
+        <span class="prompt-category">Project Setup</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Analyze this project and create a comprehensive .gitignore file.
+Look at what languages, frameworks, and tools are used and include
+rules for:
+- Build output and compiled files
+- Dependencies folders (node_modules, venv, etc.)
+- IDE and editor files (.vscode, .idea, etc.)
+- Operating system files (.DS_Store, Thumbs.db, etc.)
+- Environment files with secrets (.env, .env.local)
+- Log files and temporary files
+- Any other project-specific files that should not be committed
+
+Add comments explaining each section of the .gitignore.</code></pre>
+        <p class="text-muted text-small">When to use: Before your first Git commit or when you notice files in your repo that should not be there. A good .gitignore prevents accidentally committing sensitive or unnecessary files.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 25 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">25. Review and Clean Up Folder Structure</span>
+        <span class="prompt-category">Project Setup</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Review the current folder structure of this project and suggest
+improvements. Consider:
+- Are files organized logically?
+- Are there any files in the wrong location?
+- Should any folders be created or renamed?
+- Are there any unused or duplicate files that can be removed?
+- Does the structure follow common conventions for this type of project?
+
+Show me the current structure, then the recommended structure,
+and explain each change. Then reorganize the files accordingly.</code></pre>
+        <p class="text-muted text-small">When to use: When your project has grown organically and the file organization no longer makes sense. This is especially helpful before sharing your project with others.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 26 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">26. Prepare This Project for GitHub</span>
+        <span class="prompt-category">Project Setup</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Help me prepare this project for uploading to GitHub. Please:
+1. Create a proper .gitignore file
+2. Create a README.md with project description, setup instructions,
+   and usage examples
+3. Make sure there are no hardcoded passwords, API keys, or secrets
+   in the code (replace them with environment variables)
+4. Create a .env.example file showing what environment variables
+   are needed (without actual values)
+5. Add a LICENSE file (MIT license)
+6. Clean up any unnecessary files
+
+Tell me what you changed and why.</code></pre>
+        <p class="text-muted text-small">When to use: When your project is ready to share and you want to make sure it is properly set up for GitHub. This is a comprehensive checklist that covers all the essentials.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 27 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">27. Create a Changelog</span>
+        <span class="prompt-category">Project Setup</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Look at the git history of this project and create a CHANGELOG.md
+file. Organize the changes by version (or by date if there are no
+version tags). For each version/date, group changes into:
+- Added: new features
+- Changed: changes to existing functionality
+- Fixed: bug fixes
+- Removed: removed features
+- Security: security-related changes
+
+Follow the Keep a Changelog format (https://keepachangelog.com).
+If there are no version tags, suggest a version number based on
+the current state of the project.</code></pre>
+        <p class="text-muted text-small">When to use: When you want to create or update a changelog before a release. This is especially useful if you have not been maintaining a changelog and want to retroactively create one from git history.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 8: WORKING WITH CLAUDE CODE -->
+    <!-- ============================================================ -->
+    <h2>Working with Claude Code</h2>
+    <p>These prompts help you interact with Claude Code itself &mdash; understanding what it did, undoing changes, and reviewing its work.</p>
+
+    <!-- Prompt 28 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">28. Explain Your Last Changes</span>
+        <span class="prompt-category">Working with Claude Code</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Explain what changes you just made to my project. For each file
+you modified:
+1. What file was changed
+2. What was there before
+3. What you changed it to
+4. Why you made that change
+
+Summarize the overall effect of all changes together.</code></pre>
+        <p class="text-muted text-small">When to use: After Claude Code makes changes that you want to understand before accepting. This is good practice &mdash; always review what was changed before moving on.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 29 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">29. Undo the Last Change</span>
+        <span class="prompt-category">Working with Claude Code</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>The last change you made didn't work as expected. Please undo it
+and restore the file(s) to their previous state. Then explain
+what went wrong and suggest an alternative approach to achieve
+the same goal.</code></pre>
+        <p class="text-muted text-small">When to use: When Claude Code makes a change that breaks something or is not what you wanted. Note: if the changes were committed to Git, you can also use <code>git checkout -- filename</code> to restore specific files.</p>
+      </div>
+    </div>
+
+    <!-- Prompt 30 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">30. Show Me What Files You Modified</span>
+        <span class="prompt-category">Working with Claude Code</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>List every file you have created, modified, or deleted during this
+conversation. For each file, show:
+- The file path
+- Whether it was created, modified, or deleted
+- A one-line summary of what changed
+
+Then run "git diff" to show me the actual changes so I can review
+them before committing.</code></pre>
+        <p class="text-muted text-small">When to use: At the end of a session or before committing changes. This gives you a complete picture of everything Claude Code did so you can review it all in one place.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TIPS SECTION -->
+    <!-- ============================================================ -->
+    <h2>Tips for Writing Better Prompts</h2>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p><strong>Be specific.</strong> Instead of "fix my code," say "the function calculateTotal in utils.js returns NaN when the items array is empty." The more context you give, the better the result.</p>
+    </div>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p><strong>Include examples.</strong> If you want a specific output format, show Claude Code an example of what you expect. "Format the output like this: Name: John, Age: 30" is much clearer than "format the output nicely."</p>
+    </div>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p><strong>Break large tasks into steps.</strong> Instead of "build me a complete e-commerce site," start with "create the product listing page" and iterate from there. Smaller, focused prompts give better results.</p>
+    </div>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p><strong>Say what you do not want.</strong> Constraints help Claude Code make better choices. "Do not use any external libraries" or "do not change the function signatures" prevents unwanted surprises.</p>
+    </div>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p><strong>Ask for explanations.</strong> Adding "explain what you changed and why" to any prompt helps you learn from the changes and verify they are correct.</p>
+    </div>
+
+    <nav class="page-nav">
+      <a href="13-github-pages.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">GitHub Pages</span>
+      </a>
+      <a href="15-cheat-sheet.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Cheat Sheet</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

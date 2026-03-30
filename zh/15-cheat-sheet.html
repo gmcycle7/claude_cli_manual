@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>速查表 - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/15-cheat-sheet.html">EN</a>
+        <a href="../zh/15-cheat-sheet.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設定</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端機基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html" class="active"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>速查表</span>
+    </div>
+
+    <h1>速查表</h1>
+    <p>這是一個快速參考頁面，列出了您最常使用的命令、快捷鍵和模式。將此頁面加入書籤，需要複習時隨時回來查看。</p>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: CLAUDE CODE CLI COMMANDS -->
+    <!-- ============================================================ -->
+    <h2>第一部分：Claude Code CLI 命令</h2>
+    <p>以下是您在終端機中輸入以使用 Claude Code 的命令。</p>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>命令</th>
+            <th>功能說明</th>
+            <th>範例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>claude</code></td>
+            <td>以互動模式啟動 Claude Code</td>
+            <td><code>claude</code></td>
+          </tr>
+          <tr>
+            <td><code>claude "prompt"</code></td>
+            <td>以初始提示詞啟動</td>
+            <td><code>claude "explain this project"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude -p "prompt"</code></td>
+            <td>執行單個提示詞並退出（列印模式，無互動會話）</td>
+            <td><code>claude -p "what does this project do?"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude -p "prompt" --output-format json</code></td>
+            <td>執行提示詞並以 JSON 格式輸出回應</td>
+            <td><code>claude -p "list all files" --output-format json</code></td>
+          </tr>
+          <tr>
+            <td><code>cat file | claude -p "prompt"</code></td>
+            <td>將檔案內容透過管道傳遞給 Claude Code 作為上下文</td>
+            <td><code>cat error.log | claude -p "explain this error"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude config set</code></td>
+            <td>設定 Claude Code 組態選項</td>
+            <td><code>claude config set --global preferredNotifChannel terminal_bell</code></td>
+          </tr>
+          <tr>
+            <td><code>claude config list</code></td>
+            <td>顯示所有目前組態設定</td>
+            <td><code>claude config list</code></td>
+          </tr>
+          <tr>
+            <td><code>claude update</code></td>
+            <td>將 Claude Code 更新到最新版本</td>
+            <td><code>claude update</code></td>
+          </tr>
+          <tr>
+            <td><code>claude --version</code></td>
+            <td>顯示已安裝的 Claude Code 版本</td>
+            <td><code>claude --version</code></td>
+          </tr>
+          <tr>
+            <td><code>claude --help</code></td>
+            <td>顯示說明資訊和可用的選項旗標</td>
+            <td><code>claude --help</code></td>
+          </tr>
+          <tr>
+            <td><code>claude -c</code></td>
+            <td>繼續最近一次的對話</td>
+            <td><code>claude -c</code></td>
+          </tr>
+          <tr>
+            <td><code>claude -c -p "prompt"</code></td>
+            <td>在列印模式下繼續最近一次的對話</td>
+            <td><code>claude -c -p "now add error handling"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude -r "prompt"</code></td>
+            <td>透過會話 ID 恢復特定對話</td>
+            <td><code>claude -r "abc123"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude --model model-name</code></td>
+            <td>為本次會話使用特定模型</td>
+            <td><code>claude --model claude-sonnet-4-20250514</code></td>
+          </tr>
+          <tr>
+            <td><code>claude --allowedTools "tool"</code></td>
+            <td>限制 Claude Code 可以使用的工具</td>
+            <td><code>claude --allowedTools "Read,Write,Bash"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude mcp serve</code></td>
+            <td>將 Claude Code 作為 MCP 伺服器啟動</td>
+            <td><code>claude mcp serve</code></td>
+          </tr>
+          <tr>
+            <td><code>claude mcp add name command</code></td>
+            <td>新增 MCP 伺服器供 Claude Code 使用</td>
+            <td><code>claude mcp add my-server npx my-mcp-server</code></td>
+          </tr>
+          <tr>
+            <td><code>claude mcp list</code></td>
+            <td>列出所有已設定的 MCP 伺服器</td>
+            <td><code>claude mcp list</code></td>
+          </tr>
+          <tr>
+            <td><code>/help</code></td>
+            <td>在互動會話中顯示說明</td>
+            <td>在會話中輸入 <code>/help</code></td>
+          </tr>
+          <tr>
+            <td><code>/clear</code></td>
+            <td>清除對話歷史並重新開始</td>
+            <td>在會話中輸入 <code>/clear</code></td>
+          </tr>
+          <tr>
+            <td><code>/compact</code></td>
+            <td>摘要對話以減少 Token 使用量</td>
+            <td>在會話中輸入 <code>/compact</code></td>
+          </tr>
+          <tr>
+            <td><code>/cost</code></td>
+            <td>顯示本次會話的 Token 使用量和費用</td>
+            <td>在會話中輸入 <code>/cost</code></td>
+          </tr>
+          <tr>
+            <td><code>/doctor</code></td>
+            <td>執行診斷程式檢查 Claude Code 的設定</td>
+            <td>在會話中輸入 <code>/doctor</code></td>
+          </tr>
+          <tr>
+            <td><code>/permissions</code></td>
+            <td>查看或變更工具權限</td>
+            <td>在會話中輸入 <code>/permissions</code></td>
+          </tr>
+          <tr>
+            <td><code>/config</code></td>
+            <td>查看或變更組態設定</td>
+            <td>在會話中輸入 <code>/config</code></td>
+          </tr>
+          <tr>
+            <td><code>/init</code></td>
+            <td>為目前專案初始化 CLAUDE.md 檔案</td>
+            <td><code>claude</code> 然後輸入 <code>/init</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: GIT & GITHUB COMMANDS -->
+    <!-- ============================================================ -->
+    <h2>第二部分：Git &amp; GitHub 命令</h2>
+    <p>以下是您用於管理程式碼和與 GitHub 互動的 Git 命令。</p>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>命令</th>
+            <th>功能說明</th>
+            <th>範例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git init</code></td>
+            <td>在目前資料夾中建立一個新的 Git 倉庫</td>
+            <td><code>git init</code></td>
+          </tr>
+          <tr>
+            <td><code>git clone url</code></td>
+            <td>從 GitHub 下載倉庫到本機電腦</td>
+            <td><code>git clone https://github.com/user/repo.git</code></td>
+          </tr>
+          <tr>
+            <td><code>git status</code></td>
+            <td>查看哪些檔案被修改、新增或刪除</td>
+            <td><code>git status</code></td>
+          </tr>
+          <tr>
+            <td><code>git add filename</code></td>
+            <td>將特定檔案新增到暫存區以準備下次提交</td>
+            <td><code>git add index.html</code></td>
+          </tr>
+          <tr>
+            <td><code>git add .</code></td>
+            <td>將所有已變更的檔案新增到暫存區以準備下次提交</td>
+            <td><code>git add .</code></td>
+          </tr>
+          <tr>
+            <td><code>git commit -m "message"</code></td>
+            <td>使用描述性訊息儲存暫存的變更</td>
+            <td><code>git commit -m "Add contact form page"</code></td>
+          </tr>
+          <tr>
+            <td><code>git push</code></td>
+            <td>將您的提交上傳到 GitHub</td>
+            <td><code>git push</code></td>
+          </tr>
+          <tr>
+            <td><code>git push -u origin main</code></td>
+            <td>推送到 GitHub 並設定追蹤（僅首次需要）</td>
+            <td><code>git push -u origin main</code></td>
+          </tr>
+          <tr>
+            <td><code>git pull</code></td>
+            <td>從 GitHub 下載並合併變更</td>
+            <td><code>git pull</code></td>
+          </tr>
+          <tr>
+            <td><code>git log</code></td>
+            <td>顯示提交歷史記錄</td>
+            <td><code>git log --oneline</code></td>
+          </tr>
+          <tr>
+            <td><code>git diff</code></td>
+            <td>顯示已修改檔案的具體變更內容</td>
+            <td><code>git diff</code></td>
+          </tr>
+          <tr>
+            <td><code>git branch</code></td>
+            <td>列出所有分支或建立新分支</td>
+            <td><code>git branch feature-login</code></td>
+          </tr>
+          <tr>
+            <td><code>git checkout branch</code></td>
+            <td>切換到其他分支</td>
+            <td><code>git checkout feature-login</code></td>
+          </tr>
+          <tr>
+            <td><code>git checkout -b branch</code></td>
+            <td>建立新分支並切換到該分支</td>
+            <td><code>git checkout -b feature-login</code></td>
+          </tr>
+          <tr>
+            <td><code>git merge branch</code></td>
+            <td>將另一個分支合併到目前分支</td>
+            <td><code>git merge feature-login</code></td>
+          </tr>
+          <tr>
+            <td><code>git remote add origin url</code></td>
+            <td>將本機倉庫連接到 GitHub 倉庫</td>
+            <td><code>git remote add origin https://github.com/user/repo.git</code></td>
+          </tr>
+          <tr>
+            <td><code>git remote -v</code></td>
+            <td>顯示已連接的遠端倉庫</td>
+            <td><code>git remote -v</code></td>
+          </tr>
+          <tr>
+            <td><code>git stash</code></td>
+            <td>臨時儲存未提交的變更</td>
+            <td><code>git stash</code></td>
+          </tr>
+          <tr>
+            <td><code>git stash pop</code></td>
+            <td>恢復之前暫存的變更</td>
+            <td><code>git stash pop</code></td>
+          </tr>
+          <tr>
+            <td><code>git reset HEAD filename</code></td>
+            <td>取消暫存檔案（保留變更，僅從暫存區移除）</td>
+            <td><code>git reset HEAD style.css</code></td>
+          </tr>
+          <tr>
+            <td><code>git checkout -- filename</code></td>
+            <td>捨棄檔案的變更（恢復到上次提交的狀態）</td>
+            <td><code>git checkout -- style.css</code></td>
+          </tr>
+          <tr>
+            <td><code>git log --oneline --graph</code></td>
+            <td>以精簡的圖形形式顯示提交歷史</td>
+            <td><code>git log --oneline --graph --all</code></td>
+          </tr>
+          <tr>
+            <td><code>gh repo create</code></td>
+            <td>建立新的 GitHub 倉庫（GitHub CLI）</td>
+            <td><code>gh repo create my-project --public</code></td>
+          </tr>
+          <tr>
+            <td><code>gh repo view</code></td>
+            <td>查看 GitHub 上的倉庫資訊</td>
+            <td><code>gh repo view --web</code></td>
+          </tr>
+          <tr>
+            <td><code>git switch feature-name</code></td>
+            <td>切換到已存在的分支</td>
+            <td><code>git switch main</code></td>
+          </tr>
+          <tr>
+            <td><code>git branch -d branch-name</code></td>
+            <td>合併後刪除分支</td>
+            <td><code>git branch -d feature/add-login</code></td>
+          </tr>
+          <tr>
+            <td><code>gh pr create --title "title" --body "desc"</code></td>
+            <td>從命令列建立 Pull Request</td>
+            <td><code>gh pr create --title "Add login" --body "Adds user login feature"</code></td>
+          </tr>
+          <tr>
+            <td><code>git merge --abort</code></td>
+            <td>取消正在進行的合併（發生衝突時）</td>
+            <td><code>git merge --abort</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: KEYBOARD SHORTCUTS -->
+    <!-- ============================================================ -->
+    <h2>第三部分：鍵盤快捷鍵</h2>
+    <p>在 Claude Code 互動會話中可以使用的鍵盤快捷鍵。</p>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>快捷鍵</th>
+            <th>功能說明</th>
+            <th>使用場景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Enter</code></td>
+            <td>發送目前訊息 / 提交您的提示詞</td>
+            <td>當您輸入完提示詞後</td>
+          </tr>
+          <tr>
+            <td><code>Shift + Enter</code></td>
+            <td>換行而不發送</td>
+            <td>當您需要多行提示詞時</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + C</code></td>
+            <td>取消目前操作 / 中斷 Claude</td>
+            <td>當 Claude 處理時間過長或您想要停止它時</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + C</code>（按兩次）</td>
+            <td>完全退出 Claude Code</td>
+            <td>當您想要離開互動會話時</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + L</code></td>
+            <td>清除終端機畫面</td>
+            <td>當畫面內容過多、您想要一個乾淨的介面時</td>
+          </tr>
+          <tr>
+            <td><code>Escape</code></td>
+            <td>取消目前輸入 / 清除輸入框</td>
+            <td>當您想要放棄正在輸入的內容時</td>
+          </tr>
+          <tr>
+            <td><code>Up Arrow</code></td>
+            <td>瀏覽之前的提示詞</td>
+            <td>當您想要重用或修改之前的提示詞時</td>
+          </tr>
+          <tr>
+            <td><code>Tab</code></td>
+            <td>接受自動補全建議</td>
+            <td>當 Claude 建議檔案路徑或命令補全時</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + A</code></td>
+            <td>將游標移動到行首</td>
+            <td>當編輯較長的提示詞時</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + E</code></td>
+            <td>將游標移動到行尾</td>
+            <td>當編輯較長的提示詞時</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + W</code></td>
+            <td>刪除游標前的單詞</td>
+            <td>當需要快速糾正輸入錯誤時</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + U</code></td>
+            <td>刪除游標之前的所有內容</td>
+            <td>當您想要清除目前行並重新開始時</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>您可以透過編輯 <code>~/.claude/keybindings.json</code> 設定檔來自訂鍵盤快捷鍵。這樣您就可以重新對映按鍵以匹配您偏好的工作流程。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: QUICK REFERENCE - COMMON PATTERNS -->
+    <!-- ============================================================ -->
+    <h2>第四部分：快速參考 &mdash; 常用模式</h2>
+    <p>人們使用 Claude Code 最常做的事情，精簡為快速單行命令。</p>
+
+    <h3>啟動和執行 Claude Code</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 在專案資料夾中啟動互動模式
+cd my-project && claude
+
+# 快速提問，無需進入互動模式
+claude -p "what does the function processOrder do in src/orders.js?"
+
+# 繼續上次的對話
+claude -c
+
+# 將檔案透過管道傳遞給 Claude Code 進行分析
+cat package.json | claude -p "are any of these dependencies outdated?"
+
+# 將錯誤日誌透過管道傳遞給 Claude Code
+cat error.log | claude -p "what went wrong and how do I fix it?"</code></pre>
+
+    <h3>常用提示詞（在 Claude Code 內部使用）</h3>
+    <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code># 了解專案
+explain this project to me like I'm a beginner
+
+# 修復錯誤
+I got this error: [paste error]. Fix it and explain what was wrong.
+
+# 生成程式碼
+create a Python script that converts CSV files to JSON
+
+# 編寫測試
+write unit tests for src/utils.js using Jest
+
+# 重構
+refactor src/helpers.js to use modern JavaScript syntax
+
+# 文件
+create a README.md for this project
+
+# 安全檢查
+review this project for security vulnerabilities
+
+# 為 GitHub 做準備
+create a .gitignore and prepare this project for GitHub</code></pre>
+
+    <h3>日常 Git 工作流</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 早上：取得團隊的最新變更
+git pull
+
+# 檢查有哪些變更
+git status
+
+# 暫存您的變更
+git add .
+
+# 帶訊息提交
+git commit -m "Add user authentication feature"
+
+# 推送到 GitHub
+git push
+
+# 如果是首次推送到新分支
+git push -u origin my-branch-name</code></pre>
+
+    <h3>首次 GitHub 設定</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 1. 在專案中初始化 Git
+git init
+
+# 2. 暫存所有檔案
+git add .
+
+# 3. 進行首次提交
+git commit -m "Initial commit"
+
+# 4. 建立 GitHub 倉庫（使用 GitHub CLI）
+gh repo create my-project --public --source=. --push
+
+# 或者手動連接到已有的 GitHub 倉庫
+git remote add origin https://github.com/yourusername/my-project.git
+git push -u origin main</code></pre>
+
+    <h3>分支工作流</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 為您的功能建立一個新分支
+git checkout -b feature-name
+
+# 完成工作後，暫存並提交
+git add .
+git commit -m "Implement feature-name"
+
+# 將分支推送到 GitHub
+git push -u origin feature-name
+
+# 完成後切換回 main 分支
+git checkout main
+
+# 將您的功能合併到 main
+git merge feature-name
+
+# 推送更新後的 main
+git push</code></pre>
+
+    <h3>使用 Claude Code 處理 Git（讓 Claude 來處理）</h3>
+    <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code># 讓 Claude Code 處理您的 git 工作流
+commit all my changes with a descriptive message
+
+# 推送前先審查
+show me a summary of all changes since the last commit
+
+# 修復合併衝突
+I have a merge conflict in src/app.js - help me resolve it
+
+# 整理 git 歷史
+show me the last 10 commits in a readable format</code></pre>
+
+    <h3>組態和自訂</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 建立專案專用的指令檔案
+echo "Always use TypeScript. Follow the existing code style." > CLAUDE.md
+
+# 設定全域組態
+claude config set --global preferredNotifChannel terminal_bell
+
+# 查看目前組態
+claude config list
+
+# 檢查 Claude Code 版本並更新
+claude --version
+claude update</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p><strong>列印此頁面！</strong>此速查表設計為快速參考。您可以列印它或儲存為 PDF，放在電腦旁邊方便學習時查閱。</p>
+    </div>
+
+    <nav class="page-nav">
+      <a href="14-ready-to-use-prompts.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">常用提示詞模板</span>
+      </a>
+      <a href="16-glossary.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">術語表</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

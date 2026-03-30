@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常用提示詞模板 - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/14-ready-to-use-prompts.html">EN</a>
+        <a href="../zh/14-ready-to-use-prompts.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設定</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端機基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html" class="active"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>常用提示詞模板</span>
+    </div>
+
+    <h1>常用提示詞模板</h1>
+
+    <p>本頁包含 <strong>30 個即用型提示詞</strong>，您可以直接在 Claude Code 中使用。每個提示詞都可以直接使用 &mdash; 只需複製並貼上到執行 <code>claude</code> 後的終端機中，如有需要，將方括號 <code>[像這樣]</code> 中的內容替換為您自己的資訊即可。</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>點擊任意提示詞卡片上的 <strong>Copy</strong> 按鈕，即可將完整的提示詞文字複製到剪貼簿。發送前請將 <code>[方括號]</code> 中的內容替換為您自己的具體資訊。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 1: UNDERSTANDING CODE -->
+    <!-- ============================================================ -->
+    <h2>理解程式碼</h2>
+    <p>當您希望 Claude Code 幫助您理解程式碼庫、檔案、函式或錯誤訊息時，請使用這些提示詞。</p>
+
+    <!-- Prompt 1 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">1. 向初學者解釋這個專案</span>
+        <span class="prompt-category">理解程式碼</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Look at this entire project and explain it to me like I'm a beginner.
+What does this project do? What language and frameworks does it use?
+What are the main features? How is the code organized?
+Please use simple language and avoid jargon where possible.</code></pre>
+        <p class="text-muted text-small">使用場景：當您第一次開啟一個新專案並想要獲得高層次的概覽時使用。非常適合用於您剛克隆的開源專案。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 2 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">2. 解釋資料夾結構</span>
+        <span class="prompt-category">理解程式碼</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>List the folder structure of this project and explain what each
+folder and important file does. Focus on the files that a new
+developer would need to understand first. Present it as a tree
+diagram with short descriptions next to each item.</code></pre>
+        <p class="text-muted text-small">使用場景：當您需要瀏覽一個不熟悉的專案並想知道各個檔案和資料夾的作用時使用。對於包含許多目錄的大型專案特別有幫助。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 3 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">3. 解釋特定檔案或函式</span>
+        <span class="prompt-category">理解程式碼</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Read the file [path/to/file.js] and explain what it does.
+Break down each function, what parameters it takes, what it returns,
+and how the functions relate to each other. Explain it in simple
+terms that a beginner would understand.</code></pre>
+        <p class="text-muted text-small">使用場景：當您在查看某個特定檔案但無法理解程式碼的功能時使用。將 <code>[path/to/file.js]</code> 替換為實際的檔案路徑。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 4 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">4. 這個錯誤是什麼意思？</span>
+        <span class="prompt-category">理解程式碼</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>I got this error when running my project:
+
+[Paste your full error message here]
+
+Explain what this error means in simple language. What caused it?
+How do I fix it? Show me the exact steps and any code changes needed.</code></pre>
+        <p class="text-muted text-small">使用場景：每當您看到不理解的錯誤訊息時使用。貼上完整的錯誤訊息（包括堆疊追蹤）可以獲得最佳結果。</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 2: CODE GENERATION -->
+    <!-- ============================================================ -->
+    <h2>程式碼生成</h2>
+    <p>使用這些提示詞讓 Claude Code 從零開始為您編寫新的程式碼檔案。</p>
+
+    <!-- Prompt 5 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">5. 建立 Python 腳本</span>
+        <span class="prompt-category">程式碼生成</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Create a Python file called [filename.py] that does the following:
+[Describe what you want the script to do]
+
+Requirements:
+- Add clear comments explaining each section
+- Include error handling for common issues
+- Add a main() function as the entry point
+- Print helpful messages so the user knows what is happening</code></pre>
+        <p class="text-muted text-small">使用場景：當您需要一個新的 Python 腳本時使用。將方括號中的內容替換為您的具體需求。例如："Create a Python file called scraper.py that downloads all images from a given URL."</p>
+      </div>
+    </div>
+
+    <!-- Prompt 6 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">6. 使用 Express 生成 REST API</span>
+        <span class="prompt-category">程式碼生成</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Create a REST API using Express.js with the following endpoints:
+- GET /api/[resource] - list all items
+- GET /api/[resource]/:id - get one item by ID
+- POST /api/[resource] - create a new item
+- PUT /api/[resource]/:id - update an item
+- DELETE /api/[resource]/:id - delete an item
+
+Use an in-memory array for data storage. Include proper error
+handling, input validation, and appropriate HTTP status codes.
+Add comments explaining each part. Create a package.json with
+the needed dependencies.</code></pre>
+        <p class="text-muted text-small">使用場景：當您需要一個快速的後端 API 時使用。將 <code>[resource]</code> 替換為您的資料類型，例如 "users"、"products" 或 "tasks"。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 7 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">7. 建立帶表單的 HTML 頁面</span>
+        <span class="prompt-category">程式碼生成</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Create an HTML page with a [type] form that includes:
+- [List the fields you need, e.g., name, email, phone, message]
+- Proper labels and placeholder text for each field
+- Client-side validation (required fields, email format, etc.)
+- A clean, modern design using only HTML and CSS (no frameworks)
+- A responsive layout that works on mobile
+- A success message shown after submission
+
+Put the CSS in a style tag in the head. Make it look professional.</code></pre>
+        <p class="text-muted text-small">使用場景：當您需要一個快速的 HTML 表單頁面時使用。將 <code>[type]</code> 替換為 "contact"（聯絡）、"registration"（註冊）、"survey"（問卷）等，並列出您需要的具體欄位。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 8 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">8. 建立設定檔</span>
+        <span class="prompt-category">程式碼生成</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Create a [config file type] configuration file for this project.
+Look at what tools and frameworks the project uses and generate
+an appropriate config with sensible defaults and helpful comments
+explaining each option.
+
+[Examples of config file types: .eslintrc.json, tsconfig.json,
+ .prettierrc, webpack.config.js, docker-compose.yml, nginx.conf]</code></pre>
+        <p class="text-muted text-small">使用場景：當您需要一個設定檔但不確定應該設定哪些選項時使用。Claude Code 會分析您的專案並建立一個適合您專案設定的組態。</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 3: DOCUMENTATION -->
+    <!-- ============================================================ -->
+    <h2>文件</h2>
+    <p>使用這些提示詞為您的專案生成文件、README 和教學。</p>
+
+    <!-- Prompt 9 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">9. 為專案生成 README</span>
+        <span class="prompt-category">文件</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Analyze this entire project and create a comprehensive README.md file.
+Include these sections:
+
+- Project title and a one-line description
+- A longer description of what the project does
+- Features list
+- Prerequisites (what needs to be installed first)
+- Installation steps (exact commands to run)
+- Usage instructions with examples
+- Project structure overview
+- Contributing guidelines
+- License information
+
+Make it professional and well-formatted with proper Markdown.</code></pre>
+        <p class="text-muted text-small">使用場景：當您的專案在分享到 GitHub 之前需要一個 README 時使用。此提示詞會根據您的實際程式碼建立一個完整、專業的 README。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 10 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">10. 為所有函式添加文件註解</span>
+        <span class="prompt-category">文件</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Read the file [path/to/file] and add clear docstrings or JSDoc
+comments to every function that is missing them. Each docstring
+should include:
+- A brief description of what the function does
+- @param tags for each parameter with type and description
+- @returns tag describing what the function returns
+- @throws tag if the function can throw errors
+
+Do not change any of the actual code logic, only add documentation.</code></pre>
+        <p class="text-muted text-small">使用場景：當您有可以正常執行但缺少文件的程式碼時使用。使用此提示詞很安全，因為它只添加註解而不更改任何邏輯。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 11 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">11. 生成 API 文件</span>
+        <span class="prompt-category">文件</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Look at all the API routes/endpoints in this project and create
+an API documentation file called API.md. For each endpoint include:
+
+- HTTP method and URL path
+- Description of what it does
+- Request parameters (query, path, body) with types
+- Example request (curl command)
+- Example response (JSON)
+- Possible error responses and status codes
+
+Organize endpoints by resource/category.</code></pre>
+        <p class="text-muted text-small">使用場景：當您有後端 API 並需要為其他開發者或您自己記錄所有可用的介面端點時使用。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 12 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">12. 建立教學網站</span>
+        <span class="prompt-category">文件</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Create a tutorial website for this project in a new folder called
+"docs/". The website should include:
+- An index.html homepage with project overview
+- A getting-started.html page with installation and setup
+- A usage-guide.html page with detailed examples
+- A style.css file with a clean, readable design
+
+Use only plain HTML and CSS (no frameworks). Make it look
+professional and ensure it works on mobile devices. Include
+navigation between pages.</code></pre>
+        <p class="text-muted text-small">使用場景：當您想建立一個可以託管在 GitHub Pages 上的文件網站時使用。此提示詞會建立一個無需任何建置工具即可執行的獨立網站。</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 4: DEBUGGING & FIXING -->
+    <!-- ============================================================ -->
+    <h2>除錯與修復</h2>
+    <p>當程式碼出現問題，您需要幫助查找並修復錯誤時，請使用這些提示詞。</p>
+
+    <!-- Prompt 13 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">13. 除錯這個錯誤</span>
+        <span class="prompt-category">除錯與修復</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>I'm getting this error when I run [command you ran]:
+
+[Paste the complete error message and stack trace here]
+
+Please:
+1. Explain what this error means
+2. Find the root cause in my code
+3. Fix the issue
+4. Explain what you changed and why
+5. Suggest how to prevent this type of error in the future</code></pre>
+        <p class="text-muted text-small">使用場景：當您的程式碼拋出錯誤，您需要獲得修復方案和解釋時使用。請務必貼上完整的錯誤訊息（包括堆疊追蹤）以獲得最佳結果。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 14 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">14. 修復回傳錯誤結果的函式</span>
+        <span class="prompt-category">除錯與修復</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>The function [function name] in [file path] is not working correctly.
+
+What it should do: [describe expected behavior]
+What it actually does: [describe actual/wrong behavior]
+
+Example: When I call it with [input], I expect [expected output]
+but I get [actual output] instead.
+
+Please find the bug, fix it, and explain what was wrong.</code></pre>
+        <p class="text-muted text-small">使用場景：當函式執行時沒有報錯但產生了不正確的結果時使用。您對預期行為和實際行為描述得越具體，Claude Code 就能越快找到錯誤。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 15 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">15. 查找並修復安全漏洞</span>
+        <span class="prompt-category">除錯與修復</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Review this entire project for security vulnerabilities. Check for:
+- SQL injection risks
+- Cross-site scripting (XSS) vulnerabilities
+- Hardcoded passwords, API keys, or secrets
+- Insecure dependencies
+- Missing input validation
+- Improper error handling that leaks sensitive info
+- Insecure file permissions or path handling
+
+For each issue found, explain the risk and fix it.
+Prioritize by severity (critical, high, medium, low).</code></pre>
+        <p class="text-muted text-small">使用場景：在部署專案或公開分享之前使用。這是一次全面的安全審查，可以捕獲初學者經常忽視的常見漏洞。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 16 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">16. 修復所有 Lint 和類型錯誤</span>
+        <span class="prompt-category">除錯與修復</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Run the linter and type checker for this project and fix all
+errors and warnings. For each fix, briefly explain what was wrong.
+
+If there is no linter configured, suggest and set up an appropriate
+one (ESLint for JavaScript/TypeScript, flake8 or ruff for Python,
+etc.) with sensible default rules, then fix all issues.</code></pre>
+        <p class="text-muted text-small">使用場景：當您想要一次性清理整個專案的程式碼品質問題時使用。這會同時捕獲樣式問題、潛在的錯誤和類型不匹配。</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 5: REFACTORING -->
+    <!-- ============================================================ -->
+    <h2>重構</h2>
+    <p>使用這些提示詞來改善程式碼結構，同時不改變程式碼的功能。</p>
+
+    <!-- Prompt 17 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">17. 在不改變行為的情況下重構</span>
+        <span class="prompt-category">重構</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Refactor the file [path/to/file] to improve code quality without
+changing any functionality. Focus on:
+- Removing duplicated code
+- Improving variable and function names
+- Simplifying complex logic
+- Breaking long functions into smaller ones
+- Adding helpful comments where the logic is not obvious
+
+Before and after, the code should behave exactly the same way.
+Explain each change you make and why it improves the code.</code></pre>
+        <p class="text-muted text-small">使用場景：當您的程式碼可以正常運作但程式碼混亂、難以閱讀或難以維護時使用。使用此提示詞是安全的，因為它會保留所有現有行為。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 18 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">18. 轉換為現代語法</span>
+        <span class="prompt-category">重構</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Update the file [path/to/file] to use modern syntax and best
+practices. For JavaScript/TypeScript this means:
+- var -> const/let
+- Regular functions -> arrow functions where appropriate
+- Callbacks -> async/await
+- String concatenation -> template literals
+- require() -> import/export (if using modules)
+
+For Python this means:
+- f-strings instead of .format() or % formatting
+- Type hints on function signatures
+- Walrus operator where it simplifies code
+- pathlib instead of os.path
+
+Keep the same behavior. Explain each modernization.</code></pre>
+        <p class="text-muted text-small">使用場景：當您有可以正常運作但使用過時模式的舊程式碼時使用。現代化改造使程式碼更易於閱讀和維護。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 19 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">19. 將大檔案拆分為模組</span>
+        <span class="prompt-category">重構</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>The file [path/to/large-file] has grown too large and does too
+many things. Please:
+1. Analyze the file and identify logical groups of functionality
+2. Split it into separate, well-named module files
+3. Set up proper imports/exports between the modules
+4. Update any other files that import from the original file
+5. Make sure everything still works after the split
+
+Explain your reasoning for how you grouped the code.</code></pre>
+        <p class="text-muted text-small">使用場景：當單個檔案增長超過 200-300 行並包含多個不相關的功能時使用。拆分後每個部分都更容易查找和維護。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 20 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">20. 改善錯誤處理</span>
+        <span class="prompt-category">重構</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Review the file [path/to/file] and improve the error handling.
+For every operation that could fail (file I/O, network requests,
+parsing, database queries, user input), make sure there is:
+- A try/catch block (or appropriate error handling pattern)
+- A clear, helpful error message for the user
+- Proper logging of the actual error for debugging
+- Graceful degradation instead of crashing
+
+Do not change the happy-path logic, only add or improve
+error handling around it.</code></pre>
+        <p class="text-muted text-small">使用場景：當您的程式碼在理想條件下可以正常運作，但在遇到意外情況時會崩潰時使用。良好的錯誤處理是區分原型程式碼和生產程式碼的關鍵。</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 6: TESTING -->
+    <!-- ============================================================ -->
+    <h2>測試</h2>
+    <p>使用這些提示詞為您的程式碼建立測試，確保一切正常運作。</p>
+
+    <!-- Prompt 21 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">21. 編寫單元測試</span>
+        <span class="prompt-category">測試</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Write comprehensive unit tests for the file [path/to/file].
+For each function, create tests that cover:
+- Normal/expected inputs (happy path)
+- Edge cases (empty strings, zero, null, very large numbers)
+- Error cases (invalid input, missing parameters)
+- Boundary conditions
+
+Use [testing framework, e.g., Jest, pytest, unittest] and follow
+its conventions. Add descriptive test names that explain what each
+test verifies. Include setup and teardown if needed.</code></pre>
+        <p class="text-muted text-small">使用場景：當您需要為特定模組編寫測試時使用。將測試框架替換為您的專案所使用的框架（JavaScript 使用 Jest，Python 使用 pytest 等）。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 22 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">22. 編寫整合測試</span>
+        <span class="prompt-category">測試</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Write integration tests for this project that test how different
+parts of the system work together. Focus on:
+- API endpoint tests (request -> response)
+- Database operations (create, read, update, delete)
+- Authentication and authorization flows
+- File upload/download workflows
+- Any multi-step processes
+
+Use [testing framework] and set up any test fixtures or mock
+data needed. Each test should be independent and clean up after
+itself.</code></pre>
+        <p class="text-muted text-small">使用場景：在您已有單元測試之後，想要驗證應用程式的不同部分是否能正確協同運作時使用。整合測試可以捕獲單元測試遺漏的錯誤。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 23 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">23. 生成測試資料</span>
+        <span class="prompt-category">測試</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Look at my data models/schemas and generate realistic test data.
+Create:
+- A seed file that populates the database with sample records
+- At least 20 realistic entries with varied data
+- Data that covers normal cases and edge cases
+- Proper relationships between related data (if applicable)
+
+Format the data as [JSON / SQL INSERT statements / a seed script]
+that I can run to populate my development database. Make the data
+look realistic (real-looking names, emails, addresses, etc.) but
+clearly fake.</code></pre>
+        <p class="text-muted text-small">使用場景：當您需要用於開發或測試的範例資料時使用。逼真的測試資料可以幫助您發現使用 "test123" 等虛擬資料時可能遺漏的格式和 UI 問題。</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 7: PROJECT SETUP -->
+    <!-- ============================================================ -->
+    <h2>專案設定</h2>
+    <p>使用這些提示詞來設定、整理和準備您的專案。</p>
+
+    <!-- Prompt 24 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">24. 生成 .gitignore 檔案</span>
+        <span class="prompt-category">專案設定</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Analyze this project and create a comprehensive .gitignore file.
+Look at what languages, frameworks, and tools are used and include
+rules for:
+- Build output and compiled files
+- Dependencies folders (node_modules, venv, etc.)
+- IDE and editor files (.vscode, .idea, etc.)
+- Operating system files (.DS_Store, Thumbs.db, etc.)
+- Environment files with secrets (.env, .env.local)
+- Log files and temporary files
+- Any other project-specific files that should not be committed
+
+Add comments explaining each section of the .gitignore.</code></pre>
+        <p class="text-muted text-small">使用場景：在您的第一次 Git 提交之前，或者當您發現倉庫中有不應該存在的檔案時使用。良好的 .gitignore 檔案可以防止意外提交敏感或不必要的檔案。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 25 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">25. 審查和清理資料夾結構</span>
+        <span class="prompt-category">專案設定</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Review the current folder structure of this project and suggest
+improvements. Consider:
+- Are files organized logically?
+- Are there any files in the wrong location?
+- Should any folders be created or renamed?
+- Are there any unused or duplicate files that can be removed?
+- Does the structure follow common conventions for this type of project?
+
+Show me the current structure, then the recommended structure,
+and explain each change. Then reorganize the files accordingly.</code></pre>
+        <p class="text-muted text-small">使用場景：當您的專案自然增長後檔案組織不再合理時使用。在與他人分享專案之前特別有幫助。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 26 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">26. 為 GitHub 準備專案</span>
+        <span class="prompt-category">專案設定</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Help me prepare this project for uploading to GitHub. Please:
+1. Create a proper .gitignore file
+2. Create a README.md with project description, setup instructions,
+   and usage examples
+3. Make sure there are no hardcoded passwords, API keys, or secrets
+   in the code (replace them with environment variables)
+4. Create a .env.example file showing what environment variables
+   are needed (without actual values)
+5. Add a LICENSE file (MIT license)
+6. Clean up any unnecessary files
+
+Tell me what you changed and why.</code></pre>
+        <p class="text-muted text-small">使用場景：當您的專案準備好分享，並且您想確保它已為 GitHub 正確設定時使用。這是一份涵蓋所有要點的綜合檢查清單。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 27 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">27. 建立變更日誌</span>
+        <span class="prompt-category">專案設定</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Look at the git history of this project and create a CHANGELOG.md
+file. Organize the changes by version (or by date if there are no
+version tags). For each version/date, group changes into:
+- Added: new features
+- Changed: changes to existing functionality
+- Fixed: bug fixes
+- Removed: removed features
+- Security: security-related changes
+
+Follow the Keep a Changelog format (https://keepachangelog.com).
+If there are no version tags, suggest a version number based on
+the current state of the project.</code></pre>
+        <p class="text-muted text-small">使用場景：當您想在發布前建立或更新變更日誌時使用。如果您之前沒有維護變更日誌，想要從 git 歷史中追溯建立一個，此提示詞特別有用。</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CATEGORY 8: WORKING WITH CLAUDE CODE -->
+    <!-- ============================================================ -->
+    <h2>使用 Claude Code</h2>
+    <p>這些提示詞幫助您與 Claude Code 本身進行互動 &mdash; 理解它做了什麼、復原變更以及審查它的工作。</p>
+
+    <!-- Prompt 28 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">28. 解釋你剛做的變更</span>
+        <span class="prompt-category">使用 Claude Code</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>Explain what changes you just made to my project. For each file
+you modified:
+1. What file was changed
+2. What was there before
+3. What you changed it to
+4. Why you made that change
+
+Summarize the overall effect of all changes together.</code></pre>
+        <p class="text-muted text-small">使用場景：在 Claude Code 做出變更後，您想在接受之前先了解變更內容時使用。這是一個好習慣 &mdash; 在繼續之前始終審查已變更的內容。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 29 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">29. 復原上一次變更</span>
+        <span class="prompt-category">使用 Claude Code</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>The last change you made didn't work as expected. Please undo it
+and restore the file(s) to their previous state. Then explain
+what went wrong and suggest an alternative approach to achieve
+the same goal.</code></pre>
+        <p class="text-muted text-small">使用場景：當 Claude Code 做出的變更破壞了某些功能或不是您想要的結果時使用。注意：如果變更已經提交到 Git，您也可以使用 <code>git checkout -- filename</code> 來恢復特定檔案。</p>
+      </div>
+    </div>
+
+    <!-- Prompt 30 -->
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-card-title">30. 顯示你修改了哪些檔案</span>
+        <span class="prompt-category">使用 Claude Code</span>
+      </div>
+      <div class="prompt-card-body">
+        <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code>List every file you have created, modified, or deleted during this
+conversation. For each file, show:
+- The file path
+- Whether it was created, modified, or deleted
+- A one-line summary of what changed
+
+Then run "git diff" to show me the actual changes so I can review
+them before committing.</code></pre>
+        <p class="text-muted text-small">使用場景：在會話結束時或提交變更之前使用。這可以讓您全面了解 Claude Code 所做的所有操作，方便您在一個地方集中審查。</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TIPS SECTION -->
+    <!-- ============================================================ -->
+    <h2>編寫更好提示詞的技巧</h2>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p><strong>要具體。</strong>不要說 "fix my code"（修復我的程式碼），而要說 "the function calculateTotal in utils.js returns NaN when the items array is empty."（utils.js 中的 calculateTotal 函式在 items 陣列為空時回傳 NaN）。您提供的上下文越多，結果就越好。</p>
+    </div>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p><strong>包含範例。</strong>如果您想要特定的輸出格式，請向 Claude Code 展示您期望的範例。"Format the output like this: Name: John, Age: 30" 比 "format the output nicely" 清晰得多。</p>
+    </div>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p><strong>將大任務分解為步驟。</strong>不要說 "build me a complete e-commerce site"（給我建一個完整的電商網站），而要從 "create the product listing page"（建立產品列表頁面）開始，然後逐步迭代。更小、更集中的提示詞能獲得更好的結果。</p>
+    </div>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p><strong>說明您不想要什麼。</strong>約束條件有助於 Claude Code 做出更好的選擇。"Do not use any external libraries"（不要使用任何外部函式庫）或 "do not change the function signatures"（不要更改函式簽名）可以防止出現意外結果。</p>
+    </div>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p><strong>要求解釋。</strong>在任何提示詞後面加上 "explain what you changed and why"（解釋你更改了什麼以及為什麼）可以幫助您從變更中學習並驗證它們是否正確。</p>
+    </div>
+
+    <nav class="page-nav">
+      <a href="13-github-pages.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">GitHub Pages</span>
+      </a>
+      <a href="15-cheat-sheet.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">速查表</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

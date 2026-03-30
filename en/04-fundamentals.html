@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code Fundamentals - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/04-fundamentals.html" class="active">EN</a>
+        <a href="../zh/04-fundamentals.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html" class="active"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Fundamentals</span>
+    </div>
+
+    <h1>Chapter 4: Claude Code CLI Fundamentals</h1>
+
+    <p>This chapter teaches you the core skills you need to work with Claude Code every day. Think of Claude Code as a brilliant assistant sitting inside your terminal, ready to read your code, write new files, fix bugs, and explain anything you ask. By the end of this chapter, you will know how to start Claude Code, give it instructions, review its work, and approve or deny its changes.</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; MATLAB Analogy</div>
+      <p>If you have used MATLAB before, think of Claude Code like the MATLAB Command Window, but instead of typing mathematical commands, you type natural language requests. Just as you would type <code>help fft</code> in MATLAB to learn about a function, you can type <code>explain what the fft function does in this project</code> in Claude Code and get a human-readable answer.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="starting-claude-code">4.1 Starting Claude Code</h2>
+
+    <p>Starting Claude Code is the simplest possible action: you open your terminal, navigate to the project folder you want to work in, and type <code>claude</code>. That is it. Claude Code will launch and begin scanning the files in your current directory so it understands your project.</p>
+
+    <h3>Step 1: Open your terminal</h3>
+    <p>On Windows, open <strong>PowerShell</strong>, <strong>Windows Terminal</strong>, or <strong>Git Bash</strong>. On macOS, open <strong>Terminal</strong>. On Linux, open your preferred terminal emulator.</p>
+
+    <h3>Step 2: Navigate to your project folder</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~/my-projects/my-website</code></pre>
+
+    <h3>Step 3: Launch Claude Code</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <p>You will see something like this:</p>
+      <pre><code>Claude Code v1.x.x
+
+  Welcome to Claude Code!
+
+  I can see you're in: /home/user/my-projects/my-website
+  This directory contains 12 files across 3 folders.
+
+  How can I help you today?
+
+  &gt; _</code></pre>
+    </div>
+
+    <p>The <code>&gt;</code> symbol is your prompt. This is where you type your requests in plain English. Claude Code is now running in <strong>interactive REPL mode</strong> (Read-Eval-Print Loop), which means it waits for your input, processes it, shows you the result, and then waits again.</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Always start Claude Code from inside the project folder you want to work on. Claude Code reads the files in your current directory to understand context. If you start it from your home directory, it will not know which project you mean.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="two-modes">4.2 Two Modes: Interactive vs. One-Shot</h2>
+
+    <p>Claude Code can operate in two distinct modes. Understanding the difference is important because it affects how you work.</p>
+
+    <h3>Interactive REPL Mode (Recommended for Beginners)</h3>
+    <p>This is what you get when you simply type <code>claude</code>. You enter a conversation where you can ask multiple questions, give follow-up instructions, and iterate on changes. The session stays open until you type <code>/exit</code> or press <code>Ctrl+C</code>.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude</code></pre>
+
+    <p>Once inside, you have a back-and-forth conversation:</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; What does this project do?
+
+Claude: This project is a personal portfolio website built with HTML, CSS,
+and JavaScript. It has 3 main pages: Home, About, and Contact...
+
+&gt; Can you add a Projects page?
+
+Claude: Sure! I'll create a new file called projects.html...
+
+&gt; /exit</code></pre>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; MATLAB Analogy</div>
+      <p>Interactive mode is like the MATLAB Command Window. You type a command, see the result, then type another command. Each command can build on the previous one because MATLAB remembers your workspace variables. Similarly, Claude Code remembers the entire conversation history within a session.</p>
+    </div>
+
+    <h3>One-Shot Mode (Quick Questions)</h3>
+    <p>If you just need a quick answer or a single task done, you can pass your request directly as an argument. Claude Code will process it and then exit automatically.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude "How many Python files are in this project?"</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>I found 7 Python files in this project:
+  - main.py
+  - utils.py
+  - config.py
+  - tests/test_main.py
+  - tests/test_utils.py
+  - models/user.py
+  - models/product.py</code></pre>
+    </div>
+
+    <p>One-shot mode is perfect for quick checks. But for anything that requires back-and-forth conversation (like building a feature step by step), use interactive mode.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># More one-shot examples:
+claude "Explain what the main.py file does"
+claude "List all the functions defined in utils.py"
+claude "Does this project have any security vulnerabilities?"</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888; Warning</div>
+      <p>In one-shot mode, Claude Code does not remember previous requests. Each call is independent. If you run <code>claude "create a file called hello.py"</code> and then <code>claude "now add a function to it"</code>, the second call has no memory of the first. Use interactive mode when you need continuity.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="opening-in-project">4.3 Opening Claude Code in Your Project Directory</h2>
+
+    <p>The directory you run <code>claude</code> from is critically important. Claude Code uses your current working directory as its "workspace." It reads the files there, and any files it creates will be placed there (unless you specify a different path).</p>
+
+    <h3>The Right Way</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># First, navigate to your project
+cd ~/my-projects/my-website
+
+# Then launch Claude Code
+claude</code></pre>
+
+    <h3>The Wrong Way</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Don't do this! You're in the wrong directory.
+cd ~
+claude
+# Claude Code will see your entire home directory, not your specific project</code></pre>
+
+    <div class="admonition danger">
+      <div class="admonition-title">&#128680; Common Mistake</div>
+      <p>A very common beginner mistake is launching Claude Code from the wrong directory. If you ask Claude to "create a new file called index.html" but you are in your home directory instead of your project folder, the file will be created in your home directory. Always double-check your location with <code>pwd</code> (print working directory) before launching Claude Code.</p>
+    </div>
+
+    <h3>Verifying Your Location</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check where you are
+pwd
+
+# Expected output: /home/user/my-projects/my-website
+# If you see something else, cd to the right folder first</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="asking-questions">4.4 Asking Questions About Your Codebase</h2>
+
+    <p>One of the most powerful features of Claude Code is its ability to read and understand your entire project. You can ask it questions in plain English, just like you would ask a colleague.</p>
+
+    <h3>Understanding What a Project Does</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Explain what this project does. Give me a high-level overview.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>This project is an e-commerce web application built with Python and Flask.
+Here's a high-level overview:
+
+**Purpose:** An online store where users can browse products, add them to a
+shopping cart, and check out.
+
+**Main Components:**
+- `app.py` - The main Flask application with route definitions
+- `models/` - Database models for User, Product, Order, and Cart
+- `templates/` - HTML templates using Jinja2
+- `static/` - CSS, JavaScript, and image files
+- `tests/` - Unit tests for all major functions
+
+**Key Features:**
+1. User registration and login
+2. Product catalog with search and filtering
+3. Shopping cart management
+4. Order processing
+5. Admin dashboard for managing products</code></pre>
+    </div>
+
+    <h3>Understanding a Specific File</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Explain what the file models/user.py does, line by line. I'm a beginner.</code></pre>
+
+    <h3>Understanding How Parts Connect</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; How does the login flow work? Trace the path from when a user clicks
+  "Login" to when they see their dashboard. Include which files are involved.</code></pre>
+
+    <h3>Finding Specific Code</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Where is the email validation logic? Which file and function handles it?</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>The more specific your question, the better the answer. Instead of asking "explain this code," try "explain how the <code>calculate_shipping_cost</code> function in <code>utils.py</code> determines the shipping rate based on the destination country."</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="creating-files">4.5 Requesting File Creation</h2>
+
+    <p>You can ask Claude Code to create brand new files for you. Just describe what you want, and Claude will write the code, show it to you, and ask for your permission before saving it to disk.</p>
+
+    <h3>Creating a Simple Python File</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a Python file called factorial.py that has a function to
+  calculate the factorial of a number. Include error handling for
+  negative numbers and non-integer inputs. Add a main block that
+  demonstrates the function with a few examples.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>I'll create factorial.py with the following content:
+
+def factorial(n):
+    """Calculate the factorial of a non-negative integer.
+
+    Args:
+        n: A non-negative integer.
+
+    Returns:
+        The factorial of n.
+
+    Raises:
+        TypeError: If n is not an integer.
+        ValueError: If n is negative.
+    """
+    if not isinstance(n, int):
+        raise TypeError(f"Expected an integer, got {type(n).__name__}")
+    if n &lt; 0:
+        raise ValueError(f"Factorial is not defined for negative numbers, got {n}")
+    if n == 0 or n == 1:
+        return 1
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+
+if __name__ == "__main__":
+    # Demonstrate the function
+    for number in [0, 1, 5, 10]:
+        print(f"factorial({number}) = {factorial(number)}")
+
+    # Show error handling
+    try:
+        factorial(-3)
+    except ValueError as e:
+        print(f"Error: {e}")
+
+    try:
+        factorial(3.5)
+    except TypeError as e:
+        print(f"Error: {e}")
+
+---
+Do you want me to create this file? (y/n)</code></pre>
+    </div>
+
+    <h3>Creating Multiple Files at Once</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a simple calculator project with these files:
+  - calculator.py (a Calculator class with add, subtract, multiply, divide)
+  - test_calculator.py (unit tests for every method)
+  - README.md (how to run the calculator and tests)</code></pre>
+
+    <h3>Creating an HTML Page</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a file called portfolio.html with a modern, responsive personal
+  portfolio page. Use only HTML and CSS (no external frameworks). Include
+  sections for: hero with my name, about me, skills, projects, and contact.</code></pre>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; MATLAB Analogy</div>
+      <p>Asking Claude Code to create a file is like using MATLAB's <code>edit</code> command to open a new script, except Claude Code also writes the code for you. In MATLAB you might type <code>edit myscript.m</code> and then write the code yourself. With Claude Code, you describe what you want and it writes the entire file.</p>
+    </div>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888; Warning</div>
+      <p>Always review the code Claude creates before approving it. Claude is very capable, but it can occasionally make assumptions about your project structure, naming conventions, or requirements that may not match your expectations.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="editing-code">4.6 Requesting Code Edits</h2>
+
+    <p>Beyond creating new files, Claude Code excels at modifying existing code. You can ask it to change a function, update a class, fix a typo, or restructure an entire module.</p>
+
+    <h3>Modifying a Function</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Modify the calculate function in math_utils.py to handle negative
+  numbers gracefully. Currently it crashes when given a negative input.
+  Add input validation and return a meaningful error message.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>I'll modify the `calculate` function in math_utils.py. Here's what I'll change:
+
+**Before:**
+def calculate(value):
+    return math.sqrt(value) * 100
+
+**After:**
+def calculate(value):
+    if not isinstance(value, (int, float)):
+        raise TypeError(f"Expected a number, got {type(value).__name__}")
+    if value &lt; 0:
+        raise ValueError(f"Cannot calculate for negative value: {value}")
+    return math.sqrt(value) * 100
+
+---
+Do you want me to apply this change? (y/n)</code></pre>
+    </div>
+
+    <h3>Adding a Feature to an Existing Class</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add a "power" method to the Calculator class in calculator.py.
+  It should take a base and an exponent, handle the case where
+  the exponent is 0 (return 1), and raise an error for negative
+  exponents if the base is 0.</code></pre>
+
+    <h3>Changing Behavior Without Breaking Anything</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Update the format_date function in utils.py to accept both
+  "YYYY-MM-DD" and "MM/DD/YYYY" input formats. The output format
+  should remain "Month Day, Year" (e.g., "March 15, 2025").
+  Don't break the existing behavior for "YYYY-MM-DD" inputs.</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>When asking for edits, mention what should <strong>not</strong> change. Saying "don't break the existing behavior" or "keep the function signature the same" helps Claude Code make targeted changes instead of rewriting everything.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="bug-fixing">4.7 Requesting Bug Fixes</h2>
+
+    <p>Found a bug? Paste the error message or describe the symptoms and let Claude Code diagnose and fix the issue.</p>
+
+    <h3>Fixing a Runtime Error</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; When I call process_data([]) in data_handler.py, I get this error:
+
+  Traceback (most recent call last):
+    File "data_handler.py", line 42, in process_data
+      average = total / len(data)
+  ZeroDivisionError: division by zero
+
+  Fix this bug. The function should return 0 when given an empty list.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>I can see the issue. The function tries to divide by `len(data)` without
+first checking if the list is empty. Here's my fix:
+
+**File:** data_handler.py, line 42
+
+**Before:**
+    average = total / len(data)
+
+**After:**
+    if len(data) == 0:
+        return 0
+    average = total / len(data)
+
+This ensures that when an empty list is passed, the function returns 0
+instead of crashing with a ZeroDivisionError.
+
+---
+Do you want me to apply this fix? (y/n)</code></pre>
+    </div>
+
+    <h3>Fixing a Logic Error</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; The is_palindrome function in string_utils.py returns True for
+  "hello" and False for "racecar". It should be the opposite.
+  Something is wrong with the logic. Find the bug and fix it.</code></pre>
+
+    <h3>Fixing Multiple Related Bugs</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; My unit tests are failing with these errors:
+
+  FAILED test_user_creation - AttributeError: 'User' has no attribute 'email'
+  FAILED test_user_update - TypeError: update() got unexpected keyword argument 'name'
+  FAILED test_user_delete - AssertionError: User still exists after deletion
+
+  Look at models/user.py and tests/test_user.py, find what's causing
+  all three failures, and fix them.</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>The more information you give Claude about a bug, the faster it can find the fix. Always include: (1) the exact error message or unexpected behavior, (2) what you expected to happen, (3) the file and function involved, and (4) any input that triggers the bug.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="refactoring">4.8 Asking for Refactoring</h2>
+
+    <p>Refactoring means improving the structure of your code without changing what it does. Claude Code is excellent at this because it can see patterns across your entire codebase.</p>
+
+    <h3>Making a Function More Readable</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Refactor the process_order function in orders.py. It's 150 lines
+  long and hard to follow. Break it into smaller helper functions
+  with clear names. Don't change what the function does, just make
+  it more readable and maintainable.</code></pre>
+
+    <h3>Eliminating Code Duplication</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I noticed that validate_email, validate_phone, and validate_address
+  in validators.py all have very similar structures. Refactor them to
+  share a common validation pattern. Create a base validator function
+  or class that they all use.</code></pre>
+
+    <h3>Modernizing Old Code</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; This Python file uses old-style string formatting with % operators.
+  Update all string formatting to use f-strings (Python 3.6+ style).
+  Don't change any logic, just the string formatting.</code></pre>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; MATLAB Analogy</div>
+      <p>Refactoring is like when you have a long MATLAB script and you break it into separate functions in their own <code>.m</code> files. The calculation results stay the same, but the code becomes cleaner and easier to maintain. Claude Code automates this process for you.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="documentation">4.9 Asking for Documentation</h2>
+
+    <p>Good documentation is essential but tedious to write manually. Claude Code can generate documentation at every level, from single-function docstrings to full project README files.</p>
+
+    <h3>Adding Docstrings to Functions</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add Google-style docstrings to all functions in utils.py.
+  Each docstring should include:
+  - A one-line summary
+  - A description of each parameter with its type
+  - What the function returns
+  - Any exceptions that can be raised
+  - A short usage example</code></pre>
+
+    <h3>Generating a README</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a comprehensive README.md for this project. Include:
+  - Project title and description
+  - Features list
+  - Requirements and installation steps
+  - Usage examples with code snippets
+  - How to run tests
+  - Project folder structure
+  - License information (use MIT)</code></pre>
+
+    <h3>Creating API Documentation</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Generate API documentation for all the endpoints in app.py.
+  For each endpoint, document:
+  - The HTTP method (GET, POST, etc.)
+  - The URL path
+  - Required and optional parameters
+  - Example request and response
+  - Possible error codes</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="test-generation">4.10 Asking for Test Generation</h2>
+
+    <p>Writing tests is one of the most valuable things you can ask Claude Code to do. It will analyze your code, identify edge cases, and generate thorough test suites.</p>
+
+    <h3>Basic Unit Tests</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Write unit tests for the Calculator class in calculator.py.
+  Test every method (add, subtract, multiply, divide) with:
+  - Normal inputs (positive numbers)
+  - Edge cases (zero, negative numbers, very large numbers)
+  - Error cases (division by zero, invalid types)
+  Use pytest as the testing framework.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>I'll create test_calculator.py with comprehensive tests:
+
+import pytest
+from calculator import Calculator
+
+class TestCalculator:
+    def setup_method(self):
+        """Create a fresh Calculator instance for each test."""
+        self.calc = Calculator()
+
+    # --- Addition Tests ---
+    def test_add_positive_numbers(self):
+        assert self.calc.add(2, 3) == 5
+
+    def test_add_negative_numbers(self):
+        assert self.calc.add(-2, -3) == -5
+
+    def test_add_zero(self):
+        assert self.calc.add(5, 0) == 5
+
+    def test_add_floats(self):
+        assert self.calc.add(1.5, 2.5) == 4.0
+
+    # --- Division Tests ---
+    def test_divide_normal(self):
+        assert self.calc.divide(10, 2) == 5
+
+    def test_divide_by_zero(self):
+        with pytest.raises(ZeroDivisionError):
+            self.calc.divide(10, 0)
+
+    # ... (more tests for subtract, multiply, etc.)
+
+---
+Do you want me to create this file? (y/n)</code></pre>
+    </div>
+
+    <h3>Testing with Specific Scenarios</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Write tests for the UserAuthentication class. Include tests for:
+  - Successful login with correct password
+  - Failed login with wrong password
+  - Account lockout after 5 failed attempts
+  - Password reset token generation and expiration
+  - Session timeout after 30 minutes of inactivity</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>When asking for tests, specify the testing framework you want (e.g., <code>pytest</code>, <code>unittest</code>, <code>jest</code>, <code>mocha</code>). If you do not specify, Claude will choose one based on your project's existing setup or a sensible default.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="architecture">4.11 Asking for Architecture Explanation</h2>
+
+    <p>When you join a new project or inherit a codebase, understanding how everything fits together is the hardest part. Claude Code can map out the architecture for you.</p>
+
+    <h3>Folder Structure Overview</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Explain the folder structure of this project. What does each folder
+  and key file do? How do the modules connect to each other? Draw a
+  simple text-based diagram showing the relationships.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>Here's the project structure with explanations:
+
+my-webapp/
++-- app.py              # Entry point. Starts the Flask server.
++-- config.py           # Configuration settings (DB URL, API keys, etc.)
++-- requirements.txt    # Python package dependencies
++-- models/
+|   +-- __init__.py     # Makes 'models' a Python package
+|   +-- user.py         # User database model
+|   +-- product.py      # Product database model
+|   +-- order.py        # Order database model
++-- routes/
+|   +-- __init__.py
+|   +-- auth.py         # Login, logout, registration routes
+|   +-- catalog.py      # Product listing and search routes
+|   +-- checkout.py     # Cart and payment routes
++-- templates/
+|   +-- base.html       # Base template (header, footer, nav)
+|   +-- home.html       # Homepage
+|   +-- login.html      # Login form
++-- static/
+|   +-- css/style.css   # Stylesheets
+|   +-- js/main.js      # Client-side JavaScript
++-- tests/
+    +-- test_auth.py    # Tests for authentication
+    +-- test_catalog.py # Tests for product catalog
+
+**How the modules connect:**
+
+  [Browser] --HTTP request--> [app.py] --routes to--> [routes/*.py]
+                                                          |
+                                                    [models/*.py]
+                                                          |
+                                                      [Database]
+
+1. app.py starts the server and registers all routes
+2. Routes in routes/ handle HTTP requests and use models/ for data
+3. Models in models/ define the database structure
+4. Templates in templates/ render HTML responses</code></pre>
+    </div>
+
+    <h3>Understanding Data Flow</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Trace the data flow when a user places an order. Start from the
+  "Place Order" button click and follow the data through every file
+  it touches until the order is saved to the database.</code></pre>
+
+    <h3>Identifying Dependencies</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; What external libraries does this project depend on? For each one,
+  explain what it's used for and whether it's a critical dependency
+  or could be easily replaced.</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="website-manual">4.12 Asking Claude to Make a Website or Manual</h2>
+
+    <p>One of the most impressive things Claude Code can do is generate entire documentation websites or manuals for your codebase. This is exactly how the manual you are reading right now was built!</p>
+
+    <h3>Creating a Documentation Website</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a beginner-friendly documentation website for this project.
+  Put it in a new folder called "docs/". Include:
+  - An index.html homepage with project overview
+  - A getting-started.html with setup instructions
+  - An api-reference.html with all functions documented
+  - A style.css file with a clean, modern design
+  - A dark/light mode toggle
+  Make it responsive and easy to navigate.</code></pre>
+
+    <h3>Creating a Tutorial</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a step-by-step tutorial that teaches someone how to use
+  this project. Start from installation and go through every
+  feature. Include code examples they can copy and paste.
+  Write it as an HTML page with nice formatting.</code></pre>
+
+    <h3>Creating a User Manual</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a comprehensive user manual for this CLI tool in a folder
+  called "manual/". Structure it with:
+  - Table of contents
+  - Installation guide
+  - Quick start (5-minute tutorial)
+  - Detailed command reference
+  - Frequently asked questions
+  - Troubleshooting guide
+  Use a clean HTML template with a sidebar navigation.</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>When asking for a documentation website, be specific about the structure you want. Mention the number of pages, what each page should cover, and any design preferences (sidebar nav, dark mode, responsive design). The more detail you give, the closer the result will be to what you imagine.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="permission-system">4.13 The Permission System</h2>
+
+    <p>Claude Code has a built-in safety mechanism: it <strong>always asks for your permission</strong> before making changes to your files. This is one of its most important features, and understanding how it works will save you from accidental changes.</p>
+
+    <h3>How It Works</h3>
+    <p>When Claude Code wants to create, edit, or delete a file, it shows you exactly what it plans to do and waits for your approval. You must explicitly say "yes" (or press <code>y</code>) before any change is written to disk.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add input validation to the login function in auth.py
+
+Claude: I'll add input validation to the login function. Here are the changes:
+
+File: auth.py
+
+  def login(username, password):
++     if not username or not username.strip():
++         raise ValueError("Username cannot be empty")
++     if not password or len(password) &lt; 8:
++         raise ValueError("Password must be at least 8 characters")
+      user = find_user(username)
+      if user and check_password(user, password):
+          return create_session(user)
+      return None
+
+---
+Do you want me to apply this change? (y/n)</code></pre>
+
+    <h3>What You See</h3>
+    <p>Claude Code shows you a <strong>diff</strong> (difference view), which is a standard way of showing code changes:</p>
+    <ul>
+      <li>Lines starting with <code>+</code> (usually shown in green) are <strong>new lines being added</strong></li>
+      <li>Lines starting with <code>-</code> (usually shown in red) are <strong>existing lines being removed</strong></li>
+      <li>Lines without a prefix are <strong>unchanged context lines</strong> shown for reference</li>
+    </ul>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; MATLAB Analogy</div>
+      <p>The permission system is like MATLAB's "Save changes?" dialog that appears when you close an unsaved script. MATLAB does not save automatically without your consent, and neither does Claude Code. The difference is that Claude shows you exactly <em>what</em> will change, not just <em>whether</em> something changed.</p>
+    </div>
+
+    <h3>Approving Changes</h3>
+    <p>You have several options when Claude asks for permission:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Response</th>
+          <th>What It Does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>y</code> or <code>yes</code></td>
+          <td>Apply this change</td>
+        </tr>
+        <tr>
+          <td><code>n</code> or <code>no</code></td>
+          <td>Reject this change (the file is not modified)</td>
+        </tr>
+        <tr>
+          <td><code>a</code> or <code>always</code></td>
+          <td>Apply this change and auto-approve all future changes in this session</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888; Warning</div>
+      <p>Use <code>always</code> with caution. Once you enable auto-approve, Claude Code will make all subsequent changes without asking. This is useful when you trust the direction of the work, but risky if Claude misunderstands your intent. You can always start a new session to reset the permission mode.</p>
+    </div>
+
+    <h3>Denying Changes</h3>
+    <p>If you type <code>n</code> to reject a change, Claude Code will not modify the file. You can then give additional instructions to refine the approach:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; n
+
+Claude: Understood. I won't apply that change. Would you like me to try
+a different approach?
+
+&gt; Yes, but instead of raising an error for short passwords, return a
+  descriptive error dictionary like {"valid": false, "reason": "..."}
+
+Claude: Got it! Here's the updated approach...
+</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Do not be afraid to say "no." Rejecting a change does not break anything. It simply means Claude's proposed change is discarded and you can try again with a better prompt. This is one of the safest ways to learn, because you can experiment freely without fear of breaking your code.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="practical-examples">4.14 Practical Example Prompts</h2>
+
+    <p>Here are 15 real-world prompts you can use right now. Each one demonstrates a different capability of Claude Code. Try them in your own projects!</p>
+
+    <h3>Example 1: Project Overview</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Give me a complete overview of this project. What language is it
+  written in? What framework does it use? What does it do? Who is
+  it for? What are the main files I should look at first?</code></pre>
+    <p><strong>Expected behavior:</strong> Claude reads all files in your project directory and provides a comprehensive summary, identifying the programming language, frameworks, purpose, and key files. This is perfect when you first open a project you have never seen before.</p>
+
+    <h3>Example 2: Explain a Function</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Explain the merge_sort function in algorithms.py. Explain it as if
+  I'm a first-year computer science student who understands basic loops
+  and arrays but hasn't learned recursion yet.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude provides a beginner-friendly explanation, possibly avoiding or gently introducing recursion concepts, with examples and step-by-step tracing of the algorithm.</p>
+
+    <h3>Example 3: Create a Config File</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a config.json file for this project with sensible default
+  values. Include settings for: database connection, server port,
+  debug mode, logging level, and API rate limiting.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude creates a well-structured JSON configuration file with reasonable defaults, comments explaining each setting, and appropriate data types for each value.</p>
+
+    <h3>Example 4: Add Error Handling</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; The file_reader function in io_utils.py doesn't handle any errors.
+  Add try/except blocks to handle: file not found, permission denied,
+  file is empty, and file is too large (over 100MB). Log each error
+  with a descriptive message.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude adds comprehensive error handling with specific exception types, meaningful error messages, and appropriate logging at the right severity levels.</p>
+
+    <h3>Example 5: Convert Code Style</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Convert all the JavaScript files in src/ from using var declarations
+  to using const and let (ES6 style). Use const by default and only
+  use let when the variable is reassigned.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude analyzes each variable's usage to determine if it is reassigned. Variables that are never reassigned become <code>const</code>, and those that are reassigned become <code>let</code>. No <code>var</code> declarations remain.</p>
+
+    <h3>Example 6: Security Audit</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Review this project for common security vulnerabilities. Check for:
+  SQL injection, XSS, hardcoded passwords, exposed API keys, missing
+  input validation, and insecure file operations. List each issue with
+  the file name, line number, and how to fix it.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude systematically checks each file for security issues and provides a detailed report with specific locations and remediation steps.</p>
+
+    <h3>Example 7: Create a CLI Tool</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a command-line tool called "taskman" for managing a to-do list.
+  It should support these commands:
+  - taskman add "Buy groceries"  (add a task)
+  - taskman list                 (show all tasks)
+  - taskman done 3               (mark task #3 as complete)
+  - taskman delete 3             (delete task #3)
+  Store tasks in a JSON file called .tasks.json in the current directory.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude creates a complete, working CLI tool with argument parsing, file I/O, error handling, and user-friendly output formatting.</p>
+
+    <h3>Example 8: Generate Sample Data</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a Python script called generate_sample_data.py that generates
+  realistic sample data for testing this e-commerce app. Generate:
+  - 50 fake users (name, email, address, phone)
+  - 100 products (name, description, price, category, stock count)
+  - 200 orders (random user, random products, timestamps, status)
+  Save the data as CSV files in a folder called sample_data/.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude creates a script that uses realistic-looking fake data (not just "user1, user2"), with appropriate date ranges, price distributions, and relationships between tables.</p>
+
+    <h3>Example 9: Add Type Hints</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add Python type hints to every function in the models/ directory.
+  Include return types, parameter types, and use Optional where
+  parameters can be None. Also add type hints for class attributes.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude adds accurate type annotations based on how each function is actually used in the codebase, not just guessing from parameter names.</p>
+
+    <h3>Example 10: Create a REST API</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Turn this Python script that manages a book collection into a REST API
+  using Flask. Create endpoints for:
+  - GET /books (list all books, with optional search by title/author)
+  - GET /books/&lt;id&gt; (get a single book by ID)
+  - POST /books (add a new book)
+  - PUT /books/&lt;id&gt; (update a book)
+  - DELETE /books/&lt;id&gt; (delete a book)
+  Include proper HTTP status codes and JSON error responses.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude creates a fully functional REST API with proper HTTP methods, status codes, input validation, error handling, and JSON responses.</p>
+
+    <h3>Example 11: Write a Migration Script</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; This project currently stores user data in a JSON file (users.json).
+  Create a migration script that moves all this data into a SQLite
+  database. Preserve all existing data, handle duplicates gracefully,
+  and add a "migrated_at" timestamp to each record.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude creates a safe migration script with error handling, duplicate detection, transaction support, and a progress indicator. It reads the existing data format and creates matching database tables.</p>
+
+    <h3>Example 12: Internationalization</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add internationalization support to this web application. Extract all
+  user-facing strings into a translations file. Set up support for
+  English (default), Spanish, and French. Create a language switcher
+  component.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude creates translation files (usually JSON or YAML), updates HTML templates to use translation keys, and adds a language switching mechanism to the UI.</p>
+
+    <h3>Example 13: Performance Optimization</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Analyze this project for performance issues. Look for: unnecessary
+  database queries, N+1 query problems, missing indexes, unoptimized
+  loops, large memory allocations, and blocking I/O operations.
+  Suggest fixes with code examples.</code></pre>
+    <p><strong>Expected behavior:</strong> Claude identifies specific performance bottlenecks with file locations and provides concrete code changes to fix each issue.</p>
+
+    <h3>Example 14: Create a GitHub Actions Workflow</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a GitHub Actions workflow file (.github/workflows/ci.yml) that:
+  - Runs on every push and pull request
+  - Tests on Python 3.9, 3.10, and 3.11
+  - Installs dependencies from requirements.txt
+  - Runs pytest with coverage
+  - Fails if coverage drops below 80%
+  - Runs flake8 for linting</code></pre>
+    <p><strong>Expected behavior:</strong> Claude creates a complete CI/CD workflow file with proper YAML syntax, matrix testing, caching for pip dependencies, and coverage enforcement.</p>
+
+    <h3>Example 15: Create a Makefile</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a Makefile for this project with the following targets:
+  - make install    (install all dependencies)
+  - make test       (run all tests)
+  - make lint       (run linter)
+  - make format     (auto-format code)
+  - make clean      (remove build artifacts and __pycache__)
+  - make run        (start the application)
+  - make help       (show all available targets with descriptions)</code></pre>
+    <p><strong>Expected behavior:</strong> Claude creates a well-organized Makefile with clear target names, dependency chains, PHONY declarations, and a self-documenting help target.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="summary">4.15 Chapter Summary</h2>
+
+    <p>In this chapter, you learned the fundamental skills for working with Claude Code:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Skill</th>
+          <th>How To Do It</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Start Claude Code</td>
+          <td>Navigate to your project folder and type <code>claude</code></td>
+        </tr>
+        <tr>
+          <td>Interactive mode</td>
+          <td>Type <code>claude</code> for a back-and-forth conversation</td>
+        </tr>
+        <tr>
+          <td>One-shot mode</td>
+          <td>Type <code>claude "your question"</code> for a quick answer</td>
+        </tr>
+        <tr>
+          <td>Ask questions</td>
+          <td>Type your question in plain English at the <code>&gt;</code> prompt</td>
+        </tr>
+        <tr>
+          <td>Create files</td>
+          <td>Describe what file you want and what it should contain</td>
+        </tr>
+        <tr>
+          <td>Edit code</td>
+          <td>Describe the change you want with the file and function name</td>
+        </tr>
+        <tr>
+          <td>Fix bugs</td>
+          <td>Paste the error message and describe the expected behavior</td>
+        </tr>
+        <tr>
+          <td>Refactor</td>
+          <td>Ask for structural improvements without behavior changes</td>
+        </tr>
+        <tr>
+          <td>Generate docs</td>
+          <td>Specify the type of documentation and the level of detail</td>
+        </tr>
+        <tr>
+          <td>Generate tests</td>
+          <td>Specify the testing framework and what scenarios to test</td>
+        </tr>
+        <tr>
+          <td>Understand architecture</td>
+          <td>Ask for structure overview, data flow, or dependency mapping</td>
+        </tr>
+        <tr>
+          <td>Create websites/manuals</td>
+          <td>Describe the structure, pages, and design you want</td>
+        </tr>
+        <tr>
+          <td>Approve changes</td>
+          <td>Type <code>y</code> to approve, <code>n</code> to reject, <code>a</code> to auto-approve</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Key Takeaway</div>
+      <p>The single most important skill in using Claude Code is <strong>writing clear, specific prompts</strong>. The more detail you include about what you want, what file to change, and what constraints to follow, the better Claude Code's output will be. You will learn advanced prompting techniques in <a href="06-prompt-engineering.html">Chapter 6: Prompt Engineering</a>.</p>
+    </div>
+
+    <nav class="page-nav">
+      <a href="03-terminal-basics.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Terminal Basics</span>
+      </a>
+      <a href="05-workflows.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Common Workflows</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/01-introduction.html" class="active">EN</a>
+        <a href="../zh/01-introduction.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html" class="active"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Introduction</span>
+    </div>
+
+    <h1>Chapter 1: Introduction to Claude Code CLI</h1>
+
+    <p class="chapter-intro">
+      In this chapter, you will learn what Claude Code CLI is, what problems it solves, when and why you would use it, and how it differs from other ways of interacting with Claude. By the end, you will have a clear mental model of what this tool does and whether it is right for you.
+    </p>
+
+    <!-- What Is Claude Code CLI -->
+    <section>
+      <h2>What Is Claude Code CLI?</h2>
+
+      <p>
+        <strong>Claude Code CLI</strong> is a command-line interface (CLI) tool created by Anthropic. It allows you to interact with Claude &mdash; Anthropic's AI assistant &mdash; directly from your terminal. Instead of opening a web browser and typing into a chat window, you type commands and prompts right into the same terminal where you write and run your code.
+      </p>
+
+      <p>
+        Here is a simple way to think about it:
+      </p>
+
+      <ul>
+        <li><strong>Claude</strong> is the AI &mdash; the "brain" that understands your questions and generates responses.</li>
+        <li><strong>CLI</strong> stands for "Command-Line Interface" &mdash; it means you interact with it by typing text commands (no mouse clicking or graphical windows).</li>
+        <li><strong>Claude Code CLI</strong> combines these: it is a text-based tool that lets you ask Claude questions, give it instructions, and receive responses, all inside your terminal.</li>
+      </ul>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Analogy for MATLAB Users</div>
+        <p>
+          Think of Claude Code CLI like MATLAB's <strong>Command Window</strong>, but instead of running MATLAB functions, you are having a conversation with an AI assistant. Just as you type <code>help plot</code> in MATLAB to learn about a function, you can type a question to Claude Code and get a detailed, context-aware answer. The difference is that Claude understands natural language &mdash; you do not need to memorize special syntax.
+        </p>
+      </div>
+
+      <p>
+        When you launch Claude Code CLI in a project folder, it can see your files, understand your project structure, and give you help that is relevant to your specific code. It is not just a generic chatbot &mdash; it is a coding assistant that is aware of your workspace.
+      </p>
+
+      <h3>A Quick Example</h3>
+      <p>Here is what a typical interaction looks like. You open your terminal, navigate to your project folder, and start Claude Code:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd my-project
+claude</code></pre>
+
+      <p>Claude Code starts and shows you a prompt. You type a question:</p>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You: Explain what the main.py file does in simple terms</code></pre>
+
+      <p>Claude reads your <code>main.py</code> file and responds with a clear explanation, like:</p>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p>
+          The main.py file is the entry point of your application. Here is what it does step by step:<br><br>
+          1. It imports the Flask web framework<br>
+          2. It creates a web application instance<br>
+          3. It defines two routes (URLs): the home page "/" and an about page "/about"<br>
+          4. Each route has a function that returns HTML content<br>
+          5. At the bottom, it starts the web server on port 5000<br><br>
+          In short, this file sets up a simple website with two pages.
+        </p>
+      </div>
+
+      <p>That is it. No complicated setup, no special syntax &mdash; just ask a question and get a helpful answer.</p>
+    </section>
+
+    <!-- What Problems Does It Solve -->
+    <section>
+      <h2>What Problems Does It Solve?</h2>
+
+      <p>Every developer &mdash; whether beginner or expert &mdash; runs into situations where they need help. Claude Code CLI is designed to assist with the following common challenges:</p>
+
+      <h3>1. Code Generation</h3>
+      <p>
+        You know <em>what</em> you want to build, but you are not sure <em>how</em> to write the code. Claude can generate code for you based on a plain-language description.
+      </p>
+      <p><strong>Example:</strong> "Create a Python function that reads a CSV file and returns the average of the second column."</p>
+
+      <h3>2. Debugging</h3>
+      <p>
+        You have an error message that makes no sense to you. Instead of spending 30 minutes searching Stack Overflow, you can paste the error into Claude and ask it to explain what went wrong and how to fix it.
+      </p>
+      <p><strong>Example:</strong> "I get a TypeError: list indices must be integers or slices, not str. Here is my code: [paste code]. What is wrong?"</p>
+
+      <h3>3. Refactoring</h3>
+      <p>
+        Your code works, but it is messy, repetitive, or hard to read. Claude can suggest cleaner, more efficient ways to write the same logic.
+      </p>
+      <p><strong>Example:</strong> "Refactor this function to use list comprehension instead of a for loop."</p>
+
+      <h3>4. Documentation</h3>
+      <p>
+        Writing comments, docstrings, and README files is tedious but important. Claude can generate clear documentation for your code.
+      </p>
+      <p><strong>Example:</strong> "Add docstrings to all the functions in utils.py."</p>
+
+      <h3>5. Code Explanation</h3>
+      <p>
+        You are reading someone else's code (or code you wrote months ago) and you have no idea what it does. Claude can explain it line by line in plain language.
+      </p>
+      <p><strong>Example:</strong> "Explain what this regular expression does: <code>^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$</code>"</p>
+
+      <h3>6. Learning New Technologies</h3>
+      <p>
+        You want to learn a new programming language, framework, or library but do not know where to start. Claude can teach you with examples tailored to your experience level.
+      </p>
+      <p><strong>Example:</strong> "I know Python but I am new to JavaScript. Explain how functions work in JavaScript, comparing them to Python."</p>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Analogy for MATLAB Users</div>
+        <p>
+          If you have ever used MATLAB's <code>doc</code> command to look up how a function works, Claude Code CLI is like having an infinitely patient version of that documentation system &mdash; one that can also write code for you, debug your scripts, and explain error messages in plain English.
+        </p>
+      </div>
+    </section>
+
+    <!-- When to Use It -->
+    <section>
+      <h2>When to Use It</h2>
+
+      <p>Claude Code CLI fits naturally into many parts of your daily workflow. Here are the most common scenarios:</p>
+
+      <h3>During Daily Coding</h3>
+      <ul>
+        <li>You are building a feature and need to write boilerplate code (repetitive setup code).</li>
+        <li>You hit an error and want a quick explanation and fix.</li>
+        <li>You want to add error handling, input validation, or logging to existing code.</li>
+        <li>You need to write a function but are not sure about the best algorithm to use.</li>
+      </ul>
+
+      <h3>While Learning</h3>
+      <ul>
+        <li>You are studying a new programming language and want to see examples.</li>
+        <li>You read a tutorial but do not understand a concept &mdash; Claude can explain it differently.</li>
+        <li>You want to practice by generating coding challenges tailored to your level.</li>
+        <li>You want to understand how a library or framework works before using it.</li>
+      </ul>
+
+      <h3>For Productivity</h3>
+      <ul>
+        <li>You need to write unit tests for existing code but find testing tedious.</li>
+        <li>You want to generate a README file or API documentation quickly.</li>
+        <li>You need to convert code from one language to another (e.g., Python to JavaScript).</li>
+        <li>You want to review your own code for potential bugs or improvements before sharing it.</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>
+          The best time to use Claude Code CLI is when you know <em>what</em> you want but not <em>how</em> to do it, or when you have working code but want to make it better. It is a thinking partner, not a replacement for understanding.
+        </p>
+      </div>
+    </section>
+
+    <!-- What It Is Good At -->
+    <section>
+      <h2>What Claude Code CLI Is Good At</h2>
+
+      <p>Claude Code CLI excels at certain types of tasks. Here is a detailed breakdown:</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>How It Helps</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Generating boilerplate code</strong></td>
+            <td>Creates starter code for common patterns so you do not have to type it from scratch</td>
+            <td>"Create a basic Express.js server with three routes"</td>
+          </tr>
+          <tr>
+            <td><strong>Explaining code</strong></td>
+            <td>Reads your code and explains what each part does in plain language</td>
+            <td>"Explain what this React component does"</td>
+          </tr>
+          <tr>
+            <td><strong>Debugging</strong></td>
+            <td>Analyzes error messages and your code to find and fix bugs</td>
+            <td>"Why does this function return None instead of a list?"</td>
+          </tr>
+          <tr>
+            <td><strong>Writing tests</strong></td>
+            <td>Generates unit tests, integration tests, or test data for your functions</td>
+            <td>"Write pytest tests for the calculate_tax function"</td>
+          </tr>
+          <tr>
+            <td><strong>Writing documentation</strong></td>
+            <td>Creates comments, docstrings, README files, and API docs</td>
+            <td>"Generate a README.md for this project"</td>
+          </tr>
+          <tr>
+            <td><strong>Refactoring</strong></td>
+            <td>Improves existing code by making it cleaner, faster, or more readable</td>
+            <td>"Simplify this nested if-else chain"</td>
+          </tr>
+          <tr>
+            <td><strong>Code conversion</strong></td>
+            <td>Translates code between programming languages</td>
+            <td>"Convert this Python script to JavaScript"</td>
+          </tr>
+          <tr>
+            <td><strong>Answering questions</strong></td>
+            <td>Explains programming concepts, best practices, and design patterns</td>
+            <td>"What is the difference between a list and a tuple in Python?"</td>
+          </tr>
+          <tr>
+            <td><strong>File operations</strong></td>
+            <td>Can read, create, edit, and manage files in your project directly</td>
+            <td>"Add error handling to all functions in app.py"</td>
+          </tr>
+          <tr>
+            <td><strong>Git operations</strong></td>
+            <td>Can run git commands, create commits, and help with version control</td>
+            <td>"Commit all changes with a descriptive message"</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Analogy for MATLAB Users</div>
+        <p>
+          In MATLAB, you might use the <code>help</code> command, search the documentation browser, or use code templates from the Editor. Claude Code CLI combines all of these into one tool, and it can also <em>write</em> the code for you, not just show you examples.
+        </p>
+      </div>
+    </section>
+
+    <!-- What It Is NOT Good At -->
+    <section>
+      <h2>What Claude Code CLI Is NOT Good At</h2>
+
+      <p>It is equally important to understand the limitations. Claude Code CLI is powerful, but it is not magic. Here are things it <strong>cannot</strong> do or is <strong>not suited for</strong>:</p>
+
+      <h3>1. Real-Time Data</h3>
+      <p>
+        Claude does not have access to live data. It cannot tell you today's stock price, the current weather, or the latest news. Its knowledge has a cutoff date, and it does not browse the internet in real time.
+      </p>
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; Warning</div>
+        <p>If you ask Claude for information about very recent events, library versions released after its training cutoff, or real-time system status, the answer may be outdated or incorrect. Always verify time-sensitive information.</p>
+      </div>
+
+      <h3>2. Running GUI Applications</h3>
+      <p>
+        Claude Code CLI works in the terminal. It cannot open graphical windows, display images inline, run desktop applications, or interact with your mouse. If a task requires a graphical interface, Claude can give you instructions but cannot do it for you.
+      </p>
+
+      <h3>3. Accessing the Internet Directly</h3>
+      <p>
+        Claude cannot visit websites, make HTTP requests, download files from URLs, or interact with web APIs on your behalf. It can <em>write</em> code that does these things, but it cannot <em>execute</em> network operations itself.
+      </p>
+
+      <h3>4. Replacing Your Understanding</h3>
+      <p>
+        This is perhaps the most important limitation. Claude can generate correct code, but if you do not understand what it does, you will struggle to maintain, modify, or debug it later. <strong>Use Claude as a learning tool, not a crutch.</strong>
+      </p>
+      <div class="admonition danger">
+        <div class="admonition-title">&#9762; Danger</div>
+        <p>
+          Never blindly copy-paste code from Claude (or any AI) into a production system without understanding what it does. Always read the generated code, ask Claude to explain parts you do not understand, and test it thoroughly.
+        </p>
+      </div>
+
+      <h3>5. Guaranteed Correctness</h3>
+      <p>
+        Claude is very capable, but it is not infallible. It can make mistakes, especially with complex logic, edge cases, or niche libraries. Always test generated code and use your own judgment.
+      </p>
+
+      <h3>6. Working with Proprietary or Secret Data</h3>
+      <p>
+        When you send a prompt to Claude, the content travels to Anthropic's servers for processing. Do not send confidential passwords, API keys, proprietary algorithms, or sensitive personal data in your prompts.
+      </p>
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; Warning</div>
+        <p>Never include passwords, secret API keys, or highly sensitive proprietary data in your prompts. While Anthropic has strong privacy policies, it is best practice to keep secrets out of AI interactions.</p>
+      </div>
+
+      <h3>Summary of Limitations</h3>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Limitation</th>
+            <th>Why It Matters</th>
+            <th>What to Do Instead</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No real-time data</td>
+            <td>Answers about current events may be wrong</td>
+            <td>Verify with official sources</td>
+          </tr>
+          <tr>
+            <td>No GUI</td>
+            <td>Cannot open windows or click buttons</td>
+            <td>Use the tool in the terminal only</td>
+          </tr>
+          <tr>
+            <td>No internet access</td>
+            <td>Cannot fetch web pages or call APIs</td>
+            <td>Use Claude to write the code, then run it yourself</td>
+          </tr>
+          <tr>
+            <td>Not always correct</td>
+            <td>May produce bugs or wrong logic</td>
+            <td>Always review and test generated code</td>
+          </tr>
+          <tr>
+            <td>Not a replacement for learning</td>
+            <td>You still need to understand your code</td>
+            <td>Ask Claude to explain, not just generate</td>
+          </tr>
+          <tr>
+            <td>Privacy concerns</td>
+            <td>Prompts are sent to external servers</td>
+            <td>Never include secrets or sensitive data</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- How It Differs from the Web Chat -->
+    <section>
+      <h2>How It Differs from the Web Chat Interface</h2>
+
+      <p>
+        You may already be familiar with Claude through the web interface at <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. While both the web chat and Claude Code CLI use the same underlying AI model, they are designed for different purposes. Here is a comparison:
+      </p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Web Chat (claude.ai)</th>
+            <th>Claude Code CLI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Interface</strong></td>
+            <td>Graphical web browser</td>
+            <td>Text-based terminal</td>
+          </tr>
+          <tr>
+            <td><strong>Primary use</strong></td>
+            <td>General questions, writing, analysis</td>
+            <td>Coding tasks, file manipulation, development</td>
+          </tr>
+          <tr>
+            <td><strong>File access</strong></td>
+            <td>Upload files manually</td>
+            <td>Reads files in your project automatically</td>
+          </tr>
+          <tr>
+            <td><strong>File editing</strong></td>
+            <td>Cannot edit your files</td>
+            <td>Can create, edit, and delete files directly</td>
+          </tr>
+          <tr>
+            <td><strong>Command execution</strong></td>
+            <td>Cannot run commands</td>
+            <td>Can run shell commands (with your permission)</td>
+          </tr>
+          <tr>
+            <td><strong>Project context</strong></td>
+            <td>No awareness of your project</td>
+            <td>Understands your project structure and files</td>
+          </tr>
+          <tr>
+            <td><strong>Git integration</strong></td>
+            <td>None</td>
+            <td>Can run git commands, create commits, etc.</td>
+          </tr>
+          <tr>
+            <td><strong>Setup required</strong></td>
+            <td>Just a browser and account</td>
+            <td>Node.js, npm, and CLI installation</td>
+          </tr>
+          <tr>
+            <td><strong>Cost model</strong></td>
+            <td>Subscription (Claude Pro) or free tier</td>
+            <td>Pay-per-use via API key</td>
+          </tr>
+          <tr>
+            <td><strong>Best for</strong></td>
+            <td>Quick questions, brainstorming, writing</td>
+            <td>Active coding, project work, automation</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>
+          Use the web chat when you want to have a casual conversation, brainstorm ideas, or ask general questions. Use Claude Code CLI when you are actively working on a coding project and want Claude to interact directly with your files and terminal.
+        </p>
+      </div>
+
+      <h3>The Key Advantage: Project Awareness</h3>
+      <p>
+        The biggest difference is that Claude Code CLI is <strong>project-aware</strong>. When you start it inside a project folder, it can:
+      </p>
+      <ul>
+        <li>See all the files in your project</li>
+        <li>Read file contents to understand your code</li>
+        <li>Create new files (like tests, configuration files, or documentation)</li>
+        <li>Edit existing files (fix bugs, add features, refactor)</li>
+        <li>Run commands (install packages, run tests, start servers)</li>
+        <li>Understand the relationships between files</li>
+      </ul>
+      <p>
+        This project awareness means Claude can give you much more relevant, accurate help compared to the web chat, where you would have to manually copy-paste code and explain your project structure.
+      </p>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Analogy for MATLAB Users</div>
+        <p>
+          The difference between the web chat and Claude Code CLI is similar to the difference between reading MATLAB documentation online versus using the <strong>integrated help</strong> inside the MATLAB IDE. The online docs are useful, but the integrated help knows about your current workspace, your variables, and your scripts. Claude Code CLI is like having that integrated, context-aware help &mdash; but powered by AI.
+        </p>
+      </div>
+    </section>
+
+    <!-- Key Concepts -->
+    <section>
+      <h2>Key Concepts to Understand</h2>
+
+      <p>Before you proceed to installation, here are a few key concepts you will encounter throughout this manual:</p>
+
+      <h3>Prompts</h3>
+      <p>
+        A <strong>prompt</strong> is the text you type to communicate with Claude. It can be a question, an instruction, or a description of what you want. Writing good prompts is a skill &mdash; Chapter 6 covers this in detail.
+      </p>
+
+      <h3>Context</h3>
+      <p>
+        <strong>Context</strong> is the information Claude has available when generating a response. In Claude Code CLI, the context includes your prompt, the conversation history, and the files in your project. More context generally leads to better answers.
+      </p>
+
+      <h3>Tokens</h3>
+      <p>
+        <strong>Tokens</strong> are the units that AI models use to measure text. One token is roughly 4 characters or about 0.75 words in English. Both your input (prompts) and Claude's output (responses) consume tokens. API usage is billed based on token count.
+      </p>
+
+      <h3>API Key</h3>
+      <p>
+        An <strong>API key</strong> is a secret string of characters that identifies you to Anthropic's servers. You need one to use Claude Code CLI. It is like a password &mdash; keep it secret and never share it publicly.
+      </p>
+
+      <h3>Sessions</h3>
+      <p>
+        A <strong>session</strong> is a single conversation with Claude Code. When you start Claude Code with the <code>claude</code> command, you begin a new session. Claude remembers what you discussed within the same session but starts fresh in a new one.
+      </p>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Analogy for MATLAB Users</div>
+        <p>
+          A session in Claude Code is like a MATLAB workspace. When you open MATLAB, your workspace starts empty. As you work, variables accumulate. When you close MATLAB, the workspace is gone (unless you save it). Similarly, Claude's memory of your conversation exists only for the duration of the session.
+        </p>
+      </div>
+    </section>
+
+    <!-- What to Expect -->
+    <section>
+      <h2>What to Expect Going Forward</h2>
+
+      <p>Now that you understand what Claude Code CLI is and what it can do, here is what comes next:</p>
+
+      <ol>
+        <li><strong>Chapter 2 (Setup &amp; Installation)</strong> will guide you through installing everything you need and getting Claude Code running on your machine.</li>
+        <li><strong>Chapter 3 (Terminal Basics)</strong> will make sure you are comfortable with the terminal commands you will use daily.</li>
+        <li><strong>Chapter 4 (Fundamentals)</strong> will teach you the core skills for interacting with Claude Code effectively.</li>
+      </ol>
+
+      <p>Take your time with each chapter. There is no rush. The goal is to build a solid foundation so you can use Claude Code CLI confidently and effectively in your work.</p>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>
+          If you are already comfortable with the terminal and just want to get Claude Code installed, feel free to skip ahead to <a href="02-setup.html">Chapter 2: Setup &amp; Installation</a>. You can always come back to <a href="03-terminal-basics.html">Chapter 3: Terminal Basics</a> later if you need a refresher.
+        </p>
+      </div>
+    </section>
+
+    <!-- Chapter Summary -->
+    <section>
+      <h2>Chapter Summary</h2>
+      <ul>
+        <li>Claude Code CLI is a terminal-based AI coding assistant made by Anthropic.</li>
+        <li>It helps with code generation, debugging, refactoring, documentation, explanation, and learning.</li>
+        <li>It is best used for daily coding, learning new technologies, and boosting productivity.</li>
+        <li>It is NOT good at real-time data, GUI operations, internet access, or replacing your understanding of code.</li>
+        <li>Compared to the web chat, Claude Code CLI is project-aware &mdash; it can read, edit, and create files in your project.</li>
+        <li>Key concepts to remember: prompts, context, tokens, API keys, and sessions.</li>
+        <li>Always review and test AI-generated code before using it in production.</li>
+      </ul>
+    </section>
+
+    <!-- Prev/Next Navigation -->
+    <nav class="page-nav">
+      <a href="index.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Home</span>
+      </a>
+      <a href="02-setup.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Setup &amp; Installation</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git &amp; GitHub Guide - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/10-git-github-guide.html" class="active">EN</a>
+        <a href="../zh/10-git-github-guide.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html" class="active"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Git &amp; GitHub Guide</span>
+    </div>
+
+    <h1>Chapter 10: Git &amp; GitHub &mdash; A Complete Beginner's Guide</h1>
+
+    <p>If you have never used Git or GitHub before, this chapter is for you. We will start from absolute zero and build up your understanding with simple analogies, clear definitions, and visual diagrams. By the end, you will understand every concept you need to share your code with the world.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="what-is-version-control">What Is Version Control?</h2>
+
+    <p>Imagine you are writing a research paper. You might save different versions like this:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>paper_v1.docx
+paper_v2.docx
+paper_v2_final.docx
+paper_v2_final_REAL.docx
+paper_v2_final_REAL_submitted.docx</code></pre>
+
+    <p>This is the most basic form of version control &mdash; keeping copies so you can go back to an earlier version. But it is messy, confusing, and takes up a lot of space.</p>
+
+    <p><strong>Version control</strong> is a system that tracks every change you make to your files over time, so you can:</p>
+
+    <ul>
+      <li>Go back to any previous version at any time</li>
+      <li>See exactly what changed, when, and why</li>
+      <li>Work with other people without overwriting each other's work</li>
+      <li>Experiment safely without fear of breaking things</li>
+    </ul>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>If you have used MATLAB, think of version control as MATLAB's "Compare" feature on steroids. Instead of manually comparing two files, Git automatically tracks every single change across every file in your project.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="what-is-git">What Is Git?</h2>
+
+    <p><strong>Git</strong> is a free, open-source version control tool that runs on your computer. It was created in 2005 by Linus Torvalds (the same person who created Linux).</p>
+
+    <p>Think of Git as a <strong>super-powered Save button</strong>. Instead of just saving the current state of your file, Git remembers <em>every</em> save you have ever made. You can jump back to any save point at any time.</p>
+
+    <h3>Key facts about Git:</h3>
+    <ul>
+      <li>It is a <strong>command-line tool</strong> that runs on your computer (locally)</li>
+      <li>It works <strong>offline</strong> &mdash; you do not need the internet to use Git</li>
+      <li>It tracks changes in <strong>all files</strong> inside a project folder</li>
+      <li>It is the <strong>industry standard</strong> &mdash; virtually every software project uses Git</li>
+      <li>It is <strong>free</strong> and works on Windows, macOS, and Linux</li>
+    </ul>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p>Git stores its data in a hidden folder called <code>.git</code> inside your project. You never need to open or edit this folder &mdash; Git manages it automatically. If you delete the <code>.git</code> folder, you lose all your version history (but keep your current files).</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="what-is-github">What Is GitHub?</h2>
+
+    <p><strong>GitHub</strong> is a website (github.com) that stores Git repositories online. Think of it as <strong>Google Drive, but specifically designed for code</strong>.</p>
+
+    <h3>What GitHub gives you:</h3>
+    <ul>
+      <li><strong>Online backup</strong> &mdash; your code is safely stored in the cloud</li>
+      <li><strong>Sharing</strong> &mdash; other people can see, download, and contribute to your code</li>
+      <li><strong>Collaboration</strong> &mdash; multiple people can work on the same project</li>
+      <li><strong>Free website hosting</strong> &mdash; you can publish websites directly from GitHub (see Chapter 13)</li>
+      <li><strong>Portfolio</strong> &mdash; your GitHub profile shows your work to potential employers or collaborators</li>
+    </ul>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>GitHub is not the only Git hosting service. Alternatives include GitLab, Bitbucket, and Gitea. But GitHub is by far the most popular, with over 100 million developers. We will use GitHub in this guide.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="git-vs-github">Git vs. GitHub &mdash; What Is the Difference?</h2>
+
+    <p>This is one of the most common points of confusion for beginners. Here is the key difference:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Git</th>
+          <th>GitHub</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>What is it?</strong></td>
+          <td>A tool (software)</td>
+          <td>A website (service)</td>
+        </tr>
+        <tr>
+          <td><strong>Where does it run?</strong></td>
+          <td>On your computer</td>
+          <td>On the internet</td>
+        </tr>
+        <tr>
+          <td><strong>Do you need internet?</strong></td>
+          <td>No</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>What does it do?</strong></td>
+          <td>Tracks changes to files</td>
+          <td>Stores and shares Git repos online</td>
+        </tr>
+        <tr>
+          <td><strong>Can you use one without the other?</strong></td>
+          <td>Yes &mdash; Git works alone</td>
+          <td>No &mdash; GitHub needs Git</td>
+        </tr>
+        <tr>
+          <td><strong>Cost?</strong></td>
+          <td>Free</td>
+          <td>Free for public repos</td>
+        </tr>
+        <tr>
+          <td><strong>Analogy</strong></td>
+          <td>Microsoft Word (the app)</td>
+          <td>OneDrive / Google Drive (the cloud)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>In short: <strong>Git is the tool. GitHub is the cloud service that uses Git.</strong></p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  Your Computer                          The Internet
+ +-----------------+                   +------------------+
+ |                 |    git push       |                  |
+ |   Git (local)   | ---------------&gt; |   GitHub (cloud) |
+ |                 |                   |                  |
+ |  Tracks changes |    git pull       |  Stores &amp; shares |
+ |  Makes commits  | &lt;--------------- |  your code       |
+ |  Works offline  |                   |  online          |
+ +-----------------+                   +------------------+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="core-concepts">Core Git Concepts Explained</h2>
+
+    <p>Let us walk through every important Git concept one by one. Do not worry about memorizing everything &mdash; you can always come back to this section as a reference.</p>
+
+    <!-- ---- Repository ---- -->
+    <h3 id="repository">Repository (Repo)</h3>
+
+    <p>A <strong>repository</strong> (usually shortened to "repo") is simply a <strong>project folder that Git is tracking</strong>.</p>
+
+    <p><strong>Analogy:</strong> Think of a repo like a photo album. The album (repo) contains all your photos (files), and it keeps a record of when each photo was added and any changes made.</p>
+
+    <p>A normal folder becomes a Git repository when you run <code>git init</code> inside it. This creates a hidden <code>.git</code> folder that stores all the version history.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  Regular folder:                Git repository:
+  my-project/                    my-project/
+    index.html                     .git/          &lt;-- hidden folder (version history)
+    style.css                      index.html
+    script.js                      style.css
+                                   script.js</code></pre>
+
+    <p>There are two types of repositories:</p>
+    <ul>
+      <li><strong>Local repository</strong> &mdash; the repo on your computer</li>
+      <li><strong>Remote repository</strong> &mdash; the repo on GitHub (or another hosting service)</li>
+    </ul>
+
+    <!-- ---- Commit ---- -->
+    <h3 id="commit">Commit</h3>
+
+    <p>A <strong>commit</strong> is a <strong>saved snapshot (checkpoint) of your project</strong> at a specific moment in time.</p>
+
+    <p><strong>Analogy:</strong> Imagine you are playing a video game. A commit is like a save point. You can always load any save point to go back to that exact state of the game.</p>
+
+    <p>Every commit includes:</p>
+    <ul>
+      <li>A snapshot of all tracked files at that moment</li>
+      <li>A <strong>commit message</strong> describing what changed (written by you)</li>
+      <li>A <strong>unique ID</strong> (a long string of letters and numbers, like <code>a3f8b2c</code>)</li>
+      <li>The <strong>author</strong> (who made the commit)</li>
+      <li>A <strong>timestamp</strong> (when it was made)</li>
+    </ul>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  Commit History (newest at top):
+
+  commit #4  "Add contact page"         &lt;-- You are here
+  commit #3  "Fix typo in header"
+  commit #2  "Add CSS styling"
+  commit #1  "Initial commit"           &lt;-- The beginning</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>Make commits frequently! Each commit should represent one logical change. Think of it like saving a document after each paragraph, not after writing the whole book.</p></div>
+
+    <!-- ---- Staging Area ---- -->
+    <h3 id="staging-area">Staging Area (Index)</h3>
+
+    <p>The <strong>staging area</strong> is a preparation zone where you choose <strong>which changes to include in your next commit</strong>.</p>
+
+    <p><strong>Analogy:</strong> Imagine you are packing a suitcase for a trip. The staging area is like laying out clothes on your bed before putting them in the suitcase. You pick and choose what goes in (stage), and then you pack the suitcase (commit).</p>
+
+    <p>This is a three-step process:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  Step 1: Edit files       Step 2: Stage files       Step 3: Commit
+  (Working Directory)      (Staging Area)            (Repository)
+
+  +------------------+     +------------------+     +------------------+
+  |                  |     |                  |     |                  |
+  |  You edit your   | --&gt; |  You choose what | --&gt; |  Snapshot saved  |
+  |  files normally  |     |  to include      |     |  permanently     |
+  |                  |     |                  |     |                  |
+  +------------------+     +------------------+     +------------------+
+
+        git add                                         git commit</code></pre>
+
+    <p>Why does the staging area exist? Because sometimes you change 10 files but only want to commit 3 of them. The staging area lets you be selective.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Stage specific files
+git add index.html
+git add style.css
+
+# Or stage ALL changed files
+git add .
+
+# Then commit only what is staged
+git commit -m "Update homepage and styling"</code></pre>
+
+    <!-- ---- Branch ---- -->
+    <h3 id="branch">Branch</h3>
+
+    <p>A <strong>branch</strong> is a <strong>parallel copy of your project where you can experiment safely</strong> without affecting the main version.</p>
+
+    <p><strong>Analogy:</strong> Imagine you are writing a novel. A branch is like making a photocopy of your manuscript to try a new ending. If you like the new ending, you can replace the original. If you do not like it, you throw away the copy and your original is untouched.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>          commit 1 --- commit 2 --- commit 3        (main branch)
+                                       \
+                                        --- commit 4 --- commit 5  (feature branch)
+
+  The "main" branch is your stable version.
+  The "feature" branch is where you experiment.
+  If the experiment works, you merge it back into main.</code></pre>
+
+    <p>Common branch facts:</p>
+    <ul>
+      <li>The default branch is called <strong>main</strong> (it used to be called "master")</li>
+      <li>You can have as many branches as you want</li>
+      <li>Branches are lightweight &mdash; they do not copy all files, they just track differences</li>
+      <li>Most beginners only need the <code>main</code> branch to start with</li>
+    </ul>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p>For this documentation website project, you will likely only use the <code>main</code> branch. Branches become more useful when you work with a team or on complex projects.</p></div>
+
+    <!-- ---- Remote ---- -->
+    <h3 id="remote">Remote</h3>
+
+    <p>A <strong>remote</strong> is a <strong>connection (link) to an online copy of your repository</strong>, usually on GitHub.</p>
+
+    <p><strong>Analogy:</strong> A remote is like a bookmark to your cloud storage. It tells Git "here is where the online copy lives."</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># See your remotes
+git remote -v
+
+# Example output:
+# origin  https://github.com/yourname/my-project.git (fetch)
+# origin  https://github.com/yourname/my-project.git (push)</code></pre>
+
+    <!-- ---- Origin ---- -->
+    <h3 id="origin">Origin</h3>
+
+    <p><strong>origin</strong> is simply the <strong>default name for your main remote</strong>. When you connect your local repo to GitHub, Git names that connection "origin" by convention.</p>
+
+    <p><strong>Analogy:</strong> It is like a contact name in your phone. "origin" is the name, and the GitHub URL is the phone number. You could name it anything, but "origin" is the standard.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># This adds a remote named "origin" pointing to your GitHub repo
+git remote add origin https://github.com/yourname/my-project.git
+
+# "origin" is just a name. You could call it anything:
+git remote add mybackup https://github.com/yourname/my-project.git
+# But everyone uses "origin" by convention, so you should too.</code></pre>
+
+    <!-- ---- Push ---- -->
+    <h3 id="push">Push</h3>
+
+    <p><strong>Push</strong> means to <strong>upload your local commits to a remote repository</strong> (like GitHub).</p>
+
+    <p><strong>Analogy:</strong> Pushing is like uploading a file to Google Drive. Your local copy stays the same, and now the cloud has it too.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Push your commits to GitHub
+git push origin main
+
+# This means: "push my commits to the remote called 'origin', on the branch called 'main'"</code></pre>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  Your Computer                    GitHub
+  +-----------+   git push         +-----------+
+  | commit 1  | ----------------&gt; | commit 1  |
+  | commit 2  |                    | commit 2  |
+  | commit 3  |                    | commit 3  |
+  +-----------+                    +-----------+</code></pre>
+
+    <!-- ---- Pull ---- -->
+    <h3 id="pull">Pull</h3>
+
+    <p><strong>Pull</strong> means to <strong>download changes from a remote repository</strong> to your local copy.</p>
+
+    <p><strong>Analogy:</strong> Pulling is like syncing a file from Google Drive to your computer. The cloud version has updates, and you download them.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Download and merge changes from GitHub
+git pull origin main</code></pre>
+
+    <p>You need to pull when:</p>
+    <ul>
+      <li>Someone else pushed changes to GitHub</li>
+      <li>You edited files directly on GitHub's website</li>
+      <li>You worked on the same repo from a different computer</li>
+    </ul>
+
+    <!-- ---- Clone ---- -->
+    <h3 id="clone">Clone</h3>
+
+    <p><strong>Clone</strong> means to <strong>download a complete copy of a repository</strong> from GitHub to your computer.</p>
+
+    <p><strong>Analogy:</strong> Cloning is like downloading an entire folder from Google Drive. You get all the files plus the complete version history.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Clone a repository
+git clone https://github.com/username/repo-name.git
+
+# This creates a new folder called "repo-name" with all the files</code></pre>
+
+    <p>Cloning automatically:</p>
+    <ul>
+      <li>Downloads all files</li>
+      <li>Downloads the entire commit history</li>
+      <li>Sets up the remote called "origin" pointing back to the GitHub URL</li>
+    </ul>
+
+    <!-- ---- .gitignore ---- -->
+    <h3 id="gitignore">.gitignore</h3>
+
+    <p>A <code>.gitignore</code> file tells Git <strong>which files and folders to ignore</strong> &mdash; files that should NOT be tracked or uploaded.</p>
+
+    <p><strong>Analogy:</strong> It is like a "Do Not Pack" list for your suitcase. Certain items should never go in the bag.</p>
+
+    <p>Common things to ignore:</p>
+    <ul>
+      <li><code>node_modules/</code> &mdash; downloaded library files (can be re-downloaded)</li>
+      <li><code>.env</code> &mdash; files with passwords or API keys (security risk!)</li>
+      <li><code>.DS_Store</code> &mdash; macOS system files (useless on other computers)</li>
+      <li><code>Thumbs.db</code> &mdash; Windows thumbnail cache files</li>
+      <li><code>*.log</code> &mdash; log files that are not needed</li>
+    </ul>
+
+    <p>Example <code>.gitignore</code> file:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+*.swp
+
+# Dependencies
+node_modules/
+
+# Environment files (contain secrets!)
+.env
+.env.local
+
+# Log files
+*.log</code></pre>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; Warning</div><p>Never commit files containing passwords, API keys, or other secrets. Once something is committed to Git, it is part of the history forever &mdash; even if you delete the file later. Always add sensitive files to <code>.gitignore</code> BEFORE your first commit.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="complete-workflow">The Complete Git Workflow &mdash; Visual Diagram</h2>
+
+    <p>Here is how all these concepts fit together in a typical workflow:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  THE COMPLETE GIT WORKFLOW
+  =========================
+
+  1. WORKING DIRECTORY          2. STAGING AREA          3. LOCAL REPO          4. REMOTE REPO
+     (Your files)                  (Preparation)            (Saved history)        (GitHub)
+
+  +-------------------+       +------------------+     +------------------+    +------------------+
+  |                   |       |                  |     |                  |    |                  |
+  |  Edit files       | ---&gt;  |  Choose files    | --&gt; |  Save snapshot   | -&gt; |  Upload to       |
+  |  Create files     |       |  to commit       |     |  (commit)        |    |  GitHub          |
+  |  Delete files     |       |                  |     |                  |    |                  |
+  +-------------------+       +------------------+     +------------------+    +------------------+
+
+       You work here             git add                  git commit              git push
+
+                                                                                git pull
+                              &lt;-----------------------------------------------------------+
+                                                                          (Download from GitHub)
+
+
+  TYPICAL DAILY FLOW:
+  ===================
+
+  Edit files  --&gt;  git add .  --&gt;  git commit -m "message"  --&gt;  git push origin main
+     |                |                    |                            |
+     v                v                    v                            v
+  Make changes    Stage them         Save checkpoint           Upload to GitHub
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="real-example">A Real Example: Start to Finish</h2>
+
+    <p>Let us walk through a complete example to tie everything together. Imagine you are creating a simple website.</p>
+
+    <h3>Step 1: Create the project and initialize Git</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Create a folder for your project
+mkdir my-website
+cd my-website
+
+# Initialize Git (turn this folder into a repo)
+git init</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>Initialized empty Git repository in /Users/you/my-website/.git/</code></p></div>
+
+    <h3>Step 2: Create some files</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Create an HTML file (you would normally use an editor)
+echo "&lt;h1&gt;Hello World&lt;/h1&gt;" &gt; index.html</code></pre>
+
+    <h3>Step 3: Check the status</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>On branch main<br><br>No commits yet<br><br>Untracked files:<br>&nbsp;&nbsp;(use "git add &lt;file&gt;..." to include in what will be committed)<br>&nbsp;&nbsp;&nbsp;&nbsp;index.html<br><br>nothing added to commit but untracked files present (use "git add" to track)</code></p></div>
+
+    <p>Git sees <code>index.html</code> but is not tracking it yet. It is "untracked."</p>
+
+    <h3>Step 4: Stage the file</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add index.html</code></pre>
+
+    <h3>Step 5: Commit (save a snapshot)</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Add homepage with hello world"</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>[main (root-commit) a3f8b2c] Add homepage with hello world<br>&nbsp;1 file changed, 1 insertion(+)<br>&nbsp;create mode 100644 index.html</code></p></div>
+
+    <h3>Step 6: Connect to GitHub and push</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Add a remote named "origin" pointing to your GitHub repo
+git remote add origin https://github.com/yourname/my-website.git
+
+# Rename the branch to "main" (if not already)
+git branch -M main
+
+# Push to GitHub
+git push -u origin main</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>Enumerating objects: 3, done.<br>Counting objects: 100% (3/3), done.<br>Writing objects: 100% (3/3), 234 bytes | 234.00 KiB/s, done.<br>Total 3 (delta 0), reused 0 (delta 0)<br>To https://github.com/yourname/my-website.git<br>&nbsp;* [new branch]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main -&gt; main<br>Branch 'main' set up to track remote branch 'main' from 'origin'.</code></p></div>
+
+    <p>That is it! Your code is now on GitHub.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="mental-model">The Mental Model &mdash; Think Like Git</h2>
+
+    <p>Here is a summary diagram to keep in your head:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  THINK OF GIT LIKE A CAMERA
+  ===========================
+
+  1. EDIT      = Set up the scene (edit your files)
+  2. ADD       = Frame the shot  (choose what to capture)
+  3. COMMIT    = Take the photo  (save the snapshot)
+  4. PUSH      = Upload to cloud (share on GitHub)
+
+  Every "photo" (commit) is kept forever. You can always go back
+  and look at any photo you have ever taken.
+
+
+  RELATIONSHIP MAP
+  ================
+
+  Repository  = Your entire photo album
+  Commit      = One photo in the album
+  Branch      = A separate photo album for experiments
+  Remote      = The cloud backup service
+  Origin      = The name of your cloud backup account
+  Push        = Upload photos to the cloud
+  Pull        = Download photos from the cloud
+  Clone       = Copy someone else's entire album
+  .gitignore  = A list of things to never photograph
+  Staging     = Deciding which items to photograph next
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="common-questions">Common Beginner Questions</h2>
+
+    <h3>Q: Do I need to use Git to use GitHub?</h3>
+    <p><strong>Yes.</strong> GitHub is built on top of Git. You use Git commands on your computer to interact with GitHub.</p>
+
+    <h3>Q: Can I use Git without GitHub?</h3>
+    <p><strong>Yes.</strong> Git works perfectly fine on its own, just on your local computer. GitHub is optional &mdash; it just adds cloud backup and sharing.</p>
+
+    <h3>Q: Do I need to commit before I push?</h3>
+    <p><strong>Yes.</strong> Push uploads commits. If you have not committed anything, there is nothing to push.</p>
+
+    <h3>Q: Can I undo a commit?</h3>
+    <p><strong>Yes,</strong> but it gets complicated. For beginners, the safest approach is to make a new commit that reverses the changes, rather than trying to delete old commits.</p>
+
+    <h3>Q: How often should I commit?</h3>
+    <p>Commit whenever you complete a small, logical piece of work. Some guidelines:</p>
+    <ul>
+      <li>Added a new page? Commit.</li>
+      <li>Fixed a bug? Commit.</li>
+      <li>Changed the styling? Commit.</li>
+      <li>Do NOT wait until you have made 50 changes across 20 files &mdash; commit more often than that.</li>
+    </ul>
+
+    <h3>Q: What if I mess something up?</h3>
+    <p>That is the beauty of Git &mdash; you can always go back to a previous commit. Your history is safe. We will cover recovery techniques in the troubleshooting sections of the next chapters.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="whats-next">What's Next?</h2>
+
+    <p>Now that you understand the concepts, it is time to put them into practice. In the next chapter, we will walk through the exact steps to push your project to GitHub &mdash; with three complete scenarios and full troubleshooting.</p>
+
+    <nav class="page-nav">
+      <a href="09-troubleshooting.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Troubleshooting</span>
+      </a>
+      <a href="11-push-to-github.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Push to GitHub</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

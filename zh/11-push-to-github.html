@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>推送到 GitHub - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/11-push-to-github.html">EN</a>
+        <a href="../zh/11-push-to-github.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html" class="active"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>推送到 GitHub</span>
+    </div>
+
+    <h1>第11章：將你的專案推送到 GitHub</h1>
+
+    <p>本章提供了完整的分步說明，幫助你將專案上傳到 GitHub。我們涵蓋了你可能遇到的三種真實場景。請根據你的情況選擇對應的方案。</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p>在開始之前，請確保你有一個免費的 GitHub 帳戶。如果你還沒有，請訪問 <strong>github.com</strong> 並點擊"Sign up"。你需要一個電子郵件地址、使用者名稱和密碼。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="prerequisites">前提條件：一次性設置</h2>
+
+    <p>在你能推送任何內容到 GitHub 之前，你需要安裝並配置 Git。這些步驟只需要在你的電腦上執行一次。</p>
+
+    <h3>步驟1：檢查 Git 是否已安裝</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git --version</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出（已安裝的情況）</div><p><code>git version 2.43.0</code></p></div>
+
+    <p>如果你看到版本號，說明 Git 已安裝。如果你看到 "command not found" 或錯誤訊息：</p>
+
+    <ul>
+      <li><strong>Windows：</strong>從 <a href="https://git-scm.com/download/win">git-scm.com/download/win</a> 下載並執行安裝程式。接受所有預設選項。</li>
+      <li><strong>macOS：</strong>在終端中執行 <code>xcode-select --install</code>，或從 <a href="https://git-scm.com/download/mac">git-scm.com/download/mac</a> 下載。</li>
+      <li><strong>Linux：</strong>執行 <code>sudo apt install git</code>（Ubuntu/Debian）或 <code>sudo dnf install git</code>（Fedora）。</li>
+    </ul>
+
+    <h3>步驟2：配置你的姓名和電子郵件</h3>
+
+    <p>Git 需要知道你是誰，以便標記你的提交。這必須與你的 GitHub 帳戶郵箱匹配。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git config --global user.name "Your Full Name"
+git config --global user.email "your.email@example.com"</code></pre>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; 警告</div><p>將 <code>"Your Full Name"</code> 和 <code>"your.email@example.com"</code> 替換為你的真實姓名和你註冊 GitHub 時使用的電子郵件。引號是必需的。</p></div>
+
+    <p>驗證你的設置：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git config --global user.name
+git config --global user.email</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>Your Full Name<br>your.email@example.com</code></p></div>
+
+    <h3>步驟3：設置身份驗證</h3>
+
+    <p>GitHub 需要在你推送程式碼時驗證你的身份。對於初學者來說，最簡單的方法是使用 HTTPS 配合個人存取權杖（Personal Access Token, PAT）。</p>
+
+    <h4>創建個人存取權杖（PAT）：</h4>
+    <ol>
+      <li>訪問 <strong>github.com</strong> 並登入</li>
+      <li>點擊你的頭像（右上角） &rarr; <strong>Settings</strong></li>
+      <li>在左側邊欄向下滾動並點擊 <strong>Developer settings</strong></li>
+      <li>點擊 <strong>Personal access tokens</strong> &rarr; <strong>Tokens (classic)</strong></li>
+      <li>點擊 <strong>Generate new token</strong> &rarr; <strong>Generate new token (classic)</strong></li>
+      <li>在 Note 欄位中給它取一個名字，如 "My Computer"</li>
+      <li>設置過期時間（90天是一個好的開始；你隨時可以創建新的）</li>
+      <li>勾選 <strong>repo</strong> 複選框（這將授予對你倉庫的完全存取權限）</li>
+      <li>點擊底部的 <strong>Generate token</strong></li>
+      <li><strong>重要：現在就複製權杖！</strong>你將不會再看到它。它看起來像 <code>ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code></li>
+    </ol>
+
+    <div class="admonition danger"><div class="admonition-title">&#9888; 危險</div><p>將你的個人存取權杖保存在安全的地方（如密碼管理器）。GitHub 只會顯示一次。如果你丟失了它，需要創建一個新的。<strong>永遠不要分享你的權杖或將其提交到倉庫中。</strong></p></div>
+
+    <p>當 Git 在推送時詢問你的密碼時，<strong>使用此權杖而不是你的 GitHub 密碼</strong>。GitHub 不再接受普通密碼進行 Git 操作。</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p><strong>Windows 使用者：</strong>Git 可能會在第一次時彈出一個視窗要求輸入憑據。輸入你的 GitHub 使用者名稱，並貼上你的個人存取權杖作為密碼。Windows 憑據管理器會保存它，這樣你就不需要再次輸入。<br><br><strong>macOS 使用者：</strong>你可以通過執行以下命令將憑據存儲在鑰匙串中：<code>git config --global credential.helper osxkeychain</code></p></div>
+
+    <!-- ============================================================ -->
+    <!-- SCENARIO 1 -->
+    <!-- ============================================================ -->
+    <h2 id="scenario-1">場景1：將本地專案推送到一個全新的 GitHub 倉庫</h2>
+
+    <p>適用情況：<strong>你的電腦上已經有一個專案資料夾，想要第一次將它放到 GitHub 上。</strong></p>
+
+    <h3>步驟1：在 GitHub 上創建新倉庫</h3>
+
+    <ol>
+      <li>訪問 <strong>github.com</strong> 並登入</li>
+      <li>點擊右上角的 <strong>+</strong> 按鈕</li>
+      <li>點擊 <strong>"New repository"</strong></li>
+      <li>填寫表單：
+        <ul>
+          <li><strong>Repository name（倉庫名稱）：</strong>選擇一個名稱（如 <code>my-project</code>）。使用小寫字母和連字號，不使用空格。</li>
+          <li><strong>Description（描述）：</strong>（可選）專案的簡短描述。</li>
+          <li><strong>Public / Private：</strong>如果希望任何人都能看到，選擇 "Public"；如果只想自己可見，選擇 "Private"。</li>
+          <li><strong>重要：不要勾選 "Add a README file"</strong></li>
+          <li><strong>重要：不要勾選 "Add .gitignore"</strong></li>
+          <li><strong>重要：不要選擇許可證</strong></li>
+        </ul>
+      </li>
+      <li>點擊 <strong>"Create repository"</strong></li>
+    </ol>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; 警告</div><p>不要用任何檔案（README、.gitignore 或 license）來初始化倉庫，這一點至關重要。如果你這樣做了，GitHub 會創建一個提交，你的本地倉庫將有不同的歷史記錄，導致你嘗試推送時產生衝突。如果你不小心這樣做了，請參見場景2。</p></div>
+
+    <p>創建倉庫後，GitHub 會顯示一個包含設置說明的頁面。你會看到你的倉庫 URL，看起來像這樣：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>https://github.com/YOUR-USERNAME/my-project.git</code></pre>
+
+    <p>保持這個頁面打開 &mdash; 你會需要這個 URL。</p>
+
+    <h3>步驟2：在專案資料夾中打開終端</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 導航到你的專案資料夾
+cd /path/to/your/project
+
+# 示例：
+cd ~/Documents/my-project</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p><strong>Windows 使用者：</strong>你可以在任何資料夾中右鍵單擊並選擇 "Git Bash Here" 來打開 Git Bash。或者使用 VS Code 中的終端（它會自動在你的專案資料夾中打開）。</p></div>
+
+    <h3>步驟3：初始化 Git</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git init</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>Initialized empty Git repository in /path/to/your/project/.git/</code></p></div>
+
+    <p>這將創建隱藏的 <code>.git</code> 資料夾。你的專案現在是一個 Git 倉庫了。</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p>如果你看到 <code>Reinitialized existing Git repository</code>，這意味著此資料夾中已經設置過 Git。這沒有問題 &mdash; 不會造成任何損害。</p></div>
+
+    <h3>步驟4：創建 .gitignore 檔案</h3>
+
+    <p>在添加檔案之前，創建一個 <code>.gitignore</code> 來排除不應該上傳到 GitHub 的檔案。</p>
+
+    <p>在專案根目錄中創建一個名為 <code>.gitignore</code>（注意開頭的點）的檔案，內容如下：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 作業系統檔案
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 編輯器設置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 依賴項
+node_modules/
+
+# 環境/密鑰檔案
+.env
+.env.local
+
+# 日誌檔案
+*.log
+npm-debug.log*</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>對於簡單的 HTML/CSS/JS 網站（如本文件），上面的 <code>.gitignore</code> 完全夠用了。對於其他專案類型（Python、Node.js 等），可以搜索 "&lt;語言&gt; .gitignore template" 或訪問 <a href="https://github.com/github/gitignore">github.com/github/gitignore</a> 獲取現成的模板。</p></div>
+
+    <h3>步驟5：暫存所有檔案</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .</code></pre>
+
+    <p>點號（<code>.</code>）表示"添加當前資料夾中的所有內容"。這會暫存所有檔案（除了 <code>.gitignore</code> 中列出的檔案）以準備下一次提交。</p>
+
+    <p>驗證暫存了哪些檔案：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>On branch main<br><br>No commits yet<br><br>Changes to be committed:<br>&nbsp;&nbsp;(use "git rm --cached &lt;file&gt;..." to unstage)<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;.gitignore<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;index.html<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;style.css<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;script.js</code></p></div>
+
+    <p>你的所有檔案應該以綠色顯示在 "Changes to be committed" 下面。如果你看到不應該提交的檔案，將它們添加到 <code>.gitignore</code> 中，然後再次執行 <code>git add .</code>。</p>
+
+    <h3>步驟6：創建第一次提交</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Initial commit"</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>[main (root-commit) 7f3a1b2] Initial commit<br>&nbsp;4 files changed, 120 insertions(+)<br>&nbsp;create mode 100644 .gitignore<br>&nbsp;create mode 100644 index.html<br>&nbsp;create mode 100644 style.css<br>&nbsp;create mode 100644 script.js</code></p></div>
+
+    <p><code>-m</code> 標誌允許你內聯編寫提交訊息。"Initial commit" 是專案第一次提交的標準訊息。</p>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; 警告</div><p>如果你看到錯誤 <code>Author identity unknown</code>，說明你跳過了配置步驟。請執行：<br><code>git config --global user.name "Your Name"</code><br><code>git config --global user.email "your@email.com"</code><br>然後再次嘗試提交。</p></div>
+
+    <h3>步驟7：連接到 GitHub（添加遠端）</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git remote add origin https://github.com/YOUR-USERNAME/my-project.git</code></pre>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; 警告</div><p>將 <code>YOUR-USERNAME</code> 替換為你的實際 GitHub 使用者名稱，將 <code>my-project</code> 替換為你的實際倉庫名稱。URL 必須與 GitHub 顯示的完全一致。</p></div>
+
+    <p>這個命令告訴 Git："我想將本地倉庫連接到 GitHub 倉庫，並將此連接命名為 'origin'。"</p>
+
+    <p>驗證遠端是否已添加：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git remote -v</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>origin&nbsp;&nbsp;https://github.com/YOUR-USERNAME/my-project.git (fetch)<br>origin&nbsp;&nbsp;https://github.com/YOUR-USERNAME/my-project.git (push)</code></p></div>
+
+    <h3>步驟8：將分支重命名為 "main"</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git branch -M main</code></pre>
+
+    <p>這確保你的分支名為 "main"（現代標準）。舊版本的 Git 預設創建名為 "master" 的分支。<code>-M</code> 標誌強制重命名。</p>
+
+    <h3>步驟9：推送到 GitHub</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git push -u origin main</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>Enumerating objects: 6, done.<br>Counting objects: 100% (6/6), done.<br>Delta compression using up to 8 threads<br>Compressing objects: 100% (4/4), done.<br>Writing objects: 100% (6/6), 1.23 KiB | 1.23 MiB/s, done.<br>Total 6 (delta 0), reused 0 (delta 0), pack-reused 0<br>To https://github.com/YOUR-USERNAME/my-project.git<br>&nbsp;* [new branch]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main -&gt; main<br>Branch 'main' set up to track remote branch 'main' from 'origin'.</code></p></div>
+
+    <p><code>-u</code> 標誌（<code>--set-upstream</code> 的縮寫）將你的本地 <code>main</code> 分支與遠端 <code>main</code> 分支關聯。此後，你可以直接輸入 <code>git push</code> 而不需要每次都指定 <code>origin main</code>。</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>如果 Git 要求輸入使用者名稱和密碼，請輸入你的 GitHub 使用者名稱，並貼上你的<strong>個人存取權杖</strong>（不是你的 GitHub 密碼）作為密碼。請參見上面的前提條件部分。</p></div>
+
+    <h3>步驟10：在 GitHub 上驗證</h3>
+
+    <p>打開瀏覽器並訪問 <code>https://github.com/YOUR-USERNAME/my-project</code>。你應該能看到所有檔案都列在那裡。恭喜 &mdash; 你的專案已經在 GitHub 上了！</p>
+
+    <!-- ============================================================ -->
+    <!-- SCENARIO 2 -->
+    <!-- ============================================================ -->
+    <h2 id="scenario-2">場景2：將本地資料夾連接到已存在的 GitHub 倉庫</h2>
+
+    <p>適用情況：<strong>你已經在 GitHub 上創建了倉庫（可能包含 README、.gitignore 或 license），現在想將本地專案資料夾連接到它。</strong></p>
+
+    <p>這與場景1略有不同，因為 GitHub 倉庫已經有了提交，而你的本地資料夾可能有也可能沒有自己的提交。</p>
+
+    <h3>方法A：最簡單的方式（先克隆，再複製檔案）</h3>
+
+    <p>這是初學者最簡單的方法，可以避免所有合併衝突。</p>
+
+    <h4>步驟1：將 GitHub 倉庫克隆到臨時資料夾</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 進入一個臨時位置
+cd ~/Desktop
+
+# 克隆倉庫
+git clone https://github.com/YOUR-USERNAME/my-project.git</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>Cloning into 'my-project'...<br>remote: Enumerating objects: 4, done.<br>remote: Counting objects: 100% (4/4), done.<br>remote: Compressing objects: 100% (3/3), done.<br>remote: Total 4 (delta 0), reused 0 (delta 0), pack-reused 0<br>Receiving objects: 100% (4/4), done.</code></p></div>
+
+    <h4>步驟2：將你的本地專案檔案複製到克隆的資料夾中</h4>
+
+    <p>使用檔案管理器（Windows 的檔案總管，macOS 的 Finder），將所有檔案從原始專案資料夾複製到新克隆的資料夾中。如果提示是否覆蓋，選擇覆蓋。</p>
+
+    <p>或者使用終端：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將你專案中的所有檔案複製到克隆的倉庫中
+# 根據你的設置調整路徑
+cp -r /path/to/your/original/project/* ~/Desktop/my-project/</code></pre>
+
+    <h4>步驟3：進入克隆的資料夾</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~/Desktop/my-project</code></pre>
+
+    <h4>步驟4：暫存、提交並推送</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .
+git commit -m "Add project files"
+git push</code></pre>
+
+    <p>完成了！你的檔案現在和 GitHub 創建的 README 及其他檔案一起在 GitHub 上了。</p>
+
+    <h4>步驟5：（可選）替換你的原始資料夾</h4>
+
+    <p>你現在可以刪除原始專案資料夾，將來使用克隆的資料夾作為主要專案資料夾。或者將克隆的資料夾移動到你喜歡的任何位置。</p>
+
+    <h3>方法B：進階方法（合併歷史記錄）</h3>
+
+    <p>如果你希望保留本地倉庫的位置（而且它已經有你想保留的 Git 歷史記錄），請使用此方法：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 導航到你現有的專案
+cd /path/to/your/project
+
+# 初始化 Git（如果已經完成則跳過）
+git init
+
+# 將你的 GitHub 倉庫添加為遠端
+git remote add origin https://github.com/YOUR-USERNAME/my-project.git
+
+# 拉取遠端內容並允許無關歷史合併
+git pull origin main --allow-unrelated-histories
+
+# 暫存並提交你的檔案（如果需要）
+git add .
+git commit -m "Add local project files"
+
+# 推送所有內容
+git push -u origin main</code></pre>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p><code>--allow-unrelated-histories</code> 標誌是必需的，因為你的本地倉庫和 GitHub 倉庫是獨立創建的。沒有這個標誌，Git 會拒絕合併它們，因為它們沒有共同的祖先。</p></div>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; 警告</div><p>如果 Git 打開了一個文字編輯器（如 Vim 或 Nano）要求你編寫合併提交訊息，你正處於 Vim 中。輸入 <code>:wq</code> 並按 Enter 鍵保存並退出。如果你在 Nano 中，按 <code>Ctrl+X</code>，然後 <code>Y</code>，然後 Enter。</p></div>
+
+    <!-- ============================================================ -->
+    <!-- SCENARIO 3 -->
+    <!-- ============================================================ -->
+    <h2 id="scenario-3">場景3：將本文件網站推送到 GitHub</h2>
+
+    <p>讓我們實際操作，將 Claude Code CLI 手冊文件網站（就是你正在閱讀的這個！）推送到 GitHub。這是一個具體的、真實的示例。</p>
+
+    <h3>步驟1：創建 GitHub 倉庫</h3>
+
+    <ol>
+      <li>訪問 <strong>github.com</strong> 並登入</li>
+      <li>點擊 <strong>+</strong> &rarr; <strong>New repository</strong></li>
+      <li>Repository name（倉庫名稱）：<code>claude-cli-manual</code></li>
+      <li>Description（描述）：<code>A beginner-friendly documentation website for Claude Code CLI</code></li>
+      <li>選擇 <strong>Public</strong></li>
+      <li><strong>不要</strong>勾選 "Add a README file"</li>
+      <li><strong>不要</strong>添加 .gitignore 或 license</li>
+      <li>點擊 <strong>Create repository</strong></li>
+    </ol>
+
+    <h3>步驟2：在專案資料夾中打開終端</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 導航到文件資料夾
+cd C:/Users/nxgs/claude_code/claude_cli_manual</code></pre>
+
+    <h3>步驟3：初始化 Git 並創建 .gitignore</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 初始化倉庫
+git init</code></pre>
+
+    <p>在 <code>C:/Users/nxgs/claude_code/claude_cli_manual/</code> 中創建一個 <code>.gitignore</code> 檔案，內容如下：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 作業系統檔案
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 編輯器設置
+.vscode/
+.idea/
+*.swp
+
+# 臨時檔案
+*.tmp
+*~</code></pre>
+
+    <h3>步驟4：驗證專案結構</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查專案中有哪些檔案
+ls -la</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出（示例）</div><p><code>total 16<br>drwxr-xr-x&nbsp; 6 user user 4096 Mar 30 10:00 .<br>drwxr-xr-x&nbsp; 3 user user 4096 Mar 30 09:00 ..<br>drwxr-xr-x&nbsp; 7 user user 4096 Mar 30 10:00 .git<br>-rw-r--r--&nbsp; 1 user user&nbsp;&nbsp;120 Mar 30 10:00 .gitignore<br>drwxr-xr-x&nbsp; 4 user user 4096 Mar 30 09:30 assets<br>drwxr-xr-x&nbsp; 2 user user 4096 Mar 30 10:00 en<br>drwxr-xr-x&nbsp; 2 user user 4096 Mar 30 10:00 zh</code></p></div>
+
+    <h3>步驟5：暫存所有檔案</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .</code></pre>
+
+    <p>檢查暫存了哪些檔案：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>On branch main<br><br>No commits yet<br><br>Changes to be committed:<br>&nbsp;&nbsp;(use "git rm --cached &lt;file&gt;..." to unstage)<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;.gitignore<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;assets/css/style.css<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;assets/js/main.js<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;en/index.html<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;en/01-introduction.html<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;en/02-setup.html<br>&nbsp;&nbsp;&nbsp;&nbsp;... (所有你的 HTML 檔案)</code></p></div>
+
+    <h3>步驟6：提交</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Initial commit: Claude Code CLI Manual documentation website"</code></pre>
+
+    <h3>步驟7：連接到 GitHub 並推送</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將 YOUR-USERNAME 替換為你的 GitHub 使用者名稱
+git remote add origin https://github.com/YOUR-USERNAME/claude-cli-manual.git
+
+# 確保分支名為 "main"
+git branch -M main
+
+# 推送到 GitHub
+git push -u origin main</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>Enumerating objects: 42, done.<br>Counting objects: 100% (42/42), done.<br>Delta compression using up to 8 threads<br>Compressing objects: 100% (38/38), done.<br>Writing objects: 100% (42/42), 85.30 KiB | 5.02 MiB/s, done.<br>Total 42 (delta 5), reused 0 (delta 0), pack-reused 0<br>remote: Resolving deltas: 100% (5/5), done.<br>To https://github.com/YOUR-USERNAME/claude-cli-manual.git<br>&nbsp;* [new branch]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main -&gt; main<br>Branch 'main' set up to track remote branch 'main' from 'origin'.</code></p></div>
+
+    <h3>步驟8：驗證</h3>
+
+    <p>在瀏覽器中訪問 <code>https://github.com/YOUR-USERNAME/claude-cli-manual</code>。你應該能看到包含 <code>assets/</code>、<code>en/</code> 和 <code>zh/</code> 資料夾的目錄結構。</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>推送後，你可以啟用 GitHub Pages 將其變成一個線上網站！請參見第13章的詳細步驟說明。</p></div>
+
+    <!-- ============================================================ -->
+    <!-- COMPLETE QUICK REFERENCE -->
+    <!-- ============================================================ -->
+    <h2 id="quick-reference">快速參考：所有命令按順序排列</h2>
+
+    <p>以下是完整的命令序列，方便複製貼上：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 1. 導航到你的專案
+cd /path/to/your/project
+
+# 2. 初始化 Git
+git init
+
+# 3. 暫存所有檔案
+git add .
+
+# 4. 創建第一次提交
+git commit -m "Initial commit"
+
+# 5. 添加 GitHub 遠端
+git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+
+# 6. 將分支重命名為 main
+git branch -M main
+
+# 7. 推送到 GitHub
+git push -u origin main</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- TROUBLESHOOTING -->
+    <!-- ============================================================ -->
+    <h2 id="troubleshooting">常見問題排查</h2>
+
+    <h3 id="error-remote-exists">錯誤："remote origin already exists"</h3>
+
+    <p>這意味著你已經添加了一個名為 "origin" 的遠端。你可以更新它或刪除後重新添加：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 方法1：更新現有的遠端 URL
+git remote set-url origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+
+# 方法2：刪除後重新添加
+git remote remove origin
+git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git</code></pre>
+
+    <p>驗證修復：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git remote -v</code></pre>
+
+    <h3 id="error-not-a-git-repo">錯誤："fatal: not a git repository"</h3>
+
+    <p>這意味著你不在 Git 倉庫內。你需要：</p>
+    <ul>
+      <li>導航到正確的資料夾：<code>cd /path/to/your/project</code></li>
+      <li>初始化 Git：<code>git init</code></li>
+    </ul>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查當前目錄
+pwd
+
+# 如果需要，初始化 Git
+git init</code></pre>
+
+    <h3 id="error-non-fast-forward">錯誤："rejected - non-fast-forward"</h3>
+
+    <p>這意味著 GitHub 倉庫有你本地倉庫沒有的提交（例如，你在 GitHub 上創建了 README）。你需要先拉取這些更改：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 拉取遠端更改並與本地更改合併
+git pull origin main --allow-unrelated-histories
+
+# 如果 Git 打開了文字編輯器要求編寫合併提交訊息：
+# - 在 Vim 中：輸入 :wq 並按 Enter
+# - 在 Nano 中：按 Ctrl+X，然後 Y，然後 Enter
+
+# 現在再次推送
+git push origin main</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>避免此錯誤的最簡單方法是創建 GitHub 倉庫時<strong>不要</strong>添加任何初始檔案（無 README、無 .gitignore、無 license）。這樣遠端是空的，就不會有衝突的提交。</p></div>
+
+    <h3 id="error-wrong-branch">錯誤：推送到了錯誤的分支</h3>
+
+    <p>如果你不小心推送到了 "main" 以外的分支：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查你在哪個分支上
+git branch
+
+# 切換到 main
+git checkout main
+
+# 如果 main 不存在，創建它
+git checkout -b main
+
+# 推送到 main
+git push -u origin main</code></pre>
+
+    <h3 id="error-authentication">身份驗證問題</h3>
+
+    <p>如果你看到 <code>Authentication failed</code> 或 <code>remote: Permission denied</code>：</p>
+
+    <h4>問題：使用密碼而不是權杖</h4>
+    <p>GitHub 不再接受密碼。你必須使用個人存取權杖。請參見上面的前提條件部分來創建一個。</p>
+
+    <h4>問題：權杖過期或錯誤</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 在 Windows 上清除已存儲的憑據
+# 從開始選單打開"憑據管理器"
+# 轉到"Windows 憑據"
+# 找到 "github.com" 的條目並刪除它們
+# 然後再次嘗試 git push - 它會要求輸入新的憑據
+
+# 在 macOS 上清除已存儲的憑據
+git credential-osxkeychain erase
+# 輸入：host=github.com
+# 輸入：protocol=https
+# 按兩次 Enter
+
+# 在 Linux 上清除已存儲的憑據
+# 刪除快取的憑據檔案
+rm ~/.git-credentials</code></pre>
+
+    <p>清除憑據後，再次嘗試 <code>git push</code>。出現提示時輸入你的 GitHub 使用者名稱和新的個人存取權杖。</p>
+
+    <h4>問題：遠端 URL 錯誤</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查你的遠端 URL
+git remote -v
+
+# 如果 URL 錯誤，修復它
+git remote set-url origin https://github.com/CORRECT-USERNAME/CORRECT-REPO.git</code></pre>
+
+    <h3 id="error-large-files">錯誤："this exceeds GitHub's file size limit"</h3>
+
+    <p>GitHub 有 100 MB 的檔案大小限制。如果你有大檔案，將它們添加到 <code>.gitignore</code> 中：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 將大檔案添加到 .gitignore
+echo "large-file.zip" >> .gitignore
+
+# 從 Git 跟蹤中移除該檔案（但保留磁碟上的檔案）
+git rm --cached large-file.zip
+
+# 提交更改
+git add .
+git commit -m "Remove large file from tracking"
+
+# 再次推送
+git push origin main</code></pre>
+
+    <h3 id="error-nothing-to-commit">錯誤："nothing to commit, working tree clean"</h3>
+
+    <p>這意味著你的所有更改都已經被提交了。檢查：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看是否有未推送的提交
+git log origin/main..HEAD
+
+# 如果你看到列出的提交，推送它們：
+git push origin main
+
+# 如果什麼都沒有，你的所有工作已經在 GitHub 上了！</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="summary">總結清單</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>步驟</th>
+          <th>命令</th>
+          <th>作用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><code>git init</code></td>
+          <td>將資料夾變為 Git 倉庫</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><code>git add .</code></td>
+          <td>暫存所有檔案</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><code>git commit -m "message"</code></td>
+          <td>保存快照</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><code>git remote add origin URL</code></td>
+          <td>連接到 GitHub</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><code>git branch -M main</code></td>
+          <td>將分支命名為 "main"</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><code>git push -u origin main</code></td>
+          <td>上傳到 GitHub</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <nav class="page-nav">
+      <a href="10-git-github-guide.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">Git &amp; GitHub 指南</span>
+      </a>
+      <a href="12-update-github.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">更新 GitHub</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

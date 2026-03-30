@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/index.html" class="active">EN</a>
+        <a href="../zh/index.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class="active"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Home</span>
+    </div>
+
+    <!-- Welcome Section -->
+    <section class="hero-section">
+      <h1>Welcome to the Claude Code CLI Manual</h1>
+      <p class="hero-subtitle">
+        Your complete, beginner-friendly guide to mastering Claude Code &mdash; the AI-powered coding assistant that lives right inside your terminal. Whether you have never touched a command line before or you are an experienced MATLAB user exploring new tools, this manual will walk you through everything step by step.
+      </p>
+    </section>
+
+    <!-- What is Claude Code CLI -->
+    <section>
+      <h2>What Is Claude Code CLI?</h2>
+      <p>
+        Claude Code CLI is a command-line tool built by Anthropic that brings the power of Claude &mdash; a large language model &mdash; directly into your terminal. Instead of switching between your code editor, a web browser, and a chat window, you can ask Claude to help you write code, debug errors, explain concepts, refactor files, and much more, all without leaving the place where you already do your work.
+      </p>
+      <p>
+        Think of it like having a knowledgeable programming partner sitting next to you, ready to help at any moment. You type a question or instruction, and Claude responds with code, explanations, or actions &mdash; right there in your terminal.
+      </p>
+    </section>
+
+    <!-- What You Will Learn -->
+    <section>
+      <h2>What You Will Learn</h2>
+      <p>This manual is divided into 20 chapters, organized from the very basics to advanced topics. Here is a brief overview of what each chapter covers:</p>
+
+      <div class="chapter-overview">
+        <h3>Getting Started (Chapters 1&ndash;3)</h3>
+        <ul>
+          <li><strong>Chapter 1 &mdash; Introduction:</strong> What Claude Code CLI is, what problems it solves, when to use it, what it is good at, what it is not good at, and how it compares to the web chat interface.</li>
+          <li><strong>Chapter 2 &mdash; Setup &amp; Installation:</strong> Step-by-step instructions for installing Node.js, npm, Claude Code CLI, authenticating with your API key, and verifying everything works.</li>
+          <li><strong>Chapter 3 &mdash; Terminal Basics:</strong> A thorough guide to essential terminal commands (pwd, ls, cd, mkdir, rm, cp, mv, cat, clear), file paths, environment variables, and hidden files &mdash; with both Unix/Mac and Windows equivalents.</li>
+        </ul>
+
+        <h3>Using Claude Code (Chapters 4&ndash;8)</h3>
+        <ul>
+          <li><strong>Chapter 4 &mdash; Fundamentals:</strong> How to start Claude Code, send prompts, read responses, work with files, and understand the basic interaction model.</li>
+          <li><strong>Chapter 5 &mdash; Common Workflows:</strong> Real-world workflows like generating boilerplate code, debugging errors, writing tests, creating documentation, and refactoring existing code.</li>
+          <li><strong>Chapter 6 &mdash; Prompt Engineering:</strong> How to write clear, effective prompts that get the best results. Includes templates, examples, and common pitfalls.</li>
+          <li><strong>Chapter 7 &mdash; Command Reference:</strong> A complete reference of every Claude Code CLI command, flag, and option with usage examples.</li>
+          <li><strong>Chapter 8 &mdash; Best Practices:</strong> Tips for staying organized, managing costs, reviewing AI-generated code, and building good habits.</li>
+          <li><strong>Chapter 17 &mdash; CLAUDE.md Guide:</strong> How to create a project memory file that gives Claude persistent context about your project.</li>
+        </ul>
+
+        <h3>Troubleshooting (Chapter 9)</h3>
+        <ul>
+          <li><strong>Chapter 9 &mdash; Troubleshooting:</strong> Solutions to the most common errors, from authentication failures to network issues to unexpected output.</li>
+        </ul>
+
+        <h3>Git &amp; GitHub (Chapters 10&ndash;13)</h3>
+        <ul>
+          <li><strong>Chapter 10 &mdash; Git &amp; GitHub Guide:</strong> Understanding version control from scratch &mdash; what Git is, why it matters, and how to use it with your projects.</li>
+          <li><strong>Chapter 11 &mdash; Push to GitHub:</strong> How to create a GitHub repository and push your local project to it for the first time.</li>
+          <li><strong>Chapter 12 &mdash; Update GitHub:</strong> How to commit and push changes after you have made modifications to your project.</li>
+          <li><strong>Chapter 13 &mdash; GitHub Pages:</strong> How to publish your project as a live website using GitHub Pages &mdash; for free.</li>
+          <li><strong>Chapter 18 &mdash; Merge Conflicts:</strong> What merge conflicts are, how to resolve them step by step, and how to prevent them.</li>
+          <li><strong>Chapter 19 &mdash; Branching &amp; PRs:</strong> How to use Git branches and GitHub Pull Requests for a professional workflow.</li>
+        </ul>
+
+        <h3>Reference (Chapters 14&ndash;16)</h3>
+        <ul>
+          <li><strong>Chapter 14 &mdash; Ready-to-Use Prompts:</strong> A library of copy-paste prompts for common tasks, organized by category.</li>
+          <li><strong>Chapter 15 &mdash; Cheat Sheet:</strong> A single-page quick reference for the most important commands and concepts.</li>
+          <li><strong>Chapter 16 &mdash; Glossary:</strong> Plain-language definitions of every technical term used in this manual.</li>
+        </ul>
+
+        <h3>Hands-on (Chapter 20)</h3>
+        <ul>
+          <li><strong>Chapter 20 &mdash; Hands-on Project:</strong> A complete guided project where you build a calculator app from scratch using Claude Code, push it to GitHub, and deploy it with GitHub Pages.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Recommended Study Order -->
+    <section>
+      <h2>Recommended Study Order</h2>
+      <p>If you are new to the command line and Claude Code, follow this order for the best learning experience:</p>
+
+      <ol class="study-list">
+        <li>
+          <a href="01-introduction.html">
+            <span class="study-title">1. Introduction</span>
+            <span class="study-desc">Understand what Claude Code is and what it can do for you before you install anything.</span>
+          </a>
+        </li>
+        <li>
+          <a href="03-terminal-basics.html">
+            <span class="study-title">2. Terminal Basics</span>
+            <span class="study-desc">Get comfortable with the terminal. If you have only used MATLAB or graphical interfaces, start here to learn the essential commands.</span>
+          </a>
+        </li>
+        <li>
+          <a href="02-setup.html">
+            <span class="study-title">3. Setup &amp; Installation</span>
+            <span class="study-desc">Install Node.js, npm, and Claude Code CLI. Set up your API key and verify everything works.</span>
+          </a>
+        </li>
+        <li>
+          <a href="04-fundamentals.html">
+            <span class="study-title">4. Fundamentals</span>
+            <span class="study-desc">Learn the core interaction model: how to start Claude Code, send prompts, and work with responses.</span>
+          </a>
+        </li>
+        <li>
+          <a href="05-workflows.html">
+            <span class="study-title">5. Common Workflows</span>
+            <span class="study-desc">Follow guided walkthroughs of real-world tasks like generating code, debugging, and writing tests.</span>
+          </a>
+        </li>
+        <li>
+          <a href="06-prompt-engineering.html">
+            <span class="study-title">6. Prompt Engineering</span>
+            <span class="study-desc">Level up your skills by learning how to write prompts that produce better, more accurate results.</span>
+          </a>
+        </li>
+        <li>
+          <a href="07-command-reference.html">
+            <span class="study-title">7. Command Reference</span>
+            <span class="study-desc">Explore every command and option available in Claude Code CLI at your own pace.</span>
+          </a>
+        </li>
+        <li>
+          <a href="08-best-practices.html">
+            <span class="study-title">8. Best Practices</span>
+            <span class="study-desc">Adopt habits that will save you time, reduce mistakes, and help you get the most out of Claude Code.</span>
+          </a>
+        </li>
+        <li>
+          <a href="10-git-github-guide.html">
+            <span class="study-title">9. Git &amp; GitHub Guide</span>
+            <span class="study-desc">Learn version control so you can track changes, collaborate, and never lose your work.</span>
+          </a>
+        </li>
+        <li>
+          <a href="11-push-to-github.html">
+            <span class="study-title">10. Push to GitHub</span>
+            <span class="study-desc">Put your project online by pushing it to a GitHub repository.</span>
+          </a>
+        </li>
+        <li>
+          <a href="12-update-github.html">
+            <span class="study-title">11. Update GitHub</span>
+            <span class="study-desc">Learn how to commit and push updates whenever you make changes.</span>
+          </a>
+        </li>
+        <li>
+          <a href="13-github-pages.html">
+            <span class="study-title">12. GitHub Pages</span>
+            <span class="study-desc">Publish your project as a live website for free using GitHub Pages.</span>
+          </a>
+        </li>
+        <li>
+          <a href="09-troubleshooting.html">
+            <span class="study-title">13. Troubleshooting</span>
+            <span class="study-desc">Keep this chapter bookmarked for when you hit errors or unexpected behavior.</span>
+          </a>
+        </li>
+        <li>
+          <a href="14-ready-to-use-prompts.html">
+            <span class="study-title">14. Ready-to-Use Prompts</span>
+            <span class="study-desc">Browse a library of pre-written prompts you can copy, paste, and customize.</span>
+          </a>
+        </li>
+        <li>
+          <a href="15-cheat-sheet.html">
+            <span class="study-title">15. Cheat Sheet</span>
+            <span class="study-desc">Print this single-page reference and keep it next to your keyboard.</span>
+          </a>
+        </li>
+        <li>
+          <a href="16-glossary.html">
+            <span class="study-title">16. Glossary</span>
+            <span class="study-desc">Look up any unfamiliar term at any time &mdash; every technical word is explained in plain language.</span>
+          </a>
+        </li>
+        <li>
+          <a href="17-claudemd-guide.html">
+            <span class="study-title">17. CLAUDE.md Guide</span>
+            <span class="study-desc">Learn how to give Claude persistent memory about your project with a CLAUDE.md file.</span>
+          </a>
+        </li>
+        <li>
+          <a href="18-merge-conflicts.html">
+            <span class="study-title">18. Merge Conflicts</span>
+            <span class="study-desc">Learn how to handle and resolve Git merge conflicts step by step.</span>
+          </a>
+        </li>
+        <li>
+          <a href="19-branching-pull-requests.html">
+            <span class="study-title">19. Branching &amp; Pull Requests</span>
+            <span class="study-desc">Master the professional Git workflow with feature branches and pull requests.</span>
+          </a>
+        </li>
+        <li>
+          <a href="20-hands-on-project.html">
+            <span class="study-title">20. Hands-on Project</span>
+            <span class="study-desc">Put everything together: build, document, version-control, and deploy a project from scratch.</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Who Is This For -->
+    <section>
+      <h2>Who Is This For?</h2>
+      <p>This manual is written for people who match one or more of the following descriptions:</p>
+      <ul>
+        <li><strong>Complete beginners</strong> who have never used a command-line interface (CLI) before and want to learn from scratch.</li>
+        <li><strong>MATLAB users</strong> who are comfortable with the MATLAB command window and want to expand their skills to general-purpose terminal tools.</li>
+        <li><strong>Students and researchers</strong> who want to use AI to help with coding assignments, data analysis scripts, or research projects.</li>
+        <li><strong>Hobbyist programmers</strong> who know a bit of Python, JavaScript, or another language and want to accelerate their work.</li>
+        <li><strong>Professionals</strong> looking to integrate an AI assistant into their daily coding workflow without learning complicated APIs.</li>
+        <li><strong>Anyone curious about AI-assisted coding</strong> who wants a structured, no-nonsense guide to getting started.</li>
+      </ul>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; No Prior CLI Experience Needed</div>
+        <p>If you have never opened a terminal before, that is perfectly fine. Chapter 3 (Terminal Basics) covers everything from scratch, including what a terminal is, how to open one, and how to type your first commands. Every chapter builds on the previous one, so you will never feel lost.</p>
+      </div>
+    </section>
+
+    <!-- What You Need -->
+    <section>
+      <h2>What You Need (Prerequisites)</h2>
+      <p>Before you begin, make sure you have access to the following. Do not worry if you do not have everything yet &mdash; Chapter 2 will walk you through every installation step.</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Details</th>
+            <th>Where to Get It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A Computer</strong></td>
+            <td>Windows 10/11, macOS 12+, or a modern Linux distribution</td>
+            <td>You probably already have this</td>
+          </tr>
+          <tr>
+            <td><strong>Internet Connection</strong></td>
+            <td>Required for installation, authentication, and sending prompts to Claude</td>
+            <td>Any stable connection works</td>
+          </tr>
+          <tr>
+            <td><strong>Node.js 18 or newer</strong></td>
+            <td>The JavaScript runtime that Claude Code CLI is built on</td>
+            <td><a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a></td>
+          </tr>
+          <tr>
+            <td><strong>npm</strong></td>
+            <td>The Node.js package manager (included with Node.js)</td>
+            <td>Comes with Node.js</td>
+          </tr>
+          <tr>
+            <td><strong>An Anthropic Account</strong></td>
+            <td>You need an API key to authenticate with Claude</td>
+            <td><a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>A Terminal Application</strong></td>
+            <td>PowerShell, Windows Terminal, Terminal.app, or any Linux terminal</td>
+            <td>Built into your operating system</td>
+          </tr>
+          <tr>
+            <td><strong>A Text Editor (optional)</strong></td>
+            <td>VS Code, Notepad++, or any editor for viewing generated code</td>
+            <td><a href="https://code.visualstudio.com" target="_blank" rel="noopener">VS Code</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>If you are on Windows (like the author of this manual), we recommend using <strong>Git Bash</strong> or <strong>Windows Terminal</strong> for the best experience. The default Command Prompt (cmd.exe) works but has some limitations. Chapter 3 explains the differences.</p>
+      </div>
+    </section>
+
+    <!-- How to Use This Manual -->
+    <section>
+      <h2>How to Use This Manual</h2>
+      <p>Here are some tips for getting the most out of this guide:</p>
+      <ul>
+        <li><strong>Follow the order.</strong> If you are a beginner, read the chapters in the recommended study order above. Each chapter builds on the previous ones.</li>
+        <li><strong>Type the commands yourself.</strong> Do not just read the examples &mdash; type them into your terminal. Muscle memory matters.</li>
+        <li><strong>Use the copy buttons.</strong> Every code block has a "Copy" button in the top-right corner. Click it to copy the command to your clipboard, then paste it into your terminal.</li>
+        <li><strong>Read the output blocks.</strong> After each command, we show you what the expected output looks like. If your output looks different, check the Troubleshooting chapter.</li>
+        <li><strong>Pay attention to admonition boxes.</strong> These colored boxes contain tips, warnings, and important notes. Do not skip them.</li>
+        <li><strong>Use the sidebar.</strong> The navigation sidebar on the left lets you jump to any chapter at any time. On mobile, tap the hamburger menu icon to open it.</li>
+        <li><strong>Bookmark the Cheat Sheet.</strong> Chapter 15 is a single-page quick reference. Once you are comfortable with the basics, you will find yourself coming back to it often.</li>
+      </ul>
+    </section>
+
+    <!-- Convention Guide -->
+    <section>
+      <h2>Conventions Used in This Manual</h2>
+      <p>Throughout this manual, you will see the following formatting conventions:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>this is a command you should type in your terminal</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p>This is what you should see after running the command. Your output may vary slightly depending on your system.</p>
+      </div>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>This is a helpful suggestion that can save you time or effort.</p>
+      </div>
+
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; Warning</div>
+        <p>This is something you should be careful about. Ignoring this could cause problems.</p>
+      </div>
+
+      <div class="admonition danger">
+        <div class="admonition-title">&#9762; Danger</div>
+        <p>This is a serious warning. Ignoring this could cause data loss or other significant issues.</p>
+      </div>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Info</div>
+        <p>This is additional context or background information that helps you understand the topic better.</p>
+      </div>
+
+      <p>
+        Inline code like <code>claude --version</code> refers to a command, file name, or technical term. Bold text like <strong>important concept</strong> highlights key ideas.
+      </p>
+    </section>
+
+    <!-- Ready to Begin -->
+    <section>
+      <h2>Ready to Begin?</h2>
+      <p>
+        You are all set. Click the link below to start with Chapter 1, where you will learn what Claude Code CLI is, what it can do, and why it is a game-changer for anyone who writes code.
+      </p>
+      <p style="text-align: center; margin-top: 2rem;">
+        <a href="01-introduction.html" class="btn-primary" style="display: inline-block; padding: 0.75rem 2rem; font-size: 1.1rem; text-decoration: none;">Start with Chapter 1: Introduction &rarr;</a>
+      </p>
+    </section>
+
+    <!-- Prev/Next Navigation -->
+    <nav class="page-nav">
+      <a href="index.html" class="prev" style="visibility: hidden;">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Home</span>
+      </a>
+      <a href="01-introduction.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Introduction</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

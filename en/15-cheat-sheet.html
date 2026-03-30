@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat Sheet - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/15-cheat-sheet.html" class="active">EN</a>
+        <a href="../zh/15-cheat-sheet.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html" class="active"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Cheat Sheet</span>
+    </div>
+
+    <h1>Cheat Sheet</h1>
+    <p>A quick-reference page for the commands, shortcuts, and patterns you will use most often. Bookmark this page and come back whenever you need a refresher.</p>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: CLAUDE CODE CLI COMMANDS -->
+    <!-- ============================================================ -->
+    <h2>Section 1: Claude Code CLI Commands</h2>
+    <p>These are the commands you type in your terminal to use Claude Code.</p>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>What It Does</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>claude</code></td>
+            <td>Start Claude Code in interactive mode</td>
+            <td><code>claude</code></td>
+          </tr>
+          <tr>
+            <td><code>claude "prompt"</code></td>
+            <td>Start with an initial prompt</td>
+            <td><code>claude "explain this project"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude -p "prompt"</code></td>
+            <td>Run a single prompt and exit (print mode, no interactive session)</td>
+            <td><code>claude -p "what does this project do?"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude -p "prompt" --output-format json</code></td>
+            <td>Run a prompt and output the response as JSON</td>
+            <td><code>claude -p "list all files" --output-format json</code></td>
+          </tr>
+          <tr>
+            <td><code>cat file | claude -p "prompt"</code></td>
+            <td>Pipe file content into Claude Code as context</td>
+            <td><code>cat error.log | claude -p "explain this error"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude config set</code></td>
+            <td>Set a Claude Code configuration option</td>
+            <td><code>claude config set --global preferredNotifChannel terminal_bell</code></td>
+          </tr>
+          <tr>
+            <td><code>claude config list</code></td>
+            <td>Show all current configuration settings</td>
+            <td><code>claude config list</code></td>
+          </tr>
+          <tr>
+            <td><code>claude update</code></td>
+            <td>Update Claude Code to the latest version</td>
+            <td><code>claude update</code></td>
+          </tr>
+          <tr>
+            <td><code>claude --version</code></td>
+            <td>Show the installed Claude Code version</td>
+            <td><code>claude --version</code></td>
+          </tr>
+          <tr>
+            <td><code>claude --help</code></td>
+            <td>Show help information and available flags</td>
+            <td><code>claude --help</code></td>
+          </tr>
+          <tr>
+            <td><code>claude -c</code></td>
+            <td>Continue the most recent conversation</td>
+            <td><code>claude -c</code></td>
+          </tr>
+          <tr>
+            <td><code>claude -c -p "prompt"</code></td>
+            <td>Continue the most recent conversation in print mode</td>
+            <td><code>claude -c -p "now add error handling"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude -r "prompt"</code></td>
+            <td>Resume a specific conversation by session ID</td>
+            <td><code>claude -r "abc123"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude --model model-name</code></td>
+            <td>Use a specific model for the session</td>
+            <td><code>claude --model claude-sonnet-4-20250514</code></td>
+          </tr>
+          <tr>
+            <td><code>claude --allowedTools "tool"</code></td>
+            <td>Restrict which tools Claude Code can use</td>
+            <td><code>claude --allowedTools "Read,Write,Bash"</code></td>
+          </tr>
+          <tr>
+            <td><code>claude mcp serve</code></td>
+            <td>Start Claude Code as an MCP server</td>
+            <td><code>claude mcp serve</code></td>
+          </tr>
+          <tr>
+            <td><code>claude mcp add name command</code></td>
+            <td>Add an MCP server for Claude Code to use</td>
+            <td><code>claude mcp add my-server npx my-mcp-server</code></td>
+          </tr>
+          <tr>
+            <td><code>claude mcp list</code></td>
+            <td>List all configured MCP servers</td>
+            <td><code>claude mcp list</code></td>
+          </tr>
+          <tr>
+            <td><code>/help</code></td>
+            <td>Show help inside an interactive session</td>
+            <td>Type <code>/help</code> during a session</td>
+          </tr>
+          <tr>
+            <td><code>/clear</code></td>
+            <td>Clear conversation history and start fresh</td>
+            <td>Type <code>/clear</code> during a session</td>
+          </tr>
+          <tr>
+            <td><code>/compact</code></td>
+            <td>Summarize the conversation to reduce token usage</td>
+            <td>Type <code>/compact</code> during a session</td>
+          </tr>
+          <tr>
+            <td><code>/cost</code></td>
+            <td>Show token usage and cost for this session</td>
+            <td>Type <code>/cost</code> during a session</td>
+          </tr>
+          <tr>
+            <td><code>/doctor</code></td>
+            <td>Run diagnostics to check Claude Code setup</td>
+            <td>Type <code>/doctor</code> during a session</td>
+          </tr>
+          <tr>
+            <td><code>/permissions</code></td>
+            <td>View or change tool permissions</td>
+            <td>Type <code>/permissions</code> during a session</td>
+          </tr>
+          <tr>
+            <td><code>/config</code></td>
+            <td>View or change configuration settings</td>
+            <td>Type <code>/config</code> during a session</td>
+          </tr>
+          <tr>
+            <td><code>/init</code></td>
+            <td>Initialize a CLAUDE.md file for the current project</td>
+            <td><code>claude</code> then type <code>/init</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: GIT & GITHUB COMMANDS -->
+    <!-- ============================================================ -->
+    <h2>Section 2: Git &amp; GitHub Commands</h2>
+    <p>These are the Git commands you will use to manage your code and interact with GitHub.</p>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>What It Does</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git init</code></td>
+            <td>Create a new Git repository in the current folder</td>
+            <td><code>git init</code></td>
+          </tr>
+          <tr>
+            <td><code>git clone url</code></td>
+            <td>Download a repository from GitHub to your computer</td>
+            <td><code>git clone https://github.com/user/repo.git</code></td>
+          </tr>
+          <tr>
+            <td><code>git status</code></td>
+            <td>See which files have been changed, added, or deleted</td>
+            <td><code>git status</code></td>
+          </tr>
+          <tr>
+            <td><code>git add filename</code></td>
+            <td>Stage a specific file for the next commit</td>
+            <td><code>git add index.html</code></td>
+          </tr>
+          <tr>
+            <td><code>git add .</code></td>
+            <td>Stage all changed files for the next commit</td>
+            <td><code>git add .</code></td>
+          </tr>
+          <tr>
+            <td><code>git commit -m "message"</code></td>
+            <td>Save staged changes with a descriptive message</td>
+            <td><code>git commit -m "Add contact form page"</code></td>
+          </tr>
+          <tr>
+            <td><code>git push</code></td>
+            <td>Upload your commits to GitHub</td>
+            <td><code>git push</code></td>
+          </tr>
+          <tr>
+            <td><code>git push -u origin main</code></td>
+            <td>Push to GitHub and set up tracking (first time only)</td>
+            <td><code>git push -u origin main</code></td>
+          </tr>
+          <tr>
+            <td><code>git pull</code></td>
+            <td>Download and merge changes from GitHub</td>
+            <td><code>git pull</code></td>
+          </tr>
+          <tr>
+            <td><code>git log</code></td>
+            <td>Show the history of commits</td>
+            <td><code>git log --oneline</code></td>
+          </tr>
+          <tr>
+            <td><code>git diff</code></td>
+            <td>Show what changed in modified files</td>
+            <td><code>git diff</code></td>
+          </tr>
+          <tr>
+            <td><code>git branch</code></td>
+            <td>List all branches or create a new one</td>
+            <td><code>git branch feature-login</code></td>
+          </tr>
+          <tr>
+            <td><code>git checkout branch</code></td>
+            <td>Switch to a different branch</td>
+            <td><code>git checkout feature-login</code></td>
+          </tr>
+          <tr>
+            <td><code>git checkout -b branch</code></td>
+            <td>Create a new branch and switch to it</td>
+            <td><code>git checkout -b feature-login</code></td>
+          </tr>
+          <tr>
+            <td><code>git merge branch</code></td>
+            <td>Merge another branch into the current branch</td>
+            <td><code>git merge feature-login</code></td>
+          </tr>
+          <tr>
+            <td><code>git remote add origin url</code></td>
+            <td>Connect your local repo to a GitHub repository</td>
+            <td><code>git remote add origin https://github.com/user/repo.git</code></td>
+          </tr>
+          <tr>
+            <td><code>git remote -v</code></td>
+            <td>Show connected remote repositories</td>
+            <td><code>git remote -v</code></td>
+          </tr>
+          <tr>
+            <td><code>git stash</code></td>
+            <td>Temporarily save uncommitted changes</td>
+            <td><code>git stash</code></td>
+          </tr>
+          <tr>
+            <td><code>git stash pop</code></td>
+            <td>Restore previously stashed changes</td>
+            <td><code>git stash pop</code></td>
+          </tr>
+          <tr>
+            <td><code>git reset HEAD filename</code></td>
+            <td>Unstage a file (keep the changes, just remove from staging)</td>
+            <td><code>git reset HEAD style.css</code></td>
+          </tr>
+          <tr>
+            <td><code>git checkout -- filename</code></td>
+            <td>Discard changes to a file (restore to last commit)</td>
+            <td><code>git checkout -- style.css</code></td>
+          </tr>
+          <tr>
+            <td><code>git log --oneline --graph</code></td>
+            <td>Show commit history as a compact graph</td>
+            <td><code>git log --oneline --graph --all</code></td>
+          </tr>
+          <tr>
+            <td><code>gh repo create</code></td>
+            <td>Create a new GitHub repository (GitHub CLI)</td>
+            <td><code>gh repo create my-project --public</code></td>
+          </tr>
+          <tr>
+            <td><code>gh repo view</code></td>
+            <td>View repository info on GitHub</td>
+            <td><code>gh repo view --web</code></td>
+          </tr>
+          <tr>
+            <td><code>git switch feature-name</code></td>
+            <td>Switch to an existing branch</td>
+            <td><code>git switch main</code></td>
+          </tr>
+          <tr>
+            <td><code>git branch -d branch-name</code></td>
+            <td>Delete a branch after merging</td>
+            <td><code>git branch -d feature/add-login</code></td>
+          </tr>
+          <tr>
+            <td><code>gh pr create --title "title" --body "desc"</code></td>
+            <td>Create a Pull Request from command line</td>
+            <td><code>gh pr create --title "Add login" --body "Adds user login feature"</code></td>
+          </tr>
+          <tr>
+            <td><code>git merge --abort</code></td>
+            <td>Cancel a merge in progress (during conflict)</td>
+            <td><code>git merge --abort</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: KEYBOARD SHORTCUTS -->
+    <!-- ============================================================ -->
+    <h2>Section 3: Keyboard Shortcuts</h2>
+    <p>Keyboard shortcuts you can use while inside a Claude Code interactive session.</p>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Shortcut</th>
+            <th>What It Does</th>
+            <th>When to Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Enter</code></td>
+            <td>Send the current message / submit your prompt</td>
+            <td>When you have finished typing your prompt</td>
+          </tr>
+          <tr>
+            <td><code>Shift + Enter</code></td>
+            <td>Add a new line without sending</td>
+            <td>When you need multi-line prompts</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + C</code></td>
+            <td>Cancel the current operation / interrupt Claude</td>
+            <td>When Claude is taking too long or you want to stop it</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + C</code> (twice)</td>
+            <td>Exit Claude Code completely</td>
+            <td>When you want to leave the interactive session</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + L</code></td>
+            <td>Clear the terminal screen</td>
+            <td>When the screen gets cluttered and you want a fresh view</td>
+          </tr>
+          <tr>
+            <td><code>Escape</code></td>
+            <td>Cancel the current input / clear the input field</td>
+            <td>When you want to discard what you are typing</td>
+          </tr>
+          <tr>
+            <td><code>Up Arrow</code></td>
+            <td>Scroll through previous prompts</td>
+            <td>When you want to reuse or modify a previous prompt</td>
+          </tr>
+          <tr>
+            <td><code>Tab</code></td>
+            <td>Accept an autocomplete suggestion</td>
+            <td>When Claude suggests a file path or command completion</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + A</code></td>
+            <td>Move cursor to the beginning of the line</td>
+            <td>When editing a long prompt</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + E</code></td>
+            <td>Move cursor to the end of the line</td>
+            <td>When editing a long prompt</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + W</code></td>
+            <td>Delete the word before the cursor</td>
+            <td>When correcting a typo quickly</td>
+          </tr>
+          <tr>
+            <td><code>Ctrl + U</code></td>
+            <td>Delete everything before the cursor</td>
+            <td>When you want to clear the current line and start over</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>You can customize keyboard shortcuts by editing the keybindings configuration file at <code>~/.claude/keybindings.json</code>. This lets you remap keys to match your preferred workflow.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: QUICK REFERENCE - COMMON PATTERNS -->
+    <!-- ============================================================ -->
+    <h2>Section 4: Quick Reference &mdash; Common Patterns</h2>
+    <p>The most common things people do with Claude Code, boiled down to quick one-liners.</p>
+
+    <h3>Starting and Running Claude Code</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Start interactive mode in your project folder
+cd my-project && claude
+
+# Ask a quick question without entering interactive mode
+claude -p "what does the function processOrder do in src/orders.js?"
+
+# Continue where you left off
+claude -c
+
+# Pipe a file into Claude Code for analysis
+cat package.json | claude -p "are any of these dependencies outdated?"
+
+# Pipe an error log into Claude Code
+cat error.log | claude -p "what went wrong and how do I fix it?"</code></pre>
+
+    <h3>Common Prompts (Inside Claude Code)</h3>
+    <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code># Understand the project
+explain this project to me like I'm a beginner
+
+# Fix an error
+I got this error: [paste error]. Fix it and explain what was wrong.
+
+# Generate code
+create a Python script that converts CSV files to JSON
+
+# Write tests
+write unit tests for src/utils.js using Jest
+
+# Refactor
+refactor src/helpers.js to use modern JavaScript syntax
+
+# Documentation
+create a README.md for this project
+
+# Security check
+review this project for security vulnerabilities
+
+# Prepare for GitHub
+create a .gitignore and prepare this project for GitHub</code></pre>
+
+    <h3>Daily Git Workflow</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Morning: get latest changes from your team
+git pull
+
+# Check what has changed
+git status
+
+# Stage your changes
+git add .
+
+# Commit with a message
+git commit -m "Add user authentication feature"
+
+# Push to GitHub
+git push
+
+# If it's your first push to a new branch
+git push -u origin my-branch-name</code></pre>
+
+    <h3>First-Time GitHub Setup</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 1. Initialize Git in your project
+git init
+
+# 2. Stage all files
+git add .
+
+# 3. Make your first commit
+git commit -m "Initial commit"
+
+# 4. Create a GitHub repo (using GitHub CLI)
+gh repo create my-project --public --source=. --push
+
+# Or manually connect to an existing GitHub repo
+git remote add origin https://github.com/yourusername/my-project.git
+git push -u origin main</code></pre>
+
+    <h3>Branching Workflow</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Create a new branch for your feature
+git checkout -b feature-name
+
+# Do your work, then stage and commit
+git add .
+git commit -m "Implement feature-name"
+
+# Push the branch to GitHub
+git push -u origin feature-name
+
+# Switch back to main when done
+git checkout main
+
+# Merge your feature into main
+git merge feature-name
+
+# Push the updated main
+git push</code></pre>
+
+    <h3>Using Claude Code with Git (Ask Claude to Handle It)</h3>
+    <pre><div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn">&#9776; Copy</button></div><code># Let Claude Code handle your git workflow
+commit all my changes with a descriptive message
+
+# Review before pushing
+show me a summary of all changes since the last commit
+
+# Fix merge conflicts
+I have a merge conflict in src/app.js - help me resolve it
+
+# Clean up git history
+show me the last 10 commits in a readable format</code></pre>
+
+    <h3>Configuration and Customization</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Create a project-specific instructions file
+echo "Always use TypeScript. Follow the existing code style." > CLAUDE.md
+
+# Set global configuration
+claude config set --global preferredNotifChannel terminal_bell
+
+# View current configuration
+claude config list
+
+# Check Claude Code version and update
+claude --version
+claude update</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p><strong>Print this page!</strong> This cheat sheet is designed to be a quick reference. You can print it or save it as a PDF to keep next to your computer while you learn.</p>
+    </div>
+
+    <nav class="page-nav">
+      <a href="14-ready-to-use-prompts.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Ready-to-Use Prompts</span>
+      </a>
+      <a href="16-glossary.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Glossary</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>最佳實踐 - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/08-best-practices.html">EN</a>
+        <a href="../zh/08-best-practices.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>最佳實踐</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <h1>第八章：最佳實踐</h1>
+    <p class="chapter-intro">Claude Code 是一個強大的工具，和任何強大的工具一樣，善用它需要良好的習慣。本章涵蓋了幫助你獲得最佳結果、避免常見問題並保護專案安全的注意事項。無論你是完全的新手還是已經使用 Claude 一段時間，這些實踐都將為你節省時間和精力。</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505;&#65039; 資訊</div>
+      <p>這些最佳實踐基於數千名 Claude Code 使用者的實際經驗。它們不是隨意制定的規則&mdash;&mdash;每一條都針對初學者常遇到的實際問題。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: DO'S                                              -->
+    <!-- ============================================================ -->
+    <h2 id="dos">1. 應該做的&mdash;&mdash;通往成功的習慣</h2>
+    <p>遵循這些實踐，在保持工作安全和有序的同時，充分發揮 Claude Code 的價值。</p>
+
+    <!-- DO 1 -->
+    <h3 id="do-1">應做 #1：始終在正確的目錄中工作</h3>
+    <p>在開始 Claude Code 會話之前，始終確認你在正確的專案目錄中。Claude 讀寫檔案時以你啟動會話的位置為基準。在錯誤的目錄中工作是初學者最常見的困擾之一。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 正確：先進入專案目錄，確認後再啟動 Claude
+cd ~/projects/my-website
+pwd          # 驗證：應顯示 /home/yourname/projects/my-website
+ls           # 驗證：應顯示你的專案檔案
+claude
+
+# 錯誤：從隨機位置啟動 Claude
+claude       # 我們在哪裡？誰知道！</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>養成習慣：<code>cd</code>、<code>pwd</code>、<code>ls</code>，然後 <code>claude</code>。三秒鐘的驗證可以為你節省三十分鐘的清理時間。</p>
+    </div>
+
+    <!-- DO 2 -->
+    <h3 id="do-2">應做 #2：修改檔案前先使用 Git</h3>
+    <p>在讓 Claude 修改檔案之前，始終先初始化 Git 倉庫並提交當前狀態。這給你提供了一個安全網&mdash;&mdash;如果出了問題，你可以用一條命令撤銷所有變更。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 在專案中首次使用 Claude 之前：
+cd ~/my-project
+git init
+git add .
+git commit -m "Initial commit before using Claude Code"
+
+# 現在可以安全地啟動 Claude 了
+claude</code></pre>
+    <p>如果 Claude 做了不想要的變更，你隨時可以恢復：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 撤銷上次提交以來的所有變更
+git checkout .
+
+# 或撤銷特定檔案的變更
+git checkout -- filename.js</code></pre>
+
+    <!-- DO 3 -->
+    <h3 id="do-3">應做 #3：接受變更前先審查</h3>
+    <p>永遠不要盲目接受 Claude 所做的變更。在提交之前始終審查修改的內容。在 Claude 會話中使用 <code>/review</code> 命令，或在終端中使用 <code>git diff</code> 查看具體變化。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 在 Claude 會話中：
+/review
+
+# 或在 Claude 做出變更後在終端中：
+git diff             # 查看所有變更
+git diff filename.js # 查看特定檔案的變更</code></pre>
+    <p>注意查看：意外的刪除、你未要求修改的檔案、不符合需求的邏輯，以及任何寫死的值或憑證。</p>
+
+    <!-- DO 4 -->
+    <h3 id="do-4">應做 #4：在提示詞中保持具體</h3>
+    <p>指令越具體，Claude 的輸出越好。模糊的提示詞會導致可能不符合你意圖的假設。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 模糊（導致假設）：
+"make the website better"
+
+# 具體（精確得到你想要的）：
+"add a navigation bar to index.html with links to Home, About, and Contact pages.
+Use a horizontal layout with flexbox. Style it with a dark blue background (#1a2332)
+and white text. Make it sticky at the top of the page."</code></pre>
+    <p>應包含：你想要什麼、應該放在哪裡、使用什麼技術或方法，以及任何具體的值（顏色、尺寸、名稱）。</p>
+
+    <!-- DO 5 -->
+    <h3 id="do-5">應做 #5：將大型任務分階段進行</h3>
+    <p>不要在一個提示詞中讓 Claude 構建整個應用程式。將工作分解為小的、可管理的階段。完成並驗證每個階段後再繼續下一個。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 不要這樣："build me a complete e-commerce website"
+
+# 應該這樣做：
+第 1 階段："Create the HTML structure for the homepage with a header, hero section,
+          and product grid."
+  → 審查並提交
+
+第 2 階段："Add CSS styling to the homepage. Use a modern, clean design with
+          the color palette #1a2332, #4a90d9, and #ffffff."
+  → 審查並提交
+
+第 3 階段："Add a product detail page that shows when you click a product card."
+  → 審查並提交
+
+第 4 階段："Add a shopping cart using JavaScript localStorage."
+  → 審查並提交</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>一個好的經驗法則：每個提示詞產生的變更應該能在 5 分鐘內完成審查。如果審查需要更長時間，說明任務太大了&mdash;&mdash;需要進一步分解。</p>
+    </div>
+
+    <!-- DO 6 -->
+    <h3 id="do-6">應做 #6：保留重要檔案的備份</h3>
+    <p>在讓 Claude 修改關鍵檔案之前，考慮製作一份備份副本。雖然 Git 提供了版本歷史，但對特定檔案的快速備份可以節省時間。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 在重大變更前做備份
+cp important-config.json important-config.json.backup
+
+# 或使用 git stash 儲存當前狀態
+git stash push -m "backup before Claude changes"</code></pre>
+
+    <!-- DO 7 -->
+    <h3 id="do-7">應做 #7：將生成的內容放在單獨的資料夾中</h3>
+    <p>當 Claude 生成新檔案（腳本、元件、頁面）時，將它們整理到適當的目錄中。不要讓生成的檔案在沒有清晰結構的情況下與你現有的原始碼混在一起。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 良好的結構：
+my-project/
+├── src/               # 你的原始碼
+│   ├── components/    # 生成的和手寫的元件
+│   ├── utils/         # 工具函式
+│   └── styles/        # CSS 檔案
+├── tests/             # 生成的測試
+├── docs/              # 生成的文件
+└── scripts/           # 生成的輔助腳本
+
+# 不好的做法：所有檔案都堆在根目錄
+my-project/
+├── index.html
+├── helper.py
+├── test1.js
+├── random-script.sh
+├── style.css
+└── ... 50 多個沒有組織的檔案</code></pre>
+
+    <!-- DO 8 -->
+    <h3 id="do-8">應做 #8：套用變更後進行測試</h3>
+    <p>在 Claude 做出變更後，始終在提交之前測試它們。在瀏覽器中開啟檔案、執行腳本、執行測試。不要假設生成的程式碼能完美執行。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Claude 修改你的網站後：
+# 在瀏覽器中開啟並檢查
+
+# Claude 編寫 Python 腳本後：
+python my_script.py
+
+# Claude 修改測試後：
+npm test
+# 或
+pytest
+
+# Claude 變更建置設定後：
+npm run build</code></pre>
+
+    <!-- DO 9 -->
+    <h3 id="do-9">應做 #9：使用 CLAUDE.md 提供專案上下文</h3>
+    <p>在專案根目錄建立並維護一個 <code>CLAUDE.md</code> 檔案。Claude 在每次會話開始時都會讀取此檔案，它為 Claude 提供關於你專案的重要上下文。</p>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># CLAUDE.md - Project Context
+
+## Project Overview
+This is a personal portfolio website built with HTML, CSS, and vanilla JavaScript.
+
+## Tech Stack
+- HTML5
+- CSS3 (no frameworks, custom styles)
+- Vanilla JavaScript (no jQuery or React)
+- No build tools needed - just open index.html in a browser
+
+## File Structure
+- index.html - Homepage
+- about.html - About me page
+- projects.html - Project showcase
+- assets/css/style.css - All styles
+- assets/js/main.js - All JavaScript
+
+## Coding Conventions
+- Use 2-space indentation
+- Use semantic HTML elements
+- CSS class names use kebab-case (e.g., .nav-link, .hero-section)
+- JavaScript uses camelCase for variables and functions
+- No inline styles - all CSS goes in style.css
+- Comments in English
+
+## Important Notes
+- The site must work without JavaScript (progressive enhancement)
+- All images must have alt text for accessibility
+- The color palette is: #1a2332 (dark), #4a90d9 (accent), #ffffff (light)
+- Target browsers: Chrome, Firefox, Safari (latest versions)</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>在 Claude 會話中使用 <code>/init</code> 自動生成一個初始 <code>CLAUDE.md</code>，然後用你自己的詳細資訊進行自訂。你在這個檔案中提供的資訊越多，你需要修正的次數就越少。</p>
+    </div>
+
+    <!-- DO 10 -->
+    <h3 id="do-10">應做 #10：每完成一個任務就提交</h3>
+    <p>頻繁進行小提交。每次提交應代表一個已完成的任務或一個邏輯工作單元。這樣可以輕鬆地撤銷特定變更而不會丟失所有內容。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 在 Claude 會話中完成一個任務後：
+/commit
+
+# 或明確說明你要提交什麼：
+"commit these changes with the message 'add responsive navigation bar'"</code></pre>
+    <p>不要等到做了 20 個不同的變更才提交。如果第 15 個變更出了問題，你回退時會丟失第 1 到第 14 個變更。</p>
+
+    <!-- DO 11 -->
+    <h3 id="do-11">應做 #11：從清晰的計劃開始</h3>
+    <p>在開始寫程式碼之前，讓 Claude 幫你做規劃。幾分鐘的規劃可以節省數小時的返工。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 好的開場提示詞：
+"I want to build a task manager app. Before writing any code, help me plan:
+1. What pages/screens do I need?
+2. What data structure should I use?
+3. What files should I create?
+4. What order should I build things in?"</code></pre>
+
+    <!-- DO 12 -->
+    <h3 id="do-12">應做 #12：求助前先閱讀錯誤訊息</h3>
+    <p>當出現問題時，先閱讀錯誤訊息。通常它會準確告訴你問題所在。如果仍然需要幫助，將完整的錯誤訊息分享給 Claude&mdash;&mdash;不要對其進行概括。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 正確：分享確切的錯誤訊息
+npm test 2&gt;&amp;1 | claude -p "explain this error and how to fix it"
+
+# 錯誤：模糊的描述
+claude "my tests aren't working, fix them"</code></pre>
+
+    <!-- DO 13 -->
+    <h3 id="do-13">應做 #13：長時間會話中使用 /compact</h3>
+    <p>在長時間工作會話中，定期使用 <code>/compact</code> 來總結對話。這可以防止 Claude 在對話超出 token 限制時丟失上下文。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 完成一個重要里程碑後：
+/compact focus on the current task and file changes made
+
+# 適合壓縮的時機：
+# - 完成一個功能後
+# - 切換子任務時
+# - 每 30-40 條訊息
+# - 當 Claude 似乎忘記了之前的上下文時</code></pre>
+
+    <!-- DO 14 -->
+    <h3 id="do-14">應做 #14：告訴 Claude 不要做什麼</h3>
+    <p>如果有些事情 Claude 應該避免，請明確說出來。Claude 對約束和邊界的回應很好。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 好的做法：設置清晰的邊界
+"Add a contact form to the page. Do NOT use any JavaScript frameworks.
+Do NOT modify the existing header or footer. Only add the form section
+between the main content and the footer."
+
+"Refactor this function for readability. Do NOT change the function's
+behavior or its parameters. Do NOT rename the function."</code></pre>
+
+    <!-- DO 15 -->
+    <h3 id="do-15">應做 #15：保持 Claude Code 安裝更新到最新版</h3>
+    <p>定期更新 Claude Code 以獲取最新的功能、錯誤修復和改進。過時的版本可能存在已經被修復的問題。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查當前版本
+claude --version
+
+# 更新到最新版本
+npm update -g @anthropic-ai/claude-code</code></pre>
+
+    <!-- DO 16 -->
+    <h3 id="do-16">應做 #16：使用版本控制分支進行實驗</h3>
+    <p>當使用 Claude 嘗試實驗性內容時，先建立一個 Git 分支。如果實驗失敗，你可以簡單地刪除分支而不影響主程式碼。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 為實驗性工作建立分支
+git checkout -b experiment/new-layout
+
+# 啟動 Claude 自由實驗
+claude "try a completely different layout approach for the homepage"
+
+# 如果成功：合併分支
+git checkout main
+git merge experiment/new-layout
+
+# 如果失敗：刪除分支
+git checkout main
+git branch -d experiment/new-layout</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: DON'TS                                            -->
+    <!-- ============================================================ -->
+    <h2 id="donts">2. 不應該做的&mdash;&mdash;需要避免的錯誤</h2>
+    <p>以下是初學者使用 Claude Code 時最常犯的錯誤。避免這些錯誤將為你節省大量時間和挫折感。</p>
+
+    <!-- DON'T 1 -->
+    <h3 id="dont-1">禁忌 #1：不要在系統目錄中執行 Claude</h3>
+    <p>永遠不要從系統目錄如 <code>/</code>、<code>/etc</code>、<code>/usr</code>、<code>C:\Windows</code> 或你的主目錄根路徑啟動 Claude Code。Claude 可能會意外修改系統檔案，導致嚴重問題。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 危險 - 永遠不要這樣做：
+cd /
+claude "organize these files"
+
+cd /etc
+claude "update the configurations"
+
+cd ~
+claude "clean up these files"
+
+# 安全 - 始終在專案目錄中工作：
+cd ~/projects/my-website
+claude</code></pre>
+
+    <div class="admonition danger">
+      <div class="admonition-title">&#9760;&#65039; 危險</div>
+      <p>修改系統檔案可能導致作業系統損壞，需要完全重灌。請始終在專用的專案資料夾內工作。</p>
+    </div>
+
+    <!-- DON'T 2 -->
+    <h3 id="dont-2">禁忌 #2：不要不審查就接受變更</h3>
+    <p>Claude 功能強大但並非完美。它可能會犯邏輯錯誤、誤解需求、刪除重要程式碼或引入 bug。在提交之前始終審查變更。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 不好的工作流：
+"build the login system" → /commit → 完成
+
+# 好的工作流：
+"build the login system" → /review → 閱讀每處變更 → 測試 → /commit</code></pre>
+
+    <!-- DON'T 3 -->
+    <h3 id="dont-3">禁忌 #3：不要對關鍵程式碼使用模糊的提示詞</h3>
+    <p>對於處理敏感操作的程式碼（認證、支付、資料庫查詢、檔案刪除），永遠不要使用模糊的提示詞。要精確說明安全需求、邊界情況和錯誤處理。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 危險：
+"add a login system"
+
+# 安全：
+"add a login system with the following requirements:
+- Hash passwords using bcrypt with at least 10 salt rounds
+- Use parameterized queries for database lookups (no string concatenation)
+- Implement rate limiting: max 5 login attempts per IP per 15 minutes
+- Set HTTP-only, secure cookies for session tokens
+- Log failed login attempts with timestamp and IP
+- Return generic error messages (don't reveal if email exists)"</code></pre>
+
+    <!-- DON'T 4 -->
+    <h3 id="dont-4">禁忌 #4：不要在重大變更之間跳過 Git 提交</h3>
+    <p>做了很多變更卻不提交，就像寫了一篇很長的文件卻不儲存。如果出了問題，你會丟失所有工作。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 不好的做法：做了 10 個變更才提交一次
+"add navigation" → "add footer" → "add sidebar" → "change colors" →
+"add form" → "fix layout" → "add animation" → "change fonts" →
+"add images" → "fix mobile" → /commit
+
+# 好的做法：每個邏輯變更後提交
+"add navigation" → /review → /commit
+"add footer" → /review → /commit
+"add sidebar" → /review → /commit
+...</code></pre>
+
+    <!-- DON'T 5 -->
+    <h3 id="dont-5">禁忌 #5：不要讓 Claude 修改你不理解的檔案</h3>
+    <p>如果 Claude 建議修改設定檔、系統檔案或任何你不理解其用途的檔案，先讓 Claude 解釋該檔案。永遠不要讓 AI 修改你無法驗證的東西。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 好的做法：
+"Before modifying webpack.config.js, explain what each section does
+and what specifically you plan to change and why."
+
+# 然後，在理解之後：
+"OK, go ahead and make the change you described to the output section."</code></pre>
+
+    <!-- DON'T 6 -->
+    <h3 id="dont-6">禁忌 #6：不要在提示詞中分享 API 金鑰或秘密資訊</h3>
+    <p>永遠不要將 API 金鑰、密碼、權杖或其他秘密資訊貼到 Claude 提示詞中。雖然對話是私密的，但這是一個不好的安全習慣。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 不好的做法：
+"Set up the database connection with password 'myS3cretP@ss!'"
+
+# 好的做法：
+"Set up the database connection using environment variables
+for all credentials. Read the password from process.env.DB_PASSWORD."</code></pre>
+
+    <!-- DON'T 7 -->
+    <h3 id="dont-7">禁忌 #7：不要在一個提示詞中要求所有事情</h3>
+    <p>在一個提示詞中塞入過多指令會導致遺漏需求、品質下降以及更難審查的變更。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 不好的做法 - 一個提示詞中太多內容：
+"Build a complete blog with user registration, login, post creation,
+commenting, search, categories, tags, RSS feed, admin panel, dark mode,
+responsive design, and SEO optimization."
+
+# 好的做法 - 一次做一件事：
+"Let's build a blog. Start with the homepage that displays a list
+of blog post titles with dates, using static HTML and CSS."</code></pre>
+
+    <!-- DON'T 8 -->
+    <h3 id="dont-8">禁忌 #8：不要忽略警告訊息</h3>
+    <p>當 Claude 或終端顯示警告時，請仔細閱讀。警告通常指出稍後會變成錯誤的問題。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 如果你看到這樣的警告：
+# "Warning: This will overwrite existing files"
+# "Warning: Approaching context limit"
+# "Warning: Permission may be required"
+
+# 停下來，在繼續之前先解決警告！</code></pre>
+
+    <!-- DON'T 9 -->
+    <h3 id="dont-9">禁忌 #9：不要把 Claude 當作你唯一的備份</h3>
+    <p>Claude 的對話歷史不是可靠的備份系統。如果你關閉會話，對話就消失了。始終將重要資訊儲存到檔案並提交到 Git。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 不好的做法："Claude 記得我昨天討論的內容"
+# （它不記得——每次會話都是從頭開始的，除非你使用 --continue）
+
+# 好的做法：提交工作，將筆記儲存到檔案
+/commit
+"Save this architecture plan to docs/architecture.md"</code></pre>
+
+    <!-- DON'T 10 -->
+    <h3 id="dont-10">禁忌 #10：不要在會話中途忘記檢查工作目錄</h3>
+    <p>在長時間會話中，Claude 可能會變更目錄或在意想不到的位置建立檔案。定期確認你的位置。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 定期詢問：
+"What directory are we currently working in?"
+"Where did you create that file? Show me the full path."</code></pre>
+
+    <!-- DON'T 11 -->
+    <h3 id="dont-11">禁忌 #11：不要在不理解的情況下執行破壞性命令</h3>
+    <p>如果 Claude 建議執行 <code>rm -rf</code>、<code>git reset --hard</code>、<code>drop table</code> 或任何刪除或覆寫資料的命令，確保你在執行之前完全理解它會做什麼。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 在執行任何破壞性命令之前，先詢問：
+"Explain what this command does step by step:
+git reset --hard HEAD~3
+
+What will I lose? Is there a safer alternative?"</code></pre>
+
+    <!-- DON'T 12 -->
+    <h3 id="dont-12">禁忌 #12：不要忽視 Token 費用</h3>
+    <p>包含大檔案的長對話可能會累積費用。使用 <code>/cost</code> 監控你的使用量，使用 <code>/compact</code> 減少不必要的上下文。</p>
+
+    <!-- DON'T 13 -->
+    <h3 id="dont-13">禁忌 #13：不要在一個會話中混合多個專案</h3>
+    <p>每個 Claude 會話應專注於一個專案。在單個會話中切換專案會讓 Claude 困惑，不知道該修改哪些檔案和遵循哪些規範。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 不好的做法：
+claude
+"fix the bug in project A's login page"
+"now switch to project B and add a footer"
+"go back to project A and update the header"
+
+# 好的做法：不同專案使用不同會話
+cd ~/project-a &amp;&amp; claude "fix the bug in the login page"
+# 退出，然後：
+cd ~/project-b &amp;&amp; claude "add a footer"</code></pre>
+
+    <!-- DON'T 14 -->
+    <h3 id="dont-14">禁忌 #14：不要假設 Claude 記得之前的會話</h3>
+    <p>預設情況下，每個 Claude 會話都是從零開始的，沒有對之前會話的記憶。Claude 只知道你的檔案中的內容、你的 <code>CLAUDE.md</code>，以及你在當前會話中告訴它的內容。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 不好的做法：假設有連續性
+"Continue the work we did yesterday on the dashboard"
+# Claude："I don't have context about previous sessions..."
+
+# 好的做法：提供上下文或使用 --continue
+claude --continue   # 恢復最近的會話
+
+# 或提供上下文：
+"I'm building a dashboard. So far I've created the header, sidebar,
+and main content area. The files are in src/dashboard/. Now I need to
+add the data visualization charts."</code></pre>
+
+    <!-- DON'T 15 -->
+    <h3 id="dont-15">禁忌 #15：不要使用 Claude 處理敏感的生產資料</h3>
+    <p>不要將真實的客戶資料、個人資訊、醫療紀錄或生產資料庫內容透過管道傳入 Claude 提示詞。請使用樣本資料或匿名化資料。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 不好的做法：
+cat production_users.csv | claude -p "analyze this user data"
+
+# 好的做法：
+"Generate 20 rows of sample user data with realistic but fake
+names, emails, and addresses. Save it as sample_data.csv.
+Then write a script that analyzes this kind of data."</code></pre>
+
+    <!-- DON'T 16 -->
+    <h3 id="dont-16">禁忌 #16：不要將 Claude 的輸出直接透過管道傳給 bash 而不審查</h3>
+    <p>永遠不要在未查看的情況下執行 Claude 生成的程式碼。Claude 可能會生成邏輯上正確但在你的特定環境中有危險的內容。</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 危險 - 永遠不要這樣做：
+claude -p "write a cleanup script" | bash
+
+# 安全 - 先審查：
+claude -p "write a cleanup script" &gt; cleanup.sh
+cat cleanup.sh                    # 閱讀並理解內容
+chmod +x cleanup.sh
+./cleanup.sh                      # 審查後再執行</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: SAFETY CHECKLIST                                  -->
+    <!-- ============================================================ -->
+    <h2 id="safety-checklist">3. 安全檢查清單&mdash;&mdash;開始工作前</h2>
+    <p>在每次 Claude Code 會話之前，特別是在重要專案上，逐一檢查此清單。</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505;&#65039; 會話前安全檢查清單</div>
+      <p>在開始工作之前完成每一項檢查：</p>
+    </div>
+
+    <table class="reference-table">
+      <tr>
+        <th>#</th>
+        <th>檢查項</th>
+        <th>驗證命令</th>
+        <th>重要原因</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>我是否在正確的專案目錄中？</td>
+        <td><code>pwd</code></td>
+        <td>否則檔案將在錯誤的位置被建立或修改。</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Git 是否已初始化？</td>
+        <td><code>git status</code></td>
+        <td>你需要 Git 進行版本控制和撤銷操作。</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>當前工作是否已提交？</td>
+        <td><code>git status</code></td>
+        <td>未提交的變更可能被 Claude 覆寫。</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>是否有 CLAUDE.md？</td>
+        <td><code>ls CLAUDE.md</code></td>
+        <td>為專案提供上下文，使 Claude 遵循你的規範。</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>我是否在正確的 Git 分支上？</td>
+        <td><code>git branch</code></td>
+        <td>防止意外變更 main/生產分支。</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Claude Code 是否是最新版本？</td>
+        <td><code>claude --version</code></td>
+        <td>舊版本可能存在 bug 或缺少功能。</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>這次會話我有明確的目標嗎？</td>
+        <td>（自我檢查）</td>
+        <td>目標不明確的會話浪費 token，產出分散。</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>是否有絕對不能修改的檔案？</td>
+        <td>（自我檢查）</td>
+        <td>在第一條訊息或 CLAUDE.md 中告知 Claude 這些檔案。</td>
+      </tr>
+    </table>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: PROJECT ORGANIZATION TIPS                         -->
+    <!-- ============================================================ -->
+    <h2 id="project-organization">4. 專案組織建議</h2>
+    <p>良好組織的專案使你和 Claude 都能更高效地工作。</p>
+
+    <h3>推薦的專案結構</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>my-project/
+├── CLAUDE.md              # Claude 的專案上下文（始終在根目錄）
+├── README.md              # 專案文件
+├── .gitignore             # Git 應忽略的檔案
+├── package.json           # 依賴項（如果使用 Node.js）
+│
+├── src/                   # 原始碼
+│   ├── index.html         # 主入口檔案
+│   ├── components/        # 可複用元件
+│   ├── styles/            # CSS 檔案
+│   ├── scripts/           # JavaScript 檔案
+│   └── utils/             # 輔助函式
+│
+├── public/                # 靜態資源
+│   ├── images/            # 圖片檔案
+│   ├── fonts/             # 自訂字型
+│   └── icons/             # 圖示檔案
+│
+├── tests/                 # 測試檔案
+│   ├── unit/              # 單元測試
+│   └── integration/       # 整合測試
+│
+├── docs/                  # 文件
+│   ├── architecture.md    # 系統設計筆記
+│   └── api.md             # API 文件
+│
+└── scripts/               # 建置和工具腳本
+    ├── build.sh           # 建置腳本
+    └── deploy.sh          # 部署腳本</code></pre>
+
+    <h3>保持組織有序的建議</h3>
+    <ul>
+      <li><strong>每個檔案承擔單一職責。</strong>一個做了 50 種不同事情的 <code>utils.js</code> 檔案難以維護。將它拆分為 <code>date-utils.js</code>、<code>string-utils.js</code>、<code>api-utils.js</code> 等。</li>
+      <li><strong>一致的命名規範。</strong>選擇一種規範並堅持使用。在你的 <code>CLAUDE.md</code> 中告訴 Claude 你的選擇。例如：檔案使用 <code>kebab-case</code>，變數使用 <code>camelCase</code>，元件使用 <code>PascalCase</code>。</li>
+      <li><strong>將生成的輸出分開存放。</strong>如果 Claude 生成文件、測試檔案或建置輸出，為每種類型建立清晰的目錄。</li>
+      <li><strong>儘早使用 .gitignore。</strong>在首次提交之前，設定 <code>.gitignore</code> 以排除 <code>node_modules/</code>、<code>.env</code>、建置輸出和其他不應被追蹤的檔案。</li>
+      <li><strong>在生成檔案之前先建立目錄。</strong>在讓 Claude 建立檔案之前，先告訴它你想要的目錄結構。這可以防止檔案出現在錯誤的位置。</li>
+    </ul>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 新專案的良好首個提示詞：
+"Create the following directory structure for my project:
+- src/ for source code
+- src/styles/ for CSS
+- src/scripts/ for JavaScript
+- public/images/ for images
+- tests/ for test files
+
+Then create an index.html in src/ with a basic HTML5 template."</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5: USING CLAUDE.MD EFFECTIVELY                       -->
+    <!-- ============================================================ -->
+    <h2 id="claude-md">5. 如何有效使用 CLAUDE.md</h2>
+    <p><code>CLAUDE.md</code> 檔案是你從 Claude Code 獲得一致、高品質結果的最強大工具。它就像一套常設指令，Claude 在每次會話開始時都會讀取。</p>
+
+    <h3>CLAUDE.md 中應包含的內容</h3>
+    <table class="reference-table">
+      <tr>
+        <th>部分</th>
+        <th>應寫什麼</th>
+        <th>為什麼有幫助</th>
+      </tr>
+      <tr>
+        <td>專案概述</td>
+        <td>用 2-3 句話描述專案做什麼</td>
+        <td>Claude 理解專案目的後能做出更合適的設計決策</td>
+      </tr>
+      <tr>
+        <td>技術棧</td>
+        <td>列出所有使用的語言、框架、程式庫和工具</td>
+        <td>Claude 會使用正確的語法和 API 而不是猜測</td>
+      </tr>
+      <tr>
+        <td>檔案結構</td>
+        <td>描述目錄佈局和每個目錄的用途</td>
+        <td>Claude 在正確的位置建立檔案</td>
+      </tr>
+      <tr>
+        <td>編碼規範</td>
+        <td>縮排、命名、註解、格式規則</td>
+        <td>生成的程式碼與你現有的風格一致</td>
+      </tr>
+      <tr>
+        <td>建置和執行</td>
+        <td>建置、測試和執行專案的命令</td>
+        <td>Claude 可以驗證其變更並執行測試</td>
+      </tr>
+      <tr>
+        <td>禁止修改</td>
+        <td>不應被修改的檔案或目錄</td>
+        <td>防止意外變更關鍵檔案</td>
+      </tr>
+      <tr>
+        <td>已知問題</td>
+        <td>需要注意的現有 bug 或限制</td>
+        <td>Claude 不會試圖「修復」有意的行為</td>
+      </tr>
+      <tr>
+        <td>依賴項</td>
+        <td>所需的外部服務、API 或工具</td>
+        <td>Claude 理解完整的系統，而不僅僅是程式碼</td>
+      </tr>
+    </table>
+
+    <h3>CLAUDE.md 最佳實踐</h3>
+    <ul>
+      <li><strong>保持簡潔。</strong>CLAUDE.md 在每次會話開始時被讀取，消耗 token。寫足夠有用的內容，但不要寫成一本小說。目標是 50-200 行。</li>
+      <li><strong>定期更新。</strong>隨著專案發展更新 CLAUDE.md。過時的資訊比沒有資訊更糟糕，因為它會誤導 Claude 走向錯誤方向。</li>
+      <li><strong>具體而非籠統。</strong>寫「使用 2 個空格縮排」而不是「遵循常見規範」。Claude 需要具體的指令，而非模糊的指導方針。</li>
+      <li><strong>包含範例。</strong>對於編碼規範，展示一個簡短的例子來說明你專案中好的程式碼是什麼樣的。</li>
+      <li><strong>列出你的命令。</strong>包含建置、測試、程式碼檢查和部署的確切命令。Claude 可以執行這些命令來驗證其工作。</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>把 <code>CLAUDE.md</code> 想像成給新團隊成員的入職文件。如果一個新開發者加入你的專案，他們第一天需要知道什麼？那就是應該寫進 <code>CLAUDE.md</code> 的內容。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 6: WHEN TO STOP AND RESTART                          -->
+    <!-- ============================================================ -->
+    <h2 id="when-to-restart">6. 何時應該停止並重新開始對話</h2>
+    <p>不是每個會話都應該無限持續。以下是你應該結束當前會話並開始新會話的訊號。</p>
+
+    <h3>應該重新開始的跡象</h3>
+    <table class="reference-table">
+      <tr>
+        <th>跡象</th>
+        <th>正在發生什麼</th>
+        <th>應該怎麼做</th>
+      </tr>
+      <tr>
+        <td>Claude 在重複自己</td>
+        <td>對話已經變得循環。Claude 給出相同的答案或提出相同的建議。</td>
+        <td>結束會話，提交工作，然後用清晰的提示詞重新開始。</td>
+      </tr>
+      <tr>
+        <td>Claude「忘記」了之前的指令</td>
+        <td>上下文視窗已滿。較早的訊息正在被丟棄。</td>
+        <td>先嘗試 <code>/compact</code>。如果沒有幫助，開始新會話。</td>
+      </tr>
+      <tr>
+        <td>你要切換到完全不同的任務</td>
+        <td>舊任務的上下文干擾了 Claude 對新任務的理解。</td>
+        <td>提交當前工作，退出，為新任務啟動新會話。</td>
+      </tr>
+      <tr>
+        <td>Claude 給出越來越多的錯誤建議</td>
+        <td>累積的上下文可能將 Claude 引向了錯誤方向。</td>
+        <td>重新開始。在新會話中更清楚地重新表述你的需求。</td>
+      </tr>
+      <tr>
+        <td><code>/cost</code> 命令顯示使用量非常高</td>
+        <td>長時間會話會累積費用。每條訊息都包含所有之前的上下文。</td>
+        <td>提交，退出，重新開始。新會話會重置 token 計數器。</td>
+      </tr>
+      <tr>
+        <td>你對 Claude 做了哪些變更感到迷茫</td>
+        <td>太多變更沒有審查。你已經失去了對專案狀態的掌控。</td>
+        <td>停下來，使用 <code>git diff</code> 審查變更，提交或回退，然後重新開始。</td>
+      </tr>
+    </table>
+
+    <h3>良好的會話時長指導</h3>
+    <ul>
+      <li><strong>小型任務</strong>（修復一個 bug、添加一個按鈕）：5-15 分鐘，5-10 條訊息</li>
+      <li><strong>中型任務</strong>（構建一個功能、重構一個模組）：15-45 分鐘，10-30 條訊息</li>
+      <li><strong>大型任務</strong>（構建一個頁面、大規模重設計）：拆分為多個 30-45 分鐘的會話</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>理想的工作流程是：啟動會話，完成一個任務，提交，退出。重複。短而專注的會話比試圖一次做完所有事情的馬拉松式會話產出更好的結果。</p>
+    </div>
+
+    <h3>如何優雅地重新開始</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># 結束會話之前：
+1. /review        - 查看變更內容
+2. /commit        - 儲存工作
+3. /cost          - 記錄本次會話的費用
+4. Ctrl+C         - 退出會話
+
+# 啟動下一次會話：
+cd ~/my-project   - 確保在正確的位置
+claude            - 全新開始
+"Here's what I need to do next: [清晰的描述]"</code></pre>
+
+    <!-- PAGE NAVIGATION -->
+    <nav class="page-nav">
+      <a href="07-command-reference.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">命令參考</span>
+      </a>
+      <a href="09-troubleshooting.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">故障排除</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

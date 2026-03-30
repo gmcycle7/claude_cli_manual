@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossary - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/16-glossary.html" class="active">EN</a>
+        <a href="../zh/16-glossary.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html" class="active"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Glossary</span>
+    </div>
+
+    <h1>Glossary</h1>
+    <p>An alphabetical reference of all technical terms used throughout this manual. Every definition is written in plain language. If you encounter an unfamiliar word while reading any chapter, come back here to look it up.</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Use your browser's search feature (<code>Ctrl + F</code> on Windows/Linux or <code>Cmd + F</code> on Mac) to quickly jump to any term on this page.</p>
+    </div>
+
+    <!-- ===== A ===== -->
+    <h2>A</h2>
+
+    <h3 id="api">API</h3>
+    <p><strong>What it means:</strong> Application Programming Interface. A set of rules that allows different software programs to communicate with each other. Think of it like a waiter in a restaurant &mdash; you (the program) tell the waiter (the API) what you want, and the waiter brings it back from the kitchen (the server).</p>
+    <p><strong>Example:</strong> Claude Code uses Anthropic's API to send your prompts to the Claude model and receive responses. When you type a prompt, the CLI sends it through the API and displays the result.</p>
+
+    <h3 id="api-key">API Key</h3>
+    <p><strong>What it means:</strong> A unique secret code that identifies you when using an API. It works like a password that proves you have permission to use the service. API keys should never be shared publicly or committed to Git.</p>
+    <p><strong>Example:</strong> To use Claude Code, you need an Anthropic API key. It looks something like <code>sk-ant-api03-xxxxx...</code> and is set as an environment variable on your computer.</p>
+
+    <h3 id="argument">Argument</h3>
+    <p><strong>What it means:</strong> A piece of information you provide to a command or function to tell it what to work on or how to behave. Arguments come after the command name in the terminal.</p>
+    <p><strong>Example:</strong> In <code>claude -p "explain this code"</code>, the text <code>"explain this code"</code> is the argument. It tells Claude Code what prompt to run.</p>
+
+    <h3 id="authentication">Authentication</h3>
+    <p><strong>What it means:</strong> The process of proving your identity to a system. It answers the question "who are you?" before giving you access. Common methods include passwords, API keys, and SSH keys.</p>
+    <p><strong>Example:</strong> When you run <code>claude</code> for the first time, it asks you to log in with your Anthropic account. This authentication step verifies that you have a valid account and API access.</p>
+
+    <!-- ===== B ===== -->
+    <h2>B</h2>
+
+    <h3 id="bash">Bash</h3>
+    <p><strong>What it means:</strong> A command-line shell program used on macOS and Linux. It is the program that interprets and runs the commands you type in the terminal. Bash stands for "Bourne Again SHell."</p>
+    <p><strong>Example:</strong> When you open Terminal on a Mac and type <code>ls</code> to list files, Bash is the program that understands that command and shows you the file listing.</p>
+
+    <h3 id="branch">Branch</h3>
+    <p><strong>What it means:</strong> A parallel version of your code in Git. Branches let you work on new features or fixes without affecting the main code. You can think of it like making a copy of your essay to try a different ending &mdash; the original stays safe while you experiment.</p>
+    <p><strong>Example:</strong> You create a branch called <code>feature-login</code> to build a login page. Meanwhile, the <code>main</code> branch stays untouched. When the login page is ready, you merge the branch back into <code>main</code>.</p>
+
+    <h3 id="build">Build</h3>
+    <p><strong>What it means:</strong> The process of converting your source code into a format that can be run or deployed. This might involve compiling, bundling, minifying, or transforming your code.</p>
+    <p><strong>Example:</strong> A React project uses <code>npm run build</code> to compile JSX and bundle all JavaScript files into optimized files that a web browser can understand.</p>
+
+    <!-- ===== C ===== -->
+    <h2>C</h2>
+
+    <h3 id="cli">CLI</h3>
+    <p><strong>What it means:</strong> Command Line Interface. A way to interact with a program by typing text commands instead of clicking buttons in a graphical window. Claude Code is a CLI tool &mdash; you use it by typing commands in your terminal.</p>
+    <p><strong>Example:</strong> Instead of a visual app with buttons, you type <code>claude "explain this project"</code> in your terminal. The CLI reads your command and responds with text.</p>
+
+    <h3 id="clone">Clone</h3>
+    <p><strong>What it means:</strong> To create a complete copy of a Git repository from a remote location (like GitHub) onto your local computer. Cloning downloads all the files, all the commit history, and all the branches.</p>
+    <p><strong>Example:</strong> <code>git clone https://github.com/user/project.git</code> downloads the entire project to your computer so you can work on it locally.</p>
+
+    <h3 id="commit">Commit</h3>
+    <p><strong>What it means:</strong> A snapshot of your code at a specific point in time, saved in Git. Each commit has a unique ID and a message describing what changed. Commits create a timeline of your project's history that you can browse and revert to.</p>
+    <p><strong>Example:</strong> After fixing a bug, you run <code>git commit -m "Fix login button not responding on mobile"</code> to save that change with a descriptive message.</p>
+
+    <h3 id="configuration">Configuration</h3>
+    <p><strong>What it means:</strong> Settings that control how a program behaves. Configuration can be stored in files (like <code>.eslintrc.json</code> or <code>CLAUDE.md</code>), environment variables, or command-line flags.</p>
+    <p><strong>Example:</strong> Claude Code reads a file called <code>CLAUDE.md</code> in your project root for project-specific instructions like "always use TypeScript" or "follow the existing code style."</p>
+
+    <h3 id="console">Console</h3>
+    <p><strong>What it means:</strong> Another word for the terminal or command line. It is the text-based interface where you type commands and see output. In web development, "console" also refers to the browser's developer tools panel where you can see JavaScript output and errors.</p>
+    <p><strong>Example:</strong> "Open your console and type <code>claude</code>" means "open your terminal application and type the word claude."</p>
+
+    <h3 id="context">Context</h3>
+    <p><strong>What it means:</strong> The information available to Claude Code during a conversation. This includes your prompts, Claude's responses, file contents it has read, and any instructions from CLAUDE.md. More context helps Claude give better answers, but there is a limit (the context window).</p>
+    <p><strong>Example:</strong> When you ask Claude Code to "fix the bug in utils.js," it reads the file to get context about your code before suggesting a fix.</p>
+
+    <!-- ===== D ===== -->
+    <h2>D</h2>
+
+    <h3 id="dependency">Dependency</h3>
+    <p><strong>What it means:</strong> An external library or package that your project needs to work. Dependencies are code written by other people that your project uses instead of writing everything from scratch.</p>
+    <p><strong>Example:</strong> If your Node.js project uses Express for the web server, then Express is a dependency. It is listed in your <code>package.json</code> file and installed with <code>npm install</code>.</p>
+
+    <h3 id="deploy">Deploy</h3>
+    <p><strong>What it means:</strong> To make your project available to users by putting it on a server or hosting platform. Deploying is the step that takes your code from "works on my computer" to "anyone can access it on the internet."</p>
+    <p><strong>Example:</strong> You deploy your website to GitHub Pages so that anyone can visit it at <code>https://yourusername.github.io/project-name</code>.</p>
+
+    <h3 id="diff">Diff</h3>
+    <p><strong>What it means:</strong> A comparison showing the differences between two versions of a file. Lines that were added are usually shown in green with a <code>+</code> sign, and lines that were removed are shown in red with a <code>-</code> sign.</p>
+    <p><strong>Example:</strong> Running <code>git diff</code> before committing shows you exactly what you changed, so you can review your work before saving it.</p>
+
+    <h3 id="directory">Directory</h3>
+    <p><strong>What it means:</strong> Another word for a folder. Directories contain files and other directories (subdirectories). In the terminal, you navigate between directories using the <code>cd</code> command.</p>
+    <p><strong>Example:</strong> <code>cd my-project/src</code> moves you into the <code>src</code> directory inside the <code>my-project</code> directory.</p>
+
+    <h3 id="dotfile">Dotfile</h3>
+    <p><strong>What it means:</strong> A file whose name starts with a period (dot), like <code>.gitignore</code> or <code>.env</code>. On macOS and Linux, dotfiles are hidden by default. They are commonly used for configuration files.</p>
+    <p><strong>Example:</strong> The file <code>.gitignore</code> tells Git which files to ignore. The file <code>.env</code> stores environment variables. Both are dotfiles because their names start with a period.</p>
+
+    <!-- ===== E ===== -->
+    <h2>E</h2>
+
+    <h3 id="environment-variable">Environment Variable</h3>
+    <p><strong>What it means:</strong> A named value stored in your operating system's environment that programs can read. Environment variables are used to store settings, secrets, and configuration outside of your code so you do not have to hardcode them.</p>
+    <p><strong>Example:</strong> Your Anthropic API key is stored as an environment variable: <code>ANTHROPIC_API_KEY=sk-ant-...</code>. Claude Code reads this variable to authenticate your requests.</p>
+
+    <h3 id="extension">Extension</h3>
+    <p><strong>What it means:</strong> The part of a filename after the last period that indicates the file type. Extensions help your computer (and you) know what kind of content is in the file.</p>
+    <p><strong>Example:</strong> In <code>style.css</code>, the extension is <code>.css</code>, telling you it is a CSS stylesheet. In <code>app.js</code>, the extension is <code>.js</code>, telling you it is a JavaScript file.</p>
+
+    <!-- ===== F ===== -->
+    <h2>F</h2>
+
+    <h3 id="fatal-error">Fatal Error</h3>
+    <p><strong>What it means:</strong> An error so severe that the program cannot continue and must stop. Fatal errors crash the program immediately, unlike warnings which let the program keep running.</p>
+    <p><strong>Example:</strong> If Git cannot find the <code>.git</code> folder, it shows <code>fatal: not a git repository</code>. This means the command cannot run at all and you need to either initialize a repo or navigate to the right directory.</p>
+
+    <h3 id="flag">Flag</h3>
+    <p><strong>What it means:</strong> An option you add to a command to change its behavior. Flags usually start with a dash (<code>-</code>) or double dash (<code>--</code>). They are like switches that turn features on or off.</p>
+    <p><strong>Example:</strong> In <code>claude -p "prompt"</code>, the <code>-p</code> flag tells Claude Code to run in print mode (single response, no interactive session). Without the flag, it would start an interactive conversation.</p>
+
+    <h3 id="fork">Fork</h3>
+    <p><strong>What it means:</strong> A personal copy of someone else's GitHub repository that lives in your GitHub account. Forking lets you experiment with changes without affecting the original project. If you make improvements, you can submit a pull request to share them back.</p>
+    <p><strong>Example:</strong> You fork an open-source project to add a feature you need. Your fork is at <code>github.com/your-username/project</code> while the original is at <code>github.com/original-author/project</code>.</p>
+
+    <!-- ===== G ===== -->
+    <h2>G</h2>
+
+    <h3 id="git">Git</h3>
+    <p><strong>What it means:</strong> A version control system that tracks changes to your files over time. Git lets you save snapshots (commits) of your work, go back to previous versions, and collaborate with others without overwriting each other's changes.</p>
+    <p><strong>Example:</strong> You use <code>git init</code> to start tracking a project, <code>git add</code> and <code>git commit</code> to save changes, and <code>git log</code> to view the history of all changes.</p>
+
+    <h3 id="github">GitHub</h3>
+    <p><strong>What it means:</strong> A website and cloud service for hosting Git repositories. GitHub provides a visual interface for Git, plus extra features like issue tracking, pull requests, and GitHub Pages for hosting websites.</p>
+    <p><strong>Example:</strong> You push your local Git repository to GitHub so that your code is backed up online and others can view, download, or contribute to it.</p>
+
+    <h3 id="github-pages">GitHub Pages</h3>
+    <p><strong>What it means:</strong> A free hosting service from GitHub that turns a repository into a live website. It serves static files (HTML, CSS, JavaScript) directly from your repository.</p>
+    <p><strong>Example:</strong> You enable GitHub Pages in your repository settings, and your site becomes available at <code>https://yourusername.github.io/repository-name/</code>.</p>
+
+    <h3 id="gitignore">.gitignore</h3>
+    <p><strong>What it means:</strong> A special file that tells Git which files and folders to ignore (not track). Files listed in <code>.gitignore</code> will not appear in <code>git status</code> and will not be included in commits.</p>
+    <p><strong>Example:</strong> You add <code>node_modules/</code> and <code>.env</code> to your <code>.gitignore</code> so that dependencies and secret keys are never accidentally uploaded to GitHub.</p>
+
+    <!-- ===== H ===== -->
+    <h2>H</h2>
+
+    <h3 id="head">HEAD</h3>
+    <p><strong>What it means:</strong> A pointer in Git that refers to the current commit you are looking at. HEAD usually points to the latest commit on the branch you are working on. It is like a bookmark that says "you are here" in your project's history.</p>
+    <p><strong>Example:</strong> When you run <code>git log</code>, you see <code>(HEAD -> main)</code> next to the most recent commit, showing that you are on the <code>main</code> branch at that commit.</p>
+
+    <h3 id="hosting">Hosting</h3>
+    <p><strong>What it means:</strong> The service of storing your website or application on a server so that other people can access it through the internet. A hosting provider keeps the server running 24/7 so your site is always available.</p>
+    <p><strong>Example:</strong> GitHub Pages provides free hosting for static websites. Other popular hosting services include Vercel, Netlify, and AWS.</p>
+
+    <h3 id="http-https">HTTP / HTTPS</h3>
+    <p><strong>What it means:</strong> HyperText Transfer Protocol. The set of rules that web browsers and servers use to communicate. HTTPS is the secure version that encrypts the data being sent, protecting it from being read by others.</p>
+    <p><strong>Example:</strong> When you visit <code>https://github.com</code>, your browser uses HTTPS to securely load the page. The lock icon in your browser's address bar indicates HTTPS is being used.</p>
+
+    <!-- ===== I ===== -->
+    <h2>I</h2>
+
+    <h3 id="index-staging-area">Index (Staging Area)</h3>
+    <p><strong>What it means:</strong> The area in Git where you prepare changes before committing them. When you run <code>git add</code>, files move to the staging area (index). Only staged files are included in the next commit. This lets you choose exactly which changes to commit.</p>
+    <p><strong>Example:</strong> You changed three files but only want to commit two. You run <code>git add file1.js file2.js</code> to stage just those two. The third file stays unstaged and will not be part of the commit.</p>
+
+    <h3 id="initialize">Initialize</h3>
+    <p><strong>What it means:</strong> To set up something for the first time. In Git, initializing creates a new repository. In a project, initializing might mean creating the basic folder structure and configuration files.</p>
+    <p><strong>Example:</strong> <code>git init</code> initializes a new Git repository in the current folder by creating a hidden <code>.git</code> directory that stores all the version control data.</p>
+
+    <!-- ===== J ===== -->
+    <h2>J</h2>
+
+    <h3 id="json">JSON</h3>
+    <p><strong>What it means:</strong> JavaScript Object Notation. A standard text format for storing and exchanging structured data. JSON uses key-value pairs and is both human-readable and machine-readable. It is one of the most common data formats in web development.</p>
+    <p><strong>Example:</strong> A <code>package.json</code> file contains project information in JSON format: <code>{"name": "my-project", "version": "1.0.0"}</code>.</p>
+
+    <!-- ===== L ===== -->
+    <h2>L</h2>
+
+    <h3 id="linter">Linter</h3>
+    <p><strong>What it means:</strong> A tool that analyzes your code for potential errors, style problems, and suspicious patterns without running it. Linters enforce coding standards and catch bugs early.</p>
+    <p><strong>Example:</strong> ESLint is a popular linter for JavaScript. It might warn you that a variable is declared but never used, or that you forgot a semicolon.</p>
+
+    <h3 id="local">Local</h3>
+    <p><strong>What it means:</strong> On your own computer, as opposed to on a server or the internet. When you work on code locally, the files exist on your machine. You push them to a remote location (like GitHub) when you want to share them.</p>
+    <p><strong>Example:</strong> "Run the project locally" means start the application on your own computer so you can test it in your browser at <code>http://localhost:3000</code>.</p>
+
+    <!-- ===== M ===== -->
+    <h2>M</h2>
+
+    <h3 id="main-master">Main / Master (Branch)</h3>
+    <p><strong>What it means:</strong> The default primary branch of a Git repository. It contains the official, stable version of your project. New repositories created on GitHub use <code>main</code> as the default branch name (older repositories may still use <code>master</code>).</p>
+    <p><strong>Example:</strong> You create feature branches off of <code>main</code>, and when the feature is complete and tested, you merge it back into <code>main</code>.</p>
+
+    <h3 id="markdown">Markdown</h3>
+    <p><strong>What it means:</strong> A lightweight text formatting language that uses simple symbols to create formatted text. Markdown files use the <code>.md</code> extension. It is widely used for README files, documentation, and writing on platforms like GitHub.</p>
+    <p><strong>Example:</strong> In Markdown, <code># Heading</code> creates a heading, <code>**bold**</code> makes text bold, and <code>- item</code> creates a bullet point. GitHub automatically renders Markdown files as formatted HTML.</p>
+
+    <h3 id="merge">Merge</h3>
+    <p><strong>What it means:</strong> To combine changes from one Git branch into another. Merging takes the work you did on a separate branch and incorporates it into the target branch. If both branches changed the same lines, you get a merge conflict that must be resolved manually.</p>
+    <p><strong>Example:</strong> After finishing work on <code>feature-login</code>, you switch to <code>main</code> and run <code>git merge feature-login</code> to bring the login feature into the main codebase.</p>
+
+    <h3 id="module">Module</h3>
+    <p><strong>What it means:</strong> A self-contained piece of code that can be imported and used by other code. Modules help organize code by splitting it into separate files, each responsible for a specific task.</p>
+    <p><strong>Example:</strong> In JavaScript, you might have a <code>utils.js</code> module that exports helper functions. Other files can use <code>import { formatDate } from './utils.js'</code> to use those functions.</p>
+
+    <!-- ===== N ===== -->
+    <h2>N</h2>
+
+    <h3 id="node-js">Node.js</h3>
+    <p><strong>What it means:</strong> A runtime environment that lets you run JavaScript outside of a web browser. Node.js is required to install and run Claude Code because Claude Code is built with JavaScript and runs as a Node.js program.</p>
+    <p><strong>Example:</strong> You install Node.js from <code>nodejs.org</code>, which gives you the <code>node</code> and <code>npm</code> commands. Then you can install Claude Code with <code>npm install -g @anthropic-ai/claude-code</code>.</p>
+
+    <h3 id="npm">npm</h3>
+    <p><strong>What it means:</strong> Node Package Manager. A tool that comes with Node.js for installing, managing, and sharing JavaScript packages (libraries). npm also refers to the online registry where packages are published.</p>
+    <p><strong>Example:</strong> <code>npm install express</code> downloads the Express library and adds it to your project. <code>npm install -g @anthropic-ai/claude-code</code> installs Claude Code globally on your system.</p>
+
+    <!-- ===== O ===== -->
+    <h2>O</h2>
+
+    <h3 id="origin">Origin</h3>
+    <p><strong>What it means:</strong> The default name Git gives to the remote repository you cloned from or connected to. It is a shorthand alias so you do not have to type the full URL every time. Most projects have one remote called "origin."</p>
+    <p><strong>Example:</strong> <code>git push origin main</code> pushes your commits to the <code>main</code> branch of the remote repository nicknamed "origin" (which is your GitHub repository).</p>
+
+    <!-- ===== P ===== -->
+    <h2>P</h2>
+
+    <h3 id="package">Package</h3>
+    <p><strong>What it means:</strong> A bundle of code that has been published for others to use. Packages are reusable libraries that you can install instead of writing functionality from scratch. In Node.js, packages are managed with npm.</p>
+    <p><strong>Example:</strong> <code>express</code>, <code>react</code>, and <code>@anthropic-ai/claude-code</code> are all npm packages. Each solves a specific problem so you do not have to build it yourself.</p>
+
+    <h3 id="path">PATH</h3>
+    <p><strong>What it means:</strong> An environment variable that contains a list of directories. When you type a command in the terminal, the system looks through each directory in PATH to find the program to run. If a program is not in a PATH directory, the terminal will say "command not found."</p>
+    <p><strong>Example:</strong> When you type <code>claude</code>, the terminal searches the directories listed in your PATH to find the Claude Code executable. If Node.js was installed correctly, the npm global directory is in your PATH.</p>
+
+    <h3 id="permission">Permission</h3>
+    <p><strong>What it means:</strong> A rule that controls who or what can access, read, write, or execute a file. In Claude Code, permissions control which tools (like file writing, shell commands) Claude is allowed to use during a session.</p>
+    <p><strong>Example:</strong> When Claude Code wants to write a file, it asks for your permission first. You can approve or deny the action. You can also pre-approve certain tools in your configuration.</p>
+
+    <h3 id="pipeline">Pipeline</h3>
+    <p><strong>What it means:</strong> An automated sequence of steps that code goes through, typically including building, testing, and deploying. Pipelines run automatically when you push code, ensuring that every change is tested before it reaches users.</p>
+    <p><strong>Example:</strong> A CI/CD pipeline on GitHub Actions might run your tests every time you push code. If the tests pass, it automatically deploys the updated site to GitHub Pages.</p>
+
+    <h3 id="prompt">Prompt</h3>
+    <p><strong>What it means:</strong> The text instruction you give to Claude Code (or any AI). A prompt tells the AI what you want it to do. Better, more specific prompts lead to better results. In the terminal context, "prompt" also refers to the text the terminal shows to indicate it is ready for input (like <code>$</code> or <code>></code>).</p>
+    <p><strong>Example:</strong> <code>claude -p "explain what this project does"</code> sends the prompt "explain what this project does" to Claude Code.</p>
+
+    <h3 id="pull">Pull</h3>
+    <p><strong>What it means:</strong> To download changes from a remote repository (like GitHub) and merge them into your local branch. Pulling keeps your local copy up to date with what others have pushed.</p>
+    <p><strong>Example:</strong> Before starting work each morning, you run <code>git pull</code> to get any changes your teammates pushed to GitHub overnight.</p>
+
+    <h3 id="pull-request">Pull Request</h3>
+    <p><strong>What it means:</strong> A request on GitHub to merge changes from one branch into another. Pull requests (PRs) let team members review your code, discuss changes, and approve them before they are merged into the main branch.</p>
+    <p><strong>Example:</strong> After pushing your <code>feature-login</code> branch, you open a pull request on GitHub asking to merge it into <code>main</code>. Your teammate reviews the code and approves the merge.</p>
+
+    <h3 id="push">Push</h3>
+    <p><strong>What it means:</strong> To upload your local commits to a remote repository (like GitHub). Pushing shares your changes with others and backs up your work online.</p>
+    <p><strong>Example:</strong> After making several commits locally, you run <code>git push</code> to upload them all to GitHub at once.</p>
+
+    <!-- ===== R ===== -->
+    <h2>R</h2>
+
+    <h3 id="readme">README</h3>
+    <p><strong>What it means:</strong> A text file (usually <code>README.md</code>) in the root of a project that explains what the project is, how to install it, and how to use it. GitHub automatically displays the README on the repository's main page.</p>
+    <p><strong>Example:</strong> A good README includes the project name, description, installation instructions, usage examples, and information about contributing.</p>
+
+    <h3 id="remote">Remote</h3>
+    <p><strong>What it means:</strong> A version of your Git repository that is hosted on a server (like GitHub), as opposed to the local copy on your computer. Remotes allow you to share code and collaborate with others.</p>
+    <p><strong>Example:</strong> When you run <code>git remote -v</code>, you see the URLs of your remote repositories. The default remote is usually named "origin" and points to your GitHub repository.</p>
+
+    <h3 id="repository">Repository</h3>
+    <p><strong>What it means:</strong> A storage location for your project that contains all the files, folders, and the complete history of changes tracked by Git. Often shortened to "repo." A repository can exist locally on your computer and remotely on GitHub.</p>
+    <p><strong>Example:</strong> You create a repository with <code>git init</code>. Your project's repository contains not just the current files, but every version of every file that was ever committed.</p>
+
+    <h3 id="root">Root</h3>
+    <p><strong>What it means:</strong> The top-level directory of a project or file system. The project root is the main folder that contains all your project's files and subdirectories. It is where files like <code>package.json</code>, <code>README.md</code>, and <code>.gitignore</code> usually live.</p>
+    <p><strong>Example:</strong> If your project is at <code>/home/user/my-project/</code>, that is the project root. Files like <code>CLAUDE.md</code> should be placed in this root directory so Claude Code can find them.</p>
+
+    <h3 id="runtime">Runtime</h3>
+    <p><strong>What it means:</strong> The environment in which a program executes. A runtime provides the necessary infrastructure (memory management, I/O operations, etc.) for your code to run.</p>
+    <p><strong>Example:</strong> Node.js is the runtime for Claude Code. Just like a web browser is the runtime for front-end JavaScript, Node.js is the runtime for server-side JavaScript applications.</p>
+
+    <!-- ===== S ===== -->
+    <h2>S</h2>
+
+    <h3 id="script">Script</h3>
+    <p><strong>What it means:</strong> A file containing a sequence of commands or code that can be executed as a program. Scripts automate tasks that you would otherwise have to do manually, one step at a time.</p>
+    <p><strong>Example:</strong> A <code>deploy.sh</code> script might run <code>git pull</code>, <code>npm install</code>, <code>npm run build</code>, and <code>npm start</code> in sequence, automating the entire deployment process with a single command.</p>
+
+    <h3 id="shell">Shell</h3>
+    <p><strong>What it means:</strong> The program that runs inside your terminal and interprets your commands. Common shells include Bash, Zsh (the default on modern macOS), PowerShell (Windows), and Fish. The shell is what understands commands like <code>cd</code>, <code>ls</code>, and <code>claude</code>.</p>
+    <p><strong>Example:</strong> When you open Terminal on a Mac, you are using the Zsh shell by default. You can check which shell you are using by typing <code>echo $SHELL</code>.</p>
+
+    <h3 id="ssh">SSH</h3>
+    <p><strong>What it means:</strong> Secure Shell. A protocol for securely connecting to remote computers and services. In the context of Git, SSH keys provide a secure way to authenticate with GitHub without typing your password every time.</p>
+    <p><strong>Example:</strong> You can set up an SSH key and add it to your GitHub account so that <code>git push</code> and <code>git pull</code> work without asking for your username and password.</p>
+
+    <h3 id="staging">Staging</h3>
+    <p><strong>What it means:</strong> The process of selecting which changes to include in the next Git commit. Staging is like putting items into a box before shipping &mdash; you choose exactly what goes in. Only staged changes are committed.</p>
+    <p><strong>Example:</strong> You modified five files but only want to commit three of them. You stage just those three with <code>git add file1.js file2.js file3.js</code>, then commit. The other two files remain unstaged.</p>
+
+    <h3 id="static-site">Static Site</h3>
+    <p><strong>What it means:</strong> A website made up of fixed HTML, CSS, and JavaScript files that are served exactly as stored, without any server-side processing. Static sites are simple, fast, and easy to host (e.g., on GitHub Pages).</p>
+    <p><strong>Example:</strong> This documentation website is a static site. Each page is a pre-built HTML file. There is no database or server-side language involved.</p>
+
+    <h3 id="status">Status</h3>
+    <p><strong>What it means:</strong> The current state of your Git working directory. Running <code>git status</code> shows which files have been modified, which are staged for commit, and which are untracked (new files Git does not know about yet).</p>
+    <p><strong>Example:</strong> Running <code>git status</code> might show: "modified: index.html" (changed but not staged), "new file: about.html" (staged and ready to commit), and "untracked: temp.txt" (Git is not tracking this file).</p>
+
+    <!-- ===== T ===== -->
+    <h2>T</h2>
+
+    <h3 id="terminal">Terminal</h3>
+    <p><strong>What it means:</strong> An application that provides a text-based interface for interacting with your computer. You type commands and see text output. On macOS it is called Terminal, on Windows you might use Command Prompt, PowerShell, or Windows Terminal.</p>
+    <p><strong>Example:</strong> You open Terminal, navigate to your project folder with <code>cd my-project</code>, and then run <code>claude</code> to start Claude Code.</p>
+
+    <h3 id="token">Token</h3>
+    <p><strong>What it means:</strong> In AI context, a token is a small piece of text (roughly 3-4 characters or about 3/4 of a word) that the AI model processes. AI models have a maximum number of tokens they can handle at once (the context window). In GitHub context, a token is an authentication credential similar to a password.</p>
+    <p><strong>Example:</strong> When Claude Code shows you used "50,000 tokens," that means the total amount of text processed in the conversation (your prompts plus responses) was about 37,500 words.</p>
+
+    <h3 id="type-checking">Type Checking</h3>
+    <p><strong>What it means:</strong> The process of verifying that values in your code match their expected types (string, number, boolean, etc.). Type checking catches errors before your code runs. TypeScript adds type checking to JavaScript.</p>
+    <p><strong>Example:</strong> If a function expects a number but receives a string, the type checker flags this as an error before you even run the code, preventing a potential bug.</p>
+
+    <!-- ===== U ===== -->
+    <h2>U</h2>
+
+    <h3 id="url">URL</h3>
+    <p><strong>What it means:</strong> Uniform Resource Locator. The address of a resource on the internet. URLs specify the protocol (http or https), the domain name, and the path to a specific resource.</p>
+    <p><strong>Example:</strong> <code>https://github.com/yourusername/my-project</code> is a URL that points to your GitHub repository. <code>https://yourusername.github.io/my-project/</code> is the URL of your GitHub Pages site.</p>
+
+    <!-- ===== V ===== -->
+    <h2>V</h2>
+
+    <h3 id="version-control">Version Control</h3>
+    <p><strong>What it means:</strong> A system that records changes to files over time so you can recall specific versions later. Version control lets you undo mistakes, compare changes, and collaborate with others. Git is the most popular version control system.</p>
+    <p><strong>Example:</strong> Without version control, you might save files as <code>project_v1.zip</code>, <code>project_v2_final.zip</code>, <code>project_v2_final_REAL.zip</code>. With Git, you just commit changes and can go back to any point in history.</p>
+
+    <!-- ===== W ===== -->
+    <h2>W</h2>
+
+    <h3 id="working-directory">Working Directory</h3>
+    <p><strong>What it means:</strong> The folder you are currently in when using the terminal. All relative file paths are resolved from the working directory. In Git, the working directory is where your project files live (as opposed to the staging area or the commit history).</p>
+    <p><strong>Example:</strong> If your working directory is <code>/home/user/my-project</code> and you run <code>claude</code>, Claude Code starts in that folder and can see all the files in your project. You can check your working directory by typing <code>pwd</code>.</p>
+
+    <!-- ===== Y ===== -->
+    <h2>Y</h2>
+
+    <h3 id="yaml">YAML</h3>
+    <p><strong>What it means:</strong> YAML Ain't Markup Language. A human-readable data format commonly used for configuration files. YAML uses indentation to show structure (instead of braces or brackets), making it easy to read and write.</p>
+    <p><strong>Example:</strong> GitHub Actions workflows are written in YAML. A simple workflow file might look like: <code>name: Deploy</code> followed by indented lines specifying when to run and what steps to execute.</p>
+
+    <nav class="page-nav">
+      <a href="15-cheat-sheet.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Cheat Sheet</span>
+      </a>
+      <a href="17-claudemd-guide.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">CLAUDE.md Guide</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

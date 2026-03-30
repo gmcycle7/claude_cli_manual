@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Pages - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/13-github-pages.html">EN</a>
+        <a href="../zh/13-github-pages.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html" class="active"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>GitHub Pages</span>
+    </div>
+
+    <h1>第13章：使用 GitHub Pages 發佈你的網站</h1>
+
+    <p>你已經建好了一個網站，也已經推送到了 GitHub。但現在，只有訪問你 GitHub 倉庫的人才能看到原始程式碼檔案。如何將它變成一個<em>真正的、線上的網站</em>，讓任何人都可以通過 URL 訪問？這就是 GitHub Pages 的作用。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="what-is-hosting">什麼是"託管"？</h2>
+
+    <p>當你在電腦上創建一個 HTML 檔案時，你可以在瀏覽器中打開它 &mdash; 但只有<em>你</em>能看到，僅在<em>你的</em>電腦上。世界上沒有其他人能查看它。</p>
+
+    <p><strong>託管</strong>（Hosting）意味著將你的網站檔案放在一台24小時連接網際網路的電腦（稱為"伺服器"）上。當有人在瀏覽器中輸入你的網站地址時，伺服器就會將你的檔案發送給他們。</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  沒有託管（只有你能看到）：
+
+  +----------------+
+  |  你的電腦       |     你在瀏覽器中打開 index.html
+  |  index.html    | --&gt; 只在你的電腦上有效
+  |  style.css     |
+  +----------------+
+
+
+  有託管（全世界任何人都能看到）：
+
+  +----------------+       +------------------+       +------------------+
+  |  你的電腦       | push  |  GitHub 伺服器    | visit |  訪客的           |
+  |  index.html    | ----&gt; |  （始終線上）     | &lt;---- |  瀏覽器           |
+  |  style.css     |       |  提供檔案服務     |       |  （任何地方！）    |
+  +----------------+       +------------------+       +------------------+
+                                    |
+                                    v
+                           https://username.github.io/repo-name
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="storing-vs-hosting">存儲程式碼 vs. 託管網站</h2>
+
+    <p>這是一個讓很多初學者感到困惑的重要區別：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>存儲在 GitHub 上</th>
+          <th>使用 GitHub Pages 託管</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>它是什麼？</strong></td>
+          <td>線上保存你的程式碼檔案</td>
+          <td>將你的檔案作為線上網站提供服務</td>
+        </tr>
+        <tr>
+          <td><strong>誰能看到？</strong></td>
+          <td>訪問你在 github.com 上倉庫的人</td>
+          <td>任何擁有 URL 的人，就像普通網站一樣</td>
+        </tr>
+        <tr>
+          <td><strong>他們看到什麼？</strong></td>
+          <td>原始程式碼、檔案列表、提交歷史</td>
+          <td>渲染後的網站（就像打開 index.html 一樣）</td>
+        </tr>
+        <tr>
+          <td><strong>URL 格式</strong></td>
+          <td><code>github.com/user/repo</code></td>
+          <td><code>user.github.io/repo</code></td>
+        </tr>
+        <tr>
+          <td><strong>自動的嗎？</strong></td>
+          <td>是的，推送時自動完成</td>
+          <td>不是，你需要在設置中啟用</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>僅僅將程式碼推送到 GitHub 並不會使它成為一個線上網站。你需要啟用 GitHub Pages &mdash; 這就是我們接下來要做的。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="what-is-github-pages">什麼是 GitHub Pages？</h2>
+
+    <p><strong>GitHub Pages</strong> 是 GitHub 提供的免費服務，可以將倉庫變成一個線上網站。它非常適合：</p>
+
+    <ul>
+      <li>文件網站（就像這個！）</li>
+      <li>個人作品集網站</li>
+      <li>專案介紹頁面</li>
+      <li>部落格</li>
+      <li>任何靜態網站（HTML、CSS、JavaScript）</li>
+    </ul>
+
+    <h3>GitHub Pages 的關鍵特點：</h3>
+    <ul>
+      <li><strong>免費</strong> &mdash; 公開倉庫無需付費</li>
+      <li><strong>自動更新</strong> &mdash; 每次推送到 GitHub 時自動更新</li>
+      <li><strong>包含 HTTPS</strong> &mdash; 你的網站自動獲得安全連接</li>
+      <li><strong>自訂網域</strong> &mdash; 你可以使用自己的網域（可選）</li>
+      <li><strong>限制：</strong>僅適用於靜態網站（HTML/CSS/JS）。不支援 PHP 或 Python 等伺服器端語言。不支援資料庫。最大網站大小為 1 GB。每月頻寬限制為 100 GB。</li>
+    </ul>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p>"靜態網站"是由純 HTML、CSS 和 JavaScript 檔案組成的網站 &mdash; 這正是本文件網站的類型。GitHub Pages 非常適合它。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="setup-steps">分步操作：啟用 GitHub Pages</h2>
+
+    <p>仔細按照以下步驟操作。你的專案需要已經推送到 GitHub（見<a href="11-push-to-github.html">第11章</a>）。</p>
+
+    <h3>步驟1：確保你的網站已推送到 GitHub</h3>
+
+    <p>你在 GitHub 上的倉庫應該包含你的 HTML 檔案。如果你還沒有推送，請先按照第11章操作。</p>
+
+    <p>通過訪問 <code>https://github.com/YOUR-USERNAME/YOUR-REPO</code> 並檢查你的檔案是否在那裡來驗證。</p>
+
+    <h3>步驟2：進入倉庫設置</h3>
+
+    <ol>
+      <li>訪問你在 GitHub 上的倉庫頁面（例如 <code>https://github.com/YOUR-USERNAME/claude-cli-manual</code>）</li>
+      <li>點擊頁面頂部附近的 <strong>Settings</strong>（設置）選項卡（它是最後一個選項卡，在 "Insights" 旁邊）</li>
+    </ol>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; 警告</div><p>確保你點擊的是<strong>倉庫</strong>的 Settings，而不是你的<strong>帳戶</strong> Settings。倉庫的 Settings 選項卡在倉庫頁面本身上，在同時顯示 "Code"、"Issues"、"Pull requests" 等的選項卡欄中。</p></div>
+
+    <h3>步驟3：導航到 Pages 設置</h3>
+
+    <ol>
+      <li>在設置頁面的左側邊欄中，向下滾動到 <strong>"Code and automation"</strong> 部分</li>
+      <li>點擊 <strong>"Pages"</strong></li>
+    </ol>
+
+    <h3>步驟4：配置來源</h3>
+
+    <p>在 GitHub Pages 設置頁面上：</p>
+
+    <ol>
+      <li>在 <strong>"Source"</strong> 下，你應該看到一個顯示 "Deploy from a branch" 的下拉選單</li>
+      <li>在 <strong>"Branch"</strong> 下，點擊顯示 "None" 的下拉選單</li>
+      <li>從下拉選單中選擇 <strong>"main"</strong></li>
+      <li>會出現第二個下拉選單用於選擇資料夾。選擇 <strong>"/ (root)"</strong></li>
+      <li>點擊 <strong>"Save"</strong></li>
+    </ol>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  GitHub Pages 設置：
+
+  Source:   Deploy from a branch
+
+  Branch:   [main]  /  [/ (root)]     [Save]
+              ^              ^
+              |              |
+        從下拉選單中     從下拉選單中
+        選擇 "main"      選擇 "/ (root)"
+</code></pre>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p><strong>"/ (root)"</strong> 表示 GitHub 將在你倉庫的根目錄中查找網站檔案。如果你的 <code>index.html</code> 在根資料夾中，這是正確的。如果你的 <code>index.html</code> 在 <code>docs/</code> 資料夾中，請選擇 <code>/docs</code>。</p></div>
+
+    <h3>步驟5：等待部署</h3>
+
+    <p>點擊 Save 後，GitHub 將開始建置和部署你的網站。這通常需要 <strong>1-3 分鐘</strong>，但首次部署最長可能需要10分鐘。</p>
+
+    <p>你可以檢查部署狀態：</p>
+    <ol>
+      <li>回到倉庫主頁面</li>
+      <li>在右側邊欄中查找 <strong>"Environments"</strong> 部分</li>
+      <li>你應該看到 "github-pages" 列在那裡</li>
+      <li>或者，點擊 <strong>"Actions"</strong> 選項卡查看部署工作流是否正在執行</li>
+    </ol>
+
+    <h3>步驟6：找到你的網站 URL</h3>
+
+    <p>部署完成後：</p>
+    <ol>
+      <li>回到 <strong>Settings</strong> &rarr; <strong>Pages</strong></li>
+      <li>在頂部你應該看到一個綠色橫幅：<strong>"Your site is live at..."</strong></li>
+      <li>URL 將是：<code>https://YOUR-USERNAME.github.io/YOUR-REPO/</code></li>
+    </ol>
+
+    <p>以我們的文件網站為例：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>https://YOUR-USERNAME.github.io/claude-cli-manual/</code></pre>
+
+    <h3>步驟7：訪問你的線上網站</h3>
+
+    <p>點擊 URL 或將其貼到瀏覽器中。你應該能看到你的網站！</p>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; 警告</div><p>如果你的網站資料夾結構中 HTML 檔案位於子資料夾（如 <code>en/</code>）中，你可能需要在 URL 中導航到該子資料夾：<br><code>https://YOUR-USERNAME.github.io/claude-cli-manual/en/</code><br><br>或者，你可以在根目錄創建一個簡單的 <code>index.html</code> 進行重新導向。請參見下面的部分。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="redirect-setup">設置根目錄重新導向（如需要）</h2>
+
+    <p>如果你的文件檔案在 <code>en/</code> 資料夾中（像這個網站一樣），訪問 <code>https://username.github.io/claude-cli-manual/</code> 的人將看不到任何內容，除非你在根目錄有一個 <code>index.html</code>。</p>
+
+    <p>在專案根目錄創建一個簡單的 <code>index.html</code>，重新導向到英文版本：</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta http-equiv="refresh" content="0; url=en/index.html"&gt;
+  &lt;title&gt;Redirecting...&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Redirecting to &lt;a href="en/index.html"&gt;the documentation&lt;/a&gt;...&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <p>然後將其推送到 GitHub：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add index.html
+git commit -m "Add root redirect to English documentation"
+git push</code></pre>
+
+    <p>現在訪問 <code>https://username.github.io/claude-cli-manual/</code> 的人將自動被轉到 <code>en/index.html</code>。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="updating-site">更新你的線上網站</h2>
+
+    <p>GitHub Pages 最棒的地方在於：<strong>每次你推送到 GitHub，你的線上網站都會自動更新！</strong></p>
+
+    <p>更新工作流與第12章完全相同：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 做出更改，然後：
+git add .
+git commit -m "Update chapter 5 with new examples"
+git push
+
+# 等待1-2分鐘，然後重新整理你的線上網站</code></pre>
+
+    <p>GitHub 會在每次推送後自動重新建置和重新部署你的網站。你不需要去設置頁面或做任何其他事情 &mdash; 只需推送。</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>部署通常需要1-3分鐘。如果你推送後沒有看到更改，請等幾分鐘然後硬重新整理瀏覽器（Windows/Linux 上按 Ctrl+Shift+R，macOS 上按 Cmd+Shift+R）。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="custom-domain">使用自訂網域（可選）</h2>
+
+    <p>預設情況下，你的網站地址是 <code>username.github.io/repo-name</code>。如果你擁有一個網域（如 <code>www.mydocs.com</code>），你可以使用它來替代。</p>
+
+    <h3>簡要概述：</h3>
+
+    <ol>
+      <li><strong>購買網域</strong> &mdash; 從 Namecheap、Google Domains 或 Cloudflare 等網域註冊商購買</li>
+      <li><strong>添加 DNS 記錄</strong> &mdash; 在你的網域註冊商處添加指向 GitHub 伺服器的記錄：
+        <ul>
+          <li>對於頂級網域（<code>mydocs.com</code>）：添加指向 GitHub IP 地址的 A 記錄：
+            <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153</code></pre>
+          </li>
+          <li>對於子網域（<code>www.mydocs.com</code>）：添加指向 <code>YOUR-USERNAME.github.io</code> 的 CNAME 記錄</li>
+        </ul>
+      </li>
+      <li><strong>在 GitHub 中配置：</strong>轉到 Settings &rarr; Pages &rarr; Custom domain &rarr; 輸入你的網域 &rarr; Save</li>
+      <li><strong>創建 CNAME 檔案</strong> &mdash; 在倉庫根目錄中創建一個只包含你的網域的檔案：
+        <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>www.mydocs.com</code></pre>
+      </li>
+      <li><strong>啟用 HTTPS：</strong>在 Pages 設置中勾選 "Enforce HTTPS"（設置自訂網域後，此選項最多可能需要24小時才能可用）</li>
+    </ol>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p>自訂網域完全是可選的。免費的 <code>username.github.io/repo-name</code> URL 完全可以正常使用。只有在你確實需要的時候才設置自訂網域。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="alternatives">GitHub Pages 的替代方案</h2>
+
+    <p>GitHub Pages 不是託管靜態網站的唯一方式。以下是一些流行的替代方案，都有免費方案：</p>
+
+    <h3>Netlify</h3>
+    <ul>
+      <li><strong>網站：</strong>netlify.com</li>
+      <li><strong>工作方式：</strong>連接你的 GitHub 倉庫。Netlify 在每次推送時自動部署。</li>
+      <li><strong>優點：</strong>設置非常簡單，表單處理，無伺服器函式（Serverless Functions），即時回滾，拉取請求的預覽部署。</li>
+      <li><strong>免費方案：</strong>每月 100 GB 頻寬，每月 300 分鐘建置時間。</li>
+      <li><strong>最適合：</strong>需要比 GitHub Pages 更多功能的專案。</li>
+    </ul>
+
+    <h3>Vercel</h3>
+    <ul>
+      <li><strong>網站：</strong>vercel.com</li>
+      <li><strong>工作方式：</strong>連接你的 GitHub 倉庫。推送時自動部署。</li>
+      <li><strong>優點：</strong>極速的全球 CDN，出色的 Next.js 支援，預覽部署，無伺服器函式。</li>
+      <li><strong>免費方案：</strong>每月 100 GB 頻寬，個人專案無限部署。</li>
+      <li><strong>最適合：</strong>JavaScript/React/Next.js 專案，但對任何靜態網站也非常好用。</li>
+    </ul>
+
+    <h3>Cloudflare Pages</h3>
+    <ul>
+      <li><strong>網站：</strong>pages.cloudflare.com</li>
+      <li><strong>工作方式：</strong>連接你的 GitHub 倉庫。自動部署。</li>
+      <li><strong>優點：</strong>免費方案無限頻寬，全球 CDN，非常快，Workers 整合。</li>
+      <li><strong>免費方案：</strong>無限頻寬，每月 500 次建置，一次建置一個。</li>
+      <li><strong>最適合：</strong>預期高流量的網站（沒有頻寬限制！）。</li>
+    </ul>
+
+    <h3>直接在本地打開 index.html</h3>
+    <ul>
+      <li><strong>方法：</strong>在檔案總管/Finder 中雙擊你的 <code>index.html</code> 檔案</li>
+      <li><strong>優點：</strong>完全不需要設置，離線可用，即時</li>
+      <li><strong>缺點：</strong>只在你的電腦上有效，其他人無法看到，某些功能可能無法工作（例如 fetch 請求）</li>
+      <li><strong>最適合：</strong>開發過程中的快速測試和預覽</li>
+    </ul>
+
+    <h3>對比表</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>功能</th>
+          <th>GitHub Pages</th>
+          <th>Netlify</th>
+          <th>Vercel</th>
+          <th>Cloudflare Pages</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>價格</td>
+          <td>免費</td>
+          <td>有免費方案</td>
+          <td>有免費方案</td>
+          <td>有免費方案</td>
+        </tr>
+        <tr>
+          <td>頻寬</td>
+          <td>100 GB/月</td>
+          <td>100 GB/月</td>
+          <td>100 GB/月</td>
+          <td>無限</td>
+        </tr>
+        <tr>
+          <td>自訂網域</td>
+          <td>支援</td>
+          <td>支援</td>
+          <td>支援</td>
+          <td>支援</td>
+        </tr>
+        <tr>
+          <td>HTTPS</td>
+          <td>支援</td>
+          <td>支援</td>
+          <td>支援</td>
+          <td>支援</td>
+        </tr>
+        <tr>
+          <td>推送後自動部署</td>
+          <td>支援</td>
+          <td>支援</td>
+          <td>支援</td>
+          <td>支援</td>
+        </tr>
+        <tr>
+          <td>設置難度</td>
+          <td>非常簡單</td>
+          <td>非常簡單</td>
+          <td>簡單</td>
+          <td>簡單</td>
+        </tr>
+        <tr>
+          <td>適合初學者嗎？</td>
+          <td>是</td>
+          <td>是</td>
+          <td>一般</td>
+          <td>一般</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>對於這個文件網站，<strong>GitHub Pages 是最佳選擇</strong>，因為你已經將程式碼放在了 GitHub 上，設置只需不到2分鐘。你不需要其他平台提供的額外功能。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="troubleshooting">GitHub Pages 故障排除</h2>
+
+    <h3 id="trouble-404">問題：404 "Page not found" 錯誤</h3>
+
+    <p>你訪問 GitHub Pages URL 時看到404錯誤。</p>
+
+    <p><strong>可能的原因和修復方法：</strong></p>
+
+    <ol>
+      <li><strong>GitHub Pages 未啟用。</strong>轉到 Settings &rarr; Pages，確保你已選擇了分支和資料夾。
+
+      </li>
+      <li><strong>部署尚未完成。</strong>啟用 Pages 後等待2-5分鐘。檢查 "Actions" 選項卡查看部署是否仍在執行。
+
+      </li>
+      <li><strong>根目錄沒有 index.html。</strong>GitHub Pages 在你選擇的資料夾中查找 <code>index.html</code> 檔案。如果你的 HTML 檔案在 <code>en/</code> 等子資料夾中，可以：
+        <ul>
+          <li>創建一個根目錄 <code>index.html</code> 進行重新導向（參見上面的重新導向部分），或者</li>
+          <li>訪問完整路徑：<code>https://username.github.io/repo-name/en/index.html</code></li>
+        </ul>
+      </li>
+      <li><strong>選擇了錯誤的分支。</strong>確保你在 Pages 設置中選擇了 "main" 分支，並且你的檔案確實在 "main" 分支上。使用以下命令檢查：
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查你在哪個分支上
+git branch
+
+# 確保你的檔案已推送到 main
+git push origin main</code></pre>
+      </li>
+      <li><strong>倉庫是私有的。</strong>GitHub Pages 對公開倉庫免費。對於私有倉庫，你需要付費的 GitHub 計劃（GitHub Pro、Team 或 Enterprise）。</li>
+    </ol>
+
+    <h3 id="trouble-css">問題：CSS 未載入（網站看起來沒有樣式）</h3>
+
+    <p>你的網站載入了但看起來很樸素 &mdash; 沒有顏色，沒有佈局。CSS 沒有被套用。</p>
+
+    <p><strong>這幾乎總是檔案路徑問題。</strong></p>
+
+    <p>最常見的原因：你的 CSS 連結使用了在本地可以工作但在 GitHub Pages 上不行的路徑。</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!-- 錯誤：以 / 開頭的絕對路徑 --&gt;
+&lt;link rel="stylesheet" href="/assets/css/style.css"&gt;
+
+&lt;!-- 正確：相對路徑 --&gt;
+&lt;link rel="stylesheet" href="../assets/css/style.css"&gt;</code></pre>
+
+    <p><strong>為什麼會這樣？</strong></p>
+
+    <p>當你在本地打開檔案時，<code>/assets/css/style.css</code> 在檔案系統的根目錄查找 <code>assets</code> 資料夾。在 GitHub Pages 上，根目錄是 <code>username.github.io</code>，而不是 <code>username.github.io/repo-name</code>。所以瀏覽器在錯誤的 URL 查找 CSS。</p>
+
+    <p><strong>如何修復：</strong></p>
+    <ol>
+      <li>使用<strong>相對路徑</strong>而不是絕對路徑。對於本文件，<code>en/</code> 中的 HTML 檔案使用 <code>../assets/css/style.css</code>（向上一個資料夾，然後進入 <code>assets/css/</code>）。</li>
+      <li>在瀏覽器中檢查路徑是否正確：
+        <ul>
+          <li>右鍵單擊頁面 &rarr; "檢查"（或按 F12）</li>
+          <li>轉到 "Console"（控制台）選項卡</li>
+          <li>查找像 <code>404 (Not Found)</code> 這樣的紅色錯誤訊息（針對 CSS 或 JS 檔案）</li>
+          <li>錯誤會顯示瀏覽器嘗試載入的 URL，幫助你找出正確的路徑</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>驗證路徑的快速方法：如果你的 HTML 檔案在 <code>en/10-git-github-guide.html</code>，CSS 在 <code>assets/css/style.css</code>，那麼從 HTML 檔案到 CSS 的相對路徑是 <code>../assets/css/style.css</code>。<code>..</code> 向上一級目錄（從 <code>en/</code> 到專案根目錄），然後向下進入 <code>assets/css/</code>。</p></div>
+
+    <h3 id="trouble-not-updating">問題：推送後更改沒有顯示</h3>
+
+    <p>你推送了更改到 GitHub，但線上網站仍然顯示舊版本。</p>
+
+    <p><strong>原因1：瀏覽器快取。</strong>你的瀏覽器記住了頁面的舊版本。</p>
+    <p><strong>修復：</strong>進行硬重新整理：</p>
+    <ul>
+      <li><strong>Windows/Linux：</strong>按 <code>Ctrl + Shift + R</code>（或 <code>Ctrl + F5</code>）</li>
+      <li><strong>macOS：</strong>按 <code>Cmd + Shift + R</code></li>
+      <li><strong>手機：</strong>在設置中清除瀏覽器快取</li>
+    </ul>
+
+    <p>如果這不起作用，嘗試在無痕/隱私窗口中打開頁面。</p>
+
+    <p><strong>原因2：部署仍在進行中。</strong>GitHub Pages 在推送後需要1-3分鐘重新建置。</p>
+    <p><strong>修復：</strong>檢查部署狀態：</p>
+    <ol>
+      <li>在 GitHub 上進入你的倉庫</li>
+      <li>點擊 <strong>"Actions"</strong> 選項卡</li>
+      <li>查看最新的工作流執行 &mdash; 完成時應顯示綠色對勾</li>
+      <li>如果顯示黃色旋轉圖示，部署仍在執行中。等待它完成。</li>
+      <li>如果顯示紅色 X，部署失敗了。點擊它查看錯誤詳情。</li>
+    </ol>
+
+    <p><strong>原因3：推送實際上沒有成功。</strong></p>
+    <p><strong>修復：</strong>驗證你的推送是否成功：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 檢查你的本地分支是否領先於遠端
+git status</code></pre>
+
+    <p>如果你看到 "Your branch is ahead of 'origin/main'"，說明你的推送沒有成功。再次執行 <code>git push</code>。</p>
+
+    <h3 id="trouble-js-not-working">問題：JavaScript 不工作</h3>
+
+    <p>與 CSS 問題相同的解決方案 &mdash; 檢查你的檔案路徑。同時檢查瀏覽器控制台（F12 &rarr; Console）中的錯誤訊息。</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!-- 確保路徑是相對的且正確的 --&gt;
+&lt;script src="../assets/js/main.js"&gt;&lt;/script&gt;</code></pre>
+
+    <h3 id="trouble-images">問題：圖片無法載入</h3>
+
+    <p>檢查這些常見問題：</p>
+
+    <ol>
+      <li><strong>檔案路徑錯誤。</strong>使用相對路徑，並確保大小寫完全匹配（GitHub Pages 區分大小寫：<code>Image.PNG</code> 和 <code>image.png</code> 是不同的）。</li>
+      <li><strong>圖片未提交。</strong>通過訪問你的倉庫並查找圖片檔案來檢查它是否確實已推送到 GitHub。</li>
+      <li><strong>檔案名包含空格。</strong>將圖片檔案重命名為使用連字號而不是空格：<code>my-image.png</code> 而不是 <code>my image.png</code>。</li>
+    </ol>
+
+    <!-- ============================================================ -->
+    <h2 id="complete-walkthrough">完整演練：本文件網站</h2>
+
+    <p>以下是將 Claude Code CLI 手冊發佈為線上網站的完整流程，假設你已經將程式碼推送到 GitHub（第11章）：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  分步總結：
+
+  1. 將程式碼推送到 GitHub           （第11章 - 已完成）
+  2. 進入倉庫 Settings             （點擊 Settings 選項卡）
+  3. 點擊側邊欄的 "Pages"          （在 "Code and automation" 下）
+  4. Branch: main                  （從下拉選單選擇）
+  5. Folder: / (root)              （從下拉選單選擇）
+  6. 點擊 Save                     （等待2-3分鐘）
+  7. 訪問 URL                      （顯示在 Pages 設置頁面上）
+
+  你的 URL 將是：
+  https://YOUR-USERNAME.github.io/claude-cli-manual/en/
+
+  更新網站的方法：
+  - 在本地編輯檔案
+  - git add .
+  - git commit -m "description"
+  - git push
+  - 等待2-3分鐘
+  - 重新整理瀏覽器
+</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>收藏你的 GitHub Pages URL！你會經常訪問它來驗證你的更改。將 URL 分享給任何你想展示文件的人 &mdash; 它就像任何普通網站一樣工作。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="summary">總結</h2>
+
+    <ul>
+      <li><strong>託管</strong> = 讓你的網站在網際網路上可以訪問</li>
+      <li><strong>GitHub Pages</strong> = GitHub 提供的免費靜態網站託管服務</li>
+      <li><strong>設置</strong> = Settings &rarr; Pages &rarr; 選擇分支 &rarr; Save</li>
+      <li><strong>URL</strong> = <code>username.github.io/repo-name</code></li>
+      <li><strong>更新</strong> = 只需 <code>git push</code> &mdash; 網站會自動重新建置</li>
+      <li><strong>常見問題</strong> = 404（檢查 index.html 和分支）、無樣式（檢查 CSS 路徑）、未更新（硬重新整理或等待）</li>
+    </ul>
+
+    <p>恭喜！你現在知道如何將電腦上的程式碼變成全世界都能看到的線上網站了。接下來的章節涵蓋了常用提示詞模板和速查表，幫助你更高效地使用 Claude Code。</p>
+
+    <nav class="page-nav">
+      <a href="12-update-github.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">更新 GitHub</span>
+      </a>
+      <a href="14-ready-to-use-prompts.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">常用提示詞模板</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

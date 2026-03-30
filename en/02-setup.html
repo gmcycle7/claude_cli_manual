@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup &amp; Installation - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/02-setup.html" class="active">EN</a>
+        <a href="../zh/02-setup.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html" class="active"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Setup &amp; Installation</span>
+    </div>
+
+    <h1>Chapter 2: Setup &amp; Installation</h1>
+
+    <p class="chapter-intro">
+      This chapter walks you through every step needed to install Claude Code CLI on your computer. By the end, you will have a working installation, a verified API key, and a project folder ready to go. Each step includes the exact commands to run and the expected output, so you can confirm everything is working correctly.
+    </p>
+
+    <!-- Prerequisites -->
+    <section>
+      <h2>Step 0: Prerequisites Checklist</h2>
+
+      <p>Before you begin installation, make sure you have the following. Check off each item as you confirm it:</p>
+
+      <ul>
+        <li><strong>A computer</strong> running Windows 10/11, macOS 12+, or a modern Linux distribution.</li>
+        <li><strong>An internet connection</strong> &mdash; needed for downloading software and communicating with Claude's API.</li>
+        <li><strong>A terminal application</strong> &mdash; see the section below on choosing a terminal.</li>
+        <li><strong>Administrator access</strong> &mdash; you may need this to install Node.js and global npm packages.</li>
+        <li><strong>An Anthropic account</strong> &mdash; you will create one during the API key setup step.</li>
+      </ul>
+
+      <h3>Choosing a Terminal (Windows Users)</h3>
+
+      <p>Since you are on Windows, you have several terminal options. Here is what we recommend:</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Terminal</th>
+            <th>How to Open</th>
+            <th>Recommendation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Windows Terminal</strong></td>
+            <td>Search "Terminal" in Start menu</td>
+            <td>Best choice &mdash; modern, supports tabs, works with PowerShell and Bash</td>
+          </tr>
+          <tr>
+            <td><strong>Git Bash</strong></td>
+            <td>Installed with Git for Windows</td>
+            <td>Excellent &mdash; provides Unix-like commands on Windows</td>
+          </tr>
+          <tr>
+            <td><strong>PowerShell</strong></td>
+            <td>Search "PowerShell" in Start menu</td>
+            <td>Good &mdash; built into Windows, most commands work</td>
+          </tr>
+          <tr>
+            <td><strong>Command Prompt (cmd)</strong></td>
+            <td>Search "cmd" in Start menu</td>
+            <td>Works but has limitations &mdash; not recommended</td>
+          </tr>
+          <tr>
+            <td><strong>VS Code Terminal</strong></td>
+            <td>Open VS Code, press Ctrl+` (backtick)</td>
+            <td>Very convenient if you already use VS Code</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>
+          For this manual, we recommend <strong>Windows Terminal</strong> or <strong>Git Bash</strong>. Both support the Unix-style commands used in most tutorials and documentation. If you install Git for Windows (which you will need later for GitHub), Git Bash comes included for free.
+        </p>
+      </div>
+    </section>
+
+    <!-- Step 1: Install Node.js -->
+    <section>
+      <h2>Step 1: Install Node.js and npm</h2>
+
+      <p>
+        Claude Code CLI is built with JavaScript and runs on <strong>Node.js</strong>. You need Node.js version <strong>18 or newer</strong>. The Node.js installer also includes <strong>npm</strong> (Node Package Manager), which you will use to install Claude Code CLI.
+      </p>
+
+      <h3>Check If Node.js Is Already Installed</h3>
+      <p>First, check if you already have Node.js installed by opening your terminal and typing:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>node --version</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output (if installed)</div>
+        <p><code>v20.11.0</code></p>
+        <p>The exact version number may differ. As long as it is <strong>v18.0.0 or higher</strong>, you are fine.</p>
+      </div>
+
+      <p>Also check npm:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>npm --version</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output (if installed)</div>
+        <p><code>10.2.4</code></p>
+        <p>Any version of npm that comes with Node.js 18+ will work.</p>
+      </div>
+
+      <p>If both commands show version numbers and Node.js is 18+, skip ahead to <strong>Step 2</strong>. If you get an error like <code>'node' is not recognized</code>, continue below.</p>
+
+      <h3>Download and Install Node.js</h3>
+
+      <ol>
+        <li>
+          <p>Open your web browser and go to <a href="https://nodejs.org" target="_blank" rel="noopener">https://nodejs.org</a></p>
+        </li>
+        <li>
+          <p>You will see two download buttons. Choose the <strong>LTS (Long-Term Support)</strong> version. This is the stable, recommended version.</p>
+          <div class="admonition warning">
+            <div class="admonition-title">&#9888; Warning</div>
+            <p>Do <strong>not</strong> choose the "Current" version unless you have a specific reason. LTS is more stable and better tested. As of early 2026, the LTS version is Node.js 22.x.</p>
+          </div>
+        </li>
+        <li>
+          <p>Run the downloaded installer (<code>.msi</code> file on Windows).</p>
+        </li>
+        <li>
+          <p>Follow the installation wizard:</p>
+          <ul>
+            <li>Accept the license agreement.</li>
+            <li>Keep the default installation path (usually <code>C:\Program Files\nodejs\</code>).</li>
+            <li><strong>Important:</strong> On the "Tools for Native Modules" screen, check the box that says <strong>"Automatically install the necessary tools"</strong> if it appears. This installs additional build tools that some npm packages need.</li>
+            <li>Click "Install" and wait for it to complete.</li>
+          </ul>
+        </li>
+        <li>
+          <p><strong>Close and reopen your terminal</strong> after installation. This is necessary so that the terminal recognizes the new <code>node</code> and <code>npm</code> commands.</p>
+          <div class="admonition danger">
+            <div class="admonition-title">&#9762; Danger</div>
+            <p>If you do not close and reopen your terminal, the <code>node</code> and <code>npm</code> commands may not be recognized. This is the most common "it does not work" issue for beginners. <strong>Always restart your terminal after installing Node.js.</strong></p>
+          </div>
+        </li>
+        <li>
+          <p>Verify the installation by running both commands again:</p>
+          <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>node --version
+npm --version</code></pre>
+        </li>
+      </ol>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>v22.13.0</code> (or similar, 18+)<br><code>10.9.2</code> (or similar)</p>
+      </div>
+
+      <h3>Alternative: Using nvm (Node Version Manager)</h3>
+      <p>
+        If you work on multiple projects that require different Node.js versions, you can use <strong>nvm</strong> (Node Version Manager) instead of installing Node.js directly. On Windows, use <strong>nvm-windows</strong>:
+      </p>
+
+      <ol>
+        <li>Download nvm-windows from <a href="https://github.com/coreybutler/nvm-windows/releases" target="_blank" rel="noopener">github.com/coreybutler/nvm-windows</a></li>
+        <li>Install it, then run:</li>
+      </ol>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>nvm install lts
+nvm use lts</code></pre>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Info</div>
+        <p>Using nvm is optional. If you only need one version of Node.js, the standard installer from nodejs.org is simpler and works perfectly fine.</p>
+      </div>
+    </section>
+
+    <!-- Step 2: Install Claude Code CLI -->
+    <section>
+      <h2>Step 2: Install Claude Code CLI</h2>
+
+      <p>
+        Now that Node.js and npm are installed, you can install Claude Code CLI with a single command. The <code>-g</code> flag means "global" &mdash; it installs the tool so you can use it from any folder on your computer.
+      </p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>npm install -g @anthropic-ai/claude-code</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p>You will see several lines of progress output, something like:</p>
+        <pre>added 1 package in 15s</pre>
+        <p>The exact output varies, but you should see a message confirming the package was added successfully. There should be <strong>no red error messages</strong>.</p>
+      </div>
+
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; Warning</div>
+        <p>On some systems, you may need administrator privileges to install global packages. If you get a <code>EACCES permission denied</code> error on macOS/Linux, see the troubleshooting section below. On Windows, try running your terminal as Administrator (right-click the terminal app and select "Run as administrator").</p>
+      </div>
+
+      <h3>Verify the Installation</h3>
+
+      <p>Confirm Claude Code CLI is installed correctly by checking its version:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude --version</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>1.0.16</code> (or a similar version number)</p>
+        <p>Any version number here means the installation was successful.</p>
+      </div>
+
+      <p>You can also run <code>claude --help</code> to see all available commands and options:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude --help</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p>You will see a list of available commands, flags, and usage instructions. This confirms that Claude Code CLI is correctly installed and accessible from your terminal.</p>
+      </div>
+    </section>
+
+    <!-- Step 3: Authentication -->
+    <section>
+      <h2>Step 3: Authentication &mdash; Setting Up Your API Key</h2>
+
+      <p>
+        Claude Code CLI needs an <strong>API key</strong> to authenticate with Anthropic's servers. Think of the API key as a password that proves you are an authorized user.
+      </p>
+
+      <h3>Option A: Interactive Login (Recommended)</h3>
+
+      <p>The simplest way to authenticate is to let Claude Code guide you through the login process. Just start Claude Code:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude</code></pre>
+
+      <p>
+        If you are not authenticated yet, Claude Code will prompt you to log in. Follow the on-screen instructions &mdash; it will open a browser window where you can sign in to your Anthropic account and authorize the CLI.
+      </p>
+
+      <h3>Option B: Manual API Key Setup</h3>
+
+      <p>If the interactive login does not work, or if you prefer to set the API key manually, follow these steps:</p>
+
+      <ol>
+        <li>
+          <p><strong>Create an Anthropic account</strong> (if you do not have one):</p>
+          <ul>
+            <li>Go to <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a></li>
+            <li>Click "Sign Up" and create an account</li>
+            <li>Verify your email address</li>
+          </ul>
+        </li>
+        <li>
+          <p><strong>Generate an API key:</strong></p>
+          <ul>
+            <li>Log in to <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a></li>
+            <li>Navigate to <strong>API Keys</strong> in the dashboard</li>
+            <li>Click <strong>"Create Key"</strong></li>
+            <li>Give it a name like "Claude Code CLI"</li>
+            <li>Copy the key &mdash; it will look something like: <code>sk-ant-api03-xxxxxxxxxxxx...</code></li>
+          </ul>
+          <div class="admonition danger">
+            <div class="admonition-title">&#9762; Danger</div>
+            <p>
+              Your API key is shown <strong>only once</strong> when you create it. Copy it immediately and store it somewhere safe (like a password manager). If you lose it, you will need to create a new one.
+            </p>
+          </div>
+        </li>
+        <li>
+          <p><strong>Set the API key as an environment variable:</strong></p>
+
+          <p><strong>On Windows (PowerShell) &mdash; temporary (current session only):</strong></p>
+          <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>$env:ANTHROPIC_API_KEY = "sk-ant-api03-your-key-here"</code></pre>
+
+          <p><strong>On Windows (PowerShell) &mdash; permanent (persists across sessions):</strong></p>
+          <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>[System.Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "sk-ant-api03-your-key-here", "User")</code></pre>
+
+          <p><strong>On Windows (Command Prompt) &mdash; temporary:</strong></p>
+          <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>set ANTHROPIC_API_KEY=sk-ant-api03-your-key-here</code></pre>
+
+          <p><strong>On Git Bash or macOS/Linux &mdash; temporary:</strong></p>
+          <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>export ANTHROPIC_API_KEY="sk-ant-api03-your-key-here"</code></pre>
+
+          <p><strong>On macOS/Linux &mdash; permanent (add to your shell profile):</strong></p>
+          <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>echo 'export ANTHROPIC_API_KEY="sk-ant-api03-your-key-here"' >> ~/.bashrc
+source ~/.bashrc</code></pre>
+        </li>
+      </ol>
+
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; Warning</div>
+        <p>
+          <strong>Never</strong> put your API key in a file that gets pushed to GitHub or any public repository. If you accidentally expose your key, immediately revoke it in the Anthropic console and create a new one. Add <code>.env</code> files to your <code>.gitignore</code>.
+        </p>
+      </div>
+
+      <h3>Verify Authentication</h3>
+
+      <p>Test that your API key is working by starting Claude Code:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude</code></pre>
+
+      <p>If authentication is successful, you will see Claude Code's interactive prompt, ready for you to type. If there is an authentication error, you will see a clear error message telling you what went wrong.</p>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output (success)</div>
+        <p>Claude Code starts and shows an interactive prompt where you can type your first message. You might see a welcome message or tips displayed.</p>
+      </div>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>
+          To exit Claude Code, type <code>/exit</code> or press <strong>Ctrl+C</strong> twice. Do not worry &mdash; we will cover all the basic interactions in Chapter 4.
+        </p>
+      </div>
+    </section>
+
+    <!-- Step 4: API Billing -->
+    <section>
+      <h2>Step 4: Understanding API Billing</h2>
+
+      <p>
+        Claude Code CLI uses the Anthropic API, which means you pay for what you use. Here is what you need to know:
+      </p>
+
+      <ul>
+        <li><strong>Billing is based on tokens.</strong> Both your input (prompts + file content) and Claude's output (responses) are measured in tokens.</li>
+        <li><strong>One token is roughly 4 characters</strong> or about 0.75 words in English.</li>
+        <li><strong>You will need to add credit</strong> to your Anthropic account. Go to <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> and add a payment method.</li>
+        <li><strong>Costs are modest for typical use.</strong> A typical coding session might cost a few cents to a few dollars, depending on how much you use it.</li>
+      </ul>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>
+          Set a <strong>spending limit</strong> in your Anthropic console to avoid surprises. Start with a low limit (like $10/month) while you are learning. You can always increase it later.
+        </p>
+      </div>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Info</div>
+        <p>
+          Anthropic may offer free credits for new accounts. Check the console dashboard after creating your account. Even a small amount of free credit is enough to complete all the exercises in this manual.
+        </p>
+      </div>
+    </section>
+
+    <!-- Step 5: Project Structure -->
+    <section>
+      <h2>Step 5: Setting Up Your Project Structure</h2>
+
+      <p>
+        Claude Code CLI works best when you start it inside a project folder. Let us create a practice project so you have a safe place to experiment.
+      </p>
+
+      <h3>Create a Practice Project</h3>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir ~/claude-practice
+cd ~/claude-practice</code></pre>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Windows Note</div>
+        <p>
+          On Windows with PowerShell or cmd, the <code>~</code> shortcut might not work. Use the full path instead:
+        </p>
+      </div>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir C:\Users\YourUsername\claude-practice
+cd C:\Users\YourUsername\claude-practice</code></pre>
+
+      <p>Replace <code>YourUsername</code> with your actual Windows username.</p>
+
+      <h3>Create a Sample File to Work With</h3>
+
+      <p>Create a simple Python file so Claude has something to work with:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>echo "print('Hello from Claude Code practice!')" > hello.py</code></pre>
+
+      <p>Verify the file was created:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>ls</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p><code>hello.py</code></p>
+      </div>
+
+      <h3>Recommended Project Structure</h3>
+
+      <p>While Claude Code works in any folder, here is a recommended structure for organizing your practice files:</p>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>claude-practice/
+  ├── hello.py            # Your first practice file
+  ├── exercises/          # Folder for chapter exercises
+  │   ├── chapter04/
+  │   ├── chapter05/
+  │   └── chapter06/
+  ├── projects/           # Folder for your own projects
+  │   ├── project-1/
+  │   └── project-2/
+  └── notes.txt           # Your personal notes</code></pre>
+
+      <p>Create this structure now:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir -p exercises/chapter04 exercises/chapter05 exercises/chapter06
+mkdir -p projects/project-1 projects/project-2</code></pre>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Windows Note</div>
+        <p>
+          On Windows Command Prompt, use <code>mkdir</code> without the <code>-p</code> flag. In PowerShell and Git Bash, <code>mkdir -p</code> works fine. You may need to create each directory individually in cmd:
+        </p>
+      </div>
+
+      <pre><div class="code-header"><span class="code-lang">cmd</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir exercises\chapter04
+mkdir exercises\chapter05
+mkdir exercises\chapter06
+mkdir projects\project-1
+mkdir projects\project-2</code></pre>
+    </section>
+
+    <!-- Step 6: Safe Sandbox Habits -->
+    <section>
+      <h2>Step 6: Safe Sandbox Habits</h2>
+
+      <p>
+        Claude Code CLI can create, edit, and delete files. This is incredibly powerful, but it also means you should develop safe habits from the start. Here are the rules to follow:
+      </p>
+
+      <h3>Rule 1: Always Work on Copies</h3>
+      <p>
+        When experimenting with Claude Code on existing code, make a copy of the folder first. Never experiment directly on your only copy of important files.
+      </p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Copy an existing project before experimenting
+cp -r my-important-project my-important-project-backup</code></pre>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; Windows Equivalent</div>
+        <p>In PowerShell:</p>
+      </div>
+
+      <pre><div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">&#9776; Copy</button></div><code>Copy-Item -Recurse my-important-project my-important-project-backup</code></pre>
+
+      <h3>Rule 2: Use Git for Version Control</h3>
+      <p>
+        If you have Git installed (covered in Chapter 10), initialize a Git repository in your practice folder. This lets you undo any changes Claude makes.
+      </p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~/claude-practice
+git init
+git add .
+git commit -m "Initial commit - practice project setup"</code></pre>
+
+      <p>
+        Now, if Claude makes changes you do not like, you can always revert to this saved state. We will cover Git in detail in Chapters 10-12.
+      </p>
+
+      <h3>Rule 3: Test in Separate Folders</h3>
+      <p>
+        When Claude generates code, test it in the <code>exercises/</code> or <code>projects/</code> folders, not in your main project directory.
+      </p>
+
+      <h3>Rule 4: Review Before Accepting</h3>
+      <p>
+        Claude Code will ask for your permission before making changes to files. <strong>Always read what it proposes to do before accepting.</strong> If you are unsure, say "no" and ask Claude to explain the change first.
+      </p>
+
+      <div class="admonition danger">
+        <div class="admonition-title">&#9762; Danger</div>
+        <p>
+          Never run Claude Code CLI on system directories (like <code>C:\Windows</code>, <code>/usr</code>, or <code>/etc</code>). Only use it inside your own project folders. Claude Code modifying system files could cause serious problems.
+        </p>
+      </div>
+
+      <h3>Rule 5: Keep Sensitive Data Out</h3>
+      <p>
+        Do not put files containing passwords, API keys, or personal data in your project folder when working with Claude Code. If you must have such files, add them to a <code>.gitignore</code> file.
+      </p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Create a .gitignore file to exclude sensitive files
+echo ".env" > .gitignore
+echo "secrets.txt" >> .gitignore
+echo "*.key" >> .gitignore</code></pre>
+    </section>
+
+    <!-- Step 7: First Run -->
+    <section>
+      <h2>Step 7: Your First Run</h2>
+
+      <p>Let us do a quick test to make sure everything works end to end. Navigate to your practice folder and start Claude Code:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~/claude-practice
+claude</code></pre>
+
+      <p>Once Claude Code starts, type a simple prompt:</p>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>What files are in this directory?</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; Expected Output</div>
+        <p>
+          Claude will list the files in your practice directory, something like:<br><br>
+          "I can see the following files in this directory:<br>
+          - hello.py<br>
+          - exercises/ (directory)<br>
+          - projects/ (directory)<br>
+          - .gitignore (if you created one)"
+        </p>
+      </div>
+
+      <p>If you see a response like this, congratulations &mdash; everything is working. Type <code>/exit</code> to close Claude Code for now.</p>
+
+      <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>/exit</code></pre>
+    </section>
+
+    <!-- Common Installation Errors -->
+    <section>
+      <h2>Common Installation Errors and Fixes</h2>
+
+      <p>Here are the most common problems people encounter during installation and how to fix them:</p>
+
+      <h3>Error: 'node' is not recognized as an internal or external command</h3>
+      <p><strong>Cause:</strong> Node.js is not installed, or your terminal was not restarted after installation.</p>
+      <p><strong>Fix:</strong></p>
+      <ol>
+        <li>Close your terminal completely.</li>
+        <li>Reopen it.</li>
+        <li>Try <code>node --version</code> again.</li>
+        <li>If it still does not work, reinstall Node.js from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> and make sure the installer adds Node to your PATH (this is the default setting).</li>
+      </ol>
+
+      <h3>Error: 'claude' is not recognized as an internal or external command</h3>
+      <p><strong>Cause:</strong> The global npm bin directory is not in your PATH.</p>
+      <p><strong>Fix:</strong></p>
+      <ol>
+        <li>Find where npm installs global packages:
+          <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>npm config get prefix</code></pre>
+        </li>
+        <li>Add the resulting path (followed by <code>/bin</code> on macOS/Linux) to your system's PATH environment variable.</li>
+        <li>On Windows, the path is typically <code>C:\Users\YourUsername\AppData\Roaming\npm</code>. You can add it to PATH through System Properties &gt; Environment Variables.</li>
+        <li>Restart your terminal after updating PATH.</li>
+      </ol>
+
+      <h3>Error: EACCES permission denied (macOS/Linux)</h3>
+      <p><strong>Cause:</strong> npm does not have permission to write to the global packages directory.</p>
+      <p><strong>Fix (Option 1 &mdash; recommended):</strong> Change npm's default directory:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir ~/.npm-global
+npm config set prefix '~/.npm-global'
+echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc
+npm install -g @anthropic-ai/claude-code</code></pre>
+
+      <p><strong>Fix (Option 2 &mdash; quick but less recommended):</strong> Use sudo:</p>
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>sudo npm install -g @anthropic-ai/claude-code</code></pre>
+
+      <h3>Error: Authentication failed or Invalid API key</h3>
+      <p><strong>Cause:</strong> The API key is missing, expired, or incorrectly entered.</p>
+      <p><strong>Fix:</strong></p>
+      <ol>
+        <li>Verify your API key is set correctly:
+          <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># On Git Bash / macOS / Linux:
+echo $ANTHROPIC_API_KEY
+
+# On PowerShell:
+echo $env:ANTHROPIC_API_KEY</code></pre>
+        </li>
+        <li>If the output is empty, set the key again (see Step 3 above).</li>
+        <li>If the key looks correct, try generating a new one in the <a href="https://console.anthropic.com" target="_blank" rel="noopener">Anthropic console</a>.</li>
+        <li>Make sure you copied the full key, including the <code>sk-ant-</code> prefix.</li>
+      </ol>
+
+      <h3>Error: Network or timeout errors</h3>
+      <p><strong>Cause:</strong> Your internet connection is unstable, or a firewall is blocking the connection.</p>
+      <p><strong>Fix:</strong></p>
+      <ul>
+        <li>Check your internet connection by opening a website in your browser.</li>
+        <li>If you are behind a corporate firewall or VPN, you may need to configure proxy settings. Ask your IT department for help.</li>
+        <li>Try again in a few minutes &mdash; the issue might be temporary.</li>
+      </ul>
+
+      <h3>Error: Node.js version too old</h3>
+      <p><strong>Cause:</strong> You have Node.js installed but it is older than version 18.</p>
+      <p><strong>Fix:</strong> Download and install the latest LTS version from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>. The new version will replace the old one.</p>
+    </section>
+
+    <!-- Updating Claude Code -->
+    <section>
+      <h2>Keeping Claude Code CLI Updated</h2>
+
+      <p>Claude Code CLI is updated regularly with new features and bug fixes. To update to the latest version, run:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>npm update -g @anthropic-ai/claude-code</code></pre>
+
+      <p>Then verify the new version:</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude --version</code></pre>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; Tip</div>
+        <p>
+          Check for updates every few weeks, or whenever you encounter unexpected behavior. Many issues are resolved by simply updating to the latest version.
+        </p>
+      </div>
+    </section>
+
+    <!-- Chapter Summary -->
+    <section>
+      <h2>Chapter Summary</h2>
+      <ul>
+        <li><strong>Node.js 18+</strong> and <strong>npm</strong> are required. Download from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>.</li>
+        <li>Install Claude Code CLI globally with <code>npm install -g @anthropic-ai/claude-code</code>.</li>
+        <li>Verify with <code>claude --version</code>.</li>
+        <li>Authenticate using interactive login (<code>claude</code>) or by setting the <code>ANTHROPIC_API_KEY</code> environment variable.</li>
+        <li>Create a practice project folder and set up a safe directory structure.</li>
+        <li>Develop safe habits: work on copies, use Git, review changes before accepting.</li>
+        <li>Common errors are usually solved by restarting the terminal, checking PATH, or regenerating the API key.</li>
+        <li>Keep Claude Code CLI updated with <code>npm update -g @anthropic-ai/claude-code</code>.</li>
+      </ul>
+    </section>
+
+    <!-- Installation Checklist -->
+    <section>
+      <h2>Installation Checklist</h2>
+      <p>Before moving on, confirm you can answer "yes" to all of these:</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Command to Verify</th>
+            <th>Expected Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Node.js installed (18+)</td>
+            <td><code>node --version</code></td>
+            <td>Version number starting with v18, v20, or v22</td>
+          </tr>
+          <tr>
+            <td>npm installed</td>
+            <td><code>npm --version</code></td>
+            <td>Any version number</td>
+          </tr>
+          <tr>
+            <td>Claude Code installed</td>
+            <td><code>claude --version</code></td>
+            <td>Any version number</td>
+          </tr>
+          <tr>
+            <td>Authentication working</td>
+            <td><code>claude</code> (then type a prompt)</td>
+            <td>Claude responds to your prompt</td>
+          </tr>
+          <tr>
+            <td>Practice folder created</td>
+            <td><code>ls ~/claude-practice</code></td>
+            <td>Lists hello.py and folders</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>If all checks pass, you are ready for the next chapter.</p>
+    </section>
+
+    <!-- Prev/Next Navigation -->
+    <nav class="page-nav">
+      <a href="01-introduction.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Introduction</span>
+      </a>
+      <a href="03-terminal-basics.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Terminal Basics</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

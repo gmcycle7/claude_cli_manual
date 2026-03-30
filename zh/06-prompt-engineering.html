@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>提示詞工程 - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI 手冊</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/06-prompt-engineering.html">EN</a>
+        <a href="../zh/06-prompt-engineering.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設定</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html" class="active"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞範本</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>提示詞工程</span>
+    </div>
+
+    <h1>第六章：Claude Code 提示詞工程</h1>
+
+    <p>Claude Code 產出的品質幾乎完全取決於你提示詞（Prompt）的品質。模糊的提示詞產生模糊的結果。具體的、結構良好的提示詞產生精確的、高品質的結果。本章將教你如何編寫有效的提示詞，讓你第一次就能從 Claude Code 那裡得到你想要的結果。</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; 什麼是提示詞工程（Prompt Engineering）？</div>
+      <p>「提示詞工程」是編寫指令（提示詞）以從 AI 工具中獲得最佳輸出的技能。它不是程式設計——它更像是學習如何向一個非常能幹但會照字面理解你話語的助手給出清晰、明確的指示。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="why-it-matters">6.1 為什麼提示詞品質很重要</h2>
+
+    <p>看看這兩個提示詞及其結果：</p>
+
+    <h3>模糊的提示詞</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Fix the code.</code></pre>
+    <p><strong>結果：</strong> Claude 不知道該看哪個檔案、Bug 是什麼，或者對你來說「修復」意味著什麼。它可能會修復錯誤的東西，或者問一系列澄清問題，浪費時間。</p>
+
+    <h3>具體的提示詞</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Fix the divide method in calculator.py. When the divisor is 0, it
+  crashes with a ZeroDivisionError. Instead, it should raise a
+  ValueError with the message "Cannot divide by zero". Don't change
+  any other methods in the file.</code></pre>
+    <p><strong>結果：</strong> Claude 確切知道哪個檔案、哪個函數、Bug 是什麼、期望的行為是什麼，以及不應該觸碰什麼。它在第一次嘗試就產生了完美的修復。</p>
+
+    <p>差別是巨大的。學習編寫好的提示詞將為你節省數小時的來回溝通，並產生更好的程式碼。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="anatomy">6.2 好的提示詞的結構</h2>
+
+    <p>每個有效的提示詞最多包含四個組成部分。不是每個提示詞都需要全部四個，但了解它們可以幫助你編寫完整的指令。</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>組成部分</th>
+          <th>作用</th>
+          <th>範例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>上下文（Context）</strong></td>
+          <td>為 Claude 提供背景資訊</td>
+          <td>"This is a Flask web app with a PostgreSQL database"</td>
+        </tr>
+        <tr>
+          <td><strong>任務（Task）</strong></td>
+          <td>說明你想讓 Claude 做什麼</td>
+          <td>"Add input validation to the registration form"</td>
+        </tr>
+        <tr>
+          <td><strong>約束（Constraints）</strong></td>
+          <td>定義邊界和規則</td>
+          <td>"Don't modify the database schema. Only change routes/auth.py"</td>
+        </tr>
+        <tr>
+          <td><strong>格式（Format）</strong></td>
+          <td>指定輸出應該是什麼樣子</td>
+          <td>"Show me the changes as a diff before applying them"</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>使用全部四個組成部分的完整提示詞</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; [CONTEXT] This project is a REST API for a library management system.
+  The API uses Flask and SQLAlchemy with a SQLite database.
+
+  [TASK] Add a new endpoint POST /api/books/search that accepts a JSON
+  body with optional fields: title, author, year, and genre. It should
+  return all books matching the criteria. If multiple fields are given,
+  use AND logic (all must match).
+
+  [CONSTRAINTS]
+  - Add the endpoint to routes/books.py
+  - Use the existing Book model from models/book.py
+  - Don't modify any existing endpoints
+  - Handle the case where no search criteria are provided (return 400 error)
+  - Handle the case where no results are found (return empty array, not 404)
+
+  [FORMAT] Show me your plan first, then implement it. Write tests too.</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>你不需要用 [CONTEXT]、[TASK] 等標籤來標記各組成部分。這些標籤在這裡只是為了教學目的。在實際使用中，自然地表達即可——但在請求複雜時，確保涵蓋了所有四個方面。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="defining-scope">6.3 如何定義範圍</h2>
+
+    <p>範圍告訴 Claude 應該修改哪些檔案，哪些檔案不應該觸碰。如果不指定範圍，Claude 可能會在意想不到的地方做出更改。</p>
+
+    <h3>限制到特定檔案</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Only modify files in the src/ folder. Don't touch anything in tests/,
+  docs/, or the root directory.</code></pre>
+
+    <h3>限制到特定函數</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Only modify the validate_email function in validators.py. Don't
+  change validate_phone or validate_address, even if they have
+  similar issues.</code></pre>
+
+    <h3>限制到特定類型的更改</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add type hints to all functions in models/. Don't change any logic,
+  don't rename anything, don't reformat the code. Only add type hints.</code></pre>
+
+    <h3>指定建立與修改</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a new file called utils/date_helpers.py with date formatting
+  functions. Don't modify any existing files. Other files will import
+  from this new file later.</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888; 警告</div>
+      <p>如果你不指定範圍，Claude 會修改它認為相關的任何檔案。對於小任務來說這通常沒問題，但對於大型程式碼庫，始終精確指定哪些檔案或資料夾在範圍內。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="defining-constraints">6.4 如何定義約束</h2>
+
+    <p>約束是防止 Claude 做你不想讓它做的事情的「不要」規則。它們與告訴 Claude 要做什麼同樣重要。</p>
+
+    <h3>常見約束模式</h3>
+
+    <h4>保留現有行為</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Refactor this function but don't change its behavior. The function
+  should produce exactly the same outputs for the same inputs.</code></pre>
+
+    <h4>不要刪除任何東西</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add the new feature but don't delete any existing functions or
+  methods, even if you think they're unused. I'll clean up later.</code></pre>
+
+    <h4>保持相同的介面</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; You can change the internal implementation of this class, but
+  don't change any of the public method names, parameters, or
+  return types. Other code depends on this interface.</code></pre>
+
+    <h4>不要新增相依性</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Implement this feature using only the Python standard library.
+  Don't add any new packages or third-party libraries.</code></pre>
+
+    <h4>保持相容性</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; This code must work on Python 3.8 and above. Don't use features
+  that were added in Python 3.9 or later (like the | operator for
+  type unions or match/case statements).</code></pre>
+
+    <h4>遵循程式碼風格指南</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Follow PEP 8 style. Use 4-space indentation. Maximum line length
+  is 88 characters (Black formatter style). Use double quotes for
+  strings, not single quotes.</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="phased-work">6.5 如何請求分階段工作</h2>
+
+    <p>大型任務應該分解為多個階段。這讓你在每一步都有控制權，防止 Claude 在錯誤的方向上走太遠。</p>
+
+    <h3>明確的階段指令</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to add a user dashboard to this web app. Let's do this in phases:
+
+  Phase 1 (now): Create the HTML template for the dashboard page.
+  Don't write any backend code yet. Just the template with placeholder
+  data so I can see the layout.
+
+  Phase 2 (next): We'll add the Flask route and database queries.
+  Phase 3 (later): We'll add interactive charts using Chart.js.
+
+  Start with Phase 1 only. Wait for my approval before moving on.</code></pre>
+
+    <h3>先計畫後實施</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Before writing any code, create a detailed plan for how you would
+  implement user authentication in this project. List:
+  1. Which files you would create or modify
+  2. What each file would contain
+  3. What order you would create them in
+  4. Any dependencies or prerequisites
+
+  Don't write any code yet. Just the plan.</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>「Don't write any code yet」（先不要寫程式碼）這句話非常有力。它迫使 Claude 先規劃並展示它的思路，然後再提交實作方案。你可以糾正計畫（成本低），而不是重寫程式碼（成本高）。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="avoiding-overwrites">6.6 如何要求它不要覆蓋檔案</h2>
+
+    <p>一個常見的擔憂是 Claude 可能會覆蓋現有檔案。以下是防止這種情況的方法。</p>
+
+    <h3>在新資料夾中建立</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a documentation website for this project. Put all files in a
+  new folder called "docs-site/". Don't modify or overwrite any
+  existing files in the project. The docs-site folder should be
+  completely self-contained.</code></pre>
+
+    <h3>使用不同的檔案名稱</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create an improved version of config.py. Don't overwrite the existing
+  config.py. Instead, create it as config_v2.py so I can compare them
+  side by side before deciding which to keep.</code></pre>
+
+    <h3>明確說「不要覆蓋」</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add documentation pages to this project. If a file already exists,
+  skip it and move on to the next one. Don't overwrite any existing
+  files under any circumstances.</code></pre>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; 請記住</div>
+      <p>即使 Claude 提議覆蓋一個檔案，它也會先徵求你的許可（除非你開啟了自動批准模式）。權限系統是你的安全網。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="explain-decisions">6.7 如何讓 Claude 解釋其決策</h2>
+
+    <p>當你想從 Claude 的工作中學習（而不只是獲取程式碼）時，讓它解釋其推理過程。</p>
+
+    <h3>解釋為什麼，而不只是是什麼</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Implement a caching layer for the API. After writing the code,
+  explain:
+  1. Why you chose this caching strategy over alternatives
+  2. What tradeoffs are involved
+  3. When this approach might not be the best choice
+  4. How to tune the cache size and expiration</code></pre>
+
+    <h3>比較不同方案</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I need to implement rate limiting for this API. Don't write code yet.
+  Instead, describe 3 different approaches to rate limiting (e.g.,
+  token bucket, sliding window, fixed window). For each approach,
+  explain the pros, cons, and best use case. Then recommend which
+  one I should use for this specific project and why.</code></pre>
+
+    <h3>邊編碼邊教我</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Write the database migration script. Add comments in the code
+  explaining every SQL statement you use. I'm learning SQL, so
+  explain things like JOIN, INDEX, FOREIGN KEY, and CASCADE as
+  if I've never used them before.</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="beginner-docs">6.8 如何請求適合初學者的文件</h2>
+
+    <p>如果你要為初學者建立文件，你需要明確說明詳細程度以及 Claude 應該對讀者做什麼假設。</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a tutorial for this project that assumes the reader:
+  - Has never used the terminal before
+  - Knows what Python is but has only written simple scripts
+  - Has never used git, pip, or virtual environments
+  - Has never deployed a web application
+
+  For every step, include:
+  - The exact command to type (so they can copy-paste)
+  - What the command does in plain English
+  - What they should see on screen (expected output)
+  - What to do if something goes wrong
+  - A "why" explanation for curious readers
+
+  Never say "simply" or "just" -- those words make beginners feel
+  stupid when they're stuck.</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>告訴 Claude 哪些詞<em>不要</em>使用（比如「simply」或「obviously」）是一種出奇有效的提示詞技巧。它迫使 Claude 從讀者的角度思考每一句話。</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="changelog">6.9 如何請求變更日誌或進度記錄</h2>
+
+    <p>在多個工作階段中處理一個專案時，記錄變更至關重要。</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; After completing this task, create a CHANGELOG.md entry with:
+  - Today's date
+  - A summary of what was changed
+  - A list of files created or modified
+  - Any breaking changes
+  - Any new dependencies added
+
+  Format it using the "Keep a Changelog" standard.</code></pre>
+
+    <h3>請求進度總結</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Summarize everything we've done in this session. List:
+  - Every file created (with a one-line description)
+  - Every file modified (with what was changed)
+  - Every file deleted
+  - Any unfinished tasks or known issues
+  - Suggested next steps</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="folder-structure">6.10 如何請求整潔的資料夾結構</h2>
+
+    <p>從一開始就把專案結構弄對，可以避免以後混亂的重構。</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create the folder structure for a documentation website with these
+  requirements:
+
+  - All HTML pages go in an "en/" folder (for English)
+  - CSS goes in "assets/css/"
+  - JavaScript goes in "assets/js/"
+  - Images go in "assets/images/"
+  - Each HTML page should reference CSS and JS with relative paths
+    from the en/ folder (e.g., "../assets/css/style.css")
+  - The structure should support adding other languages later
+    (e.g., "zh/" for Chinese)
+
+  Show me the folder tree first, then create the files.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; 預期輸出</div>
+      <pre><code>Here's the proposed folder structure:
+
+project/
++-- assets/
+|   +-- css/
+|   |   +-- style.css
+|   +-- js/
+|   |   +-- main.js
+|   +-- images/
+|       +-- logo.png
++-- en/
+|   +-- index.html
+|   +-- getting-started.html
+|   +-- tutorial.html
++-- zh/                          (future)
+    +-- index.html
+    +-- getting-started.html
+
+All HTML files in en/ will reference:
+- ../assets/css/style.css
+- ../assets/js/main.js
+
+This makes it easy to add zh/ later with the same relative paths.
+
+Shall I create this structure?</code></pre>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="good-prompts">6.11 好的提示詞範例</h2>
+
+    <p>以下是 12 個精心編寫的提示詞，附有它們為什麼有效的解釋。研究這些模式並將它們套用到你自己的需求中。</p>
+
+    <h3>好提示詞 1：特定檔案、特定更改、特定行為</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; In calculator.py, modify the divide method to raise a ValueError
+  with the message "Division by zero is not allowed" when the divisor
+  is 0. Currently it raises an unhandled ZeroDivisionError. Don't
+  change any other methods.</code></pre>
+    <p><strong>為什麼有效：</strong>指定了確切的檔案、確切的函數、確切的目前行為、確切的期望行為以及不應該更改什麼。Claude 沒有任何歧義。</p>
+
+    <h3>好提示詞 2：明確的輸出格式</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; List all the API endpoints in this project. For each one, provide:
+  - HTTP method (GET, POST, PUT, DELETE)
+  - URL path
+  - Brief description of what it does
+  - Whether it requires authentication
+
+  Present this as a markdown table.</code></pre>
+    <p><strong>為什麼有效：</strong>告訴 Claude 要包含什麼資訊以及如何格式化。結果將是一個整潔、一致的表格，而不是一段冗長的文字。</p>
+
+    <h3>好提示詞 3：上下文 + 約束</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; This project uses Flask 2.x and Python 3.9. Add a rate limiter
+  to the /api/login endpoint that allows a maximum of 5 attempts
+  per IP address per 15-minute window. Use the Flask-Limiter
+  extension. If the limit is exceeded, return a 429 status code
+  with a JSON response: {"error": "Too many login attempts.
+  Try again in 15 minutes."}</code></pre>
+    <p><strong>為什麼有效：</strong>提供了技術上下文（Flask 版本、Python 版本），指定了確切的頻率限制參數，指定了要使用的函式庫，並定義了確切的錯誤回應格式。</p>
+
+    <h3>好提示詞 4：逐步指令</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Perform the following steps in order:
+  1. Read all Python files in the project and identify any functions
+     that don't have docstrings
+  2. Show me the list of undocumented functions (file, function name)
+  3. Wait for my approval before proceeding
+  4. After I approve, add Google-style docstrings to each one</code></pre>
+    <p><strong>為什麼有效：</strong>將複雜任務分解為帶編號的步驟，並在第 3 步設定了一個檢查點，讓你可以在 Claude 繼續之前進行審查。</p>
+
+    <h3>好提示詞 5：明確的受眾</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Explain how the authentication system in this project works.
+  Write your explanation for a junior developer who understands
+  HTTP basics (requests, responses, status codes) but has never
+  implemented authentication or used JWT tokens before.</code></pre>
+    <p><strong>為什麼有效：</strong>定義了讀者的確切知識水準，因此 Claude 可以適當地校準其解釋——不會太基礎，也不會太高深。</p>
+
+    <h3>好提示詞 6：負面約束（不要做什麼）</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a utility module for string operations. Requirements:
+  - Include functions for: slugify, truncate, title_case, strip_html
+  - Use only the Python standard library (no third-party packages)
+  - Don't use regular expressions for strip_html (use html.parser instead)
+  - Don't add a main block or demo code
+  - Don't create any test files (I'll write my own)</code></pre>
+    <p><strong>為什麼有效：</strong>「不要」指令阻止了 Claude 做出常見的假設（如新增示範程式碼或使用正規表達式），這些假設可能不符合你的需求。</p>
+
+    <h3>好提示詞 7：以範例驅動</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a date formatting function that works like this:
+
+  format_date("2025-03-15") -> "March 15, 2025"
+  format_date("2025-03-15", short=True) -> "Mar 15, 2025"
+  format_date("2025-03-15", format="DD/MM/YYYY") -> "15/03/2025"
+  format_date("invalid") -> raises ValueError
+  format_date("") -> raises ValueError
+  format_date(None) -> raises TypeError</code></pre>
+    <p><strong>為什麼有效：</strong>輸入/輸出範例消除了關於函數應該做什麼的所有歧義。Claude 可以精確實作你指定的內容，包括邊界情況。</p>
+
+    <h3>好提示詞 8：比較請求</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I need to choose between SQLite and PostgreSQL for this project.
+  Don't make a recommendation yet. Instead, create a comparison table
+  with these criteria: setup complexity, performance with 100K rows,
+  concurrent access, backup/restore ease, hosting requirements, and
+  cost. Rate each criterion for both databases.</code></pre>
+    <p><strong>為什麼有效：</strong>要求 Claude 客觀地呈現資訊（不做推薦），使用具體的標準，讓你能夠做出明智的決策。</p>
+
+    <h3>好提示詞 9：安全優先的方法</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to refactor the database module. Before making any changes:
+  1. Check if there are existing tests for the database module
+  2. If there are tests, run them and confirm they all pass
+  3. If there are no tests, write tests for the current behavior first
+  4. Only after we have passing tests, start the refactoring
+  5. After refactoring, run the tests again to verify nothing broke</code></pre>
+    <p><strong>為什麼有效：</strong>建立了一個安全的流程，防止重構引入 Bug。測試優先的方法是專業的最佳實踐。</p>
+
+    <h3>好提示詞 10：輸出規格</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a README.md that follows this exact structure:
+
+  1. Project name as H1 heading
+  2. One-sentence description as a paragraph
+  3. "Features" section with bullet points
+  4. "Quick Start" section with numbered steps and code blocks
+  5. "Configuration" section with a table of environment variables
+  6. "License" section (use MIT license)
+
+  Keep the total length under 200 lines. Use real information from
+  the project code, not placeholder text.</code></pre>
+    <p><strong>為什麼有效：</strong>定義了確切的文件結構，設定了長度限制，並明確說明要使用真實資訊。Claude 將精確遵循這個藍圖。</p>
+
+    <h3>好提示詞 11：迭代改進</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a CSS stylesheet for the documentation website. Start with
+  just the basic layout (sidebar + main content area). Don't add
+  colors, fonts, or decorations yet. I want to approve the layout
+  first, then we'll add visual styling in the next step.</code></pre>
+    <p><strong>為什麼有效：</strong>將關注點分離（版面配置與樣式），讓你一次審查和批准一個方面。這防止了在版面配置錯誤時不得不重做視覺工作。</p>
+
+    <h3>好提示詞 12：多檔案協調</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add a "forgot password" feature. This requires changes in multiple files:
+
+  1. models/user.py: Add a password_reset_token field and a method
+     to generate a random token with a 1-hour expiration
+  2. routes/auth.py: Add two new endpoints:
+     - POST /forgot-password (accepts email, sends reset link)
+     - POST /reset-password (accepts token and new password)
+  3. templates/forgot_password.html: A form that asks for email
+  4. templates/reset_password.html: A form that asks for new password
+  5. tests/test_password_reset.py: Tests for the entire flow
+
+  Implement them in this order. Show me each file before moving to
+  the next one.</code></pre>
+    <p><strong>為什麼有效：</strong>將跨檔案的功能拆分為逐檔案的任務，指定了實作順序，並在每一步要求審查。這防止了 Claude 在不同檔案之間做出不一致的假設。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="bad-prompts">6.12 差的提示詞範例（以及如何改進）</h2>
+
+    <p>從差的提示詞中學習與研究好的提示詞同樣有價值。以下是 12 個常見的提示詞錯誤，附有解釋和改進版本。</p>
+
+    <h3>差提示詞 1：太模糊</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Make the code better.</code></pre>
+    <p><strong>為什麼失敗：</strong>「更好」對不同的人意味著不同的事情。更快？更易讀？更安全？更好的變數名？Claude 不知道要改善哪個方面或更改哪些檔案。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Improve the readability of process_data() in data_handler.py.
+  Break the 80-line function into smaller helper functions, use
+  descriptive variable names instead of single letters, and add
+  docstrings to each new function.</code></pre>
+
+    <h3>差提示詞 2：太寬泛</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Rewrite the entire project in TypeScript.</code></pre>
+    <p><strong>為什麼失敗：</strong>重寫整個專案是一個龐大的任務，可能會產生錯誤、遺漏邊界情況，並需要多次迭代。Claude 無法在單次操作中保持一個大型專案的完整上下文。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Let's convert this project from JavaScript to TypeScript
+  one file at a time. Start with utils.js since it has no dependencies
+  on other files. Convert it to TypeScript with proper type annotations.
+  We'll do the other files in future steps.</code></pre>
+
+    <h3>差提示詞 3：目標不明確</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Fix the bug.</code></pre>
+    <p><strong>為什麼失敗：</strong>哪個 Bug？在哪個檔案？症狀是什麼？期望的行為是什麼？Claude 無法讀取你的想法。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Fix the bug in routes/checkout.py where the calculate_total
+  function returns 0 when the cart has more than 10 items. The expected
+  behavior is that it sums up all item prices regardless of cart size.
+  The error was introduced in the most recent commit.</code></pre>
+
+    <h3>差提示詞 4：矛盾的指令</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a minimal, simple login page with advanced animations,
+  social media integration, two-factor authentication, and
+  biometric support.</code></pre>
+    <p><strong>為什麼失敗：</strong>「最小化和簡單」與一長串進階功能相矛盾。Claude 不得不猜測應該優先哪條指令。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Create a login page with username/password fields and a
+  submit button. Keep the design clean and simple. No animations
+  or third-party integrations for now -- we'll add those later in
+  separate steps.</code></pre>
+
+    <h3>差提示詞 5：沒有專案上下文</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add a database.</code></pre>
+    <p><strong>為什麼失敗：</strong>什麼類型的資料庫？應該儲存什麼資料？應該使用什麼 ORM？如何連接？Claude 需要上下文來做出好的決策。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Add a SQLite database to this Flask project using SQLAlchemy.
+  Create a database model for tasks with fields: id (auto-increment),
+  title (string, required), status (string, default "pending"),
+  created_at (datetime, auto-set). Put the model in models/task.py
+  and the database initialization in database.py.</code></pre>
+
+    <h3>差提示詞 6：假設 Claude 記得之前的工作階段</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Continue from where we left off yesterday.</code></pre>
+    <p><strong>為什麼失敗：</strong>每個 Claude Code 工作階段都是全新的開始。Claude 不記得之前的工作階段。它不知道你昨天做了什麼。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: I'm building a blog platform in phases. Phases 1-3 are
+  complete (project setup, database models, and authentication).
+  Read the current codebase to see what's been done. We're starting
+  Phase 4: blog post CRUD operations. Create endpoints for creating,
+  reading, updating, and deleting blog posts.</code></pre>
+
+    <h3>差提示詞 7：一個提示詞中包含多個不相關的任務</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Fix the login bug, add export to CSV, update the README, change all
+  tabs to spaces, add dark mode to the website, and write tests for
+  the payment module.</code></pre>
+    <p><strong>為什麼失敗：</strong>一個提示詞中包含六個不相關的任務是產生混亂的配方。Claude 可能會有些做得好有些做得差，如果出了問題，很難知道是哪個任務導致的。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Let's work on one task at a time. First, fix the login bug
+  in routes/auth.py. The bug is: users who have a space in their
+  username can't log in because the username is not being trimmed
+  before the database lookup. Fix this by adding .strip() to the
+  username before querying.</code></pre>
+
+    <h3>差提示詞 8：沒有驗收標準</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Make the search faster.</code></pre>
+    <p><strong>為什麼失敗：</strong>「更快」有多快？目前速度是多少？目標是什麼？沒有可衡量的標準，Claude 無法知道任務何時完成。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: The search_products function in search.py currently takes
+  about 3 seconds when searching 50,000 products. Optimize it to
+  return results in under 500ms. The current approach loops through
+  every product -- consider adding a database index or using a
+  more efficient query pattern.</code></pre>
+
+    <h3>差提示詞 9：給出解決方案而不是描述問題</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add a try-except block around line 42 of data.py.</code></pre>
+    <p><strong>為什麼失敗：</strong>你在告訴 Claude 解決方案而沒有解釋問題。也許 try-except 不是最好的修復方法。也許真正的問題在上游。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Line 42 of data.py crashes with a KeyError when the input
+  dictionary doesn't contain the "email" key. What's the best way to
+  handle this? Should we add a default value, validate the input
+  earlier, or add error handling at line 42? Recommend the best
+  approach for this specific case.</code></pre>
+
+    <h3>差提示詞 10：不切實際的期望</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Build me a complete e-commerce platform like Amazon with user
+  accounts, product search, shopping cart, payment processing,
+  order tracking, seller dashboard, recommendation engine, and
+  mobile app.</code></pre>
+    <p><strong>為什麼失敗：</strong>亞馬遜花了數千名工程師幾十年來建造。沒有任何單個提示詞（甚至很多提示詞）可以複製它。Claude Code 很強大，但它在聚焦的、範圍明確的任務上效果最好。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Build a simple online store with these features:
+  - A product listing page showing 10 sample products with name,
+    price, and image
+  - A shopping cart that stores items in the browser's localStorage
+  - A checkout page that collects name, email, and address
+    (no real payment processing -- just a confirmation page)
+  Use Python Flask for the backend and plain HTML/CSS for the frontend.</code></pre>
+
+    <h3>差提示詞 11：忘記提及現有程式碼</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a User class with name, email, and password fields.</code></pre>
+    <p><strong>為什麼失敗：</strong>如果你的專案中已經存在一個 User 類別，Claude 可能會建立一個重複的。或者它可能使用與專案已有 ORM 不同的 ORM。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Add a "phone_number" field to the existing User class in
+  models/user.py. Use the same patterns as the existing fields
+  (SQLAlchemy column definitions). Make it optional (nullable=True)
+  with a maximum length of 20 characters.</code></pre>
+
+    <h3>差提示詞 12：沒有結構的意識流</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want something that takes a list and then does sorting but not
+  regular sorting more like custom sorting where you can pass a key
+  function and it should also handle None values by putting them at
+  the end oh and it should be stable and work with any type.</code></pre>
+    <p><strong>為什麼失敗：</strong>這是一段沒有結構的意識流段落。需求混在一起，容易被遺漏。</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; IMPROVED: Create a function called custom_sort that sorts a list
+  with these requirements:
+
+  1. Accept a list and an optional key function (like Python's sorted)
+  2. Handle None values by placing them at the end of the sorted result
+  3. Use a stable sort algorithm (equal elements keep original order)
+  4. Work with any comparable type (int, str, float, etc.)
+  5. Return a new sorted list (don't modify the original)
+
+  Example:
+    custom_sort([3, None, 1, None, 2]) -> [1, 2, 3, None, None]
+    custom_sort(["banana", None, "apple"]) -> ["apple", "banana", None]</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="patterns-cheatsheet">6.13 提示詞模式快速參考</h2>
+
+    <p>以下是一個實用短語參考表，你可以混合搭配使用：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>你想要什麼</th>
+          <th>使用的短語</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>在編碼之前先取得計畫</td><td>"Show me your plan first. Don't write any code yet."（先展示你的計畫。不要寫任何程式碼。）</td></tr>
+        <tr><td>限制範圍到一個檔案</td><td>"Only modify [filename]. Don't touch any other files."（只修改 [檔案名稱]。不要觸碰其他任何檔案。）</td></tr>
+        <tr><td>保留現有行為</td><td>"Don't change the function's behavior. Same inputs, same outputs."（不要改變函數的行為。相同的輸入，相同的輸出。）</td></tr>
+        <tr><td>在安全的位置建立</td><td>"Put all new files in a folder called [name]/. Don't overwrite existing files."（將所有新檔案放在名為 [名稱]/ 的資料夾中。不要覆蓋現有檔案。）</td></tr>
+        <tr><td>取得逐步工作</td><td>"Do this in phases. Complete Phase 1 and wait for my approval."（分階段完成。完成第 1 階段後等待我的批准。）</td></tr>
+        <tr><td>設定受眾水準</td><td>"Explain this for someone who has never used [X] before."（為從未使用過 [X] 的人解釋。）</td></tr>
+        <tr><td>取得帶解釋的程式碼</td><td>"Add comments explaining every line of code."（新增註解解釋每一行程式碼。）</td></tr>
+        <tr><td>防止刪除</td><td>"Don't delete any existing functions, even if they seem unused."（不要刪除任何現有函數，即使它們看起來未被使用。）</td></tr>
+        <tr><td>請求特定格式</td><td>"Present this as a markdown table / numbered list / code block."（以 Markdown 表格/編號列表/程式碼區塊形式呈現。）</td></tr>
+        <tr><td>請求驗證</td><td>"After making changes, run the tests and show me the results."（更改後，執行測試並展示結果。）</td></tr>
+        <tr><td>比較選項</td><td>"Don't choose yet. Show me 3 approaches with pros and cons."（先不要選擇。展示 3 種方案及其優缺點。）</td></tr>
+        <tr><td>匹配現有風格</td><td>"Follow the coding style used in the rest of this project."（遵循專案其餘部分使用的編碼風格。）</td></tr>
+        <tr><td>避免外部相依性</td><td>"Use only the standard library. No third-party packages."（僅使用標準函式庫。不使用第三方套件。）</td></tr>
+        <tr><td>請求預演</td><td>"Show me the diff of what you would change. Don't apply it yet."（展示你將要更改的 diff。不要立即套用。）</td></tr>
+        <tr><td>請求進度總結</td><td>"List everything we've done so far and any remaining tasks."（列出我們到目前為止所做的所有事情和剩餘的任務。）</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <h2 id="summary">6.14 章節總結</h2>
+
+    <p>Claude Code 有效提示詞工程的關鍵原則：</p>
+
+    <ol>
+      <li><strong>要具體：</strong>指定你想更改的確切檔案、函數和行為。</li>
+      <li><strong>定義範圍：</strong>告訴 Claude 應該觸碰哪些檔案以及不應該觸碰哪些檔案。</li>
+      <li><strong>設定約束：</strong>明確說明 Claude 不應該做什麼。</li>
+      <li><strong>給出範例：</strong>輸入/輸出範例消除歧義。</li>
+      <li><strong>分階段工作：</strong>將大型任務分解為小的、可審查的步驟。</li>
+      <li><strong>先請求計畫：</strong>在編寫程式碼之前審查方案。</li>
+      <li><strong>指定受眾：</strong>告訴 Claude 誰將閱讀輸出以及他們的知識水準。</li>
+      <li><strong>請求解釋：</strong>讓 Claude 解釋其決策，而不只是產生程式碼。</li>
+      <li><strong>防止覆蓋：</strong>明確說「不要覆蓋」並指定新檔案的位置。</li>
+      <li><strong>一次一個任務：</strong>每個提示詞聚焦於一個單一的、清晰的目標。</li>
+    </ol>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 黃金法則</div>
+      <p>如果你的提示詞可以被多種方式解讀，那它就不夠具體。把你的提示詞重新讀一遍，問自己：「一個聰明但會字面理解的助手會誤解這個嗎？」如果是，新增更多細節。你花在編寫清晰提示詞上的幾秒鐘額外時間，將為你節省數分鐘（甚至數小時）的返工。</p>
+    </div>
+
+    <nav class="page-nav">
+      <a href="05-workflows.html" class="prev">
+        <span class="nav-label">&#8592; 上一章</span>
+        <span class="nav-title">常見工作流</span>
+      </a>
+      <a href="07-command-reference.html" class="next">
+        <span class="nav-label">下一章 &#8594;</span>
+        <span class="nav-title">命令參考</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

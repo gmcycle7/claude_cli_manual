@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLAUDE.md 指南 - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/17-claudemd-guide.html">EN</a>
+        <a href="../zh/17-claudemd-guide.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html" class="active"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>CLAUDE.md 指南</span>
+    </div>
+
+    <h1>CLAUDE.md 指南</h1>
+    <p>本章是關於 <code>CLAUDE.md</code> 檔案的完整指南。<code>CLAUDE.md</code> 是 Claude Code 的「專案記憶」&mdash; 它讓 Claude 在每次啟動時都能了解您的專案背景、程式碼慣例和工作規則。掌握 <code>CLAUDE.md</code> 的使用方法，可以讓 Claude Code 的回應品質大幅提升。</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>如果您只學一件事來改善 Claude Code 的使用體驗，那就是建立一個好的 <code>CLAUDE.md</code> 檔案。它是影響 Claude 回應品質最重要的單一因素。</p>
+    </div>
+
+    <!-- ===== 什麼是 CLAUDE.md ===== -->
+    <h2>什麼是 CLAUDE.md？</h2>
+
+    <p><code>CLAUDE.md</code> 是一個 Markdown 檔案，放在專案的根目錄中。每次您啟動 Claude Code 時，它會自動讀取這個檔案，作為對話的背景資訊。您可以把它想像成：</p>
+
+    <ul>
+      <li><strong>專案記憶</strong> &mdash; Claude 不會記住上一次對話的內容，但它每次都會讀取 <code>CLAUDE.md</code>，所以這個檔案就是 Claude 的「長期記憶」。</li>
+      <li><strong>新成員入職文件</strong> &mdash; 就像您給新加入團隊的同事一份專案說明書一樣，<code>CLAUDE.md</code> 告訴 Claude 如何在您的專案中正確地工作。</li>
+      <li><strong>風格指南</strong> &mdash; 它告訴 Claude 您的程式碼慣例、命名規則和偏好設定，確保生成的程式碼與您的現有程式碼風格一致。</li>
+    </ul>
+
+    <h3>沒有 CLAUDE.md 會怎樣？</h3>
+    <p>沒有 <code>CLAUDE.md</code>，Claude Code 仍然可以正常工作，但它不了解您的專案背景。例如：</p>
+    <ul>
+      <li>它不知道您的專案使用 TypeScript 還是 JavaScript</li>
+      <li>它不知道您偏好使用 <code>const</code> 還是 <code>let</code></li>
+      <li>它不知道建置命令是 <code>npm run build</code> 還是 <code>yarn build</code></li>
+      <li>它不知道您的專案架構是怎麼組織的</li>
+    </ul>
+    <p>有了 <code>CLAUDE.md</code>，Claude 從一開始就知道所有這些資訊，能夠給出更準確、更符合您專案風格的回應。</p>
+
+    <!-- ===== 放在哪裡 ===== -->
+    <h2>CLAUDE.md 放在哪裡？</h2>
+
+    <p>Claude Code 會在幾個不同的位置尋找 <code>CLAUDE.md</code> 檔案。每個位置都有不同的用途：</p>
+
+    <h3>1. 專案根目錄（最常用）</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>my-project/
+├── CLAUDE.md          ← 放在這裡
+├── package.json
+├── src/
+│   └── ...
+└── ...</code></pre>
+    <p>這是最常見的位置。該檔案會被所有在此專案中啟動 Claude Code 的人共享（如果提交到 Git）。</p>
+
+    <h3>2. 使用者家目錄（個人全域設定）</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>~/.claude/CLAUDE.md</code></pre>
+    <p>放在家目錄的 <code>CLAUDE.md</code> 會套用到您所有的專案。適合放一些個人偏好，例如「我偏好繁體中文回覆」或「總是使用 TypeScript」。</p>
+
+    <h3>3. 子目錄（針對特定模組）</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>my-project/
+├── CLAUDE.md              ← 專案通用規則
+├── frontend/
+│   ├── CLAUDE.md          ← 前端專用規則
+│   └── src/
+└── backend/
+    ├── CLAUDE.md          ← 後端專用規則
+    └── src/</code></pre>
+    <p>當 Claude 在某個子目錄中處理檔案時，它也會讀取該子目錄中的 <code>CLAUDE.md</code>。這在大型專案中非常有用，可以為不同模組設定不同的規則。</p>
+
+    <h3>載入優先順序</h3>
+    <p>Claude Code 會按照以下順序讀取 <code>CLAUDE.md</code> 檔案，後面的內容會補充（而非覆蓋）前面的內容：</p>
+    <ol>
+      <li><code>~/.claude/CLAUDE.md</code>（個人全域設定）</li>
+      <li>專案根目錄的 <code>CLAUDE.md</code>（專案設定）</li>
+      <li>當前工作目錄或相關子目錄的 <code>CLAUDE.md</code>（模組設定）</li>
+    </ol>
+
+    <!-- ===== 寫什麼內容 ===== -->
+    <h2>CLAUDE.md 裡應該寫什麼？</h2>
+
+    <p>一個好的 <code>CLAUDE.md</code> 檔案通常包含以下幾個部分：</p>
+
+    <h3>1. 專案概述</h3>
+    <p>簡短描述專案是什麼、做什麼用的。這幫助 Claude 理解大局。</p>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># 專案概述
+
+這是一個使用 React + TypeScript 建構的電子商務網站前端。
+後端 API 使用 Node.js + Express，資料庫使用 PostgreSQL。
+目前處於開發階段，預計下個月發佈 MVP。</code></pre>
+
+    <h3>2. 程式碼慣例</h3>
+    <p>告訴 Claude 您的程式碼風格和慣例，確保生成的程式碼與現有程式碼一致。</p>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># 程式碼慣例
+
+- 使用 TypeScript，不使用 JavaScript
+- 使用 `const` 宣告變數，除非確實需要重新賦值才使用 `let`，永遠不使用 `var`
+- 使用箭頭函式，除非需要 `this` 綁定
+- 使用單引號（'），不使用雙引號（"）
+- 縮排使用 2 個空格
+- 檔案名稱使用 kebab-case（如 `user-profile.tsx`）
+- 元件名稱使用 PascalCase（如 `UserProfile`）
+- 函式和變數名稱使用 camelCase（如 `getUserData`）</code></pre>
+
+    <h3>3. 專案架構</h3>
+    <p>描述專案的資料夾結構和各部分的用途。</p>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># 專案架構
+
+```
+src/
+├── components/     # React 元件
+│   ├── common/     # 通用元件（按鈕、輸入框等）
+│   ├── layout/     # 版面元件（導覽列、側邊欄等）
+│   └── features/   # 功能元件（購物車、產品列表等）
+├── hooks/          # 自訂 React Hooks
+├── services/       # API 呼叫和外部服務
+├── utils/          # 工具函式
+├── types/          # TypeScript 型別定義
+└── styles/         # 全域樣式和主題
+```</code></pre>
+
+    <h3>4. 建置與執行命令</h3>
+    <p>列出常用的命令，讓 Claude 知道如何建置、測試和執行您的專案。</p>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># 常用命令
+
+- 安裝相依套件：`npm install`
+- 啟動開發伺服器：`npm run dev`
+- 建置專案：`npm run build`
+- 執行測試：`npm test`
+- 執行單一測試檔案：`npm test -- --testPathPattern=filename`
+- 檢查程式碼風格：`npm run lint`
+- 格式化程式碼：`npm run format`</code></pre>
+
+    <h3>5. 規則與限制</h3>
+    <p>設定 Claude 應該遵守的規則和限制。</p>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># 規則
+
+- 不要修改 `src/config/` 目錄下的檔案，除非我明確要求
+- 新增元件時，必須同時建立對應的測試檔案
+- 所有 API 呼叫必須經過 `src/services/api.ts` 中的包裝函式
+- 不要使用 `any` 型別，如果型別不明確，請先問我
+- 提交訊息使用英文，遵循 Conventional Commits 格式
+- 不要刪除現有的註釋，除非註釋內容已過時</code></pre>
+
+    <!-- ===== 如何建立 ===== -->
+    <h2>如何建立 CLAUDE.md？</h2>
+
+    <h3>方法一：使用 /init 命令（推薦）</h3>
+    <p>最簡單的方式是讓 Claude Code 自動幫您建立。在專案目錄中啟動 Claude Code，然後輸入：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>/init</code></pre>
+    <p>Claude 會分析您的專案結構、讀取設定檔（如 <code>package.json</code>、<code>tsconfig.json</code> 等），然後自動生成一個 <code>CLAUDE.md</code> 檔案。您可以在此基礎上進行修改和補充。</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p><code>/init</code> 生成的檔案是一個很好的起點，但通常需要您根據實際情況進行調整。花幾分鐘檢查和修改它，會讓 Claude Code 的使用體驗好很多。</p>
+    </div>
+
+    <h3>方法二：手動建立</h3>
+    <p>您也可以手動建立 <code>CLAUDE.md</code> 檔案。在專案根目錄中建立一個新的文字檔案：</p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># macOS/Linux
+touch CLAUDE.md
+
+# 或者直接在編輯器中建立
+code CLAUDE.md    # VS Code
+nano CLAUDE.md    # 終端編輯器</code></pre>
+    <p>然後在檔案中寫入相關內容。您可以參考下面的範本。</p>
+
+    <h3>方法三：在對話中讓 Claude 建立</h3>
+    <p>您也可以在 Claude Code 對話中直接請求：</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>請分析這個專案並建立一個 CLAUDE.md 檔案。包含專案概述、
+程式碼慣例、架構描述、建置命令和工作規則。</code></pre>
+
+    <!-- ===== 完整範本 ===== -->
+    <h2>完整範本</h2>
+
+    <h3>範本一：Web 前端專案</h3>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># 專案概述
+
+TaskFlow 是一個任務管理 Web 應用程式，使用 React 18 + TypeScript 建構。
+使用 Vite 作為建置工具，TailwindCSS 進行樣式設計，Zustand 管理狀態。
+後端 API 在另一個倉庫中（taskflow-api），本專案僅包含前端程式碼。
+
+# 技術棧
+
+- React 18 + TypeScript 5
+- Vite 5（建置工具）
+- TailwindCSS 3（樣式）
+- Zustand（狀態管理）
+- React Router v6（路由）
+- Vitest + Testing Library（測試）
+- ESLint + Prettier（程式碼品質）
+
+# 專案架構
+
+```
+src/
+├── components/        # React 元件
+│   ├── common/        # 通用 UI 元件（Button, Input, Modal 等）
+│   ├── layout/        # 版面元件（Header, Sidebar, Footer）
+│   └── features/      # 功能元件
+│       ├── tasks/     # 任務相關元件
+│       ├── projects/  # 專案相關元件
+│       └── auth/      # 認證相關元件
+├── hooks/             # 自訂 Hooks
+├── services/          # API 服務層
+├── stores/            # Zustand 狀態儲存
+├── types/             # TypeScript 型別定義
+├── utils/             # 工具函式
+├── styles/            # 全域樣式
+└── __tests__/         # 測試檔案
+```
+
+# 程式碼慣例
+
+- 使用函式元件和 Hooks，不使用 Class 元件
+- 使用 `const` 箭頭函式定義元件：`const MyComponent: React.FC = () =&gt; { ... }`
+- Props 型別命名：`元件名 + Props`（如 `TaskCardProps`）
+- 自訂 Hook 以 `use` 開頭（如 `useTaskList`）
+- 使用具名匯出（named export），不使用預設匯出（default export）
+- CSS 類名使用 TailwindCSS，不寫自訂 CSS（除非必要）
+- 每個元件一個檔案，檔案名與元件名相同
+
+# 常用命令
+
+- `npm install` — 安裝相依套件
+- `npm run dev` — 啟動開發伺服器（http://localhost:5173）
+- `npm run build` — 建置生產版本
+- `npm run preview` — 預覽生產建置
+- `npm test` — 執行所有測試
+- `npm run test:watch` — 監視模式執行測試
+- `npm run lint` — 執行 ESLint 檢查
+- `npm run format` — 使用 Prettier 格式化程式碼
+
+# 規則
+
+- 不要修改 `src/config/` 下的環境設定檔
+- API 呼叫只能透過 `src/services/` 中的函式進行
+- 新增元件時必須建立對應的測試檔案
+- 避免使用 `any` 型別
+- 提交前確保 `npm run lint` 和 `npm test` 通過
+- 元件檔案不應超過 200 行，超過時應拆分</code></pre>
+
+    <h3>範本二：資料分析專案</h3>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># 專案概述
+
+這是一個銷售資料分析專案，使用 Python 處理和分析公司的銷售資料。
+資料來源是 CSV 檔案，分析結果輸出為圖表和報告。
+使用 Jupyter Notebook 進行互動式分析。
+
+# 技術棧
+
+- Python 3.11
+- pandas（資料處理）
+- matplotlib + seaborn（資料視覺化）
+- scikit-learn（機器學習模型）
+- Jupyter Notebook（互動式分析）
+
+# 專案架構
+
+```
+├── data/
+│   ├── raw/           # 原始資料（不要修改）
+│   ├── processed/     # 處理後的資料
+│   └── output/        # 輸出結果
+├── notebooks/         # Jupyter Notebooks
+│   ├── 01-exploration.ipynb    # 資料探索
+│   ├── 02-cleaning.ipynb       # 資料清理
+│   └── 03-analysis.ipynb       # 分析與建模
+├── src/
+│   ├── data_loader.py     # 資料載入函式
+│   ├── preprocessing.py   # 資料預處理
+│   ├── analysis.py        # 分析函式
+│   └── visualization.py   # 視覺化函式
+├── tests/                 # 測試
+├── requirements.txt       # Python 相依套件
+└── CLAUDE.md
+```
+
+# 程式碼慣例
+
+- 遵循 PEP 8 風格指南
+- 函式和變數使用 snake_case
+- 類別名稱使用 PascalCase
+- 每個函式都要有 docstring（使用 Google 風格）
+- 型別提示（type hints）用於所有函式參數和回傳值
+- 每行不超過 88 個字元（使用 Black 格式化工具的預設值）
+
+# 常用命令
+
+- `pip install -r requirements.txt` — 安裝相依套件
+- `jupyter notebook` — 啟動 Jupyter Notebook
+- `python -m pytest tests/` — 執行測試
+- `python src/analysis.py` — 執行分析腳本
+- `black src/` — 格式化程式碼
+- `flake8 src/` — 檢查程式碼風格
+
+# 規則
+
+- 絕對不要修改 `data/raw/` 目錄下的原始資料
+- 處理後的資料存放在 `data/processed/` 中
+- 圖表和報告輸出到 `data/output/`
+- 資料路徑使用 `pathlib.Path`，不使用字串拼接
+- 大型資料集不要提交到 Git（已在 .gitignore 中設定）
+- Notebook 中的程式碼如果會重複使用，應提取到 `src/` 中的模組</code></pre>
+
+    <!-- ===== 進階模式 ===== -->
+    <h2>進階模式</h2>
+
+    <h3>子目錄專用 CLAUDE.md</h3>
+    <p>在大型專案中，不同的模組可能有不同的慣例。您可以在子目錄中放置額外的 <code>CLAUDE.md</code> 檔案：</p>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># frontend/CLAUDE.md
+
+此目錄包含 React 前端應用程式。
+
+## 特殊規則
+- 所有元件都使用 Storybook 進行視覺化測試
+- 使用 CSS Modules，不使用全域 CSS
+- 每個元件資料夾包含：元件檔案、樣式檔案、測試檔案、Storybook 故事檔案</code></pre>
+
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># backend/CLAUDE.md
+
+此目錄包含 Express 後端 API。
+
+## 特殊規則
+- 所有路由處理函式必須有錯誤處理中介軟體
+- 資料庫查詢使用 Prisma ORM，不寫原生 SQL
+- API 回應遵循 RESTful 慣例，使用正確的 HTTP 狀態碼</code></pre>
+
+    <h3>強制執行標準</h3>
+    <p>您可以在 <code>CLAUDE.md</code> 中使用強調語氣來強制 Claude 遵守某些規則：</p>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># 絕對不要做的事
+
+**永遠不要：**
+- 刪除或修改測試檔案，除非我明確要求
+- 使用 `any` 型別來繞過 TypeScript 錯誤
+- 直接修改 `node_modules/` 中的檔案
+- 將 API 金鑰或密碼寫死在程式碼中
+- 跳過錯誤處理（每個 async 函式都必須有 try-catch 或 .catch()）
+
+**總是要：**
+- 新增函式時加上 JSDoc 註釋
+- 修改 API 端點時更新對應的型別定義
+- 在 Pull Request 描述中說明變更的原因</code></pre>
+
+    <h3>在 CLAUDE.md 中包含範例</h3>
+    <p>如果您有特定的程式碼模式要 Claude 遵循，可以直接在 <code>CLAUDE.md</code> 中放入範例：</p>
+    <pre><div class="code-header"><span class="code-lang">markdown</span><button class="copy-btn">&#9776; Copy</button></div><code># 元件範例
+
+新的 React 元件應該遵循這個模式：
+
+```tsx
+import { type FC } from 'react'
+
+interface MyComponentProps {
+  title: string
+  onAction: () =&gt; void
+}
+
+export const MyComponent: FC&lt;MyComponentProps&gt; = ({ title, onAction }) =&gt; {
+  return (
+    &lt;div className="p-4"&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      &lt;button onClick={onAction}&gt;執行操作&lt;/button&gt;
+    &lt;/div&gt;
+  )
+}
+```</code></pre>
+
+    <!-- ===== 常見錯誤 ===== -->
+    <h2>常見錯誤</h2>
+
+    <p>以下是建立 <code>CLAUDE.md</code> 時常見的錯誤，以及如何避免它們：</p>
+
+    <h3>1. 內容過多</h3>
+    <p><strong>錯誤：</strong>將整個專案文件都放進 <code>CLAUDE.md</code>，使檔案長達數千行。</p>
+    <p><strong>為什麼不好：</strong><code>CLAUDE.md</code> 的內容會佔用 Claude 的上下文視窗。過長的檔案意味著留給實際對話的空間更少。</p>
+    <p><strong>正確做法：</strong>保持簡潔。只包含 Claude 真正需要知道的核心資訊。一般來說，100-300 行就足夠了。</p>
+
+    <h3>2. 內容過少</h3>
+    <p><strong>錯誤：</strong>只寫一行「這是一個 React 專案」。</p>
+    <p><strong>為什麼不好：</strong>這幾乎沒有提供任何有用的背景資訊，和不寫差別不大。</p>
+    <p><strong>正確做法：</strong>至少包含專案概述、關鍵的程式碼慣例和常用命令。</p>
+
+    <h3>3. 與程式碼不同步</h3>
+    <p><strong>錯誤：</strong><code>CLAUDE.md</code> 說使用 JavaScript，但專案已經遷移到 TypeScript。</p>
+    <p><strong>為什麼不好：</strong>Claude 會遵循 <code>CLAUDE.md</code> 中的指示，生成過時的程式碼。</p>
+    <p><strong>正確做法：</strong>當專案有重大變更時，記得更新 <code>CLAUDE.md</code>。您可以要求 Claude「請根據目前的專案狀態更新 CLAUDE.md」。</p>
+
+    <h3>4. 規則互相矛盾</h3>
+    <p><strong>錯誤：</strong>一個地方說「使用 default export」，另一個地方說「使用 named export」。</p>
+    <p><strong>為什麼不好：</strong>Claude 不知道該遵循哪一個規則，可能會隨機選擇。</p>
+    <p><strong>正確做法：</strong>確保所有規則一致。如果有例外情況，明確說明例外的條件。</p>
+
+    <h3>5. 放錯位置</h3>
+    <p><strong>錯誤：</strong>將 <code>CLAUDE.md</code> 放在 <code>src/</code> 子目錄中，以為它會被自動讀取。</p>
+    <p><strong>為什麼不好：</strong>Claude Code 只會在專案根目錄和當前工作目錄中自動尋找 <code>CLAUDE.md</code>。如果您把它放在不相關的子目錄中，它可能不會被讀取。</p>
+    <p><strong>正確做法：</strong>將主要的 <code>CLAUDE.md</code> 放在專案根目錄。只在有特殊需求時才在子目錄中放置額外的 <code>CLAUDE.md</code> 檔案。</p>
+
+    <!-- ===== 讓 CLAUDE.md 更有效的技巧 ===== -->
+    <h2>讓 CLAUDE.md 更有效的技巧</h2>
+
+    <h3>1. 使用清晰的標題結構</h3>
+    <p>使用 Markdown 標題（<code>#</code>、<code>##</code>、<code>###</code>）組織內容，讓 Claude 容易找到相關資訊。</p>
+
+    <h3>2. 具體而非模糊</h3>
+    <p>與其說「使用好的命名」，不如說「函式名使用 camelCase，元件名使用 PascalCase，CSS 類名使用 kebab-case」。</p>
+
+    <h3>3. 包含「為什麼」</h3>
+    <p>當某個規則不明顯時，解釋原因。例如：「不使用 default export，因為這會使重構時的自動重新命名更困難。」</p>
+
+    <h3>4. 保持更新</h3>
+    <p>定期檢查 <code>CLAUDE.md</code> 是否仍然反映專案的當前狀態。一個好的做法是在每次大版本更新或重大重構後，檢查並更新 <code>CLAUDE.md</code>。</p>
+
+    <h3>5. 團隊協作</h3>
+    <p>如果在團隊中使用 Claude Code，將 <code>CLAUDE.md</code> 提交到 Git，讓所有團隊成員共享相同的規則。您也可以在程式碼審查時檢查 <code>CLAUDE.md</code> 的變更。</p>
+
+    <h3>6. 迭代改進</h3>
+    <p>不需要一次就寫出完美的 <code>CLAUDE.md</code>。從基本內容開始，然後根據使用體驗逐步補充。如果您發現 Claude 經常犯某個錯誤，就把正確的做法加到 <code>CLAUDE.md</code> 中。</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; 提示</div>
+      <p>您可以要求 Claude 幫助您改善 <code>CLAUDE.md</code>。例如，輸入「請檢查我的 CLAUDE.md 並建議改進」，Claude 會分析檔案內容並提供最佳化建議。</p>
+    </div>
+
+    <!-- ===== 快速開始清單 ===== -->
+    <h2>快速開始清單</h2>
+    <p>如果您想快速建立一個有效的 <code>CLAUDE.md</code>，按照以下清單操作：</p>
+    <ol>
+      <li><strong>在專案根目錄建立檔案</strong> &mdash; 執行 <code>/init</code> 或手動建立 <code>CLAUDE.md</code></li>
+      <li><strong>寫下專案概述</strong> &mdash; 2-3 句話描述專案是什麼</li>
+      <li><strong>列出技術棧</strong> &mdash; 使用的語言、框架和工具</li>
+      <li><strong>描述資料夾結構</strong> &mdash; 主要資料夾及其用途</li>
+      <li><strong>記錄程式碼慣例</strong> &mdash; 命名規則、格式化偏好</li>
+      <li><strong>列出常用命令</strong> &mdash; 建置、測試、執行的命令</li>
+      <li><strong>設定規則</strong> &mdash; Claude 應該遵守和避免的事項</li>
+      <li><strong>提交到 Git</strong> &mdash; 讓團隊成員都能受益</li>
+    </ol>
+
+    <nav class="page-nav">
+      <a href="16-glossary.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">術語表</span>
+      </a>
+      <a href="18-merge-conflicts.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">合併衝突</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Pages - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/13-github-pages.html" class="active">EN</a>
+        <a href="../zh/13-github-pages.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html" class="active"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>GitHub Pages</span>
+    </div>
+
+    <h1>Chapter 13: Publish Your Website with GitHub Pages</h1>
+
+    <p>You have built a website. You have pushed it to GitHub. But right now, only people who go to your GitHub repository can see the raw code files. How do you turn it into a <em>real, live website</em> that anyone can visit with a URL? That is what GitHub Pages does.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="what-is-hosting">What Does "Hosting" Mean?</h2>
+
+    <p>When you create an HTML file on your computer, you can open it in your browser &mdash; but only <em>you</em> can see it, on <em>your</em> computer. No one else in the world can view it.</p>
+
+    <p><strong>Hosting</strong> means putting your website files on a computer (called a "server") that is connected to the internet 24/7. When someone types your website address into their browser, the server sends them your files.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  WITHOUT HOSTING (only you can see it):
+
+  +----------------+
+  |  Your Computer |     You open index.html
+  |  index.html    | --&gt; in your browser
+  |  style.css     |     Only works on YOUR computer
+  +----------------+
+
+
+  WITH HOSTING (anyone in the world can see it):
+
+  +----------------+       +------------------+       +------------------+
+  |  Your Computer | push  |  GitHub Server   | visit |  Visitor's       |
+  |  index.html    | ----&gt; |  (always online) | &lt;---- |  Browser         |
+  |  style.css     |       |  Serves files    |       |  (anywhere!)     |
+  +----------------+       +------------------+       +------------------+
+                                    |
+                                    v
+                           https://username.github.io/repo-name
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="storing-vs-hosting">Storing Code vs. Hosting a Website</h2>
+
+    <p>This is an important distinction that confuses many beginners:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Storing on GitHub</th>
+          <th>Hosting with GitHub Pages</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>What is it?</strong></td>
+          <td>Saving your code files online</td>
+          <td>Serving your files as a live website</td>
+        </tr>
+        <tr>
+          <td><strong>Who can see it?</strong></td>
+          <td>People who visit your repo on github.com</td>
+          <td>Anyone with the URL, like a normal website</td>
+        </tr>
+        <tr>
+          <td><strong>What do they see?</strong></td>
+          <td>Raw code, file listings, commit history</td>
+          <td>The rendered website (as if opening index.html)</td>
+        </tr>
+        <tr>
+          <td><strong>URL looks like</strong></td>
+          <td><code>github.com/user/repo</code></td>
+          <td><code>user.github.io/repo</code></td>
+        </tr>
+        <tr>
+          <td><strong>Automatic?</strong></td>
+          <td>Yes, when you push</td>
+          <td>No, you need to enable it in settings</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Just pushing your code to GitHub does NOT make it a live website. You need to enable GitHub Pages &mdash; which we will do next.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="what-is-github-pages">What Is GitHub Pages?</h2>
+
+    <p><strong>GitHub Pages</strong> is a free service from GitHub that turns a repository into a live website. It is perfect for:</p>
+
+    <ul>
+      <li>Documentation websites (like this one!)</li>
+      <li>Personal portfolio sites</li>
+      <li>Project landing pages</li>
+      <li>Blogs</li>
+      <li>Any static website (HTML, CSS, JavaScript)</li>
+    </ul>
+
+    <h3>Key facts about GitHub Pages:</h3>
+    <ul>
+      <li><strong>Free</strong> &mdash; no cost for public repositories</li>
+      <li><strong>Automatic</strong> &mdash; updates whenever you push to GitHub</li>
+      <li><strong>HTTPS included</strong> &mdash; your site gets a secure connection automatically</li>
+      <li><strong>Custom domains</strong> &mdash; you can use your own domain name (optional)</li>
+      <li><strong>Limitations:</strong> only for static sites (HTML/CSS/JS). No server-side languages like PHP or Python. No databases. Maximum site size is 1 GB. Bandwidth limit of 100 GB per month.</li>
+    </ul>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p>A "static site" is a website made of plain HTML, CSS, and JavaScript files &mdash; which is exactly what this documentation website is. GitHub Pages is a perfect fit for it.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="setup-steps">Step-by-Step: Enable GitHub Pages</h2>
+
+    <p>Follow these steps carefully. You need your project already pushed to GitHub (see <a href="11-push-to-github.html">Chapter 11</a>).</p>
+
+    <h3>Step 1: Make sure your site is pushed to GitHub</h3>
+
+    <p>Your repository on GitHub should contain your HTML files. If you have not pushed yet, follow Chapter 11 first.</p>
+
+    <p>Verify by visiting <code>https://github.com/YOUR-USERNAME/YOUR-REPO</code> and checking that your files are there.</p>
+
+    <h3>Step 2: Go to repository Settings</h3>
+
+    <ol>
+      <li>Go to your repository page on GitHub (e.g., <code>https://github.com/YOUR-USERNAME/claude-cli-manual</code>)</li>
+      <li>Click the <strong>Settings</strong> tab near the top of the page (it is the last tab, next to "Insights")</li>
+    </ol>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; Warning</div><p>Make sure you click the <strong>repository</strong> Settings, not your <strong>account</strong> Settings. The repository Settings tab is on the repository page itself, in the tab bar that also shows "Code," "Issues," "Pull requests," etc.</p></div>
+
+    <h3>Step 3: Navigate to Pages settings</h3>
+
+    <ol>
+      <li>In the left sidebar of the Settings page, scroll down to the <strong>"Code and automation"</strong> section</li>
+      <li>Click <strong>"Pages"</strong></li>
+    </ol>
+
+    <h3>Step 4: Configure the source</h3>
+
+    <p>On the GitHub Pages settings page:</p>
+
+    <ol>
+      <li>Under <strong>"Source"</strong>, you should see a dropdown that says "Deploy from a branch"</li>
+      <li>Under <strong>"Branch"</strong>, click the dropdown that says "None"</li>
+      <li>Select <strong>"main"</strong> from the dropdown</li>
+      <li>A second dropdown will appear for the folder. Select <strong>"/ (root)"</strong></li>
+      <li>Click <strong>"Save"</strong></li>
+    </ol>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  GitHub Pages Settings:
+
+  Source:   Deploy from a branch
+
+  Branch:   [main]  /  [/ (root)]     [Save]
+              ^              ^
+              |              |
+        Select "main"   Select "/ (root)"
+        from dropdown   from dropdown
+</code></pre>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p><strong>"/ (root)"</strong> means GitHub will look for your website files in the root of your repository. If your <code>index.html</code> is in the root folder, this is correct. If your <code>index.html</code> is in a <code>docs/</code> folder, select <code>/docs</code> instead.</p></div>
+
+    <h3>Step 5: Wait for deployment</h3>
+
+    <p>After clicking Save, GitHub will start building and deploying your site. This usually takes <strong>1-3 minutes</strong>, but can take up to 10 minutes for the first deployment.</p>
+
+    <p>You can check the deployment status:</p>
+    <ol>
+      <li>Go back to the main repository page</li>
+      <li>Look for the <strong>"Environments"</strong> section in the right sidebar</li>
+      <li>You should see "github-pages" listed there</li>
+      <li>Alternatively, click the <strong>"Actions"</strong> tab to see the deployment workflow running</li>
+    </ol>
+
+    <h3>Step 6: Find your website URL</h3>
+
+    <p>After deployment completes:</p>
+    <ol>
+      <li>Go back to <strong>Settings</strong> &rarr; <strong>Pages</strong></li>
+      <li>At the top you should see a green banner: <strong>"Your site is live at..."</strong></li>
+      <li>The URL will be: <code>https://YOUR-USERNAME.github.io/YOUR-REPO/</code></li>
+    </ol>
+
+    <p>For our documentation website example:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>https://YOUR-USERNAME.github.io/claude-cli-manual/</code></pre>
+
+    <h3>Step 7: Visit your live website</h3>
+
+    <p>Click the URL or paste it into your browser. You should see your website!</p>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; Warning</div><p>If your website's folder structure has the HTML files inside a subfolder (like <code>en/</code>), you may need to navigate to that subfolder in the URL:<br><code>https://YOUR-USERNAME.github.io/claude-cli-manual/en/</code><br><br>Alternatively, you can create a simple <code>index.html</code> in the root that redirects to your main page. See the section below.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="redirect-setup">Setting Up a Root Redirect (If Needed)</h2>
+
+    <p>If your documentation files are in the <code>en/</code> folder (like this website), visitors going to <code>https://username.github.io/claude-cli-manual/</code> will not see anything unless you have an <code>index.html</code> in the root.</p>
+
+    <p>Create a simple <code>index.html</code> in the root of your project that redirects to the English version:</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta http-equiv="refresh" content="0; url=en/index.html"&gt;
+  &lt;title&gt;Redirecting...&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Redirecting to &lt;a href="en/index.html"&gt;the documentation&lt;/a&gt;...&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <p>Then push it to GitHub:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add index.html
+git commit -m "Add root redirect to English documentation"
+git push</code></pre>
+
+    <p>Now visitors to <code>https://username.github.io/claude-cli-manual/</code> will automatically be sent to <code>en/index.html</code>.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="updating-site">Updating Your Live Site</h2>
+
+    <p>The best part about GitHub Pages: <strong>every time you push to GitHub, your live website updates automatically!</strong></p>
+
+    <p>The update workflow is exactly the same as Chapter 12:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Make your changes, then:
+git add .
+git commit -m "Update chapter 5 with new examples"
+git push
+
+# Wait 1-2 minutes, then refresh your live website</code></pre>
+
+    <p>GitHub automatically rebuilds and redeploys your site after each push. You do not need to go to Settings or do anything else &mdash; just push.</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>Deployments typically take 1-3 minutes. If you do not see your changes after pushing, wait a couple of minutes and hard-refresh your browser (Ctrl+Shift+R on Windows/Linux, or Cmd+Shift+R on macOS).</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="custom-domain">Using a Custom Domain (Optional)</h2>
+
+    <p>By default, your site lives at <code>username.github.io/repo-name</code>. If you own a domain name (like <code>www.mydocs.com</code>), you can use it instead.</p>
+
+    <h3>Brief overview:</h3>
+
+    <ol>
+      <li><strong>Buy a domain</strong> from a registrar like Namecheap, Google Domains, or Cloudflare</li>
+      <li><strong>Add DNS records</strong> at your registrar pointing to GitHub's servers:
+        <ul>
+          <li>For apex domain (<code>mydocs.com</code>): Add A records pointing to GitHub's IP addresses:
+            <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153</code></pre>
+          </li>
+          <li>For subdomain (<code>www.mydocs.com</code>): Add a CNAME record pointing to <code>YOUR-USERNAME.github.io</code></li>
+        </ul>
+      </li>
+      <li><strong>Configure in GitHub:</strong> Go to Settings &rarr; Pages &rarr; Custom domain &rarr; Enter your domain &rarr; Save</li>
+      <li><strong>Create a CNAME file</strong> in your repository root containing just your domain name:
+        <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>www.mydocs.com</code></pre>
+      </li>
+      <li><strong>Enable HTTPS:</strong> Check "Enforce HTTPS" in the Pages settings (this may take up to 24 hours to become available after setting up the custom domain)</li>
+    </ol>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p>Custom domains are completely optional. The free <code>username.github.io/repo-name</code> URL works perfectly well. Only set up a custom domain if you specifically need one.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="alternatives">Alternatives to GitHub Pages</h2>
+
+    <p>GitHub Pages is not the only way to host a static website. Here are some popular alternatives, all with free tiers:</p>
+
+    <h3>Netlify</h3>
+    <ul>
+      <li><strong>Website:</strong> netlify.com</li>
+      <li><strong>How it works:</strong> Connect your GitHub repo. Netlify automatically deploys on every push.</li>
+      <li><strong>Pros:</strong> Very easy setup, form handling, serverless functions, instant rollbacks, preview deploys for pull requests.</li>
+      <li><strong>Free tier:</strong> 100 GB bandwidth/month, 300 build minutes/month.</li>
+      <li><strong>Best for:</strong> Projects that need more features than GitHub Pages offers.</li>
+    </ul>
+
+    <h3>Vercel</h3>
+    <ul>
+      <li><strong>Website:</strong> vercel.com</li>
+      <li><strong>How it works:</strong> Connect your GitHub repo. Automatic deployments on push.</li>
+      <li><strong>Pros:</strong> Extremely fast global CDN, excellent Next.js support, preview deployments, serverless functions.</li>
+      <li><strong>Free tier:</strong> 100 GB bandwidth/month, unlimited deployments for personal projects.</li>
+      <li><strong>Best for:</strong> JavaScript/React/Next.js projects, but works great for any static site.</li>
+    </ul>
+
+    <h3>Cloudflare Pages</h3>
+    <ul>
+      <li><strong>Website:</strong> pages.cloudflare.com</li>
+      <li><strong>How it works:</strong> Connect your GitHub repo. Automatic deployments.</li>
+      <li><strong>Pros:</strong> Unlimited bandwidth on free tier, global CDN, very fast, Workers integration.</li>
+      <li><strong>Free tier:</strong> Unlimited bandwidth, 500 builds/month, 1 build at a time.</li>
+      <li><strong>Best for:</strong> Sites that expect high traffic (no bandwidth limits!).</li>
+    </ul>
+
+    <h3>Just Opening index.html Locally</h3>
+    <ul>
+      <li><strong>How:</strong> Double-click your <code>index.html</code> file in File Explorer/Finder</li>
+      <li><strong>Pros:</strong> No setup needed at all, works offline, instant</li>
+      <li><strong>Cons:</strong> Only works on your computer, no one else can see it, some features may not work (e.g., fetch requests)</li>
+      <li><strong>Best for:</strong> Quick testing and previewing your site during development</li>
+    </ul>
+
+    <h3>Comparison Table</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>GitHub Pages</th>
+          <th>Netlify</th>
+          <th>Vercel</th>
+          <th>Cloudflare Pages</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Price</td>
+          <td>Free</td>
+          <td>Free tier</td>
+          <td>Free tier</td>
+          <td>Free tier</td>
+        </tr>
+        <tr>
+          <td>Bandwidth</td>
+          <td>100 GB/mo</td>
+          <td>100 GB/mo</td>
+          <td>100 GB/mo</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <td>Custom domain</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td>HTTPS</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td>Auto-deploy on push</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td>Ease of setup</td>
+          <td>Very easy</td>
+          <td>Very easy</td>
+          <td>Easy</td>
+          <td>Easy</td>
+        </tr>
+        <tr>
+          <td>Best for beginners?</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Moderate</td>
+          <td>Moderate</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>For this documentation website, <strong>GitHub Pages is the best choice</strong> because you already have the code on GitHub and the setup takes less than 2 minutes. You do not need any of the extra features that other platforms offer.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="troubleshooting">Troubleshooting GitHub Pages</h2>
+
+    <h3 id="trouble-404">Problem: 404 "Page not found" error</h3>
+
+    <p>You visit your GitHub Pages URL and see a 404 error.</p>
+
+    <p><strong>Possible causes and fixes:</strong></p>
+
+    <ol>
+      <li><strong>GitHub Pages is not enabled.</strong> Go to Settings &rarr; Pages and make sure you have selected a branch and folder.
+
+      </li>
+      <li><strong>Deployment has not finished yet.</strong> Wait 2-5 minutes after enabling Pages. Check the "Actions" tab to see if the deployment is still running.
+
+      </li>
+      <li><strong>No index.html in the root.</strong> GitHub Pages looks for an <code>index.html</code> file in the folder you selected. If your HTML files are in a subfolder like <code>en/</code>, either:
+        <ul>
+          <li>Create a root <code>index.html</code> that redirects (see the redirect section above), or</li>
+          <li>Visit the full path: <code>https://username.github.io/repo-name/en/index.html</code></li>
+        </ul>
+      </li>
+      <li><strong>Wrong branch selected.</strong> Make sure you selected the "main" branch in Pages settings, and that your files are actually on the "main" branch. Check with:
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check which branch you are on
+git branch
+
+# Make sure your files are pushed to main
+git push origin main</code></pre>
+      </li>
+      <li><strong>Repository is private.</strong> GitHub Pages is free for public repositories. For private repos, you need a paid GitHub plan (GitHub Pro, Team, or Enterprise).</li>
+    </ol>
+
+    <h3 id="trouble-css">Problem: CSS not loading (site looks unstyled)</h3>
+
+    <p>Your website loads but looks plain &mdash; no colors, no layout. The CSS is not being applied.</p>
+
+    <p><strong>This is almost always a file path issue.</strong></p>
+
+    <p>The most common cause: your CSS link uses a path that works locally but not on GitHub Pages.</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!-- WRONG: absolute path starting with / --&gt;
+&lt;link rel="stylesheet" href="/assets/css/style.css"&gt;
+
+&lt;!-- RIGHT: relative path --&gt;
+&lt;link rel="stylesheet" href="../assets/css/style.css"&gt;</code></pre>
+
+    <p><strong>Why does this happen?</strong></p>
+
+    <p>When you open a file locally, <code>/assets/css/style.css</code> looks for the <code>assets</code> folder at the root of your file system. On GitHub Pages, the root is <code>username.github.io</code>, not <code>username.github.io/repo-name</code>. So the browser looks for the CSS at the wrong URL.</p>
+
+    <p><strong>How to fix it:</strong></p>
+    <ol>
+      <li>Use <strong>relative paths</strong> instead of absolute paths. For this documentation, HTML files in <code>en/</code> use <code>../assets/css/style.css</code> (go up one folder, then into <code>assets/css/</code>).</li>
+      <li>Check that the path is correct by inspecting in your browser:
+        <ul>
+          <li>Right-click on the page &rarr; "Inspect" (or press F12)</li>
+          <li>Go to the "Console" tab</li>
+          <li>Look for red error messages like <code>404 (Not Found)</code> for CSS or JS files</li>
+          <li>The error will show you what URL the browser tried to load, helping you figure out the correct path</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>A quick way to verify your paths: if your HTML file is at <code>en/10-git-github-guide.html</code> and your CSS is at <code>assets/css/style.css</code>, the relative path from the HTML file to the CSS is <code>../assets/css/style.css</code>. The <code>..</code> goes up one directory (from <code>en/</code> to the project root), then navigates down into <code>assets/css/</code>.</p></div>
+
+    <h3 id="trouble-not-updating">Problem: Changes not showing up after pushing</h3>
+
+    <p>You pushed changes to GitHub, but your live site still shows the old version.</p>
+
+    <p><strong>Cause 1: Browser caching.</strong> Your browser remembers the old version of the page.</p>
+    <p><strong>Fix:</strong> Do a hard refresh:</p>
+    <ul>
+      <li><strong>Windows/Linux:</strong> Press <code>Ctrl + Shift + R</code> (or <code>Ctrl + F5</code>)</li>
+      <li><strong>macOS:</strong> Press <code>Cmd + Shift + R</code></li>
+      <li><strong>Mobile:</strong> Clear browser cache in settings</li>
+    </ul>
+
+    <p>If that does not work, try opening the page in an incognito/private window.</p>
+
+    <p><strong>Cause 2: Deployment still in progress.</strong> GitHub Pages takes 1-3 minutes to rebuild after a push.</p>
+    <p><strong>Fix:</strong> Check the deployment status:</p>
+    <ol>
+      <li>Go to your repository on GitHub</li>
+      <li>Click the <strong>"Actions"</strong> tab</li>
+      <li>Look for the latest workflow run &mdash; it should show a green checkmark when done</li>
+      <li>If it shows a yellow spinner, the deployment is still running. Wait for it to finish.</li>
+      <li>If it shows a red X, the deployment failed. Click on it to see the error details.</li>
+    </ol>
+
+    <p><strong>Cause 3: Push did not actually go through.</strong></p>
+    <p><strong>Fix:</strong> Verify your push succeeded:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check if your local branch is ahead of the remote
+git status</code></pre>
+
+    <p>If you see "Your branch is ahead of 'origin/main'", your push did not go through. Run <code>git push</code> again.</p>
+
+    <h3 id="trouble-js-not-working">Problem: JavaScript not working</h3>
+
+    <p>Same solution as the CSS problem &mdash; check your file paths. Also check the browser console (F12 &rarr; Console) for error messages.</p>
+
+    <pre><div class="code-header"><span class="code-lang">html</span><button class="copy-btn">&#9776; Copy</button></div><code>&lt;!-- Make sure the path is relative and correct --&gt;
+&lt;script src="../assets/js/main.js"&gt;&lt;/script&gt;</code></pre>
+
+    <h3 id="trouble-images">Problem: Images not loading</h3>
+
+    <p>Check these common issues:</p>
+
+    <ol>
+      <li><strong>File path is wrong.</strong> Use relative paths, and make sure the case matches exactly (GitHub Pages is case-sensitive: <code>Image.PNG</code> is different from <code>image.png</code>).</li>
+      <li><strong>Image was not committed.</strong> Check that the image file was actually pushed to GitHub by visiting your repo and looking for it.</li>
+      <li><strong>File name has spaces.</strong> Rename image files to use hyphens instead of spaces: <code>my-image.png</code> instead of <code>my image.png</code>.</li>
+    </ol>
+
+    <!-- ============================================================ -->
+    <h2 id="complete-walkthrough">Complete Walkthrough: This Documentation Website</h2>
+
+    <p>Here is the complete process for publishing the Claude Code CLI Manual as a live website, assuming you have already pushed the code to GitHub (Chapter 11):</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  Step-by-step summary:
+
+  1. Push code to GitHub             (Chapter 11 - already done)
+  2. Go to repo Settings             (click Settings tab)
+  3. Click "Pages" in sidebar        (under "Code and automation")
+  4. Branch: main                    (select from dropdown)
+  5. Folder: / (root)                (select from dropdown)
+  6. Click Save                      (wait 2-3 minutes)
+  7. Visit the URL                   (shown on the Pages settings page)
+
+  Your URL will be:
+  https://YOUR-USERNAME.github.io/claude-cli-manual/en/
+
+  To update the site:
+  - Edit files locally
+  - git add .
+  - git commit -m "description"
+  - git push
+  - Wait 2-3 minutes
+  - Refresh the browser
+</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>Bookmark your GitHub Pages URL! You will visit it often to verify your changes. Share the URL with anyone you want to show your documentation to &mdash; it works like any normal website.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="summary">Summary</h2>
+
+    <ul>
+      <li><strong>Hosting</strong> = making your website accessible on the internet</li>
+      <li><strong>GitHub Pages</strong> = free hosting service from GitHub for static websites</li>
+      <li><strong>Setup</strong> = Settings &rarr; Pages &rarr; select branch &rarr; Save</li>
+      <li><strong>URL</strong> = <code>username.github.io/repo-name</code></li>
+      <li><strong>Updates</strong> = just <code>git push</code> &mdash; the site rebuilds automatically</li>
+      <li><strong>Common issues</strong> = 404 (check index.html and branch), unstyled (check CSS paths), not updating (hard refresh or wait)</li>
+    </ul>
+
+    <p>Congratulations! You now know how to go from code on your computer to a live website the whole world can see. The next chapters cover ready-to-use prompts and cheat sheets to help you work more efficiently with Claude Code.</p>
+
+    <nav class="page-nav">
+      <a href="12-update-github.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Update GitHub</span>
+      </a>
+      <a href="14-ready-to-use-prompts.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Ready-to-Use Prompts</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

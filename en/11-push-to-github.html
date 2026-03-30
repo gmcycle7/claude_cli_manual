@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Push to GitHub - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/11-push-to-github.html" class="active">EN</a>
+        <a href="../zh/11-push-to-github.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html" class="active"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Push to GitHub</span>
+    </div>
+
+    <h1>Chapter 11: Push Your Project to GitHub</h1>
+
+    <p>This chapter provides complete, step-by-step instructions for getting your project onto GitHub. We cover three real scenarios you are likely to encounter. Follow the one that matches your situation.</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p>Before starting, make sure you have a free GitHub account. If you do not have one, go to <strong>github.com</strong> and click "Sign up." You will need an email address, a username, and a password.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="prerequisites">Prerequisites: One-Time Setup</h2>
+
+    <p>Before you can push anything to GitHub, you need Git installed and configured. These steps only need to be done once on your computer.</p>
+
+    <h3>Step 1: Check if Git is installed</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git --version</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output (if installed)</div><p><code>git version 2.43.0</code></p></div>
+
+    <p>If you see a version number, Git is installed. If you get "command not found" or an error:</p>
+
+    <ul>
+      <li><strong>Windows:</strong> Download from <a href="https://git-scm.com/download/win">git-scm.com/download/win</a> and run the installer. Accept all default options.</li>
+      <li><strong>macOS:</strong> Run <code>xcode-select --install</code> in Terminal, or download from <a href="https://git-scm.com/download/mac">git-scm.com/download/mac</a>.</li>
+      <li><strong>Linux:</strong> Run <code>sudo apt install git</code> (Ubuntu/Debian) or <code>sudo dnf install git</code> (Fedora).</li>
+    </ul>
+
+    <h3>Step 2: Configure your name and email</h3>
+
+    <p>Git needs to know who you are so it can label your commits. This must match your GitHub account email.</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git config --global user.name "Your Full Name"
+git config --global user.email "your.email@example.com"</code></pre>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; Warning</div><p>Replace <code>"Your Full Name"</code> and <code>"your.email@example.com"</code> with YOUR actual name and the email you used to sign up for GitHub. The quotes are required.</p></div>
+
+    <p>Verify your settings:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git config --global user.name
+git config --global user.email</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>Your Full Name<br>your.email@example.com</code></p></div>
+
+    <h3>Step 3: Set up authentication</h3>
+
+    <p>GitHub needs to verify it is really you when you push code. The easiest method for beginners is HTTPS with a Personal Access Token (PAT).</p>
+
+    <h4>Creating a Personal Access Token (PAT):</h4>
+    <ol>
+      <li>Go to <strong>github.com</strong> and sign in</li>
+      <li>Click your profile picture (top right corner) &rarr; <strong>Settings</strong></li>
+      <li>Scroll down in the left sidebar and click <strong>Developer settings</strong></li>
+      <li>Click <strong>Personal access tokens</strong> &rarr; <strong>Tokens (classic)</strong></li>
+      <li>Click <strong>Generate new token</strong> &rarr; <strong>Generate new token (classic)</strong></li>
+      <li>Give it a name like "My Computer" in the Note field</li>
+      <li>Set expiration (90 days is a good start; you can always make a new one)</li>
+      <li>Check the <strong>repo</strong> checkbox (this gives full access to your repositories)</li>
+      <li>Click <strong>Generate token</strong> at the bottom</li>
+      <li><strong>IMPORTANT: Copy the token now!</strong> You will never see it again. It looks like <code>ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code></li>
+    </ol>
+
+    <div class="admonition danger"><div class="admonition-title">&#9888; Danger</div><p>Save your Personal Access Token somewhere safe (like a password manager). GitHub will only show it once. If you lose it, you will need to create a new one. <strong>Never share your token or commit it to a repository.</strong></p></div>
+
+    <p>When Git asks for your password during a push, <strong>use this token instead of your GitHub password</strong>. GitHub no longer accepts regular passwords for Git operations.</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p><strong>Windows users:</strong> Git may open a popup window asking for credentials the first time. Enter your GitHub username and paste your Personal Access Token as the password. Windows Credential Manager will save it so you do not have to enter it again.<br><br><strong>macOS users:</strong> You can store credentials in Keychain by running: <code>git config --global credential.helper osxkeychain</code></p></div>
+
+    <!-- ============================================================ -->
+    <!-- SCENARIO 1 -->
+    <!-- ============================================================ -->
+    <h2 id="scenario-1">Scenario 1: Push a Local Project to a NEW GitHub Repository</h2>
+
+    <p>Use this when: <strong>You already have a project folder on your computer and want to put it on GitHub for the first time.</strong></p>
+
+    <h3>Step 1: Create a new repository on GitHub</h3>
+
+    <ol>
+      <li>Go to <strong>github.com</strong> and sign in</li>
+      <li>Click the <strong>+</strong> button in the top-right corner</li>
+      <li>Click <strong>"New repository"</strong></li>
+      <li>Fill in the form:
+        <ul>
+          <li><strong>Repository name:</strong> Choose a name (e.g., <code>my-project</code>). Use lowercase letters and hyphens, no spaces.</li>
+          <li><strong>Description:</strong> (Optional) A short description of your project.</li>
+          <li><strong>Public / Private:</strong> Choose "Public" if you want anyone to see it, or "Private" for only you.</li>
+          <li><strong>IMPORTANT: Do NOT check "Add a README file"</strong></li>
+          <li><strong>IMPORTANT: Do NOT check "Add .gitignore"</strong></li>
+          <li><strong>IMPORTANT: Do NOT select a license</strong></li>
+        </ul>
+      </li>
+      <li>Click <strong>"Create repository"</strong></li>
+    </ol>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; Warning</div><p>It is critical that you do NOT initialize the repository with any files (README, .gitignore, or license). If you do, GitHub will create a commit, and your local repo will have a different history, causing conflicts when you try to push. If you accidentally did this, see Scenario 2 instead.</p></div>
+
+    <p>After creating the repository, GitHub will show you a page with setup instructions. You will see your repository URL, which looks like:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>https://github.com/YOUR-USERNAME/my-project.git</code></pre>
+
+    <p>Keep this page open &mdash; you will need the URL.</p>
+
+    <h3>Step 2: Open your terminal in the project folder</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Navigate to your project folder
+cd /path/to/your/project
+
+# Example:
+cd ~/Documents/my-project</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p><strong>Windows users:</strong> You can open Git Bash in any folder by right-clicking inside the folder in File Explorer and selecting "Git Bash Here." Or use the Terminal in VS Code (which automatically opens in your project folder).</p></div>
+
+    <h3>Step 3: Initialize Git</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git init</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>Initialized empty Git repository in /path/to/your/project/.git/</code></p></div>
+
+    <p>This creates the hidden <code>.git</code> folder. Your project is now a Git repository.</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p>If you see <code>Reinitialized existing Git repository</code>, that means Git was already set up in this folder. That is fine &mdash; no harm done.</p></div>
+
+    <h3>Step 4: Create a .gitignore file</h3>
+
+    <p>Before adding files, create a <code>.gitignore</code> to exclude files that should not be on GitHub.</p>
+
+    <p>Create a file named <code>.gitignore</code> (note the dot at the beginning) in your project root with the following content:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dependencies
+node_modules/
+
+# Environment/secret files
+.env
+.env.local
+
+# Log files
+*.log
+npm-debug.log*</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>For a simple HTML/CSS/JS website (like this documentation), the <code>.gitignore</code> above is perfectly fine. For other project types (Python, Node.js, etc.), search for "&lt;language&gt; .gitignore template" or visit <a href="https://github.com/github/gitignore">github.com/github/gitignore</a> for ready-made templates.</p></div>
+
+    <h3>Step 5: Stage all files</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .</code></pre>
+
+    <p>The dot (<code>.</code>) means "add everything in the current folder." This stages all files (except those listed in <code>.gitignore</code>) for the next commit.</p>
+
+    <p>Verify what was staged:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>On branch main<br><br>No commits yet<br><br>Changes to be committed:<br>&nbsp;&nbsp;(use "git rm --cached &lt;file&gt;..." to unstage)<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;.gitignore<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;index.html<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;style.css<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;script.js</code></p></div>
+
+    <p>All your files should appear in green under "Changes to be committed." If you see files that should not be committed, add them to your <code>.gitignore</code> and run <code>git add .</code> again.</p>
+
+    <h3>Step 6: Create your first commit</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Initial commit"</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>[main (root-commit) 7f3a1b2] Initial commit<br>&nbsp;4 files changed, 120 insertions(+)<br>&nbsp;create mode 100644 .gitignore<br>&nbsp;create mode 100644 index.html<br>&nbsp;create mode 100644 style.css<br>&nbsp;create mode 100644 script.js</code></p></div>
+
+    <p>The <code>-m</code> flag lets you write the commit message inline. "Initial commit" is the standard message for the first commit in a project.</p>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; Warning</div><p>If you get the error <code>Author identity unknown</code>, you skipped the configuration step. Run:<br><code>git config --global user.name "Your Name"</code><br><code>git config --global user.email "your@email.com"</code><br>Then try the commit again.</p></div>
+
+    <h3>Step 7: Connect to GitHub (add remote)</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git remote add origin https://github.com/YOUR-USERNAME/my-project.git</code></pre>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; Warning</div><p>Replace <code>YOUR-USERNAME</code> with your actual GitHub username and <code>my-project</code> with your actual repository name. The URL must match exactly what GitHub shows you.</p></div>
+
+    <p>This command tells Git: "I want to connect this local repo to the GitHub repo, and I am naming this connection 'origin'."</p>
+
+    <p>Verify the remote was added:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git remote -v</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>origin&nbsp;&nbsp;https://github.com/YOUR-USERNAME/my-project.git (fetch)<br>origin&nbsp;&nbsp;https://github.com/YOUR-USERNAME/my-project.git (push)</code></p></div>
+
+    <h3>Step 8: Rename your branch to "main"</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git branch -M main</code></pre>
+
+    <p>This ensures your branch is called "main" (the modern standard). Older versions of Git create a branch called "master" by default. The <code>-M</code> flag forcefully renames it.</p>
+
+    <h3>Step 9: Push to GitHub</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git push -u origin main</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>Enumerating objects: 6, done.<br>Counting objects: 100% (6/6), done.<br>Delta compression using up to 8 threads<br>Compressing objects: 100% (4/4), done.<br>Writing objects: 100% (6/6), 1.23 KiB | 1.23 MiB/s, done.<br>Total 6 (delta 0), reused 0 (delta 0), pack-reused 0<br>To https://github.com/YOUR-USERNAME/my-project.git<br>&nbsp;* [new branch]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main -&gt; main<br>Branch 'main' set up to track remote branch 'main' from 'origin'.</code></p></div>
+
+    <p>The <code>-u</code> flag (short for <code>--set-upstream</code>) links your local <code>main</code> branch to the remote <code>main</code> branch. After this, you can just type <code>git push</code> without specifying <code>origin main</code> every time.</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>If Git asks for your username and password, enter your GitHub username and paste your <strong>Personal Access Token</strong> (NOT your GitHub password) as the password. See the Prerequisites section above.</p></div>
+
+    <h3>Step 10: Verify on GitHub</h3>
+
+    <p>Open your browser and go to <code>https://github.com/YOUR-USERNAME/my-project</code>. You should see all your files listed there. Congratulations &mdash; your project is on GitHub!</p>
+
+    <!-- ============================================================ -->
+    <!-- SCENARIO 2 -->
+    <!-- ============================================================ -->
+    <h2 id="scenario-2">Scenario 2: Connect a Local Folder to an Existing GitHub Repository</h2>
+
+    <p>Use this when: <strong>You already created a repository on GitHub (maybe with a README, .gitignore, or license), and now you want to connect your local project folder to it.</strong></p>
+
+    <p>This is slightly different from Scenario 1 because the GitHub repo already has commits, and your local folder may or may not have its own commits.</p>
+
+    <h3>Method A: The simplest approach (clone, then copy files)</h3>
+
+    <p>This is the easiest method for beginners and avoids all merge conflicts.</p>
+
+    <h4>Step 1: Clone the GitHub repo to a temporary folder</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Go to a temporary location
+cd ~/Desktop
+
+# Clone the repo
+git clone https://github.com/YOUR-USERNAME/my-project.git</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>Cloning into 'my-project'...<br>remote: Enumerating objects: 4, done.<br>remote: Counting objects: 100% (4/4), done.<br>remote: Compressing objects: 100% (3/3), done.<br>remote: Total 4 (delta 0), reused 0 (delta 0), pack-reused 0<br>Receiving objects: 100% (4/4), done.</code></p></div>
+
+    <h4>Step 2: Copy your local project files into the cloned folder</h4>
+
+    <p>Using your file manager (File Explorer on Windows, Finder on macOS), copy all the files from your original project folder into the newly cloned folder. Overwrite any files if asked.</p>
+
+    <p>Or use the terminal:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Copy all files from your project into the cloned repo
+# Adjust paths to match your setup
+cp -r /path/to/your/original/project/* ~/Desktop/my-project/</code></pre>
+
+    <h4>Step 3: Go into the cloned folder</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~/Desktop/my-project</code></pre>
+
+    <h4>Step 4: Stage, commit, and push</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .
+git commit -m "Add project files"
+git push</code></pre>
+
+    <p>That is it! Your files are now on GitHub alongside the README and other files GitHub created.</p>
+
+    <h4>Step 5: (Optional) Replace your original folder</h4>
+
+    <p>You can now delete your original project folder and use the cloned folder as your main project folder going forward. Or move the cloned folder to wherever you prefer.</p>
+
+    <h3>Method B: The advanced approach (merge histories)</h3>
+
+    <p>If you prefer to keep your local repo where it is (and it already has Git history you want to preserve), use this method:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Navigate to your existing project
+cd /path/to/your/project
+
+# Initialize Git (skip if already done)
+git init
+
+# Add your GitHub repo as a remote
+git remote add origin https://github.com/YOUR-USERNAME/my-project.git
+
+# Pull the remote content and allow unrelated histories to merge
+git pull origin main --allow-unrelated-histories
+
+# Stage and commit your files (if needed)
+git add .
+git commit -m "Add local project files"
+
+# Push everything
+git push -u origin main</code></pre>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; Info</div><p>The <code>--allow-unrelated-histories</code> flag is needed because your local repo and the GitHub repo were created independently. Without this flag, Git will refuse to merge them because they have no common ancestor.</p></div>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; Warning</div><p>If Git opens a text editor (like Vim or Nano) asking you to write a merge commit message, you are in Vim. Type <code>:wq</code> and press Enter to save and exit. If you are in Nano, press <code>Ctrl+X</code>, then <code>Y</code>, then Enter.</p></div>
+
+    <!-- ============================================================ -->
+    <!-- SCENARIO 3 -->
+    <!-- ============================================================ -->
+    <h2 id="scenario-3">Scenario 3: Push This Documentation Website to GitHub</h2>
+
+    <p>Let us walk through pushing the Claude Code CLI Manual documentation website (the one you are reading!) to GitHub. This is a concrete, real-world example.</p>
+
+    <h3>Step 1: Create the GitHub repository</h3>
+
+    <ol>
+      <li>Go to <strong>github.com</strong> and sign in</li>
+      <li>Click <strong>+</strong> &rarr; <strong>New repository</strong></li>
+      <li>Repository name: <code>claude-cli-manual</code></li>
+      <li>Description: <code>A beginner-friendly documentation website for Claude Code CLI</code></li>
+      <li>Select <strong>Public</strong></li>
+      <li><strong>Do NOT</strong> check "Add a README file"</li>
+      <li><strong>Do NOT</strong> add .gitignore or license</li>
+      <li>Click <strong>Create repository</strong></li>
+    </ol>
+
+    <h3>Step 2: Open terminal in the project folder</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Navigate to the documentation folder
+cd C:/Users/nxgs/claude_code/claude_cli_manual</code></pre>
+
+    <h3>Step 3: Initialize Git and create .gitignore</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Initialize the repository
+git init</code></pre>
+
+    <p>Create a <code>.gitignore</code> file in <code>C:/Users/nxgs/claude_code/claude_cli_manual/</code> with this content:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code># Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+
+# Temporary files
+*.tmp
+*~</code></pre>
+
+    <h3>Step 4: Verify the project structure</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check what files are in the project
+ls -la</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output (example)</div><p><code>total 16<br>drwxr-xr-x&nbsp; 6 user user 4096 Mar 30 10:00 .<br>drwxr-xr-x&nbsp; 3 user user 4096 Mar 30 09:00 ..<br>drwxr-xr-x&nbsp; 7 user user 4096 Mar 30 10:00 .git<br>-rw-r--r--&nbsp; 1 user user&nbsp;&nbsp;120 Mar 30 10:00 .gitignore<br>drwxr-xr-x&nbsp; 4 user user 4096 Mar 30 09:30 assets<br>drwxr-xr-x&nbsp; 2 user user 4096 Mar 30 10:00 en<br>drwxr-xr-x&nbsp; 2 user user 4096 Mar 30 10:00 zh</code></p></div>
+
+    <h3>Step 5: Stage all files</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .</code></pre>
+
+    <p>Check what is staged:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>On branch main<br><br>No commits yet<br><br>Changes to be committed:<br>&nbsp;&nbsp;(use "git rm --cached &lt;file&gt;..." to unstage)<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;.gitignore<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;assets/css/style.css<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;assets/js/main.js<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;en/index.html<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;en/01-introduction.html<br>&nbsp;&nbsp;&nbsp;&nbsp;new file:&nbsp;&nbsp;&nbsp;en/02-setup.html<br>&nbsp;&nbsp;&nbsp;&nbsp;... (all your HTML files)</code></p></div>
+
+    <h3>Step 6: Commit</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Initial commit: Claude Code CLI Manual documentation website"</code></pre>
+
+    <h3>Step 7: Connect to GitHub and push</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Replace YOUR-USERNAME with your GitHub username
+git remote add origin https://github.com/YOUR-USERNAME/claude-cli-manual.git
+
+# Ensure branch is named "main"
+git branch -M main
+
+# Push to GitHub
+git push -u origin main</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; Expected Output</div><p><code>Enumerating objects: 42, done.<br>Counting objects: 100% (42/42), done.<br>Delta compression using up to 8 threads<br>Compressing objects: 100% (38/38), done.<br>Writing objects: 100% (42/42), 85.30 KiB | 5.02 MiB/s, done.<br>Total 42 (delta 5), reused 0 (delta 0), pack-reused 0<br>remote: Resolving deltas: 100% (5/5), done.<br>To https://github.com/YOUR-USERNAME/claude-cli-manual.git<br>&nbsp;* [new branch]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main -&gt; main<br>Branch 'main' set up to track remote branch 'main' from 'origin'.</code></p></div>
+
+    <h3>Step 8: Verify</h3>
+
+    <p>Visit <code>https://github.com/YOUR-USERNAME/claude-cli-manual</code> in your browser. You should see your folder structure with <code>assets/</code>, <code>en/</code>, and <code>zh/</code> folders.</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>After pushing, you can enable GitHub Pages to make this a live website! See Chapter 13 for the step-by-step instructions.</p></div>
+
+    <!-- ============================================================ -->
+    <!-- COMPLETE QUICK REFERENCE -->
+    <!-- ============================================================ -->
+    <h2 id="quick-reference">Quick Reference: All Commands in Order</h2>
+
+    <p>Here is the complete sequence in one block for easy copy-pasting:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 1. Navigate to your project
+cd /path/to/your/project
+
+# 2. Initialize Git
+git init
+
+# 3. Stage all files
+git add .
+
+# 4. Create your first commit
+git commit -m "Initial commit"
+
+# 5. Add the GitHub remote
+git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+
+# 6. Rename branch to main
+git branch -M main
+
+# 7. Push to GitHub
+git push -u origin main</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- TROUBLESHOOTING -->
+    <!-- ============================================================ -->
+    <h2 id="troubleshooting">Troubleshooting Common Problems</h2>
+
+    <h3 id="error-remote-exists">Error: "remote origin already exists"</h3>
+
+    <p>This means you already added a remote named "origin." You can either update it or remove it and add again:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Option 1: Update the existing remote URL
+git remote set-url origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+
+# Option 2: Remove and re-add
+git remote remove origin
+git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git</code></pre>
+
+    <p>Verify the fix:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git remote -v</code></pre>
+
+    <h3 id="error-not-a-git-repo">Error: "fatal: not a git repository"</h3>
+
+    <p>This means you are not inside a Git repository. You either need to:</p>
+    <ul>
+      <li>Navigate to the correct folder: <code>cd /path/to/your/project</code></li>
+      <li>Initialize Git: <code>git init</code></li>
+    </ul>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check your current directory
+pwd
+
+# Initialize Git if needed
+git init</code></pre>
+
+    <h3 id="error-non-fast-forward">Error: "rejected - non-fast-forward"</h3>
+
+    <p>This means the GitHub repo has commits that your local repo does not have (for example, you created a README on GitHub). You need to pull those changes first:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Pull remote changes and merge with your local changes
+git pull origin main --allow-unrelated-histories
+
+# If Git opens a text editor for a merge message:
+# - In Vim: type :wq and press Enter
+# - In Nano: press Ctrl+X, then Y, then Enter
+
+# Now push again
+git push origin main</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>The easiest way to avoid this error is to create the GitHub repository <strong>without</strong> any initial files (no README, no .gitignore, no license). That way, the remote is empty and there are no conflicting commits.</p></div>
+
+    <h3 id="error-wrong-branch">Error: Pushing to the wrong branch</h3>
+
+    <p>If you accidentally pushed to a branch other than "main":</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check what branch you are on
+git branch
+
+# Switch to main
+git checkout main
+
+# If main does not exist, create it
+git checkout -b main
+
+# Push to main
+git push -u origin main</code></pre>
+
+    <h3 id="error-authentication">Authentication Problems</h3>
+
+    <p>If you see <code>Authentication failed</code> or <code>remote: Permission denied</code>:</p>
+
+    <h4>Problem: Using password instead of token</h4>
+    <p>GitHub no longer accepts passwords. You must use a Personal Access Token. See the Prerequisites section above to create one.</p>
+
+    <h4>Problem: Token expired or wrong</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Clear stored credentials on Windows
+# Open "Credential Manager" from Start menu
+# Go to "Windows Credentials"
+# Find entries for "github.com" and remove them
+# Then try git push again - it will ask for new credentials
+
+# Clear stored credentials on macOS
+git credential-osxkeychain erase
+# Type: host=github.com
+# Type: protocol=https
+# Press Enter twice
+
+# Clear stored credentials on Linux
+# Remove the cached credentials file
+rm ~/.git-credentials</code></pre>
+
+    <p>After clearing credentials, try <code>git push</code> again. Enter your GitHub username and your new Personal Access Token when prompted.</p>
+
+    <h4>Problem: Wrong remote URL</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check your remote URL
+git remote -v
+
+# If the URL is wrong, fix it
+git remote set-url origin https://github.com/CORRECT-USERNAME/CORRECT-REPO.git</code></pre>
+
+    <h3 id="error-large-files">Error: "this exceeds GitHub's file size limit"</h3>
+
+    <p>GitHub has a file size limit of 100 MB. If you have large files, add them to <code>.gitignore</code>:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Add the large file to .gitignore
+echo "large-file.zip" >> .gitignore
+
+# Remove the file from Git's tracking (but keep the file on disk)
+git rm --cached large-file.zip
+
+# Commit the changes
+git add .
+git commit -m "Remove large file from tracking"
+
+# Push again
+git push origin main</code></pre>
+
+    <h3 id="error-nothing-to-commit">Error: "nothing to commit, working tree clean"</h3>
+
+    <p>This means all your changes have already been committed. Check:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># See if there are unpushed commits
+git log origin/main..HEAD
+
+# If you see commits listed, push them:
+git push origin main
+
+# If you see nothing, all your work is already on GitHub!</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="summary">Summary Checklist</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Command</th>
+          <th>What it does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><code>git init</code></td>
+          <td>Turn folder into a Git repo</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><code>git add .</code></td>
+          <td>Stage all files</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><code>git commit -m "message"</code></td>
+          <td>Save a snapshot</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><code>git remote add origin URL</code></td>
+          <td>Connect to GitHub</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><code>git branch -M main</code></td>
+          <td>Name the branch "main"</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><code>git push -u origin main</code></td>
+          <td>Upload to GitHub</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <nav class="page-nav">
+      <a href="10-git-github-guide.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Git &amp; GitHub Guide</span>
+      </a>
+      <a href="12-update-github.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Update GitHub</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

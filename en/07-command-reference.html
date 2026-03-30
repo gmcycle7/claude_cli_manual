@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Reference - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/07-command-reference.html" class="active">EN</a>
+        <a href="../zh/07-command-reference.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Command Reference</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <h1>Chapter 7: Command Reference</h1>
+    <p class="chapter-intro">This is your go-to reference for every command, flag, slash command, and keyboard shortcut available in Claude Code CLI. Bookmark this page &mdash; you will come back to it often. Every entry includes the exact syntax, a plain-English explanation, a real-world example, and the most common mistake beginners make.</p>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>You do not need to memorize all of these commands at once. Start with <code>claude</code>, <code>claude "prompt"</code>, and the slash commands <code>/help</code> and <code>/clear</code>. Add more to your toolbox as you get comfortable.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: STARTING CLAUDE CODE                              -->
+    <!-- ============================================================ -->
+    <h2 id="starting-claude">1. Starting Claude Code</h2>
+    <p>There are three main ways to launch Claude Code from your terminal. Each one serves a different purpose.</p>
+
+    <!-- Command: claude -->
+    <h3 id="cmd-claude">1.1 <code>claude</code> &mdash; Interactive Mode</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>claude</code></td></tr>
+      <tr><th>What it does</th><td>Opens a persistent, interactive chat session inside your terminal. You type messages, Claude responds, and the conversation continues until you exit. Claude can read and write files, run commands, and remember the full context of what you have discussed.</td></tr>
+      <tr><th>When to use it</th><td>Use this when you have an ongoing task that requires back-and-forth conversation &mdash; for example, building a feature step by step, debugging a problem, or exploring a codebase.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Navigate to your project first, then start Claude
+cd ~/my-project
+claude</code></pre>
+
+    <p>Once inside the session you will see a prompt where you can type naturally:</p>
+    <pre><div class="code-header"><span class="code-lang">output</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; What files are in this project?
+
+Claude: I can see the following files in your project directory:
+  - index.html
+  - style.css
+  - app.js
+  - package.json
+  ...</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Starting <code>claude</code> from the wrong directory. Claude reads and writes files relative to where you started the session. If you run <code>claude</code> from your home folder instead of your project folder, Claude may create files in the wrong place or fail to find your code. <strong>Always <code>cd</code> into your project folder first.</strong></p>
+    </div>
+
+    <!-- Command: claude "prompt" -->
+    <h3 id="cmd-claude-prompt">1.2 <code>claude "prompt"</code> &mdash; One-Shot Mode</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>claude "your question or instruction here"</code></td></tr>
+      <tr><th>What it does</th><td>Sends a single prompt to Claude and then enters an interactive session with that initial message already sent. Claude will respond to your prompt and then wait for follow-up messages.</td></tr>
+      <tr><th>When to use it</th><td>Use this when you want to jump straight into a task with an opening instruction, but still want the ability to follow up interactively.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Ask Claude to explain a file, then continue the conversation
+claude "explain the structure of index.html"</code></pre>
+
+    <p><strong>Another example &mdash; starting a coding task:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude "add a dark mode toggle button to my website"</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Forgetting the quotes around your prompt. If you type <code>claude add a dark mode toggle</code> without quotes, the shell may interpret some words as flags or separate arguments, leading to unexpected behavior. <strong>Always wrap your prompt in double quotes.</strong></p>
+    </div>
+
+    <!-- Command: claude -p "prompt" -->
+    <h3 id="cmd-claude-p">1.3 <code>claude -p "prompt"</code> &mdash; Print Mode (Non-Interactive)</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>claude -p "your question or instruction here"</code></td></tr>
+      <tr><th>What it does</th><td>Sends a single prompt to Claude, prints the response to the terminal (stdout), and immediately exits. There is no interactive session &mdash; Claude answers once and you are back at your normal shell prompt. This is sometimes called "headless" or "pipe" mode.</td></tr>
+      <tr><th>When to use it</th><td>Use this when you want a quick, one-off answer that you do not need to follow up on. It is also essential for scripting &mdash; you can capture Claude's output in a variable or pipe it to another command.</td></tr>
+    </table>
+
+    <p><strong>Example &mdash; quick question:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Get a quick answer without entering interactive mode
+claude -p "what does the useState hook do in React?"</code></pre>
+
+    <p><strong>Example &mdash; using in a script:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Save Claude's explanation to a file
+claude -p "write a Python function to check if a number is prime" &gt; prime.py
+
+# Use in a pipeline
+claude -p "list 10 common HTTP status codes" | head -5</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Confusing <code>-p</code> mode with interactive mode. In <code>-p</code> mode, Claude cannot ask you clarifying questions or wait for follow-up instructions. If your task requires back-and-forth, use plain <code>claude</code> or <code>claude "prompt"</code> instead.</p>
+    </div>
+
+    <!-- Quick comparison table -->
+    <h3 id="mode-comparison">1.4 Quick Comparison of Modes</h3>
+    <table class="reference-table">
+      <tr>
+        <th>Mode</th>
+        <th>Command</th>
+        <th>Interactive?</th>
+        <th>Best For</th>
+      </tr>
+      <tr>
+        <td>Interactive</td>
+        <td><code>claude</code></td>
+        <td>Yes</td>
+        <td>Ongoing tasks, exploration, multi-step work</td>
+      </tr>
+      <tr>
+        <td>One-Shot</td>
+        <td><code>claude "prompt"</code></td>
+        <td>Yes (after first response)</td>
+        <td>Starting a session with a specific task</td>
+      </tr>
+      <tr>
+        <td>Print</td>
+        <td><code>claude -p "prompt"</code></td>
+        <td>No</td>
+        <td>Quick answers, scripting, automation</td>
+      </tr>
+    </table>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: SLASH COMMANDS (IN-SESSION)                       -->
+    <!-- ============================================================ -->
+    <h2 id="slash-commands">2. Slash Commands (In-Session)</h2>
+    <p>Slash commands are special commands you type <em>inside</em> an interactive Claude Code session. They start with a forward slash (<code>/</code>) and control the session itself &mdash; they are not prompts sent to the AI. Think of them as controls on a dashboard.</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505;&#65039; Info</div>
+      <p>Slash commands only work inside an active Claude Code session (after you have run <code>claude</code> or <code>claude "prompt"</code>). They will not work at your normal terminal prompt.</p>
+    </div>
+
+    <!-- /help -->
+    <h3 id="cmd-help">2.1 <code>/help</code> &mdash; In-Session Help</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>/help</code></td></tr>
+      <tr><th>What it does</th><td>Displays a list of all available slash commands and keyboard shortcuts directly in your session. It is your built-in cheat sheet.</td></tr>
+      <tr><th>When to use it</th><td>Whenever you forget a command or want to see what options are available. Use it as often as you need &mdash; it does not cost tokens or break your conversation.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /help
+
+Available commands:
+  /help      - Show this help message
+  /clear     - Clear conversation history
+  /compact   - Compact conversation to save context
+  /cost      - Show token usage and cost
+  /doctor    - Check for common issues
+  /init      - Initialize project with CLAUDE.md
+  /review    - Review recent changes
+  /commit    - Commit changes with a message
+  ...</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Trying to use <code>/help</code> at the regular terminal prompt (outside a Claude session). Slash commands only work inside an active session. If you need help before starting a session, use <code>claude --help</code> instead (note the double dash).</p>
+    </div>
+
+    <!-- /clear -->
+    <h3 id="cmd-clear">2.2 <code>/clear</code> &mdash; Clear Conversation</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>/clear</code></td></tr>
+      <tr><th>What it does</th><td>Erases all previous messages from the current conversation. Claude will no longer remember anything you discussed. It is like starting a fresh session without having to exit and re-enter.</td></tr>
+      <tr><th>When to use it</th><td>When you are switching to a completely different task, when the conversation has become confusing, or when Claude seems to be "stuck" on outdated context from earlier in the chat.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /clear
+
+Conversation cleared. Starting fresh.</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Using <code>/clear</code> when you meant to use <code>/compact</code>. Clearing destroys all context &mdash; Claude forgets everything. If you just want to free up token space while keeping the important parts of the conversation, use <code>/compact</code> instead (see below).</p>
+    </div>
+
+    <!-- /compact -->
+    <h3 id="cmd-compact">2.3 <code>/compact</code> &mdash; Compact Conversation</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>/compact</code> or <code>/compact [instructions]</code></td></tr>
+      <tr><th>What it does</th><td>Summarizes the current conversation to reduce the number of tokens being used, while preserving the most important context. This helps you stay within context limits during long sessions. You can optionally provide instructions telling Claude what to focus on when summarizing.</td></tr>
+      <tr><th>When to use it</th><td>During long sessions when you notice Claude starting to forget earlier details, or when you get a warning about approaching context limits. Also useful when you want to "checkpoint" your progress before continuing.</td></tr>
+    </table>
+
+    <p><strong>Example &mdash; basic compact:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /compact
+
+Conversation compacted. Key context preserved.
+Token usage reduced from 45,000 to 8,000.</code></pre>
+
+    <p><strong>Example &mdash; compact with instructions:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /compact focus on the database schema changes we discussed
+
+Conversation compacted with focus on database schema context.</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Waiting too long to compact. If you wait until you hit the context limit, Claude may lose important context before you can compact. Get in the habit of compacting proactively during long sessions &mdash; especially before starting a new phase of work.</p>
+    </div>
+
+    <!-- /cost -->
+    <h3 id="cmd-cost">2.4 <code>/cost</code> &mdash; Show Token Usage</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>/cost</code></td></tr>
+      <tr><th>What it does</th><td>Shows you how many tokens have been used in the current session and the estimated cost. This helps you track your API usage and avoid surprises on your bill.</td></tr>
+      <tr><th>When to use it</th><td>Periodically during a session to check usage, before starting a large task, or when you want to understand how much a conversation is costing.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /cost
+
+Session Cost Summary:
+  Input tokens:  12,450
+  Output tokens:  3,200
+  Total cost:    $0.23
+  Messages:      14</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Ignoring token usage during long sessions. Conversations that go on for hundreds of messages can accumulate significant costs. Check <code>/cost</code> regularly and use <code>/compact</code> to keep usage manageable.</p>
+    </div>
+
+    <!-- /doctor -->
+    <h3 id="cmd-doctor">2.5 <code>/doctor</code> &mdash; Diagnose Issues</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>/doctor</code></td></tr>
+      <tr><th>What it does</th><td>Runs a series of diagnostic checks on your Claude Code installation and environment. It looks for common problems such as missing API keys, outdated versions, broken configurations, network issues, and permission problems.</td></tr>
+      <tr><th>When to use it</th><td>When something is not working right &mdash; Claude is not responding, giving errors, or behaving unexpectedly. Think of it as running a health check on your setup.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /doctor
+
+Running diagnostics...
+  [PASS] API key configured
+  [PASS] Network connectivity
+  [PASS] Node.js version (v20.11.0)
+  [PASS] Claude Code version (latest)
+  [WARN] CLAUDE.md not found in project root
+
+All checks passed with 1 warning.</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Skipping <code>/doctor</code> and trying to debug problems manually. Before spending time searching for solutions online, run <code>/doctor</code> first &mdash; it often identifies the problem immediately.</p>
+    </div>
+
+    <!-- /init -->
+    <h3 id="cmd-init">2.6 <code>/init</code> &mdash; Initialize CLAUDE.md</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>/init</code></td></tr>
+      <tr><th>What it does</th><td>Creates a <code>CLAUDE.md</code> file in your project root. This file tells Claude about your project &mdash; its structure, conventions, technologies used, and any special instructions. Claude reads this file automatically at the start of every session.</td></tr>
+      <tr><th>When to use it</th><td>At the beginning of a new project, or when you realize Claude keeps making the same mistakes because it does not understand your project's conventions.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /init
+
+I'll analyze your project and create a CLAUDE.md file...
+
+Created CLAUDE.md with the following sections:
+  - Project overview
+  - Tech stack (React, TypeScript, Tailwind CSS)
+  - File structure
+  - Build commands
+  - Coding conventions</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>After Claude creates the initial <code>CLAUDE.md</code>, you should review it and add or edit information. The more accurate this file is, the better Claude will understand your project in every future session.</p>
+    </div>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Never customizing the generated <code>CLAUDE.md</code>. The auto-generated version is a starting point. You should add your own preferences, coding standards, and any quirks of your project that Claude should know about.</p>
+    </div>
+
+    <!-- /review -->
+    <h3 id="cmd-review">2.7 <code>/review</code> &mdash; Review Changes</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>/review</code></td></tr>
+      <tr><th>What it does</th><td>Shows you a summary of all file changes Claude has made during the current session. This includes new files created, files modified, and the specific changes made. It helps you understand what happened before you accept or commit the changes.</td></tr>
+      <tr><th>When to use it</th><td>Before committing changes, before ending a session, or whenever you want to see a summary of what Claude has done. This is an essential safety step.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /review
+
+Changes in this session:
+  Modified: src/App.js (added dark mode toggle)
+  Modified: src/styles.css (added dark mode styles)
+  Created:  src/hooks/useDarkMode.js (new custom hook)
+
+Would you like me to explain any of these changes?</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Committing changes without reviewing them first. Always run <code>/review</code> before <code>/commit</code>. This gives you a chance to catch unwanted changes, understand what was modified, and make corrections before they are saved to your Git history.</p>
+    </div>
+
+    <!-- /commit -->
+    <h3 id="cmd-commit">2.8 <code>/commit</code> &mdash; Commit Changes</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>/commit</code></td></tr>
+      <tr><th>What it does</th><td>Creates a Git commit with all the changes Claude has made. Claude will automatically generate a descriptive commit message based on the work done during the session. Your project must be a Git repository for this to work.</td></tr>
+      <tr><th>When to use it</th><td>After completing a task or reaching a milestone. Good times to commit: after finishing a feature, after fixing a bug, after refactoring, or before starting a new task.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Claude Code &gt; /commit
+
+Committing changes with message:
+  "Add dark mode toggle with persistent user preference"
+
+  3 files changed, 45 insertions(+), 2 deletions(-)
+  [main abc1234] Add dark mode toggle with persistent user preference</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Forgetting to initialize Git before using <code>/commit</code>. If your project is not a Git repository, the commit will fail. Run <code>git init</code> in your project directory before your first session, or let Claude do it for you by asking "initialize this as a git repository."</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: KEYBOARD SHORTCUTS                                -->
+    <!-- ============================================================ -->
+    <h2 id="keyboard-shortcuts">3. Keyboard Shortcuts</h2>
+    <p>These keyboard shortcuts work inside an active Claude Code session. They let you control the session without typing slash commands.</p>
+
+    <table class="reference-table">
+      <tr>
+        <th>Shortcut</th>
+        <th>Action</th>
+        <th>When to Use</th>
+        <th>Details</th>
+      </tr>
+      <tr>
+        <td><kbd>Escape</kbd></td>
+        <td>Cancel current operation</td>
+        <td>When Claude is in the middle of generating a response and you want to stop it</td>
+        <td>Stops the current generation without exiting the session. Useful when Claude is going in the wrong direction or generating something you do not need.</td>
+      </tr>
+      <tr>
+        <td><kbd>Ctrl + C</kbd></td>
+        <td>Exit the session</td>
+        <td>When you are done working and want to return to your normal terminal</td>
+        <td>Immediately ends the Claude Code session. Any uncommitted work in the conversation is lost, but file changes Claude already made to disk are preserved.</td>
+      </tr>
+      <tr>
+        <td><kbd>Tab</kbd></td>
+        <td>Accept suggestion</td>
+        <td>When Claude offers a suggestion or autocomplete option</td>
+        <td>Accepts the current suggestion or autocomplete. Similar to how Tab works in many code editors.</td>
+      </tr>
+    </table>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p><kbd>Escape</kbd> is your "undo in progress" button. If Claude starts writing code that is not what you wanted, press Escape immediately, then clarify your instructions. This saves tokens and time.</p>
+    </div>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Pressing <kbd>Ctrl + C</kbd> when you meant to press <kbd>Escape</kbd>. <kbd>Ctrl + C</kbd> exits the entire session, while <kbd>Escape</kbd> only cancels the current response. If you accidentally exit, just run <code>claude</code> again to start a new session (but note that the previous conversation context is lost).</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: FLAGS AND OPTIONS                                 -->
+    <!-- ============================================================ -->
+    <h2 id="flags-options">4. Flags and Options</h2>
+    <p>Flags are extra options you add to the <code>claude</code> command when starting a session. They modify how Claude behaves. Flags always start with a single dash (<code>-</code>) or double dash (<code>--</code>).</p>
+
+    <!-- --model -->
+    <h3 id="flag-model">4.1 <code>--model</code> &mdash; Choose a Model</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>claude --model &lt;model-name&gt;</code> or <code>claude --model &lt;model-name&gt; "prompt"</code></td></tr>
+      <tr><th>What it does</th><td>Selects which AI model to use for the session. Different models have different capabilities, speeds, and costs. By default, Claude Code uses the latest recommended model.</td></tr>
+      <tr><th>When to use it</th><td>When you want to use a specific model version for consistency, or when you want to try a newer or different model.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Start a session with a specific model
+claude --model claude-sonnet-4-20250514
+
+# Combine with a prompt
+claude --model claude-sonnet-4-20250514 "explain this codebase"
+
+# Combine with print mode
+claude --model claude-sonnet-4-20250514 -p "what is 2+2?"</code></pre>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505;&#65039; Info</div>
+      <p>Available model names change over time as Anthropic releases new versions. Check the official Anthropic documentation for the latest list of available models.</p>
+    </div>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Misspelling the model name. Model names are exact strings &mdash; a typo will cause an error. Copy and paste the model name from the documentation to avoid mistakes.</p>
+    </div>
+
+    <!-- --output-format json -->
+    <h3 id="flag-output-format">4.2 <code>--output-format json</code> &mdash; JSON Output</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>claude -p "prompt" --output-format json</code></td></tr>
+      <tr><th>What it does</th><td>Makes Claude return its response as structured JSON instead of plain text. This is extremely useful for scripting, automation, and integrating Claude Code into other tools or pipelines.</td></tr>
+      <tr><th>When to use it</th><td>When you are writing scripts that need to parse Claude's output programmatically, or when you want structured data instead of prose.</td></tr>
+    </table>
+
+    <p><strong>Example:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Get structured JSON output
+claude -p "list the files in this project with their sizes" --output-format json</code></pre>
+
+    <p><strong>Example output:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">json</span><button class="copy-btn">&#9776; Copy</button></div><code>{
+  "result": "...",
+  "cost_usd": 0.02,
+  "input_tokens": 1234,
+  "output_tokens": 567,
+  "duration_ms": 3200
+}</code></pre>
+
+    <p><strong>Example &mdash; using JSON output in a script:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Parse the result field using jq
+claude -p "list 5 color hex codes" --output-format json | jq '.result'
+
+# Save full response metadata
+claude -p "analyze this code" --output-format json &gt; analysis.json</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Using <code>--output-format json</code> without <code>-p</code> (print mode). JSON output format is designed for non-interactive use. It works best with <code>-p</code> mode. In interactive mode, the output format flag may not behave as expected.</p>
+    </div>
+
+    <!-- Common flags table -->
+    <h3 id="all-flags">4.3 All Common Flags</h3>
+    <table class="reference-table">
+      <tr>
+        <th>Flag</th>
+        <th>Short</th>
+        <th>Description</th>
+        <th>Example</th>
+      </tr>
+      <tr>
+        <td><code>--help</code></td>
+        <td><code>-h</code></td>
+        <td>Show help information and list all available flags</td>
+        <td><code>claude --help</code></td>
+      </tr>
+      <tr>
+        <td><code>--print</code></td>
+        <td><code>-p</code></td>
+        <td>Print mode &mdash; respond once and exit</td>
+        <td><code>claude -p "hello"</code></td>
+      </tr>
+      <tr>
+        <td><code>--model</code></td>
+        <td></td>
+        <td>Specify which AI model to use</td>
+        <td><code>claude --model claude-sonnet-4-20250514</code></td>
+      </tr>
+      <tr>
+        <td><code>--output-format</code></td>
+        <td></td>
+        <td>Set output format (text, json, stream-json)</td>
+        <td><code>claude -p "hi" --output-format json</code></td>
+      </tr>
+      <tr>
+        <td><code>--version</code></td>
+        <td><code>-v</code></td>
+        <td>Show the installed version of Claude Code</td>
+        <td><code>claude --version</code></td>
+      </tr>
+      <tr>
+        <td><code>--verbose</code></td>
+        <td></td>
+        <td>Show detailed logs and debug information</td>
+        <td><code>claude --verbose</code></td>
+      </tr>
+      <tr>
+        <td><code>--max-turns</code></td>
+        <td></td>
+        <td>Limit the number of agentic turns in non-interactive mode</td>
+        <td><code>claude -p "task" --max-turns 5</code></td>
+      </tr>
+      <tr>
+        <td><code>--system-prompt</code></td>
+        <td></td>
+        <td>Provide a custom system prompt (only in print mode)</td>
+        <td><code>claude -p "task" --system-prompt "You are a code reviewer."</code></td>
+      </tr>
+      <tr>
+        <td><code>--allowedTools</code></td>
+        <td></td>
+        <td>Restrict which tools Claude can use</td>
+        <td><code>claude --allowedTools "Read,Write"</code></td>
+      </tr>
+      <tr>
+        <td><code>--resume</code></td>
+        <td><code>-r</code></td>
+        <td>Resume a previous conversation</td>
+        <td><code>claude --resume</code></td>
+      </tr>
+      <tr>
+        <td><code>--continue</code></td>
+        <td><code>-c</code></td>
+        <td>Continue the most recent conversation</td>
+        <td><code>claude --continue</code></td>
+      </tr>
+    </table>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5: PIPING AND INPUT REDIRECTION                      -->
+    <!-- ============================================================ -->
+    <h2 id="pipes">5. Working with Pipes</h2>
+    <p>One of the most powerful features of Claude Code is its ability to accept input from other commands through Unix pipes. This lets you feed file contents, command output, or any text directly into Claude.</p>
+
+    <h3 id="pipe-basics">5.1 Basic Piping</h3>
+    <table class="reference-table">
+      <tr><th>Syntax</th><td><code>command | claude "prompt"</code> or <code>command | claude -p "prompt"</code></td></tr>
+      <tr><th>What it does</th><td>Takes the output of any command and sends it to Claude as context along with your prompt. Claude can then analyze, explain, modify, or summarize that content.</td></tr>
+      <tr><th>When to use it</th><td>When you want Claude to analyze existing files, explain error messages, review code, or process any text output from another command.</td></tr>
+    </table>
+
+    <p><strong>Example &mdash; explain a file:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Pipe a file to Claude for explanation
+cat app.py | claude -p "explain what this code does"</code></pre>
+
+    <p><strong>Example &mdash; analyze an error log:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Pipe error output to Claude for debugging help
+npm run build 2&gt;&amp;1 | claude -p "explain these errors and how to fix them"</code></pre>
+
+    <p><strong>Example &mdash; review a Git diff:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Pipe a diff to Claude for code review
+git diff | claude -p "review these changes and suggest improvements"</code></pre>
+
+    <p><strong>Example &mdash; process multiple files:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Combine multiple files and send to Claude
+cat src/index.js src/utils.js | claude -p "find any bugs in these files"</code></pre>
+
+    <h3 id="pipe-advanced">5.2 Advanced Pipe Patterns</h3>
+
+    <p><strong>Chaining Claude with other commands:</strong></p>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Generate code and save it directly to a file
+claude -p "write a Python script to rename files in bulk" &gt; rename_files.py
+
+# Generate and immediately run
+claude -p "write a bash one-liner to find large files" | bash
+
+# Pipe Claude's output to another tool
+claude -p "generate test data as CSV, 10 rows" | head -5</code></pre>
+
+    <div class="admonition danger">
+      <div class="admonition-title">&#9760;&#65039; Danger</div>
+      <p>Be extremely careful when piping Claude's output directly to <code>bash</code> or any command executor. Always review the generated command first by running without the pipe, then add the pipe once you have verified the output is safe. Never blindly execute AI-generated commands.</p>
+    </div>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888;&#65039; Common Mistake</div>
+      <p>Piping very large files to Claude. There are token limits on input, and extremely large files may be truncated or cause errors. For large files, ask Claude to read them directly using its file-reading capabilities within an interactive session, or pipe just the relevant section.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 6: SLASH COMMANDS OVERVIEW TABLE                     -->
+    <!-- ============================================================ -->
+    <h2 id="slash-overview">6. Complete Slash Commands Overview</h2>
+    <p>Here is a quick-reference table of all available slash commands. Use this as a lookup when you are inside a session.</p>
+
+    <table class="reference-table">
+      <tr>
+        <th>Command</th>
+        <th>Purpose</th>
+        <th>Remembers Context?</th>
+        <th>Requires Git?</th>
+      </tr>
+      <tr>
+        <td><code>/help</code></td>
+        <td>Show available commands and shortcuts</td>
+        <td>N/A</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td><code>/clear</code></td>
+        <td>Erase all conversation history</td>
+        <td>No &mdash; everything is erased</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td><code>/compact</code></td>
+        <td>Summarize conversation to save tokens</td>
+        <td>Yes &mdash; key context is preserved</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td><code>/cost</code></td>
+        <td>Show token usage and cost</td>
+        <td>N/A</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td><code>/doctor</code></td>
+        <td>Diagnose installation and config issues</td>
+        <td>N/A</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td><code>/init</code></td>
+        <td>Create a CLAUDE.md project file</td>
+        <td>N/A</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td><code>/review</code></td>
+        <td>Review changes made in this session</td>
+        <td>N/A</td>
+        <td>Recommended</td>
+      </tr>
+      <tr>
+        <td><code>/commit</code></td>
+        <td>Commit changes to Git</td>
+        <td>N/A</td>
+        <td>Yes</td>
+      </tr>
+    </table>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 7: QUICK REFERENCE CARD                              -->
+    <!-- ============================================================ -->
+    <h2 id="quick-reference">7. Quick Reference Card</h2>
+    <p>Print this section or keep it open as a tab for fast lookups.</p>
+
+    <h3>Starting a Session</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Interactive mode
+claude
+
+# One-shot with prompt
+claude "your task here"
+
+# Print mode (no interaction)
+claude -p "your question here"
+
+# Resume last conversation
+claude --continue
+
+# Choose a specific model
+claude --model claude-sonnet-4-20250514
+
+# Get JSON output
+claude -p "task" --output-format json</code></pre>
+
+    <h3>Inside a Session</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>/help       Show all commands
+/clear      Start fresh (erases context)
+/compact    Summarize to save tokens
+/cost       Check token usage and cost
+/doctor     Diagnose problems
+/init       Create CLAUDE.md
+/review     See what changed
+/commit     Save changes to Git</code></pre>
+
+    <h3>Keyboard Shortcuts</h3>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>Escape      Cancel current response
+Ctrl+C      Exit the session
+Tab         Accept a suggestion</code></pre>
+
+    <h3>Pipes and Redirection</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Send file to Claude
+cat file.py | claude -p "explain this"
+
+# Save Claude's output
+claude -p "write a script" &gt; script.sh
+
+# Analyze errors
+npm test 2&gt;&amp;1 | claude -p "fix these test failures"
+
+# Review git changes
+git diff | claude -p "code review please"</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 8: UNDERSTANDING COMMAND STRUCTURE                   -->
+    <!-- ============================================================ -->
+    <h2 id="command-structure">8. Understanding Command Structure</h2>
+    <p>Every Claude Code command follows this general pattern:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>claude [flags] ["prompt"]
+
+Where:
+  claude          The base command (always required)
+  [flags]         Optional modifiers like -p, --model, --output-format
+  ["prompt"]      Optional initial message (in quotes)</code></pre>
+
+    <p><strong>The order matters:</strong> Flags generally come before the prompt. Here are correct and incorrect examples:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># CORRECT - flags before prompt
+claude -p "explain this code"
+claude --model claude-sonnet-4-20250514 "build a website"
+claude -p --output-format json "list files"
+
+# ALSO CORRECT - flags can often go after
+claude "explain this" --model claude-sonnet-4-20250514
+
+# INCORRECT - putting -p after the prompt may cause issues
+# claude "explain this" -p     # May not work as expected</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>When in doubt, put flags right after <code>claude</code> and the prompt at the end. This order is the most reliable and readable.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 9: COMBINING COMMANDS                                -->
+    <!-- ============================================================ -->
+    <h2 id="combining">9. Combining Commands Effectively</h2>
+    <p>Here are some powerful combinations that experienced users rely on:</p>
+
+    <h3>Daily Workflow Combo</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Start of day: check project status
+cd ~/my-project
+claude "what changed since yesterday? check git log"
+
+# Inside the session:
+# /review    - see what changed
+# /cost      - check usage
+# /compact   - if conversation gets long
+# /commit    - when task is done</code></pre>
+
+    <h3>Quick Analysis Combo</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Analyze a codebase without entering interactive mode
+claude -p "summarize the architecture of this project" --output-format json &gt; architecture.json
+
+# Review a specific file
+cat src/database.py | claude -p "find potential SQL injection vulnerabilities"
+
+# Quick code generation
+claude -p "write unit tests for the login function in auth.js" &gt; auth.test.js</code></pre>
+
+    <h3>Debugging Combo</h3>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Capture and analyze errors
+npm test 2&gt;&amp;1 | claude -p "explain each failing test and suggest fixes"
+
+# Debug a specific error
+python app.py 2&gt;&amp;1 | claude -p "why is this crashing?"
+
+# Analyze logs
+tail -100 server.log | claude -p "are there any errors or warnings?"</code></pre>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tip</div>
+      <p>Combine <code>-p</code> mode with shell scripting to automate repetitive analysis. For example, you could write a script that runs your test suite, pipes failures to Claude for analysis, and saves the report to a file &mdash; all without manual intervention.</p>
+    </div>
+
+    <!-- PAGE NAVIGATION -->
+    <nav class="page-nav">
+      <a href="06-prompt-engineering.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Prompt Engineering</span>
+      </a>
+      <a href="08-best-practices.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Best Practices</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

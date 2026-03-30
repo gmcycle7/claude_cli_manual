@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Common Workflows - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/05-workflows.html" class="active">EN</a>
+        <a href="../zh/05-workflows.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html" class="active"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Common Workflows</span>
+    </div>
+
+    <h1>Chapter 5: Common Workflows</h1>
+
+    <p>This chapter walks you through 10 complete, real-world workflows you will encounter when using Claude Code. Each workflow is explained step by step, with exact prompts you can copy and paste, expected outputs, common pitfalls, and tips for best results. Think of this chapter as a cookbook: find the workflow that matches what you are trying to do, and follow the recipe.</p>
+
+    <div class="admonition info">
+      <div class="admonition-title">&#8505; How to Use This Chapter</div>
+      <p>You do not need to read all 10 workflows in order. Scan the list below, find the one that matches your current task, and jump directly to it. Each workflow is self-contained.</p>
+    </div>
+
+    <h2>Workflow Overview</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Workflow</th>
+          <th>When to Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><a href="#wf1">Start a New Project from Scratch</a></td><td>You have an idea but no code yet</td></tr>
+        <tr><td>2</td><td><a href="#wf2">Inspect an Existing Repository</a></td><td>You downloaded or cloned a project and want to understand it</td></tr>
+        <tr><td>3</td><td><a href="#wf3">Explain a Codebase to a Beginner</a></td><td>You need to teach someone (or yourself) how a project works</td></tr>
+        <tr><td>4</td><td><a href="#wf4">Generate Documentation for a Project</a></td><td>Your project lacks a README, docs, or API reference</td></tr>
+        <tr><td>5</td><td><a href="#wf5">Debug an Error</a></td><td>Your code crashes or produces wrong output</td></tr>
+        <tr><td>6</td><td><a href="#wf6">Add a Feature to Existing Code</a></td><td>You want to extend your project with new functionality</td></tr>
+        <tr><td>7</td><td><a href="#wf7">Refactor Code Safely</a></td><td>Your code works but is messy, slow, or hard to maintain</td></tr>
+        <tr><td>8</td><td><a href="#wf8">Create a Tutorial Website for a Project</a></td><td>You want a standalone documentation website</td></tr>
+        <tr><td>9</td><td><a href="#wf9">Review Changes Before Applying Them</a></td><td>You want to carefully verify every change Claude proposes</td></tr>
+        <tr><td>10</td><td><a href="#wf10">Work Iteratively in Phases</a></td><td>Your task is too large to complete in a single prompt</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 1 -->
+    <!-- ============================================================ -->
+    <h2 id="wf1">Workflow 1: Start a New Project from Scratch</h2>
+
+    <h3>When to Use This Workflow</h3>
+    <p>You have an idea for a project (a website, a CLI tool, a game, an API) but you have not written any code yet. You want Claude Code to help you build the initial structure and first working version.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <h4>Step 1: Create and enter a project folder</h4>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>mkdir ~/my-projects/task-tracker
+cd ~/my-projects/task-tracker</code></pre>
+
+    <h4>Step 2: Start Claude Code</h4>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>claude</code></pre>
+
+    <h4>Step 3: Describe your project in detail</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to create a command-line task tracker in Python. Here are the
+  requirements:
+
+  - Users can add tasks with a title and optional priority (low/medium/high)
+  - Users can list all tasks, filtered by status (pending/done) or priority
+  - Users can mark tasks as done by their ID number
+  - Users can delete tasks
+  - Tasks are stored in a local JSON file called .tasks.json
+  - Each task has: id, title, priority, status, created_at, completed_at
+
+  Create the project structure first. Don't write any code yet, just
+  show me the file/folder layout you plan to create.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>Here's the project structure I propose:
+
+task-tracker/
++-- task_tracker/
+|   +-- __init__.py        # Package marker
+|   +-- cli.py             # Command-line argument parsing
+|   +-- storage.py         # JSON file read/write operations
+|   +-- models.py          # Task data model
++-- tests/
+|   +-- __init__.py
+|   +-- test_cli.py        # Tests for CLI commands
+|   +-- test_storage.py    # Tests for storage operations
+|   +-- test_models.py     # Tests for task model
++-- setup.py               # Package installation config
++-- requirements.txt       # Dependencies
++-- README.md              # Project documentation
+
+Does this look good? Should I proceed with creating these files?</code></pre>
+    </div>
+
+    <h4>Step 4: Approve the structure and ask for implementation</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Yes, that looks great. Now create all the files with full implementation.
+  Start with models.py, then storage.py, then cli.py. Make sure each file
+  works on its own before moving to the next.</code></pre>
+
+    <h4>Step 5: Test the result</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now show me how to run the task tracker. Give me 5 example commands
+  I can try right now to test that everything works.</code></pre>
+
+    <h4>Step 6: Iterate and improve</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Great, it works! Now add color output so that high-priority tasks
+  appear in red, medium in yellow, and low in green. Also add a
+  "stats" command that shows how many tasks are pending vs. completed.</code></pre>
+
+    <h3>What Can Go Wrong</h3>
+    <ul>
+      <li><strong>Wrong directory:</strong> If you forget to <code>cd</code> into your project folder first, files will be created in the wrong location.</li>
+      <li><strong>Too vague a description:</strong> Saying "make me a task tracker" without specifying features will produce a generic result. Be specific about what you want.</li>
+      <li><strong>Trying to build everything at once:</strong> For complex projects, ask Claude to build incrementally (structure first, then core features, then extras).</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tips for Best Results</div>
+      <p>Start by asking Claude to show you the plan before writing code. This lets you adjust the direction before any files are created. It is much easier to change a plan than to rewrite code.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 2 -->
+    <!-- ============================================================ -->
+    <h2 id="wf2">Workflow 2: Inspect an Existing Repository</h2>
+
+    <h3>When to Use This Workflow</h3>
+    <p>You have cloned a GitHub repository, downloaded a zip file of code, or received a project from a colleague. You want to quickly understand what the code does, how it is organized, and where to start reading.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <h4>Step 1: Navigate to the repository</h4>
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>cd ~/downloaded-projects/some-web-app
+claude</code></pre>
+
+    <h4>Step 2: Get a high-level overview</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I just cloned this project and I've never seen it before. Give me a
+  complete overview: What does it do? What language and frameworks does
+  it use? What are the main directories and what's in each one? Which
+  files should I read first to understand the project?</code></pre>
+
+    <h4>Step 3: Understand the entry point</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; What is the entry point of this application? When a user runs it,
+  what file executes first and what does it do? Trace the startup
+  sequence step by step.</code></pre>
+
+    <h4>Step 4: Understand the dependencies</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; What external packages or libraries does this project depend on?
+  Are there any that require special setup (like a database or
+  API keys)? What do I need to install or configure before I
+  can run this project?</code></pre>
+
+    <h4>Step 5: Drill into a specific area</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I'm interested in the authentication system. Explain how user login
+  works in this project. Which files are involved? What happens when
+  a user enters their username and password?</code></pre>
+
+    <h3>Expected Results</h3>
+    <p>After completing these steps, you will have a mental map of the entire codebase. You will know what the project does, how it is structured, what technologies it uses, how to set it up, and how its main features work internally.</p>
+
+    <h3>What Can Go Wrong</h3>
+    <ul>
+      <li><strong>Very large repositories:</strong> Projects with thousands of files may take Claude longer to scan. Be patient on the first question.</li>
+      <li><strong>Minified or compiled code:</strong> If the repo contains minified JavaScript or compiled binaries, Claude may not be able to read those files meaningfully. Focus your questions on source files.</li>
+      <li><strong>Missing documentation:</strong> If the original project has no README or comments, Claude has to infer purpose from code structure. Its explanations may be less confident in these cases.</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tips for Best Results</div>
+      <p>Start broad (whole project overview) and then narrow down (specific file or function). This gives Claude context for your follow-up questions, leading to better and more relevant answers.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 3 -->
+    <!-- ============================================================ -->
+    <h2 id="wf3">Workflow 3: Explain a Codebase to a Beginner</h2>
+
+    <h3>When to Use This Workflow</h3>
+    <p>You need to teach someone (a student, a new team member, or yourself) how a codebase works. You want explanations at a beginner-friendly level with analogies, examples, and no assumed expertise.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <h4>Step 1: Set the context</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I need to explain this codebase to someone who has basic programming
+  knowledge (can write loops, functions, and simple classes) but has
+  never worked on a real-world project before. All your explanations
+  should be at that level. Use analogies where helpful.</code></pre>
+
+    <h4>Step 2: Start with the big picture</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Explain what this project does as if you're describing it to someone
+  who has never used it. What problem does it solve? Who uses it?
+  What does it look like when it's running?</code></pre>
+
+    <h4>Step 3: Explain the architecture with analogies</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now explain the architecture of this project using a restaurant analogy.
+  Which part is the "kitchen" (where the work happens), which part is
+  the "waiter" (handling requests), which part is the "menu" (what
+  users can do), and which part is the "pantry" (data storage)?</code></pre>
+
+    <h4>Step 4: Walk through a user journey</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Walk me through what happens when a user signs up for an account.
+  Start from the moment they click "Sign Up" and follow the request
+  through every file it touches. Explain each step in simple terms.
+  Point out which file handles each step.</code></pre>
+
+    <h4>Step 5: Create a glossary of project-specific terms</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a glossary of all the important terms and concepts used in
+  this project. For each term, give a one-sentence definition and
+  point to where in the code it appears. Include both technical terms
+  (like "middleware" or "ORM") and project-specific terms (like
+  "widget" or "pipeline").</code></pre>
+
+    <h3>Expected Results</h3>
+    <p>You will have a series of beginner-friendly explanations that progressively build understanding from "what does it do?" to "how does each piece work?" to "how do all the pieces fit together?"</p>
+
+    <h3>What Can Go Wrong</h3>
+    <ul>
+      <li><strong>Explanations too technical:</strong> If Claude uses too much jargon, remind it of the audience level: "Remember, this person doesn't know what middleware is. Explain it differently."</li>
+      <li><strong>Losing context in long sessions:</strong> If you have been asking many questions, Claude may start assuming more knowledge. Periodically remind it: "Explain this simply, as if I'm a beginner."</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tips for Best Results</div>
+      <p>Ask Claude to use analogies. Real-world comparisons (restaurant, library, postal service) make abstract code concepts much easier to understand. You can even suggest which analogy to use.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 4 -->
+    <!-- ============================================================ -->
+    <h2 id="wf4">Workflow 4: Generate Documentation for a Project</h2>
+
+    <h3>When to Use This Workflow</h3>
+    <p>Your project has no documentation, or the existing docs are outdated. You need a README, API documentation, setup guide, or all of the above.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <h4>Step 1: Assess current documentation</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Does this project have any existing documentation? Check for README.md,
+  docs/ folder, inline comments, and docstrings. Tell me what exists
+  and what's missing.</code></pre>
+
+    <h4>Step 2: Generate a comprehensive README</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a README.md for this project. Include:
+  1. Project name and one-paragraph description
+  2. Badges (build status, version, license)
+  3. Features list
+  4. Prerequisites (what needs to be installed first)
+  5. Installation steps (copy-paste commands)
+  6. Quick start guide (get running in 5 minutes)
+  7. Usage examples with code
+  8. Configuration options
+  9. Project structure (folder tree with descriptions)
+  10. How to run tests
+  11. Contributing guidelines
+  12. License
+
+  Base everything on the actual code in this project.</code></pre>
+
+    <h4>Step 3: Add docstrings to all functions</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Go through every Python file in this project and add Google-style
+  docstrings to every function and class that doesn't already have one.
+  Each docstring should include a description, parameters with types,
+  return value, and at least one usage example.</code></pre>
+
+    <h4>Step 4: Generate API documentation</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create an API_REFERENCE.md file that documents every public function
+  and class in this project. Organize it by module. For each function,
+  include the signature, description, parameters, return type,
+  exceptions, and a usage example.</code></pre>
+
+    <h4>Step 5: Create a setup guide</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a SETUP_GUIDE.md with detailed instructions for setting up
+  this project on a fresh machine. Include separate sections for
+  Windows, macOS, and Linux. Cover every step from cloning the repo
+  to seeing the app running in a browser. Include troubleshooting
+  tips for common setup problems.</code></pre>
+
+    <h3>Expected Results</h3>
+    <p>Your project will have professional-quality documentation including a README, API reference, setup guide, and fully documented source code with docstrings.</p>
+
+    <h3>What Can Go Wrong</h3>
+    <ul>
+      <li><strong>Generic documentation:</strong> If Claude writes generic placeholder text, remind it to base everything on the actual code: "Read the source code and document what it actually does, not what a typical project would do."</li>
+      <li><strong>Out-of-date examples:</strong> If you later change the code, the documentation will not update automatically. Re-run the documentation generation periodically.</li>
+      <li><strong>Inconsistent style:</strong> If existing docs use a different format, ask Claude to match: "Use the same documentation style as the existing README."</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tips for Best Results</div>
+      <p>Ask Claude to generate documentation based on what it reads in the actual code, not from imagination. This ensures accuracy. You can verify by spot-checking a few documented functions against their actual implementations.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 5 -->
+    <!-- ============================================================ -->
+    <h2 id="wf5">Workflow 5: Debug an Error</h2>
+
+    <h3>When to Use This Workflow</h3>
+    <p>Your code crashes with an error message, produces wrong output, or behaves unexpectedly. You want Claude Code to find the root cause and fix it.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <h4>Step 1: Share the error with full context</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I'm getting this error when I run my application:
+
+  Traceback (most recent call last):
+    File "app.py", line 45, in handle_request
+      user = db.get_user(user_id)
+    File "database.py", line 78, in get_user
+      return self.cursor.execute(query, (user_id,)).fetchone()
+  sqlite3.OperationalError: no such table: users
+
+  I expected it to return the user data. The error happens when I try
+  to log in. It was working yesterday but broke after I added a new
+  migration script.</code></pre>
+
+    <h4>Step 2: Let Claude diagnose</h4>
+    <p>Claude will read the relevant files, understand the error context, and explain what went wrong.</p>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>I've analyzed the error and found the issue. Here's what happened:
+
+**Root Cause:** The migration script `migrations/003_add_roles.py` drops
+and recreates the `users` table, but it uses a different table name
+(`app_users` instead of `users`). After running this migration, the
+original `users` table no longer exists.
+
+**File:** migrations/003_add_roles.py, line 12
+
+**The Problem Code:**
+    cursor.execute("DROP TABLE IF EXISTS users")
+    cursor.execute("CREATE TABLE app_users (...)")
+
+**The Fix:** Either:
+1. Change the migration to keep the table name as `users`, OR
+2. Update database.py to use the new table name `app_users`
+
+I recommend option 1 (keep the name consistent). Here's the fix...</code></pre>
+    </div>
+
+    <h4>Step 3: Review and apply the fix</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Option 1 sounds right. Fix the migration script to keep the table
+  name as "users" and add the roles column to the existing table
+  instead of dropping and recreating it.</code></pre>
+
+    <h4>Step 4: Verify the fix</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Are there any other places in the code that might reference the wrong
+  table name? Check all files for "app_users" and make sure everything
+  consistently uses "users".</code></pre>
+
+    <h4>Step 5: Prevent future occurrences</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Add a test that verifies all expected database tables exist after
+  running all migrations. This way, if a future migration breaks
+  something, the test will catch it.</code></pre>
+
+    <h3>What Can Go Wrong</h3>
+    <ul>
+      <li><strong>Incomplete error information:</strong> If you only share part of the error message, Claude may not find the root cause. Always include the full traceback/stack trace.</li>
+      <li><strong>Symptom vs. root cause:</strong> Sometimes Claude fixes the symptom but not the underlying problem. Ask "Is this a symptom of a deeper issue?" to make sure.</li>
+      <li><strong>Environment-specific bugs:</strong> Bugs caused by operating system differences, Python version differences, or missing environment variables may be harder for Claude to diagnose because it cannot see your runtime environment. Share your OS, language version, and any relevant environment details.</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tips for Best Results</div>
+      <p>When sharing an error, include: (1) the full error message with traceback, (2) what you expected to happen, (3) what actually happened, (4) what changed recently (new code, new dependency, configuration change), and (5) what you have already tried. This is the same information you would include in a good Stack Overflow question.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 6 -->
+    <!-- ============================================================ -->
+    <h2 id="wf6">Workflow 6: Add a Feature to Existing Code</h2>
+
+    <h3>When to Use This Workflow</h3>
+    <p>Your project works but you want to add new functionality. Maybe you want to add search capability, user profiles, export to CSV, email notifications, or any other feature.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <h4>Step 1: Describe the feature clearly</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to add an "export to CSV" feature to this task tracker app.
+  Here's what I need:
+
+  - A new command: taskman export [filename]
+  - It should export all tasks to a CSV file
+  - The CSV should have columns: ID, Title, Priority, Status, Created, Completed
+  - If no filename is given, default to "tasks_export_YYYY-MM-DD.csv"
+  - Include a header row
+  - Handle the case where there are no tasks (create an empty CSV with headers)
+
+  Before writing any code, tell me which files you need to modify and
+  what changes you plan to make in each one.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>Here's my implementation plan for the CSV export feature:
+
+**Files to modify:**
+1. `task_tracker/cli.py` - Add a new "export" subcommand
+2. `task_tracker/storage.py` - Add an `export_to_csv()` function
+
+**Files to create:**
+1. `tests/test_export.py` - Tests for the new export feature
+
+**Changes in detail:**
+
+1. **cli.py:**
+   - Add "export" to the argument parser
+   - Add an `export_command()` handler function
+   - Wire it up to the main command dispatcher
+
+2. **storage.py:**
+   - Add `export_to_csv(tasks, filename)` function
+   - Use Python's built-in `csv` module
+   - Handle empty task list gracefully
+   - Generate default filename with today's date
+
+3. **tests/test_export.py:**
+   - Test export with tasks
+   - Test export with no tasks
+   - Test custom filename
+   - Test default filename generation
+
+Shall I proceed with this plan?</code></pre>
+    </div>
+
+    <h4>Step 2: Approve the plan and let Claude implement</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Yes, proceed. Implement all the changes and create the test file.</code></pre>
+
+    <h4>Step 3: Review each changed file</h4>
+    <p>Claude will show you the diffs (changes) for each file and ask for approval one by one. Review each change carefully.</p>
+
+    <h4>Step 4: Test the new feature</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Show me the exact commands to test this new export feature.
+  Include adding a few sample tasks first, then exporting, then
+  checking the CSV file content.</code></pre>
+
+    <h4>Step 5: Handle edge cases</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; What happens if the user specifies a filename that already exists?
+  Add a check that warns the user and asks for confirmation before
+  overwriting an existing file.</code></pre>
+
+    <h3>What Can Go Wrong</h3>
+    <ul>
+      <li><strong>Breaking existing features:</strong> New code can sometimes interfere with existing functionality. Always ask Claude to run the existing tests after adding a feature.</li>
+      <li><strong>Scope creep:</strong> You might be tempted to keep adding "one more thing." Keep each feature request focused. Add extras in a separate step.</li>
+      <li><strong>Inconsistent coding style:</strong> The new code might not match the style of the existing code. Ask Claude to "match the style and conventions used in the existing codebase."</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tips for Best Results</div>
+      <p>Always ask Claude for a plan before it starts coding. Reviewing a plan takes 30 seconds; rewriting code takes much longer. If the plan is wrong, you can correct it before any code is written.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 7 -->
+    <!-- ============================================================ -->
+    <h2 id="wf7">Workflow 7: Refactor Code Safely</h2>
+
+    <h3>When to Use This Workflow</h3>
+    <p>Your code works correctly but is hard to read, has duplication, uses outdated patterns, or is difficult to maintain. You want to improve the internal structure without changing what the code does.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <h4>Step 1: Identify what needs refactoring</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Analyze this project for code quality issues. Look for:
+  - Functions that are too long (over 50 lines)
+  - Duplicated code blocks
+  - Deep nesting (if inside if inside if)
+  - Magic numbers (hardcoded values without explanation)
+  - Poor naming (single-letter variables, unclear function names)
+  - Missing error handling
+  - Unused imports or variables
+
+  List each issue with the file name, line number, and a brief description.</code></pre>
+
+    <h4>Step 2: Prioritize the changes</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Rank these issues by impact. Which ones would make the biggest
+  improvement to code readability and maintainability? Let's fix
+  the top 3 first.</code></pre>
+
+    <h4>Step 3: Make sure tests exist before refactoring</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Before we refactor anything, do we have tests that cover the
+  functions we're about to change? If not, write tests for those
+  functions first. We need them to verify that the refactoring
+  doesn't break anything.</code></pre>
+
+    <div class="admonition warning">
+      <div class="admonition-title">&#9888; Warning</div>
+      <p>Never refactor without tests. Tests are your safety net. If you change code structure and the tests still pass, you can be confident that the behavior is unchanged. If you refactor without tests, you have no way to know if you accidentally broke something.</p>
+    </div>
+
+    <h4>Step 4: Refactor one issue at a time</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Refactor the process_order function in orders.py. It's 120 lines long.
+  Break it into smaller helper functions with clear names. Each helper
+  should do one thing. Don't change the behavior -- the function should
+  produce the same results as before for the same inputs.</code></pre>
+
+    <h4>Step 5: Verify after each refactoring step</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now run the tests to make sure the refactoring didn't break anything.
+  Show me which tests pass and which fail.</code></pre>
+
+    <h3>Expected Results</h3>
+    <p>Your code will be cleaner, more readable, and easier to maintain. Functions will be shorter and more focused. Duplication will be eliminated. Names will be clearer. And most importantly, the behavior will be identical to before, verified by tests.</p>
+
+    <h3>What Can Go Wrong</h3>
+    <ul>
+      <li><strong>Refactoring without tests:</strong> Without tests, you cannot verify that behavior is preserved. Always write tests first.</li>
+      <li><strong>Too many changes at once:</strong> Refactoring 10 things simultaneously makes it hard to identify which change broke something. Do one change at a time.</li>
+      <li><strong>Changing behavior accidentally:</strong> Sometimes "cleanup" inadvertently changes edge case behavior. Review diffs carefully and run tests frequently.</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tips for Best Results</div>
+      <p>Follow the "Red-Green-Refactor" cycle: (1) Write tests that pass with current code (green), (2) Refactor the code, (3) Run tests again to confirm they still pass (green). If any test fails after refactoring, you accidentally changed behavior.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 8 -->
+    <!-- ============================================================ -->
+    <h2 id="wf8">Workflow 8: Create a Tutorial Website for a Project</h2>
+
+    <h3>When to Use This Workflow</h3>
+    <p>You want to create a standalone documentation website, tutorial site, or user manual for your project. This is exactly how the manual you are reading was built.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <h4>Step 1: Plan the website structure</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to create a documentation website for this project. Put all the
+  website files in a new folder called "docs/" (don't touch any existing
+  project files). Plan the following pages:
+
+  1. index.html - Homepage with project overview and quick links
+  2. getting-started.html - Installation and first-run guide
+  3. tutorial.html - Step-by-step tutorial for beginners
+  4. api-reference.html - All public functions documented
+  5. faq.html - Frequently asked questions
+
+  Also plan for:
+  - A shared CSS file for consistent styling
+  - A sidebar navigation that appears on every page
+  - A dark/light mode toggle
+  - Mobile-responsive design
+
+  Show me the folder structure first. Don't create any files yet.</code></pre>
+
+    <h4>Step 2: Create the CSS first</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create the CSS file first. I want a clean, modern design with:
+  - A fixed sidebar on the left (collapsible on mobile)
+  - A main content area that's easy to read (max-width 800px)
+  - Code blocks with syntax highlighting colors and a copy button
+  - Admonition boxes for tips, warnings, and notes
+  - Smooth dark mode support
+  - Good typography (readable fonts, proper line spacing)</code></pre>
+
+    <h4>Step 3: Create the homepage</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now create the index.html homepage. It should welcome users and
+  provide a quick overview of the project. Include links to all
+  other pages. Make it look professional and inviting.</code></pre>
+
+    <h4>Step 4: Create content pages one at a time</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now create getting-started.html. Read the actual project code to
+  determine the real installation steps, dependencies, and configuration.
+  Include exact commands the user can copy and paste. Show expected
+  output for each step so users know if they're on the right track.</code></pre>
+
+    <h4>Step 5: Add interactivity</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Create a main.js file that handles:
+  - Sidebar toggle on mobile
+  - Dark/light mode toggle (save preference in localStorage)
+  - Copy-to-clipboard buttons on code blocks
+  - Smooth scrolling for anchor links
+  - Highlighting the current page in the sidebar navigation</code></pre>
+
+    <h3>Expected Results</h3>
+    <p>You will have a complete, self-contained documentation website in the <code>docs/</code> folder. It can be opened directly in a browser (no server needed) or deployed to GitHub Pages for public access.</p>
+
+    <h3>What Can Go Wrong</h3>
+    <ul>
+      <li><strong>Overwriting project files:</strong> Make sure you tell Claude to put docs in a separate folder. Say "don't touch any existing project files" to be safe.</li>
+      <li><strong>Broken links between pages:</strong> If pages reference each other, a typo in a filename can break navigation. Ask Claude to verify all internal links.</li>
+      <li><strong>Inconsistent styling:</strong> If you create pages in multiple sessions, styles might drift. Ask Claude to always use the shared CSS file.</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tips for Best Results</div>
+      <p>Create the CSS and navigation structure first, then fill in page content. This ensures all pages look consistent. Also, ask Claude to create one page at a time rather than all at once, so you can review each page before moving to the next.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 9 -->
+    <!-- ============================================================ -->
+    <h2 id="wf9">Workflow 9: Review Changes Before Applying Them</h2>
+
+    <h3>When to Use This Workflow</h3>
+    <p>You want to be careful about what changes get applied to your code. Maybe you are working on a production codebase, or you just want to understand every change before it happens.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <h4>Step 1: Ask Claude to show the plan first</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want you to add input validation to all API endpoints in routes/.
+  But don't make any changes yet. First, list every file you would
+  modify and describe what changes you would make in each file.
+  Show me the plan and wait for my approval.</code></pre>
+
+    <h4>Step 2: Review the plan</h4>
+    <p>Read through Claude's plan carefully. Check that it aligns with what you want. If something looks wrong, correct it now before any code is changed.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; The plan looks good, but don't modify routes/admin.py. That file
+  has its own validation already. Proceed with the other files only.</code></pre>
+
+    <h4>Step 3: Apply changes one file at a time</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Start with routes/auth.py. Show me the exact diff (what lines you
+  will add, change, or remove) and wait for my approval before
+  applying it.</code></pre>
+
+    <h4>Step 4: Read the diff carefully</h4>
+    <p>When Claude shows you a diff, read it line by line:</p>
+    <ul>
+      <li>Are any existing features being changed or removed unintentionally?</li>
+      <li>Does the new code match the project's coding style?</li>
+      <li>Are there any edge cases the new code does not handle?</li>
+      <li>Are the variable names clear and consistent?</li>
+    </ul>
+
+    <h4>Step 5: Approve, reject, or request modifications</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; The validation for the email field looks good, but the password
+  validation is too strict -- it requires a special character but
+  our users complain about that. Change the password validation
+  to require only: at least 8 characters, at least one letter,
+  and at least one number. No special character required.</code></pre>
+
+    <h4>Step 6: Verify after all changes are applied</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Now that all changes are applied, run the existing tests to make
+  sure nothing is broken. Also, summarize all the changes you made
+  across all files so I have a record of what was changed.</code></pre>
+
+    <h3>Expected Results</h3>
+    <p>Every change will be reviewed, understood, and approved by you before it is applied. You will have full control and visibility over what Claude does to your code.</p>
+
+    <h3>What Can Go Wrong</h3>
+    <ul>
+      <li><strong>Approving without reading:</strong> It is tempting to just press <code>y</code> quickly, but this defeats the purpose. Take the time to read each diff.</li>
+      <li><strong>Review fatigue:</strong> If there are many changes, you might get tired and start rubber-stamping. Take breaks between files.</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tips for Best Results</div>
+      <p>If you are new to reading diffs, start with small changes. Ask Claude to change one function at a time. As you get more comfortable reading diffs, you can approve larger batches of changes.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- WORKFLOW 10 -->
+    <!-- ============================================================ -->
+    <h2 id="wf10">Workflow 10: Work Iteratively in Phases</h2>
+
+    <h3>When to Use This Workflow</h3>
+    <p>Your task is too large or complex to complete in a single prompt. Maybe you are building a full application, creating a multi-page website, or doing a major refactoring that touches dozens of files. You need to break the work into manageable phases.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <h4>Step 1: Define the overall goal and phases</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I want to build a blog platform with Python and Flask. This is a large
+  project, so let's break it into phases. Here's my overall plan:
+
+  Phase 1: Project structure and basic Flask setup
+  Phase 2: Database models (User, Post, Comment)
+  Phase 3: Authentication (register, login, logout)
+  Phase 4: Blog post CRUD (create, read, update, delete)
+  Phase 5: Comments system
+  Phase 6: Frontend templates with a clean design
+  Phase 7: Testing
+  Phase 8: Documentation
+
+  Let's start with Phase 1 only. Don't work ahead. Create just the
+  project structure and a minimal Flask app that shows "Hello World"
+  on the homepage.</code></pre>
+
+    <div class="admonition output">
+      <div class="admonition-title">&#128203; Expected Output</div>
+      <pre><code>I'll set up Phase 1: Project structure and basic Flask setup.
+
+Here's what I'll create:
+
+blog-platform/
++-- app/
+|   +-- __init__.py         # Flask app factory
+|   +-- config.py           # Configuration settings
+|   +-- routes/
+|       +-- __init__.py
+|       +-- main.py         # Homepage route
++-- tests/
+|   +-- __init__.py
+|   +-- conftest.py         # Test configuration
++-- requirements.txt        # Flask and dependencies
++-- run.py                  # Entry point to start the server
++-- .gitignore              # Files to exclude from git
+
+The homepage will display "Hello World" at http://localhost:5000/
+
+Shall I create these files?</code></pre>
+    </div>
+
+    <h4>Step 2: Complete Phase 1 and verify</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Yes, create all the Phase 1 files. After creating them, show me
+  the exact commands to install dependencies and run the app so I
+  can verify it works.</code></pre>
+
+    <h4>Step 3: Move to the next phase explicitly</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Phase 1 is working! I can see "Hello World" in my browser.
+
+  Now let's do Phase 2: Database models. Create the User, Post,
+  and Comment models using SQLAlchemy. Each model should have:
+
+  - User: id, username, email, password_hash, created_at
+  - Post: id, title, content, author_id (foreign key to User),
+    created_at, updated_at
+  - Comment: id, content, author_id, post_id, created_at
+
+  Add proper relationships between the models. Don't touch the
+  routes or templates yet -- we'll do that in later phases.</code></pre>
+
+    <h4>Step 4: Keep a progress log</h4>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; Before we continue to Phase 3, give me a summary of what we've
+  completed so far. List every file that has been created or modified,
+  and what each one does. This will serve as our progress log.</code></pre>
+
+    <h4>Step 5: Continue phase by phase</h4>
+    <p>Repeat the pattern for each phase:</p>
+    <ol>
+      <li>State which phase you are starting</li>
+      <li>Define what that phase includes (and what it does <em>not</em> include)</li>
+      <li>Let Claude implement it</li>
+      <li>Verify it works</li>
+      <li>Ask for a progress summary</li>
+      <li>Move to the next phase</li>
+    </ol>
+
+    <h4>Step 6: Handle session breaks</h4>
+    <p>If you need to close Claude Code and come back later, start a new session and bring Claude up to speed:</p>
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>&gt; I'm building a blog platform in phases. I've completed Phases 1-4
+  (project setup, database models, authentication, and blog post CRUD).
+  Read the current codebase to understand what's been done so far.
+  We're now starting Phase 5: Comments system.
+
+  Here's what the comments system needs:
+  - Users can add comments to any post
+  - Comments show the author name and timestamp
+  - Post authors can delete comments on their posts
+  - Comments are displayed in chronological order</code></pre>
+
+    <h3>Expected Results</h3>
+    <p>You will build a large, complex project step by step, with each phase verified before moving to the next. The final result will be a complete, working application with clean architecture because each phase was planned and reviewed independently.</p>
+
+    <h3>What Can Go Wrong</h3>
+    <ul>
+      <li><strong>Losing track of progress:</strong> In a long project, it is easy to forget what has been done. Periodically ask for a progress summary.</li>
+      <li><strong>Phase dependencies:</strong> Later phases sometimes require rethinking earlier decisions. Be prepared to go back and modify Phase 1 code when Phase 5 reveals a need you did not anticipate.</li>
+      <li><strong>Session context loss:</strong> Each new Claude Code session starts fresh. When resuming, always tell Claude what has been completed and what phase you are on.</li>
+      <li><strong>Scope creep within a phase:</strong> Keep each phase focused. If you think of something extra, note it for a future phase rather than adding it to the current one.</li>
+    </ul>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Tips for Best Results</div>
+      <p>Write down your phase plan before you start. This keeps you focused and prevents scope creep. At the end of each phase, verify that everything works before moving on. It is much easier to fix problems in one phase than to debug a cascade of issues across multiple phases.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="workflow-comparison">Choosing the Right Workflow</h2>
+
+    <p>Here is a quick decision guide to help you pick the right workflow for your situation:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>If you want to...</th>
+          <th>Use Workflow</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Build something completely new</td><td><a href="#wf1">1: Start from Scratch</a></td></tr>
+        <tr><td>Understand unfamiliar code</td><td><a href="#wf2">2: Inspect a Repository</a></td></tr>
+        <tr><td>Teach someone about a codebase</td><td><a href="#wf3">3: Explain to a Beginner</a></td></tr>
+        <tr><td>Write README, docs, or API reference</td><td><a href="#wf4">4: Generate Documentation</a></td></tr>
+        <tr><td>Fix a bug or error</td><td><a href="#wf5">5: Debug an Error</a></td></tr>
+        <tr><td>Add new functionality to existing code</td><td><a href="#wf6">6: Add a Feature</a></td></tr>
+        <tr><td>Clean up messy code</td><td><a href="#wf7">7: Refactor Safely</a></td></tr>
+        <tr><td>Build a documentation website</td><td><a href="#wf8">8: Create a Tutorial Website</a></td></tr>
+        <tr><td>Be extra careful about changes</td><td><a href="#wf9">9: Review Before Applying</a></td></tr>
+        <tr><td>Handle a large, multi-step project</td><td><a href="#wf10">10: Work in Phases</a></td></tr>
+      </tbody>
+    </table>
+
+    <div class="admonition tip">
+      <div class="admonition-title">&#128161; Key Takeaway</div>
+      <p>You will often combine multiple workflows. For example, you might use Workflow 2 (Inspect) to understand a new project, Workflow 5 (Debug) to fix an issue you find, Workflow 6 (Add Feature) to extend the code, and Workflow 4 (Document) to write up what you did. The workflows are building blocks you can mix and match.</p>
+    </div>
+
+    <nav class="page-nav">
+      <a href="04-fundamentals.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Fundamentals</span>
+      </a>
+      <a href="06-prompt-engineering.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Prompt Engineering</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

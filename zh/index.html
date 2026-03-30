@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首頁 - Claude Code CLI 使用手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI 使用手冊</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/index.html">EN</a>
+        <a href="../zh/index.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class="active"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設定</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞範本</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>首頁</span>
+    </div>
+
+    <!-- Welcome Section -->
+    <section class="hero-section">
+      <h1>歡迎使用 Claude Code CLI 使用手冊</h1>
+      <p class="hero-subtitle">
+        這是一份完整的、對初學者友善的指南，幫助你掌握 Claude Code &mdash; 一個直接執行在終端 (Terminal) 中的 AI 程式設計助手。無論你之前從未接觸過命令列，還是一位希望探索新工具的資深 MATLAB 使用者，本手冊都會一步一步引導你完成所有內容。
+      </p>
+    </section>
+
+    <!-- What is Claude Code CLI -->
+    <section>
+      <h2>什麼是 Claude Code CLI？</h2>
+      <p>
+        Claude Code CLI 是由 Anthropic 開發的命令列工具，它將 Claude &mdash; 一個大語言模型 (Large Language Model) &mdash; 的強大能力直接帶入你的終端。你不再需要在程式碼編輯器、瀏覽器和聊天視窗之間來回切換，而是可以直接在你工作的地方讓 Claude 幫你編寫程式碼、除錯錯誤、解釋概念、重構檔案等等。
+      </p>
+      <p>
+        你可以把它想像成一個知識淵博的程式設計搭檔，隨時準備好在你身邊提供幫助。你輸入一個問題或指令，Claude 就會在你的終端中直接回覆程式碼、解釋或執行操作。
+      </p>
+    </section>
+
+    <!-- What You Will Learn -->
+    <section>
+      <h2>你將學到什麼</h2>
+      <p>本手冊分為 20 個章節，從最基礎的內容到進階主題循序漸進。以下是每個章節的簡要概述：</p>
+
+      <div class="chapter-overview">
+        <h3>入門指南（第 1&ndash;3 章）</h3>
+        <ul>
+          <li><strong>第 1 章 &mdash; 簡介：</strong>Claude Code CLI 是什麼、它能解決什麼問題、什麼時候使用它、它擅長什麼、不擅長什麼，以及它與網頁聊天介面的區別。</li>
+          <li><strong>第 2 章 &mdash; 安裝與設定：</strong>安裝 Node.js、npm、Claude Code CLI 的詳細步驟，包括 API 金鑰認證和驗證一切是否正常運作。</li>
+          <li><strong>第 3 章 &mdash; 終端基礎：</strong>終端基本命令（pwd、ls、cd、mkdir、rm、cp、mv、cat、clear）、檔案路徑、環境變數和隱藏檔案的詳盡指南 &mdash; 同時提供 Unix/Mac 和 Windows 的對應命令。</li>
+        </ul>
+
+        <h3>使用 Claude Code（第 4&ndash;8 章）</h3>
+        <ul>
+          <li><strong>第 4 章 &mdash; 基礎用法：</strong>如何啟動 Claude Code、發送提示詞 (Prompt)、閱讀回覆、處理檔案，以及理解基本的互動模式。</li>
+          <li><strong>第 5 章 &mdash; 常見工作流：</strong>真實的工作流程，如產生樣板程式碼、除錯錯誤、編寫測試、建立文件和重構現有程式碼。</li>
+          <li><strong>第 6 章 &mdash; 提示詞工程：</strong>如何編寫清晰、有效的提示詞以獲得最佳結果。包括範本、範例和常見陷阱。</li>
+          <li><strong>第 7 章 &mdash; 命令參考：</strong>Claude Code CLI 所有命令、旗標和選項的完整參考，附帶使用範例。</li>
+          <li><strong>第 8 章 &mdash; 最佳實踐：</strong>保持專案整潔、管理成本、審查 AI 產生的程式碼以及養成良好習慣的技巧。</li>
+          <li><strong>第 17 章 &mdash; CLAUDE.md 指南：</strong>如何建立專案記憶檔案，讓 Claude 持續了解你的專案背景。</li>
+        </ul>
+
+        <h3>故障排除（第 9 章）</h3>
+        <ul>
+          <li><strong>第 9 章 &mdash; 故障排除：</strong>最常見錯誤的解決方案，涵蓋認證失敗、網路問題到意外輸出等。</li>
+        </ul>
+
+        <h3>Git 和 GitHub（第 10&ndash;13 章）</h3>
+        <ul>
+          <li><strong>第 10 章 &mdash; Git 和 GitHub 指南：</strong>從零開始理解版本控制 &mdash; Git 是什麼、為什麼重要，以及如何在專案中使用。</li>
+          <li><strong>第 11 章 &mdash; 推送到 GitHub：</strong>如何建立 GitHub 儲存庫並首次將本地專案推送到遠端。</li>
+          <li><strong>第 12 章 &mdash; 更新 GitHub：</strong>修改專案後如何提交和推送變更。</li>
+          <li><strong>第 13 章 &mdash; GitHub Pages：</strong>如何使用 GitHub Pages 免費將專案發佈為線上網站。</li>
+          <li><strong>第 18 章 &mdash; 合併衝突：</strong>什麼是合併衝突、如何逐步解決、以及如何預防。</li>
+          <li><strong>第 19 章 &mdash; 分支與 PR：</strong>如何使用 Git 分支和 GitHub Pull Request 建立專業的工作流。</li>
+        </ul>
+
+        <h3>參考資料（第 14&ndash;16 章）</h3>
+        <ul>
+          <li><strong>第 14 章 &mdash; 常用提示詞範本：</strong>按類別整理的可直接複製貼上的提示詞庫。</li>
+          <li><strong>第 15 章 &mdash; 速查表：</strong>最重要的命令和概念的單頁快速參考。</li>
+          <li><strong>第 16 章 &mdash; 術語表：</strong>本手冊中使用的每個技術術語的通俗解釋。</li>
+        </ul>
+
+        <h3>實戰演練（第 20 章）</h3>
+        <ul>
+          <li><strong>第 20 章 &mdash; 實戰專案：</strong>一個完整的引導式專案，使用 Claude Code 從零建立計算機應用、推送到 GitHub 並部署到 GitHub Pages。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Recommended Study Order -->
+    <section>
+      <h2>推薦學習順序</h2>
+      <p>如果你是命令列和 Claude Code 的新手，按照以下順序學習可以獲得最佳體驗：</p>
+
+      <ol class="study-list">
+        <li>
+          <a href="01-introduction.html">
+            <span class="study-title">1. 簡介</span>
+            <span class="study-desc">在安裝任何東西之前，先了解 Claude Code 是什麼以及它能為你做什麼。</span>
+          </a>
+        </li>
+        <li>
+          <a href="03-terminal-basics.html">
+            <span class="study-title">2. 終端基礎</span>
+            <span class="study-desc">熟悉終端操作。如果你以前只用過 MATLAB 或圖形介面，請從這裡開始學習基本命令。</span>
+          </a>
+        </li>
+        <li>
+          <a href="02-setup.html">
+            <span class="study-title">3. 安裝與設定</span>
+            <span class="study-desc">安裝 Node.js、npm 和 Claude Code CLI。設定你的 API 金鑰並驗證一切正常。</span>
+          </a>
+        </li>
+        <li>
+          <a href="04-fundamentals.html">
+            <span class="study-title">4. 基礎用法</span>
+            <span class="study-desc">學習核心互動模式：如何啟動 Claude Code、發送提示詞和處理回覆。</span>
+          </a>
+        </li>
+        <li>
+          <a href="05-workflows.html">
+            <span class="study-title">5. 常見工作流</span>
+            <span class="study-desc">跟隨引導式教程完成實際任務，如產生程式碼、除錯和編寫測試。</span>
+          </a>
+        </li>
+        <li>
+          <a href="06-prompt-engineering.html">
+            <span class="study-title">6. 提示詞工程</span>
+            <span class="study-desc">透過學習編寫更好的提示詞來提升你的技能，獲得更準確的結果。</span>
+          </a>
+        </li>
+        <li>
+          <a href="07-command-reference.html">
+            <span class="study-title">7. 命令參考</span>
+            <span class="study-desc">按自己的節奏探索 Claude Code CLI 中所有可用的命令和選項。</span>
+          </a>
+        </li>
+        <li>
+          <a href="08-best-practices.html">
+            <span class="study-title">8. 最佳實踐</span>
+            <span class="study-desc">養成良好習慣，節省時間、減少錯誤，最大限度地發揮 Claude Code 的價值。</span>
+          </a>
+        </li>
+        <li>
+          <a href="10-git-github-guide.html">
+            <span class="study-title">9. Git 和 GitHub 指南</span>
+            <span class="study-desc">學習版本控制，以便追蹤變更、協作開發，並確保永遠不會遺失你的工作成果。</span>
+          </a>
+        </li>
+        <li>
+          <a href="11-push-to-github.html">
+            <span class="study-title">10. 推送到 GitHub</span>
+            <span class="study-desc">將你的專案推送到 GitHub 儲存庫，使其上線。</span>
+          </a>
+        </li>
+        <li>
+          <a href="12-update-github.html">
+            <span class="study-title">11. 更新 GitHub</span>
+            <span class="study-desc">學習每次修改後如何提交和推送更新。</span>
+          </a>
+        </li>
+        <li>
+          <a href="13-github-pages.html">
+            <span class="study-title">12. GitHub Pages</span>
+            <span class="study-desc">使用 GitHub Pages 免費將你的專案發佈為線上網站。</span>
+          </a>
+        </li>
+        <li>
+          <a href="09-troubleshooting.html">
+            <span class="study-title">13. 故障排除</span>
+            <span class="study-desc">將這一章加入書籤，以備遇到錯誤或異常行為時參考。</span>
+          </a>
+        </li>
+        <li>
+          <a href="14-ready-to-use-prompts.html">
+            <span class="study-title">14. 常用提示詞範本</span>
+            <span class="study-desc">瀏覽預寫的提示詞庫，可以直接複製、貼上並根據需要自訂。</span>
+          </a>
+        </li>
+        <li>
+          <a href="15-cheat-sheet.html">
+            <span class="study-title">15. 速查表</span>
+            <span class="study-desc">列印這個單頁參考，放在鍵盤旁邊隨時查閱。</span>
+          </a>
+        </li>
+        <li>
+          <a href="16-glossary.html">
+            <span class="study-title">16. 術語表</span>
+            <span class="study-desc">隨時查閱任何不熟悉的術語 &mdash; 每個技術詞彙都有通俗易懂的解釋。</span>
+          </a>
+        </li>
+        <li>
+          <a href="17-claudemd-guide.html">
+            <span class="study-title">17. CLAUDE.md 指南</span>
+            <span class="study-desc">學習如何建立專案記憶檔案，讓 Claude 持續了解你的專案背景與規則。</span>
+          </a>
+        </li>
+        <li>
+          <a href="18-merge-conflicts.html">
+            <span class="study-title">18. 合併衝突</span>
+            <span class="study-desc">學習如何逐步處理和解決 Git 合併衝突。</span>
+          </a>
+        </li>
+        <li>
+          <a href="19-branching-pull-requests.html">
+            <span class="study-title">19. 分支與 Pull Request</span>
+            <span class="study-desc">掌握使用功能分支和 Pull Request 的專業 Git 工作流。</span>
+          </a>
+        </li>
+        <li>
+          <a href="20-hands-on-project.html">
+            <span class="study-title">20. 實戰專案</span>
+            <span class="study-desc">綜合實戰：從零開始建立、文件化、版本控制並部署一個完整專案。</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Who Is This For -->
+    <section>
+      <h2>本手冊適合誰？</h2>
+      <p>本手冊面向符合以下一項或多項描述的讀者：</p>
+      <ul>
+        <li><strong>完全的初學者</strong>：從未使用過命令列介面 (CLI)，希望從零開始學習的人。</li>
+        <li><strong>MATLAB 使用者</strong>：熟悉 MATLAB 命令視窗，希望將技能擴展到通用終端工具的人。</li>
+        <li><strong>學生和研究人員</strong>：希望利用 AI 輔助程式設計作業、資料分析腳本或科研專案的人。</li>
+        <li><strong>程式設計愛好者</strong>：了解一些 Python、JavaScript 或其他語言，希望加速工作效率的人。</li>
+        <li><strong>專業人士</strong>：希望將 AI 助手整合到日常編碼工作流中，而不需要學習複雜 API 的人。</li>
+        <li><strong>對 AI 輔助程式設計感興趣的任何人</strong>：希望獲得一份結構化、務實的入門指南的人。</li>
+      </ul>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; 無需任何命令列經驗</div>
+        <p>如果你之前從未打開過終端，完全沒有問題。第 3 章（終端基礎）從零開始講解所有內容，包括終端是什麼、如何打開終端，以及如何輸入你的第一個命令。每一章都建立在前一章的基礎上，所以你永遠不會感到迷失。</p>
+      </div>
+    </section>
+
+    <!-- What You Need -->
+    <section>
+      <h2>你需要什麼（前提條件）</h2>
+      <p>在開始之前，請確保你有以下條件。如果還沒有準備好也不用擔心 &mdash; 第 2 章會引導你完成每一個安裝步驟。</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>需求</th>
+            <th>詳情</th>
+            <th>取得方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>一台電腦</strong></td>
+            <td>Windows 10/11、macOS 12+ 或現代 Linux 發行版</td>
+            <td>你可能已經有了</td>
+          </tr>
+          <tr>
+            <td><strong>網路連線</strong></td>
+            <td>安裝軟體、身分認證和向 Claude 發送提示詞時需要</td>
+            <td>任何穩定的網路連線即可</td>
+          </tr>
+          <tr>
+            <td><strong>Node.js 18 或更新版本</strong></td>
+            <td>Claude Code CLI 基於 JavaScript 執行環境 Node.js 建構</td>
+            <td><a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a></td>
+          </tr>
+          <tr>
+            <td><strong>npm</strong></td>
+            <td>Node.js 套件管理器（隨 Node.js 一起安裝）</td>
+            <td>隨 Node.js 附帶</td>
+          </tr>
+          <tr>
+            <td><strong>Anthropic 帳戶</strong></td>
+            <td>你需要一個 API 金鑰來進行身分認證</td>
+            <td><a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>終端應用程式</strong></td>
+            <td>PowerShell、Windows Terminal、Terminal.app 或任何 Linux 終端</td>
+            <td>作業系統內建</td>
+          </tr>
+          <tr>
+            <td><strong>文字編輯器（選用）</strong></td>
+            <td>VS Code、Notepad++ 或任何用於檢視產生程式碼的編輯器</td>
+            <td><a href="https://code.visualstudio.com" target="_blank" rel="noopener">VS Code</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>如果你使用的是 Windows（和本手冊的作者一樣），我們建議使用 <strong>Git Bash</strong> 或 <strong>Windows Terminal</strong> 以獲得最佳體驗。預設的命令提示字元 (cmd.exe) 也能用，但有一些限制。第 3 章會解釋其中的區別。</p>
+      </div>
+    </section>
+
+    <!-- How to Use This Manual -->
+    <section>
+      <h2>如何使用本手冊</h2>
+      <p>以下是一些幫助你充分利用本指南的建議：</p>
+      <ul>
+        <li><strong>按順序學習。</strong>如果你是初學者，請按照上面推薦的學習順序閱讀各章節。每一章都建立在前面章節的基礎上。</li>
+        <li><strong>親手輸入命令。</strong>不要只是閱讀範例 &mdash; 把它們輸入到你的終端中。肌肉記憶很重要。</li>
+        <li><strong>使用複製按鈕。</strong>每個程式碼區塊的右上角都有一個「Copy」按鈕。點擊它可以將命令複製到剪貼簿，然後貼上到終端中。</li>
+        <li><strong>閱讀輸出範例。</strong>每個命令之後，我們會展示預期輸出的樣子。如果你的輸出看起來不同，請查看故障排除章節。</li>
+        <li><strong>注意提示框。</strong>這些彩色框包含提示、警告和重要說明。請不要跳過它們。</li>
+        <li><strong>使用側邊欄。</strong>左側的導覽側邊欄可以讓你隨時跳轉到任何章節。在行動裝置上，點擊漢堡選單圖示即可打開。</li>
+        <li><strong>收藏速查表。</strong>第 15 章是一個單頁快速參考。一旦你熟悉了基礎知識，你會發現自己經常回來查閱。</li>
+      </ul>
+    </section>
+
+    <!-- Convention Guide -->
+    <section>
+      <h2>本手冊中使用的慣例</h2>
+      <p>在整本手冊中，你會看到以下格式慣例：</p>
+
+      <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>this is a command you should type in your terminal</code></pre>
+
+      <div class="admonition output">
+        <div class="admonition-title">&#128424; 預期輸出</div>
+        <p>這是執行命令後你應該看到的內容。根據你的系統不同，實際輸出可能會略有差異。</p>
+      </div>
+
+      <div class="admonition tip">
+        <div class="admonition-title">&#128161; 提示</div>
+        <p>這是一個有用的建議，可以節省你的時間或精力。</p>
+      </div>
+
+      <div class="admonition warning">
+        <div class="admonition-title">&#9888; 警告</div>
+        <p>這是需要你注意的事項。忽略可能會導致問題。</p>
+      </div>
+
+      <div class="admonition danger">
+        <div class="admonition-title">&#9762; 危險</div>
+        <p>這是一個嚴重警告。忽略可能會導致資料遺失或其他重大問題。</p>
+      </div>
+
+      <div class="admonition info">
+        <div class="admonition-title">&#8505; 說明</div>
+        <p>這是額外的背景資訊，幫助你更好地理解相關主題。</p>
+      </div>
+
+      <p>
+        行內程式碼如 <code>claude --version</code> 表示命令、檔案名稱或技術術語。粗體文字如 <strong>重要概念</strong> 突出顯示關鍵思想。
+      </p>
+    </section>
+
+    <!-- Ready to Begin -->
+    <section>
+      <h2>準備好開始了嗎？</h2>
+      <p>
+        一切就緒。點擊下面的連結開始第 1 章，你將了解 Claude Code CLI 是什麼、它能做什麼，以及為什麼它對任何寫程式的人來說都是一個重要工具。
+      </p>
+      <p style="text-align: center; margin-top: 2rem;">
+        <a href="01-introduction.html" class="btn-primary" style="display: inline-block; padding: 0.75rem 2rem; font-size: 1.1rem; text-decoration: none;">開始第 1 章：簡介 &rarr;</a>
+      </p>
+    </section>
+
+    <!-- Prev/Next Navigation -->
+    <nav class="page-nav">
+      <a href="index.html" class="prev" style="visibility: hidden;">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">首頁</span>
+      </a>
+      <a href="01-introduction.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">簡介</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

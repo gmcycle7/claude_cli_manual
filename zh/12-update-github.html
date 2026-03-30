@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更新 GitHub - Claude Code CLI 手冊</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/12-update-github.html">EN</a>
+        <a href="../zh/12-update-github.html" class="active">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">入門指南</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> 首頁</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> 簡介</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> 安裝與設置</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> 終端基礎</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">使用 Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> 基礎用法</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> 常見工作流</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> 提示詞工程</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> 命令參考</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> 最佳實踐</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md 指南</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">故障排除</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> 故障排除</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git 和 GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git 和 GitHub 指南</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> 推送到 GitHub</a></li>
+        <li><a href="12-update-github.html" class="active"><span class="nav-number">12</span> 更新 GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> 合併衝突</a></li>
+        <li><a href="19-branching-pull-requests.html"><span class="nav-number">19</span> 分支與 PR</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">參考資料</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> 常用提示詞模板</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> 速查表</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> 術語表</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">實戰演練</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> 實戰專案</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="separator">&#9656;</span>
+      <span>更新 GitHub</span>
+    </div>
+
+    <h1>第12章：更新 GitHub &mdash; 日常工作流</h1>
+
+    <p>你已經將專案推送到了 GitHub（第11章）。現在你正在進行修改 &mdash; 編輯檔案、添加新頁面、修復 bug。如何將這些更改同步到 GitHub 上呢？本章教你一個可以反覆使用的日常工作流。</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p>本章假設你已經完成了第11章的初次推送。你的本地倉庫已通過名為 "origin" 的遠端連接到 GitHub，分支名為 "main"。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="the-daily-cycle">日常更新週期</h2>
+
+    <p>每次你做了更改並想要更新 GitHub 時，都遵循這個週期：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  日常 GIT 週期
+  ==============
+
+  1. EDIT（編輯）  做你的更改（編輯檔案、添加檔案、刪除檔案）
+       |
+       v
+  2. STATUS（狀態） 查看什麼發生了變化            git status
+       |
+       v
+  3. ADD（添加）    暫存更改                       git add .
+       |
+       v
+  4. COMMIT（提交） 保存快照                       git commit -m "message"
+       |
+       v
+  5. PUSH（推送）   上傳到 GitHub                  git push
+       |
+       v
+  6. VERIFY（驗證） 在 github.com 上檢查           （打開瀏覽器）
+
+  每次做了更改後都重複這個週期！
+</code></pre>
+
+    <p>讓我們詳細瞭解每個步驟。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="step-1">步驟1：做出更改</h2>
+
+    <p>這是你進行實際工作的地方。編輯檔案、創建新檔案、刪除檔案 &mdash; 做你需要做的任何事情。使用你喜歡的任何編輯器（VS Code、Notepad++、Sublime Text，甚至 Claude Code 本身）。</p>
+
+    <p>例如，假設你：</p>
+    <ul>
+      <li>編輯了 <code>en/index.html</code> 來修復一個拼寫錯誤</li>
+      <li>創建了一個新檔案 <code>en/15-cheat-sheet.html</code></li>
+      <li>更新了 <code>assets/css/style.css</code> 來更改顏色</li>
+    </ul>
+
+    <p>做完更改後，繼續步驟2。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="step-2">步驟2：檢查更改了什麼（<code>git status</code>）</h2>
+
+    <p>在提交之前，始終檢查 Git 看到了什麼。這有助於確保你提交的是正確的檔案。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>On branch main<br>Your branch is up to date with 'origin/main'.<br><br>Changes not staged for commit:<br>&nbsp;&nbsp;(use "git add &lt;file&gt;..." to update what will be committed)<br>&nbsp;&nbsp;(use "git restore &lt;file&gt;..." to discard changes in working directory)<br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:red">modified:&nbsp;&nbsp;&nbsp;en/index.html</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:red">modified:&nbsp;&nbsp;&nbsp;assets/css/style.css</span><br><br>Untracked files:<br>&nbsp;&nbsp;(use "git add &lt;file&gt;..." to include in what will be committed)<br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:red">en/15-cheat-sheet.html</span><br><br>no changes added to commit (use "git add" to track)</code></p></div>
+
+    <p>理解輸出內容：</p>
+    <ul>
+      <li><strong>"Changes not staged for commit"</strong> &mdash; Git 已經跟蹤的檔案被編輯了。它們顯示為紅色。</li>
+      <li><strong>"Untracked files"</strong> &mdash; Git 從未見過的新檔案。它們也顯示為紅色。</li>
+      <li><strong>"Changes to be committed"</strong> &mdash; 已暫存並準備提交的檔案。它們顯示為綠色。（我們還沒有暫存任何內容，所以這個部分未顯示。）</li>
+    </ul>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>經常執行 <code>git status</code>！它完全安全，不會更改任何內容。把它想像成開車前看地圖 &mdash; 它顯示你在哪裡以及什麼需要注意。</p></div>
+
+    <p>你也可以逐行查看具體的更改：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看已修改檔案中哪些行發生了變化
+git diff</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出（示例）</div><p><code>diff --git a/en/index.html b/en/index.html<br>index 1234567..89abcde 100644<br>--- a/en/index.html<br>+++ b/en/index.html<br>@@ -10,7 +10,7 @@<br> &lt;h1&gt;Welcome to Claude Code CLI Manual&lt;/h1&gt;<br>-&lt;p&gt;This is a beginers guide&lt;/p&gt;<br>+&lt;p&gt;This is a beginners guide&lt;/p&gt;</code></p></div>
+
+    <p>以 <code>-</code>（紅色）開頭的行被刪除了。以 <code>+</code>（綠色）開頭的行被添加了。這顯示了你確切更改了什麼。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="step-3">步驟3：暫存更改（<code>git add</code>）</h2>
+
+    <p>現在告訴 Git 你想在下一次提交中包含哪些更改。</p>
+
+    <h3>選項A：暫存所有更改（最常用）</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .</code></pre>
+
+    <p>點號（<code>.</code>）表示"暫存當前目錄及子目錄中的所有更改"。這是最常見的方式，當你想提交所有內容時非常好用。</p>
+
+    <h3>選項B：暫存特定檔案</h3>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 只暫存一個檔案
+git add en/index.html
+
+# 暫存多個特定檔案
+git add en/index.html assets/css/style.css
+
+# 暫存特定資料夾中的所有檔案
+git add en/
+
+# 暫存所有 HTML 檔案
+git add *.html</code></pre>
+
+    <p>當你修改了很多檔案但只想提交其中一些時，使用這個方式。</p>
+
+    <h3>驗證暫存了什麼</h3>
+
+    <p>暫存後，再次執行 <code>git status</code> 來確認：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>On branch main<br>Your branch is up to date with 'origin/main'.<br><br>Changes to be committed:<br>&nbsp;&nbsp;(use "git restore --staged &lt;file&gt;..." to unstage)<br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:green">modified:&nbsp;&nbsp;&nbsp;en/index.html</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:green">modified:&nbsp;&nbsp;&nbsp;assets/css/style.css</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:green">new file:&nbsp;&nbsp;&nbsp;en/15-cheat-sheet.html</span></code></p></div>
+
+    <p>現在檔案以綠色顯示在 "Changes to be committed" 下面。它們已暫存並準備就緒。</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p>如果你不小心暫存了一個檔案，可以在不丟失更改的情況下取消暫存：<br><code>git restore --staged filename.html</code></p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="step-4">步驟4：提交更改（<code>git commit</code>）</h2>
+
+    <p>現在用描述性的訊息保存已暫存更改的快照。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Fix typo on homepage, add cheat sheet page, update header color"</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>[main 8b4e2f1] Fix typo on homepage, add cheat sheet page, update header color<br>&nbsp;3 files changed, 245 insertions(+), 2 deletions(-)<br>&nbsp;create mode 100644 en/15-cheat-sheet.html</code></p></div>
+
+    <p>輸出告訴你：</p>
+    <ul>
+      <li><code>[main 8b4e2f1]</code> &mdash; 提交在 "main" 分支上創建，ID 為 <code>8b4e2f1</code></li>
+      <li><code>3 files changed</code> &mdash; 三個檔案受到影響</li>
+      <li><code>245 insertions(+), 2 deletions(-)</code> &mdash; 添加了245行，刪除了2行</li>
+    </ul>
+
+    <h3 id="good-commit-messages">編寫好的提交訊息</h3>
+
+    <p>你的提交訊息應該簡要描述你<strong>改了什麼</strong>以及<strong>為什麼改</strong>。未來的你（或任何查看歷史記錄的人）應該僅從訊息就能理解提交的目的。</p>
+
+    <h4>好的提交訊息：</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "Fix broken navigation link on chapter 5 page"
+git commit -m "Add troubleshooting section for common errors"
+git commit -m "Update CSS to improve mobile responsiveness"
+git commit -m "Add chapters 10-13 covering Git and GitHub"
+git commit -m "Fix typo: 'beginers' to 'beginners' on index page"
+git commit -m "Remove unused images to reduce repo size"</code></pre>
+
+    <h4>不好的提交訊息（避免這些）：</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "update"           # 太模糊 - 更新了什麼？
+git commit -m "fix"              # 太模糊 - 修了什麼？
+git commit -m "stuff"            # 毫無意義
+git commit -m "asdfgh"           # 完全不行
+git commit -m "changes"          # 每次提交都有更改！
+git commit -m "WIP"              # 正在進行什麼工作？
+git commit -m "fixed the thing"  # 什麼東西？</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; 提示</div><p><strong>提交訊息公式：</strong>以動詞開頭（Add、Fix、Update、Remove、Refactor）+ 你改了什麼 +（可選）為什麼改。<br><br>示例：<br>- "Add contact page with email form"<br>- "Fix CSS grid layout on mobile screens"<br>- "Update chapter 3 with new terminal shortcuts"<br>- "Remove deprecated jQuery dependency"</p></div>
+
+    <h3>應該多久提交一次？</h3>
+
+    <p>每完成一個邏輯上的工作就提交。以下是一些指導原則：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>情況</th>
+          <th>是否提交？</th>
+          <th>示例訊息</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>添加了一個新頁面</td>
+          <td>是</td>
+          <td>"Add glossary page"</td>
+        </tr>
+        <tr>
+          <td>修復了一個 bug</td>
+          <td>是</td>
+          <td>"Fix broken link in sidebar"</td>
+        </tr>
+        <tr>
+          <td>更改了一個顏色</td>
+          <td>是（或與相關的樣式更改一起提交）</td>
+          <td>"Update color scheme to blue"</td>
+        </tr>
+        <tr>
+          <td>新功能做到一半</td>
+          <td>可以 &mdash; 提交已完成的部分</td>
+          <td>"Add search bar HTML structure"</td>
+        </tr>
+        <tr>
+          <td>只改了1個字元</td>
+          <td>是，如果是修復</td>
+          <td>"Fix typo in chapter 2 heading"</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <h2 id="step-5">步驟5：推送到 GitHub（<code>git push</code>）</h2>
+
+    <p>現在將你的提交上傳到 GitHub。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git push</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>Enumerating objects: 9, done.<br>Counting objects: 100% (9/9), done.<br>Delta compression using up to 8 threads<br>Compressing objects: 100% (5/5), done.<br>Writing objects: 100% (5/5), 3.42 KiB | 3.42 MiB/s, done.<br>Total 5 (delta 3), reused 0 (delta 0), pack-reused 0<br>To https://github.com/YOUR-USERNAME/your-repo.git<br>&nbsp;&nbsp;&nbsp;a1b2c3d..8b4e2f1&nbsp;&nbsp;main -&gt; main</code></p></div>
+
+    <p>最後一行顯示了上傳的提交範圍（<code>a1b2c3d..8b4e2f1</code>），並確認了分支（<code>main -&gt; main</code>）。</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p>因為你在第一次推送時使用了 <code>git push -u origin main</code>（第11章），Git 記住了預設的遠端和分支。現在你只需輸入 <code>git push</code>，不需要每次都指定 <code>origin main</code>。</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="step-6">步驟6：在 GitHub 上驗證</h2>
+
+    <p>打開瀏覽器並訪問你在 GitHub 上的倉庫頁面：</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>https://github.com/YOUR-USERNAME/your-repo</code></pre>
+
+    <p>你應該能看到：</p>
+    <ul>
+      <li>你的最新提交訊息顯示在檔案列表頂部</li>
+      <li>時間戳顯示提交的時間</li>
+      <li>你添加的任何新檔案</li>
+      <li>更改的檔案中的更新內容（點擊檔案查看）</li>
+    </ul>
+
+    <p>你也可以點擊提交計數（例如 "15 commits"）查看所有提交的完整歷史記錄。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="complete-example">完整示例：一次真實的更新過程</h2>
+
+    <p>以下是一次完整更新過程的樣子，從開始到結束。逐條複製貼上這些命令：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 導航到你的專案
+cd C:/Users/nxgs/claude_code/claude_cli_manual
+
+# 1. 檢查什麼發生了變化
+git status
+
+# 2. 查看具體的逐行更改（可選，但有幫助）
+git diff
+
+# 3. 暫存所有更改
+git add .
+
+# 4. 驗證暫存了什麼
+git status
+
+# 5. 用描述性訊息提交
+git commit -m "Add Git and GitHub chapters (10-13)"
+
+# 6. 推送到 GitHub
+git push
+
+# 7. 確認推送成功
+git status</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 最終 git status 的預期輸出</div><p><code>On branch main<br>Your branch is up to date with 'origin/main'.<br><br>nothing to commit, working tree clean</code></p></div>
+
+    <p>"nothing to commit, working tree clean" 和 "up to date with 'origin/main'" 的訊息確認一切都已提交和推送。完成了！</p>
+
+    <!-- ============================================================ -->
+    <h2 id="multiple-commits">推送前進行多次提交</h2>
+
+    <p>你不必在每次提交後都推送。你可以在本地進行多次提交，然後一次性全部推送。</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 編輯一些檔案...
+git add .
+git commit -m "Add chapter 10: Git and GitHub guide"
+
+# 編輯更多檔案...
+git add .
+git commit -m "Add chapter 11: Push to GitHub"
+
+# 編輯更多檔案...
+git add .
+git commit -m "Add chapter 12: Update GitHub"
+
+# 現在一次性推送所有三個提交
+git push</code></pre>
+
+    <p>所有三個提交將在一次推送中上傳。在 GitHub 上，你會在歷史記錄中看到所有三個提交。</p>
+
+    <!-- ============================================================ -->
+    <h2 id="viewing-history">查看提交歷史</h2>
+
+    <p>你可以查看所有提交的歷史記錄：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 查看提交歷史（最新的在前）
+git log</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>commit 8b4e2f1c3d5a7b9e1f2a3c4d5e6f7a8b9c0d1e2f (HEAD -&gt; main, origin/main)<br>Author: Your Name &lt;your@email.com&gt;<br>Date:&nbsp;&nbsp;&nbsp;Sun Mar 30 14:30:00 2026 +0000<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Fix typo on homepage, add cheat sheet page, update header color<br><br>commit a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0 <br>Author: Your Name &lt;your@email.com&gt;<br>Date:&nbsp;&nbsp;&nbsp;Sat Mar 29 10:00:00 2026 +0000<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Initial commit</code></p></div>
+
+    <p>按 <code>q</code> 退出日誌檢視。</p>
+
+    <p>要查看更緊湊的檢視：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 每個提交一行摘要
+git log --oneline</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>8b4e2f1 (HEAD -&gt; main, origin/main) Fix typo on homepage, add cheat sheet page<br>a1b2c3d Initial commit</code></p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="common-mistakes">常見錯誤及修復方法</h2>
+
+    <h3 id="mistake-forgot-add">錯誤1：提交前忘記添加檔案</h3>
+
+    <p>如果你在沒有先執行 <code>git add</code> 的情況下執行 <code>git commit</code>，Git 會告訴你沒有東西可以提交：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git commit -m "My changes"</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出（錯誤）</div><p><code>On branch main<br>Changes not staged for commit:<br>&nbsp;&nbsp;modified:&nbsp;&nbsp;&nbsp;en/index.html<br><br>no changes added to commit</code></p></div>
+
+    <p><strong>修復：</strong>先暫存檔案，然後再次提交：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .
+git commit -m "My changes"</code></pre>
+
+    <h3 id="mistake-forgot-commit">錯誤2：推送前忘記提交</h3>
+
+    <p>如果你在沒有提交的情況下執行 <code>git push</code>，Git 會說一切都是最新的（因為沒有新的提交可以推送）：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git push</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 預期輸出</div><p><code>Everything up-to-date</code></p></div>
+
+    <p>這並不意味著你的更改在 GitHub 上。它意味著沒有新的提交可以推送。</p>
+
+    <p><strong>修復：</strong>暫存、提交，然後推送：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .
+git commit -m "My changes"
+git push</code></pre>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888; 警告</div><p>記住三個步驟：<strong>add</strong>（添加）、<strong>commit</strong>（提交）、<strong>push</strong>（推送）。跳過任何一步都意味著你的更改不會到達 GitHub。初學者最常見的錯誤是從編輯直接跳到推送，跳過了 add 和 commit。</p></div>
+
+    <h3 id="mistake-push-rejected">錯誤3：推送被拒絕，因為遠端有更改</h3>
+
+    <p>如果其他人推送到了同一個倉庫（或你直接在 GitHub 上編輯了檔案），你的推送會被拒絕：</p>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 錯誤輸出</div><p><code>To https://github.com/YOUR-USERNAME/your-repo.git<br>&nbsp;! [rejected]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main -&gt; main (fetch first)<br>error: failed to push some refs to 'https://github.com/YOUR-USERNAME/your-repo.git'<br>hint: Updates were rejected because the remote contains work that you do not<br>hint: have locally. Integrate the remote changes (e.g., 'git pull ...') before<br>hint: pushing again.</code></p></div>
+
+    <p><strong>修復：</strong>先拉取遠端更改，然後再推送：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 拉取遠端更改並將你的提交放在最上面
+git pull --rebase origin main
+
+# 現在推送
+git push</code></pre>
+
+    <div class="admonition info"><div class="admonition-title">&#8505; 資訊</div><p><code>--rebase</code> 標誌將你的本地提交放在遠端提交之上，創建乾淨的線性歷史。不使用 <code>--rebase</code> 的話，Git 會創建一個合併提交，這也可以工作，但會使歷史記錄更混亂。</p></div>
+
+    <p>如果拉取導致衝突（你和遠端都更改了同一檔案的同一行），Git 會告訴你：</p>
+
+    <div class="admonition output"><div class="admonition-title">&#128187; 衝突輸出</div><p><code>CONFLICT (content): Merge conflict in en/index.html<br>Automatic merge failed; fix conflicts and then commit the result.</code></p></div>
+
+    <p>修復衝突的方法：</p>
+    <ol>
+      <li>在編輯器中打開衝突的檔案</li>
+      <li>尋找衝突標記（<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>、<code>=======</code>、<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>）</li>
+      <li>選擇保留哪個版本（或合併兩者）</li>
+      <li>刪除衝突標記</li>
+      <li>暫存並提交已解決的檔案</li>
+    </ol>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>  衝突在你的檔案中的樣子：
+
+  &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+  這是你的本地版本
+  =======
+  這是遠端版本
+  &gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main</code></pre>
+
+    <p>選擇你想要的版本，刪除標記，保存檔案，然後：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add .
+git commit -m "Resolve merge conflict in index.html"
+git push</code></pre>
+
+    <h3 id="mistake-wrong-message">錯誤4：提交訊息有拼寫錯誤</h3>
+
+    <p>如果你剛剛做了一個提交並發現訊息有拼寫錯誤，<strong>僅在你還沒有推送的情況下</strong>可以修復：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 更改最近一次提交的訊息（僅在推送之前！）
+git commit --amend -m "Corrected commit message here"</code></pre>
+
+    <div class="admonition danger"><div class="admonition-title">&#9888; 危險</div><p>在你已經推送之後，不要使用 <code>git commit --amend</code>！它會重寫歷史記錄，這會給其他在同一倉庫上工作的人帶來問題。如果你已經推送了，只需用正確的訊息創建一個新的提交。</p></div>
+
+    <h3 id="mistake-committed-wrong-file">錯誤5：不小心提交了不應該提交的檔案</h3>
+
+    <p>如果你提交了一個應該被忽略的檔案（但它不包含敏感資訊）：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 從 Git 跟蹤中移除檔案（但保留在你的電腦上）
+git rm --cached filename.txt
+
+# 將其添加到 .gitignore
+echo "filename.txt" >> .gitignore
+
+# 提交移除操作
+git add .
+git commit -m "Remove filename.txt from tracking, add to .gitignore"
+git push</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="full-workflow-diagram">完整的日常工作流圖</h2>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  你的日常 GIT 工作流
+  ====================
+
+  從這裡開始
+      |
+      v
+  +-------------------+
+  |   編輯你的檔案     |
+  |   （任何編輯器）   |
+  +-------------------+
+      |
+      v
+  +-------------------+
+  |   git status       |  &lt;-- "什麼變了？"
+  +-------------------+
+      |
+      v
+  +-------------------+
+  |   git add .        |  &lt;-- "暫存所有更改"
+  +-------------------+        （或 git add 特定檔案.html）
+      |
+      v
+  +-------------------+
+  |   git status       |  &lt;-- "都暫存好了嗎？"（可選但明智）
+  +-------------------+
+      |
+      v
+  +-------------------+
+  |   git commit       |  &lt;-- "保存快照"
+  |   -m "message"     |
+  +-------------------+
+      |
+      v
+  +-------------------+       +-------------------+
+  |   git push         | ---&gt; |   被拒絕了？       |
+  +-------------------+       |   執行：            |
+      |                       |   git pull --rebase|
+      | 成功                  |   origin main      |
+      v                       |   然後再次推送      |
+  +-------------------+       +-------------------+
+  |  完成！檢查         |
+  |  github.com        |
+  +-------------------+
+
+  記住：add -&gt; commit -&gt; push
+  絕不跳過任何步驟！
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h2 id="cheat-sheet">快速參考命令</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>任務</th>
+          <th>命令</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>查看什麼發生了變化</td>
+          <td><code>git status</code></td>
+        </tr>
+        <tr>
+          <td>查看逐行更改</td>
+          <td><code>git diff</code></td>
+        </tr>
+        <tr>
+          <td>暫存所有更改</td>
+          <td><code>git add .</code></td>
+        </tr>
+        <tr>
+          <td>暫存單個檔案</td>
+          <td><code>git add filename.html</code></td>
+        </tr>
+        <tr>
+          <td>取消暫存檔案</td>
+          <td><code>git restore --staged filename.html</code></td>
+        </tr>
+        <tr>
+          <td>帶訊息提交</td>
+          <td><code>git commit -m "message"</code></td>
+        </tr>
+        <tr>
+          <td>推送到 GitHub</td>
+          <td><code>git push</code></td>
+        </tr>
+        <tr>
+          <td>從 GitHub 拉取</td>
+          <td><code>git pull</code></td>
+        </tr>
+        <tr>
+          <td>查看提交歷史</td>
+          <td><code>git log --oneline</code></td>
+        </tr>
+        <tr>
+          <td>撤銷檔案更改（暫存前）</td>
+          <td><code>git restore filename.html</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <h2 id="copy-paste-workflow">複製貼上工作流（僅包含命令）</h2>
+
+    <p>快速參考，以下是你可以複製貼上的日常工作流：</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># 導航到你的專案資料夾
+cd C:/Users/nxgs/claude_code/claude_cli_manual
+
+# 檢查什麼發生了變化
+git status
+
+# 暫存所有更改
+git add .
+
+# 用描述性訊息提交（更改訊息內容！）
+git commit -m "Describe what you changed here"
+
+# 推送到 GitHub
+git push</code></pre>
+
+    <p>就是這樣 &mdash; 編輯後四條命令。每次你想更新 GitHub 時都執行它們。</p>
+
+    <nav class="page-nav">
+      <a href="11-push-to-github.html" class="prev">
+        <span class="nav-label">&#8592; 上一頁</span>
+        <span class="nav-title">推送到 GitHub</span>
+      </a>
+      <a href="13-github-pages.html" class="next">
+        <span class="nav-label">下一頁 &#8594;</span>
+        <span class="nav-title">GitHub Pages</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

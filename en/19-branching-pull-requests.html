@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Branching & Pull Requests - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-icon">&#9678;</span>
+        <span>Claude Code CLI Manual</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/19-branching-pull-requests.html" class="active">EN</a>
+        <a href="../zh/19-branching-pull-requests.html">中文</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">&#9789;</button>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-number">H</span> Home</a></li>
+        <li><a href="01-introduction.html"><span class="nav-number">1</span> Introduction</a></li>
+        <li><a href="02-setup.html"><span class="nav-number">2</span> Setup &amp; Installation</a></li>
+        <li><a href="03-terminal-basics.html"><span class="nav-number">3</span> Terminal Basics</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Using Claude Code</div>
+      <ul class="sidebar-nav">
+        <li><a href="04-fundamentals.html"><span class="nav-number">4</span> Fundamentals</a></li>
+        <li><a href="05-workflows.html"><span class="nav-number">5</span> Common Workflows</a></li>
+        <li><a href="06-prompt-engineering.html"><span class="nav-number">6</span> Prompt Engineering</a></li>
+        <li><a href="07-command-reference.html"><span class="nav-number">7</span> Command Reference</a></li>
+        <li><a href="08-best-practices.html"><span class="nav-number">8</span> Best Practices</a></li>
+        <li><a href="17-claudemd-guide.html"><span class="nav-number">17</span> CLAUDE.md Guide</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Troubleshooting</div>
+      <ul class="sidebar-nav">
+        <li><a href="09-troubleshooting.html"><span class="nav-number">9</span> Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Git &amp; GitHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="10-git-github-guide.html"><span class="nav-number">10</span> Git &amp; GitHub Guide</a></li>
+        <li><a href="11-push-to-github.html"><span class="nav-number">11</span> Push to GitHub</a></li>
+        <li><a href="12-update-github.html"><span class="nav-number">12</span> Update GitHub</a></li>
+        <li><a href="13-github-pages.html"><span class="nav-number">13</span> GitHub Pages</a></li>
+        <li><a href="18-merge-conflicts.html"><span class="nav-number">18</span> Merge Conflicts</a></li>
+        <li><a href="19-branching-pull-requests.html" class="active"><span class="nav-number">19</span> Branching &amp; PRs</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="14-ready-to-use-prompts.html"><span class="nav-number">14</span> Ready-to-Use Prompts</a></li>
+        <li><a href="15-cheat-sheet.html"><span class="nav-number">15</span> Cheat Sheet</a></li>
+        <li><a href="16-glossary.html"><span class="nav-number">16</span> Glossary</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Hands-on</div>
+      <ul class="sidebar-nav">
+        <li><a href="20-hands-on-project.html"><span class="nav-number">20</span> Hands-on Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator">&#9656;</span>
+      <span>Branching &amp; Pull Requests</span>
+    </div>
+
+    <h1>Chapter 19: Branching &amp; Pull Requests</h1>
+
+    <p>So far in this manual, all of your work has happened on a single branch called <code>main</code>. That works fine when you are working alone on a small project. But what happens when you want to try something risky, work on a new feature without breaking what already works, or collaborate with others? That is where <strong>branches</strong> and <strong>Pull Requests</strong> come in.</p>
+
+    <p>This chapter is split into two parts. Part 1 covers branches &mdash; what they are and how to use them. Part 2 covers Pull Requests &mdash; how to propose, review, and merge changes on GitHub.</p>
+
+    <!-- ============================================================ -->
+    <!-- PART 1: BRANCHING                                             -->
+    <!-- ============================================================ -->
+    <h2 id="part-1-branching">Part 1: Branching</h2>
+
+    <!-- ============================================================ -->
+    <h3 id="what-is-a-branch">What Is a Branch?</h3>
+
+    <p>A <strong>branch</strong> is a parallel copy of your code where you can make changes without affecting the original. Think of it like making a photocopy of your essay so you can try a completely different approach. If the new version turns out great, you can replace the original with it. If it turns out badly, you throw the copy away and your original is still perfectly intact.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  Without branches:
+  +---------+---------+---------+---------+
+  | commit1 | commit2 | commit3 | commit4 |   main (everything in one line)
+  +---------+---------+---------+---------+
+
+  With branches:
+  +---------+---------+
+  | commit1 | commit2 |   main (safe, stable)
+  +---------+---------+\
+                        \
+                         +---------+---------+
+                         | commit3 | commit4 |   feature branch (experimental)
+                         +---------+---------+
+</code></pre>
+
+    <p>In Git, every repository starts with one default branch, usually called <code>main</code> (older projects may call it <code>master</code>). When you create a new branch, Git makes a copy of the current state of your code. You can then make changes on the new branch without touching <code>main</code> at all.</p>
+
+    <!-- ============================================================ -->
+    <h3 id="why-use-branches">Why Use Branches?</h3>
+
+    <p>Here are the most common reasons to use branches:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Reason</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Keep main clean</strong></td>
+          <td>Your <code>main</code> branch always has working code. Experimental or unfinished work lives on other branches.</td>
+        </tr>
+        <tr>
+          <td><strong>Experiment safely</strong></td>
+          <td>Want to try a new design? Create a branch. If it does not work out, delete the branch. No harm done.</td>
+        </tr>
+        <tr>
+          <td><strong>Work on multiple features</strong></td>
+          <td>You can have a branch for "add dark mode" and another for "fix login bug" and work on them independently.</td>
+        </tr>
+        <tr>
+          <td><strong>Collaborate without conflicts</strong></td>
+          <td>Each team member works on their own branch. No one accidentally overwrites someone else's changes.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="admonition info"><div class="admonition-title">&#8505;&#65039; Info</div><p>Even when you are working alone, branches are a great habit. They let you keep your <code>main</code> branch in a clean, always-working state while you try new things.</p></div>
+
+    <!-- ============================================================ -->
+    <h3 id="branch-commands">Branch Commands Step by Step</h3>
+
+    <p>Let us go through every branch-related command you will use, one at a time.</p>
+
+    <h4>List all branches</h4>
+
+    <p>To see all the branches in your repository:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git branch</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>* main</code><br><br>The <code>*</code> indicates which branch you are currently on. If you only see <code>main</code>, that means you have not created any other branches yet.</p></div>
+
+    <h4>Create a new branch</h4>
+
+    <p>To create a new branch (but stay on your current branch):</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git branch feature-name</code></pre>
+
+    <p>This creates the branch but does <strong>not</strong> switch you to it. You are still on <code>main</code>. To verify:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git branch</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>&nbsp; feature-name</code><br><code>* main</code><br><br>The new branch exists, but the <code>*</code> is still next to <code>main</code>.</p></div>
+
+    <h4>Switch to a branch</h4>
+
+    <p>To switch to an existing branch, use either of these commands (they do the same thing):</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Option 1: the classic way
+git checkout feature-name
+
+# Option 2: the newer, clearer way
+git switch feature-name</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Switched to branch 'feature-name'</code></p></div>
+
+    <p>Now if you run <code>git branch</code> again, the <code>*</code> will be next to <code>feature-name</code>.</p>
+
+    <h4>Create AND switch in one step (shortcut)</h4>
+
+    <p>This is the most commonly used command because it saves a step:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Option 1: the classic way
+git checkout -b feature-name
+
+# Option 2: the newer, clearer way
+git switch -c feature-name</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Switched to a new branch 'feature-name'</code></p></div>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>Use <code>git checkout -b</code> or <code>git switch -c</code> almost every time. It is rare to create a branch without immediately switching to it.</p></div>
+
+    <h4>Delete a branch</h4>
+
+    <p>After you have merged a branch (we will cover merging later), you can delete it to keep things tidy:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Delete a branch (safe - only works if it has been merged)
+git branch -d feature-name
+
+# Force-delete a branch (use with caution - deletes even if not merged)
+git branch -D feature-name</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Deleted branch feature-name (was a1b2c3d).</code></p></div>
+
+    <div class="admonition warning"><div class="admonition-title">&#9888;&#65039; Warning</div><p>You cannot delete the branch you are currently on. Switch to <code>main</code> first with <code>git checkout main</code>, then delete the other branch.</p></div>
+
+    <!-- ============================================================ -->
+    <h3 id="common-branch-workflow">Common Branch Workflow</h3>
+
+    <p>Here is the typical workflow you will follow every time you work on something new. We will walk through it step by step with every command and its expected output.</p>
+
+    <p><strong>Scenario:</strong> You want to add a "Contact Us" page to your website.</p>
+
+    <h4>Step 1: Make sure you are on main and up to date</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git checkout main
+git pull origin main</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Already on 'main'</code><br><code>Already up to date.</code><br><br>If there were changes on GitHub that you did not have locally, <code>git pull</code> would download them first.</p></div>
+
+    <h4>Step 2: Create a new branch and switch to it</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git checkout -b feature/contact-page</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Switched to a new branch 'feature/contact-page'</code></p></div>
+
+    <h4>Step 3: Make your changes</h4>
+
+    <p>Now create and edit files as needed. For example, create a <code>contact.html</code> file. Everything you do now happens on the <code>feature/contact-page</code> branch only &mdash; <code>main</code> is untouched.</p>
+
+    <h4>Step 4: Stage and commit your changes</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git add contact.html
+git commit -m "Add contact page with email form"</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>[feature/contact-page a1b2c3d] Add contact page with email form</code><br><code>&nbsp;1 file changed, 45 insertions(+)</code><br><code>&nbsp;create mode 100644 contact.html</code></p></div>
+
+    <h4>Step 5: Push the branch to GitHub</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git push -u origin feature/contact-page</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Enumerating objects: 4, done.</code><br><code>Counting objects: 100% (4/4), done.</code><br><code>Delta compression using up to 8 threads</code><br><code>Compressing objects: 100% (3/3), done.</code><br><code>Writing objects: 100% (3/3), 1.02 KiB | 1.02 MiB/s, done.</code><br><code>Total 3 (delta 1), reused 0 (delta 0)</code><br><code>remote:</code><br><code>remote: Create a pull request for 'feature/contact-page' on GitHub by visiting:</code><br><code>remote:&nbsp;&nbsp;https://github.com/username/repo/pull/new/feature/contact-page</code><br><code>remote:</code><br><code>To https://github.com/username/repo.git</code><br><code>&nbsp;* [new branch]&nbsp;&nbsp;feature/contact-page -&gt; feature/contact-page</code><br><code>Branch 'feature/contact-page' set up to track remote branch 'feature/contact-page' from 'origin'.</code></p></div>
+
+    <p>The <code>-u</code> flag sets up tracking so that future <code>git push</code> and <code>git pull</code> commands on this branch know where to push/pull from. You only need <code>-u</code> the first time you push a new branch.</p>
+
+    <h4>Step 6: Create a Pull Request (covered in Part 2 below)</h4>
+
+    <p>Go to GitHub and create a Pull Request to merge your branch into <code>main</code>.</p>
+
+    <h4>Step 7: After the PR is merged, clean up</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Switch back to main
+git checkout main
+
+# Pull the merged changes
+git pull origin main
+
+# Delete the local branch (no longer needed)
+git branch -d feature/contact-page</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Switched to branch 'main'</code><br><code>Already up to date.</code><br><code>Deleted branch feature/contact-page (was a1b2c3d).</code></p></div>
+
+    <p>And you are back to a clean state, ready to create a new branch for your next piece of work.</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  Complete branch workflow summary:
+
+  1. git checkout main               &larr; start from main
+  2. git pull origin main             &larr; get latest changes
+  3. git checkout -b feature/xyz      &larr; create + switch to new branch
+  4. (make your changes)              &larr; edit files
+  5. git add .                        &larr; stage changes
+  6. git commit -m "message"          &larr; commit changes
+  7. git push -u origin feature/xyz   &larr; push branch to GitHub
+  8. (create Pull Request on GitHub)  &larr; propose the merge
+  9. (merge the PR on GitHub)         &larr; merge into main
+  10. git checkout main               &larr; go back to main
+  11. git pull origin main            &larr; get the merged changes
+  12. git branch -d feature/xyz       &larr; delete the old branch
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="branch-naming">Branch Naming Conventions</h3>
+
+    <p>You can name a branch anything, but following conventions makes your project easier to understand at a glance. Here are the most common patterns:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Prefix</th>
+          <th>Used For</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>feature/</code></td>
+          <td>New features or additions</td>
+          <td><code>feature/dark-mode</code></td>
+        </tr>
+        <tr>
+          <td><code>bugfix/</code></td>
+          <td>Fixing a bug</td>
+          <td><code>bugfix/login-error</code></td>
+        </tr>
+        <tr>
+          <td><code>docs/</code></td>
+          <td>Documentation changes</td>
+          <td><code>docs/update-readme</code></td>
+        </tr>
+        <tr>
+          <td><code>hotfix/</code></td>
+          <td>Urgent fix for production</td>
+          <td><code>hotfix/security-patch</code></td>
+        </tr>
+        <tr>
+          <td><code>refactor/</code></td>
+          <td>Restructuring code without changing behavior</td>
+          <td><code>refactor/cleanup-css</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>Always use lowercase letters and hyphens in branch names. Avoid spaces, uppercase letters, and special characters. Good: <code>feature/add-search-bar</code>. Bad: <code>Feature/Add Search Bar</code>.</p></div>
+
+    <!-- ============================================================ -->
+    <!-- PART 2: PULL REQUESTS                                         -->
+    <!-- ============================================================ -->
+    <h2 id="part-2-pull-requests">Part 2: Pull Requests (PRs)</h2>
+
+    <!-- ============================================================ -->
+    <h3 id="what-is-a-pr">What Is a Pull Request?</h3>
+
+    <p>A <strong>Pull Request</strong> (often shortened to <strong>PR</strong>) is a way to propose changes and get them reviewed before merging them into the main branch. It is like saying: "Hey, I made these changes on my branch. Can we add them to the main project?"</p>
+
+    <p>A Pull Request is <strong>not</strong> a Git feature &mdash; it is a <strong>GitHub</strong> feature (other platforms like GitLab call them "Merge Requests"). It provides a place to:</p>
+
+    <ul>
+      <li><strong>See exactly what changed</strong> &mdash; every line added, modified, or deleted</li>
+      <li><strong>Discuss the changes</strong> &mdash; leave comments, ask questions, suggest improvements</li>
+      <li><strong>Review the code</strong> &mdash; approve or request changes before merging</li>
+      <li><strong>Merge safely</strong> &mdash; GitHub checks for conflicts and lets you merge with one click</li>
+    </ul>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  Without Pull Requests:
+  You push directly to main. If something breaks, it breaks for everyone immediately.
+
+  With Pull Requests:
+  You push to a branch &rarr; Create a PR &rarr; Review the changes &rarr; Merge when ready.
+  main stays safe until you are confident the changes are good.
+</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="creating-pr-github">Creating a Pull Request on GitHub (Web Interface)</h3>
+
+    <p>After you have pushed your branch to GitHub (Step 5 in the workflow above), follow these steps to create a PR:</p>
+
+    <h4>Step 1: Go to your repository on GitHub</h4>
+
+    <p>Open your browser and navigate to <code>https://github.com/your-username/your-repo</code>. You will see a yellow banner near the top of the page that says something like:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  feature/contact-page had recent pushes less than a minute ago
+  [Compare &amp; pull request]
+</code></pre>
+
+    <p>If you see this banner, click the green <strong>"Compare &amp; pull request"</strong> button. If you do not see the banner (it disappears after a while), click the <strong>"Pull requests"</strong> tab, then click the green <strong>"New pull request"</strong> button.</p>
+
+    <h4>Step 2: Set the base and compare branches</h4>
+
+    <p>You will see two dropdown menus at the top:</p>
+
+    <ul>
+      <li><strong>base:</strong> This is the branch you want to merge <em>into</em> (usually <code>main</code>)</li>
+      <li><strong>compare:</strong> This is the branch with your changes (e.g., <code>feature/contact-page</code>)</li>
+    </ul>
+
+    <p>Make sure <code>base</code> is set to <code>main</code> and <code>compare</code> is set to your feature branch.</p>
+
+    <h4>Step 3: Write a title and description</h4>
+
+    <p>GitHub will auto-fill the title with your latest commit message, but you can change it. Write a clear, descriptive title and add details in the description box:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  Title:   Add contact page with email form
+
+  Description:
+  - Created contact.html with a simple email form
+  - Added form validation for email field
+  - Styled to match the rest of the site
+
+  This closes #12 (if you have a related issue)
+</code></pre>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>Good PR descriptions explain <em>what</em> you changed, <em>why</em> you changed it, and <em>how to test</em> it. This helps reviewers (or your future self) understand the context.</p></div>
+
+    <h4>Step 4: Click "Create pull request"</h4>
+
+    <p>Click the green <strong>"Create pull request"</strong> button. Your PR is now open. You will see a page showing:</p>
+
+    <ul>
+      <li>Your title and description</li>
+      <li>A list of commits included in this PR</li>
+      <li>A "Files changed" tab showing every line you added, modified, or deleted (green = added, red = removed)</li>
+      <li>A conversation area where you and others can leave comments</li>
+      <li>A merge button (which you will use once the PR is approved)</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3 id="creating-pr-cli">Creating a Pull Request with the Command Line</h3>
+
+    <p>If you prefer staying in the terminal, you can create a PR using the <strong>GitHub CLI</strong> (<code>gh</code>). This is a separate tool from <code>git</code> &mdash; you may need to install it first.</p>
+
+    <h4>Install GitHub CLI (if not already installed)</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Windows (with winget)
+winget install GitHub.cli
+
+# macOS (with Homebrew)
+brew install gh
+
+# Then authenticate:
+gh auth login</code></pre>
+
+    <h4>Create the PR</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Simple PR with title and body
+gh pr create --title "Add contact page" --body "Added a contact page with email form"
+
+# Interactive mode (it will ask you questions)
+gh pr create</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Creating pull request for feature/contact-page into main in username/repo</code><br><br><code>https://github.com/username/repo/pull/5</code><br><br>The command outputs the URL of your new PR.</p></div>
+
+    <h4>Other useful <code>gh pr</code> commands</h4>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># List open pull requests
+gh pr list
+
+# View a specific PR in the browser
+gh pr view 5 --web
+
+# Check the status of your PR
+gh pr status
+
+# Merge a PR from the command line
+gh pr merge 5</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="reviewing-merging">Reviewing and Merging a Pull Request</h3>
+
+    <p>Once a PR is created, it needs to be reviewed and merged. Here is what that process looks like on GitHub.</p>
+
+    <h4>Viewing the changes</h4>
+
+    <p>On the PR page, click the <strong>"Files changed"</strong> tab. You will see a side-by-side (or unified) view of every change:</p>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>
+  Lines highlighted in GREEN = lines that were ADDED
+  Lines highlighted in RED   = lines that were REMOVED
+  Lines with no highlight    = unchanged context lines
+</code></pre>
+
+    <p>You can click on any line to leave a comment. This is useful for pointing out issues or asking questions about specific code.</p>
+
+    <h4>Adding comments</h4>
+
+    <p>There are two types of comments on a PR:</p>
+
+    <ul>
+      <li><strong>General comments</strong> &mdash; Use the conversation tab to leave overall feedback</li>
+      <li><strong>Inline comments</strong> &mdash; Click on a specific line in the "Files changed" tab to comment on that exact line</li>
+    </ul>
+
+    <h4>Approving and merging</h4>
+
+    <p>When you are satisfied with the changes:</p>
+
+    <ol>
+      <li>Click the green <strong>"Merge pull request"</strong> button on the conversation tab</li>
+      <li>You will see three merge options:
+        <ul>
+          <li><strong>Create a merge commit</strong> &mdash; Keeps all commits and adds a merge commit (the default, and recommended for beginners)</li>
+          <li><strong>Squash and merge</strong> &mdash; Combines all commits into one single commit (keeps history clean)</li>
+          <li><strong>Rebase and merge</strong> &mdash; Replays your commits on top of main (advanced, not recommended for beginners)</li>
+        </ul>
+      </li>
+      <li>Click <strong>"Confirm merge"</strong></li>
+    </ol>
+
+    <h4>Delete the branch after merging</h4>
+
+    <p>After merging, GitHub shows a <strong>"Delete branch"</strong> button. Click it to clean up the remote branch. It is safe to delete it because all the changes are now part of <code>main</code>.</p>
+
+    <div class="admonition info"><div class="admonition-title">&#8505;&#65039; Info</div><p>Deleting a branch after merging is good housekeeping. It does not delete any code &mdash; all the commits are already merged into <code>main</code>. The branch was just a pointer, and it has served its purpose.</p></div>
+
+    <!-- ============================================================ -->
+    <h3 id="after-merging">After Merging: Update Your Local Repository</h3>
+
+    <p>After the PR is merged on GitHub, your local repository does not know about it yet. You need to pull the changes and clean up your local branch:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Switch back to main
+git checkout main
+
+# Pull the merged changes from GitHub
+git pull origin main
+
+# Delete the local branch (it was already merged)
+git branch -d feature/contact-page</code></pre>
+
+    <div class="admonition output"><div class="admonition-title">&#128196; Output</div><p><code>Switched to branch 'main'</code><br><code>remote: Enumerating objects: 1, done.</code><br><code>remote: Counting objects: 100% (1/1), done.</code><br><code>remote: Total 1 (delta 0), reused 0 (delta 0)</code><br><code>Unpacking objects: 100% (1/1), done.</code><br><code>From https://github.com/username/repo</code><br><code>&nbsp;&nbsp; a1b2c3d..e5f6g7h&nbsp;&nbsp;main&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; origin/main</code><br><code>Updating a1b2c3d..e5f6g7h</code><br><code>Fast-forward</code><br><code>&nbsp;contact.html | 45 +++++++++++++++++++++++++++++++++++++++++++++</code><br><code>&nbsp;1 file changed, 45 insertions(+)</code><br><code>&nbsp;create mode 100644 contact.html</code><br><code>Deleted branch feature/contact-page (was a1b2c3d).</code></p></div>
+
+    <p>Now your local <code>main</code> is up to date with GitHub, and the old branch is cleaned up.</p>
+
+    <!-- ============================================================ -->
+    <h3 id="common-mistakes">Common Mistakes (and How to Avoid Them)</h3>
+
+    <h4>Mistake 1: Forgetting to switch branches before making changes</h4>
+
+    <p>You start editing files while still on <code>main</code>, then realize you should have been on a branch.</p>
+
+    <p><strong>How to fix it:</strong> If you have not committed yet, you can still create a branch and switch to it. Your uncommitted changes will come with you:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Your changes are not committed yet - this will carry them to the new branch
+git checkout -b feature/my-changes</code></pre>
+
+    <p><strong>How to prevent it:</strong> Always run <code>git branch</code> before you start working to confirm which branch you are on. Or look at your terminal prompt &mdash; many terminals show the current branch name.</p>
+
+    <h4>Mistake 2: Working directly on main</h4>
+
+    <p>You make commits directly to <code>main</code> instead of a feature branch. This is not the end of the world, but it means you cannot create a Pull Request for those changes.</p>
+
+    <p><strong>How to prevent it:</strong> Make it a habit &mdash; before doing any work, always create a branch first. Even for small changes.</p>
+
+    <h4>Mistake 3: Not pulling main before creating a new branch</h4>
+
+    <p>If you create a branch from an outdated <code>main</code>, your branch will be missing recent changes. This can lead to merge conflicts later.</p>
+
+    <p><strong>How to prevent it:</strong> Always pull before branching:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code>git checkout main
+git pull origin main
+git checkout -b feature/new-thing</code></pre>
+
+    <h4>Mistake 4: Creating a PR from the wrong branch</h4>
+
+    <p>You accidentally push changes to the wrong branch and create a PR with unintended changes.</p>
+
+    <p><strong>How to prevent it:</strong> Before pushing, always verify your branch:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># Check which branch you are on
+git branch
+
+# Check what commits are on your branch that are not on main
+git log main..HEAD --oneline</code></pre>
+
+    <h4>Mistake 5: Forgetting to delete old branches</h4>
+
+    <p>Over time, you accumulate dozens of stale branches that clutter your repository.</p>
+
+    <p><strong>How to fix it:</strong> Periodically clean up:</p>
+
+    <pre><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">&#9776; Copy</button></div><code># See all branches
+git branch
+
+# Delete merged branches one by one
+git branch -d old-branch-name
+
+# Delete the remote tracking references for branches that were deleted on GitHub
+git fetch --prune</code></pre>
+
+    <!-- ============================================================ -->
+    <h3 id="claude-code-branches">Using Claude Code with Branches</h3>
+
+    <p>Claude Code can help you with branching tasks. Here are some prompts you can use:</p>
+
+    <h4>Ask Claude to create a branch for you</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Create a new branch called feature/dark-mode and switch to it</code></pre>
+
+    <p>Claude will run <code>git checkout -b feature/dark-mode</code> for you.</p>
+
+    <h4>Ask Claude to work on a feature branch</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  I'm on the feature/dark-mode branch. Add dark mode support to the CSS
+      file. Use a class called "dark" on the body element.</code></pre>
+
+    <p>Claude will make the changes on your current branch, keeping <code>main</code> untouched.</p>
+
+    <h4>Ask Claude to commit and push your branch</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Stage all changes, commit with the message "Add dark mode CSS", and
+      push this branch to GitHub</code></pre>
+
+    <h4>Ask Claude to create a Pull Request</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  Create a pull request for this branch. Title: "Add dark mode".
+      Description: "Adds dark mode support with a toggle button."</code></pre>
+
+    <p>Claude will use <code>gh pr create</code> to open the PR from the command line.</p>
+
+    <h4>Ask Claude to show you the branch status</h4>
+
+    <pre><div class="code-header"><span class="code-lang">text</span><button class="copy-btn">&#9776; Copy</button></div><code>You:  What branch am I on? Are there any uncommitted changes?</code></pre>
+
+    <p>Claude will run <code>git branch</code> and <code>git status</code> and explain what it finds.</p>
+
+    <div class="admonition tip"><div class="admonition-title">&#128161; Tip</div><p>When using Claude Code on a project, always tell Claude which branch you are working on, or ask it to check. This prevents accidental changes to the wrong branch.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="summary">Summary</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Concept</th>
+          <th>What It Is</th>
+          <th>Key Command</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Branch</strong></td>
+          <td>A parallel copy of your code for isolated work</td>
+          <td><code>git checkout -b name</code></td>
+        </tr>
+        <tr>
+          <td><strong>Switching branches</strong></td>
+          <td>Moving between different branches</td>
+          <td><code>git checkout name</code></td>
+        </tr>
+        <tr>
+          <td><strong>Pushing a branch</strong></td>
+          <td>Uploading your branch to GitHub</td>
+          <td><code>git push -u origin name</code></td>
+        </tr>
+        <tr>
+          <td><strong>Pull Request</strong></td>
+          <td>A GitHub feature to propose and review changes</td>
+          <td><code>gh pr create</code></td>
+        </tr>
+        <tr>
+          <td><strong>Merging a PR</strong></td>
+          <td>Incorporating branch changes into main</td>
+          <td>Click "Merge" on GitHub</td>
+        </tr>
+        <tr>
+          <td><strong>Cleanup</strong></td>
+          <td>Deleting the branch after merging</td>
+          <td><code>git branch -d name</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Branches and Pull Requests are the foundation of professional software development workflows. Even for personal projects, using branches keeps your <code>main</code> branch stable and gives you the freedom to experiment without fear. Now that you understand branching and PRs, you are ready to tackle the hands-on project in the next chapter, where you will put everything you have learned into practice.</p>
+
+    <nav class="page-nav">
+      <a href="18-merge-conflicts.html" class="prev">
+        <span class="nav-label">&#8592; Previous</span>
+        <span class="nav-title">Merge Conflicts</span>
+      </a>
+      <a href="20-hands-on-project.html" class="next">
+        <span class="nav-label">Next &#8594;</span>
+        <span class="nav-title">Hands-on Project</span>
+      </a>
+    </nav>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
