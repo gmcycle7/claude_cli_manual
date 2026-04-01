@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found - Claude Code CLI Manual</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .error-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #1e1e2e 0%, #2d1b69 50%, #1e1e2e 100%);
+      color: #fff;
+    }
+    .error-code {
+      font-size: 8rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.15);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .error-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .error-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 2.5rem;
+      max-width: 450px;
+    }
+    .error-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .error-btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .error-btn:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+    .error-btn.primary {
+      background: #6d5bba;
+      color: #fff;
+    }
+    .error-btn.primary:hover { background: #8b7dd8; }
+    .error-btn.secondary {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .error-btn.secondary:hover { background: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+  <div class="error-page">
+    <div class="error-code">404</div>
+    <h1 class="error-title">Page Not Found</h1>
+    <p class="error-desc">
+      The page you are looking for does not exist or has been moved. Let's get you back on track.
+    </p>
+    <div class="error-buttons">
+      <a href="en/index.html" class="error-btn primary">English Manual</a>
+      <a href="zh/index.html" class="error-btn secondary">繁體中文手冊</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1012,4 +1012,84 @@ tbody tr:hover {
 
   h2, h3 { break-after: avoid; }
   table { break-inside: avoid; }
+  .page-toc { display: none !important; }
+}
+
+/* --- Floating Table of Contents --- */
+.page-toc {
+  position: fixed;
+  top: calc(var(--header-height) + 1.5rem);
+  right: 1.5rem;
+  width: 220px;
+  max-height: calc(100vh - var(--header-height) - 3rem);
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  z-index: 100;
+  font-size: 0.78rem;
+  transition: opacity 0.3s;
+}
+
+.page-toc-title {
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.page-toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.page-toc li {
+  margin-bottom: 0.25rem;
+}
+
+.page-toc a {
+  color: var(--text-light);
+  display: block;
+  padding: 0.2rem 0;
+  border-left: 2px solid transparent;
+  padding-left: 0.5rem;
+  transition: all 0.2s;
+  line-height: 1.3;
+}
+
+.page-toc a:hover {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.page-toc a.active {
+  color: var(--primary);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+
+.page-toc .toc-h3 {
+  padding-left: 1.2rem;
+  font-size: 0.73rem;
+}
+
+.page-toc::-webkit-scrollbar {
+  width: 4px;
+}
+
+.page-toc::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* Hide TOC on narrow screens */
+@media (max-width: 1200px) {
+  .page-toc {
+    display: none;
+  }
 }

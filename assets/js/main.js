@@ -190,6 +190,63 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   updateCheckmarks();
 
+  // --- Floating Table of Contents ---
+  var mainContent = document.querySelector('.main-content');
+  if (mainContent) {
+    var headings = mainContent.querySelectorAll('h2, h3');
+    if (headings.length > 3) {
+      var tocDiv = document.createElement('div');
+      tocDiv.className = 'page-toc';
+      var isZhPage = document.documentElement.lang === 'zh';
+      var tocHTML = '<div class="page-toc-title">' + (isZhPage ? '本頁目錄' : 'On This Page') + '</div><ul>';
+
+      headings.forEach(function (h, i) {
+        if (!h.id) {
+          h.id = 'section-' + i;
+        }
+        var cls = h.tagName === 'H3' ? ' class="toc-h3"' : '';
+        var text = h.textContent.length > 40 ? h.textContent.substring(0, 38) + '...' : h.textContent;
+        tocHTML += '<li><a href="#' + h.id + '"' + cls + '>' + text + '</a></li>';
+      });
+
+      tocHTML += '</ul>';
+      tocDiv.innerHTML = tocHTML;
+      document.body.appendChild(tocDiv);
+
+      // Highlight active TOC item on scroll
+      var tocLinks = tocDiv.querySelectorAll('a');
+      var headingOffsets = [];
+
+      function updateOffsets() {
+        headingOffsets = [];
+        headings.forEach(function (h, i) {
+          headingOffsets.push({ id: h.id, top: h.getBoundingClientRect().top + window.scrollY - 100 });
+        });
+      }
+      updateOffsets();
+
+      window.addEventListener('scroll', function () {
+        var scrollPos = window.scrollY;
+        var activeIdx = 0;
+        for (var i = headingOffsets.length - 1; i >= 0; i--) {
+          if (scrollPos >= headingOffsets[i].top) {
+            activeIdx = i;
+            break;
+          }
+        }
+        tocLinks.forEach(function (link, i) {
+          if (i === activeIdx) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      });
+
+      window.addEventListener('resize', updateOffsets);
+    }
+  }
+
   // --- Dynamic Favicon ---
   var favicon = document.createElement('link');
   favicon.rel = 'icon';
